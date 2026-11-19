@@ -1,0 +1,1731 @@
+{
+ "_meta": {
+  "title": "Baseline bangunan Fluent City 1.0",
+  "baseline_commit": "fc0890b (tag baseline-1.0)",
+  "captured": "2026-11-19",
+  "method": "Bagian statis: addBuilding(...) di-parse dari index.html. Bagian runtime: window.LINGO (CITY_PLACES, DOORS, CAMPUS_BLD, filler.bodies, colliders) di http://localhost:5174.",
+  "coordinate_note": "Koordinat dunia dalam meter, x = timur, z = selatan (utara = z negatif). Skala masterplan 2.0 (1 unit = 4,2 m) TIDAK dipakai di berkas ini; jangan dicampur dengan skala denah kampus 0,12.",
+  "city_bounds_world_m": {
+   "minX": -66,
+   "maxX": 66,
+   "minZ": -52,
+   "maxZ": 64.5,
+   "note": "CITY di index.html. Kota 1.0 hanya ± 132 x 116 m; tanah dasar 420 m. Kampus berada di luar kotak ini (x -146 ... -72)."
+  },
+  "interior_note": "Semua interior adalah ruang teleport di koordinat jauh (INTERIOR x 200-1760, lantai 2 di x 6200+). Memindahkan bangunan luar hanya memengaruhi: kotak bangunan, pintu luar (DOORS *_in), titik tiba (arrive), halte, dan NPC luar ruangan."
+ },
+ "summary": {
+  "places_in_plan": 20,
+  "exterior_addBuilding_calls": 24,
+  "exterior_campus_derived": 2,
+  "filler_bodies": 41,
+  "ruko_on_filler_bodies": 9,
+  "campus_buildings": 7,
+  "outdoor_doors": 26,
+  "colliders": {
+   "box_count": 509,
+   "box_signature_fnv1a": "b361edf1",
+   "circle_count": 273,
+   "note": "Tanda tangan hanya dari 509 collider KOTAK (minX,maxX,minZ,maxZ dibulatkan 2 desimal, diurutkan, FNV-1a). Stabil antar-muat ulang dan antar-waktu (diuji 3 kali). Collider lingkaran TIDAK dipakai: sebagian bergerak (mobil, pejalan kaki, NPC), hash-nya berubah tiap detik. Cara hitung: docs/baseline/README.md."
+  },
+  "filler_counts": {
+   "blocks": 7,
+   "parks": 3,
+   "skyline": 32,
+   "bodies": 41
+  }
+ },
+ "places": [
+  {
+   "no": 1,
+   "key": "apartment",
+   "name": "Apartemen",
+   "district_1_0": "Pinggiran",
+   "level": "A0",
+   "door": {
+    "id": "apartment_in",
+    "x": -22,
+    "z": 4.5
+   },
+   "arrive": [
+    -16.4,
+    4.5,
+    1.57
+   ],
+   "interior_x": 380,
+   "exterior": {
+    "kind": "addBuilding",
+    "exterior_idx": 12,
+    "distance_door_to_bbox_m": 0,
+    "confident": true,
+    "source_line": 975
+   }
+  },
+  {
+   "no": 2,
+   "key": "cafe",
+   "name": "Blue Heron Café",
+   "district_1_0": "Pusat",
+   "level": "A1",
+   "door": {
+    "id": "cafe_in",
+    "x": 2.6,
+    "z": -12
+   },
+   "arrive": [
+    -0.5,
+    -6.5,
+    3.14
+   ],
+   "interior_x": 320,
+   "exterior": {
+    "kind": "addBuilding",
+    "exterior_idx": 11,
+    "distance_door_to_bbox_m": 0,
+    "confident": true,
+    "source_line": 918
+   }
+  },
+  {
+   "no": 3,
+   "key": "market",
+   "name": "Harbor Market",
+   "district_1_0": "Pusat",
+   "level": "A1",
+   "door": {
+    "id": "market_in",
+    "x": 22,
+    "z": 15.3
+   },
+   "arrive": [
+    13,
+    9,
+    1.57
+   ],
+   "interior_x": 440,
+   "exterior": {
+    "kind": "addBuilding",
+    "exterior_idx": 10,
+    "distance_door_to_bbox_m": 0,
+    "confident": true,
+    "source_line": 820
+   }
+  },
+  {
+   "no": 4,
+   "key": "school",
+   "name": "Language Academy",
+   "district_1_0": "Pinggiran",
+   "level": "A1",
+   "door": {
+    "id": "school_in",
+    "x": -34.5,
+    "z": 40
+   },
+   "arrive": [
+    -32.6,
+    40,
+    -1.57
+   ],
+   "interior_x": 200,
+   "exterior": {
+    "kind": "addBuilding",
+    "exterior_idx": 19,
+    "distance_door_to_bbox_m": 0,
+    "confident": true,
+    "source_line": 1409
+   }
+  },
+  {
+   "no": 5,
+   "key": "station",
+   "name": "Stasiun Fluent Central",
+   "district_1_0": "Pusat",
+   "level": "A2",
+   "door": {
+    "id": "station_in",
+    "x": 0,
+    "z": 52
+   },
+   "arrive": [
+    0,
+    43.5,
+    0
+   ],
+   "interior_x": 500,
+   "exterior": {
+    "kind": "addBuilding",
+    "exterior_idx": 18,
+    "distance_door_to_bbox_m": 0,
+    "confident": true,
+    "source_line": 1281
+   }
+  },
+  {
+   "no": 6,
+   "key": "terminal",
+   "name": "Terminal Bus",
+   "district_1_0": "Pinggiran",
+   "level": "A2",
+   "door": {
+    "id": "terminal_in",
+    "x": 17.17,
+    "z": 64.5
+   },
+   "arrive": [
+    19.5,
+    44.4,
+    0
+   ],
+   "interior_x": 560,
+   "exterior": {
+    "kind": "addBuilding",
+    "exterior_idx": 15,
+    "distance_door_to_bbox_m": 0,
+    "confident": true,
+    "source_line": 1276
+   }
+  },
+  {
+   "no": 7,
+   "key": "park",
+   "name": "Taman Riverside",
+   "district_1_0": "Pinggiran",
+   "level": "A2",
+   "door": null,
+   "arrive": [
+    -24,
+    47.5,
+    0
+   ],
+   "interior_x": null,
+   "exterior": {
+    "kind": "open_air",
+    "note": "Taman Riverside: area luar, tanpa gedung dan tanpa pintu"
+   }
+  },
+  {
+   "no": 8,
+   "key": "clinic",
+   "name": "Bay Clinic",
+   "district_1_0": "Pinggiran",
+   "level": "B1",
+   "door": {
+    "id": "clinic_in",
+    "x": 34.5,
+    "z": 40
+   },
+   "arrive": [
+    32.6,
+    40,
+    1.57
+   ],
+   "interior_x": 260,
+   "exterior": {
+    "kind": "addBuilding",
+    "exterior_idx": 20,
+    "distance_door_to_bbox_m": 0,
+    "confident": true,
+    "source_line": 1425
+   }
+  },
+  {
+   "no": 9,
+   "key": "bank",
+   "name": "Bank",
+   "district_1_0": "Pusat",
+   "level": "B1",
+   "door": {
+    "id": "bank_in",
+    "x": 18.5,
+    "z": 34
+   },
+   "arrive": [
+    18.5,
+    35.25,
+    3.14
+   ],
+   "interior_x": 740,
+   "exterior": {
+    "kind": "addBuilding",
+    "exterior_idx": 21,
+    "distance_door_to_bbox_m": 0,
+    "confident": true,
+    "source_line": 2168
+   }
+  },
+  {
+   "no": 10,
+   "key": "library",
+   "name": "Perpustakaan",
+   "district_1_0": "Pusat",
+   "level": "B2",
+   "door": {
+    "id": "library_in",
+    "x": -18.4,
+    "z": -12
+   },
+   "arrive": [
+    -18.4,
+    -9.6,
+    3.14
+   ],
+   "interior_x": 620,
+   "exterior": {
+    "kind": "addBuilding",
+    "exterior_idx": 0,
+    "distance_door_to_bbox_m": 0,
+    "confident": true,
+    "source_line": 805
+   }
+  },
+  {
+   "no": 11,
+   "key": "office",
+   "name": "Skyline Tower",
+   "district_1_0": "Pusat",
+   "level": "C1",
+   "door": {
+    "id": "office_in",
+    "x": 17.6,
+    "z": -12
+   },
+   "arrive": [
+    17.6,
+    -9.6,
+    3.14
+   ],
+   "interior_x": 680,
+   "exterior": {
+    "kind": "addBuilding",
+    "exterior_idx": 3,
+    "distance_door_to_bbox_m": 0,
+    "confident": true,
+    "source_line": 808
+   }
+  },
+  {
+   "no": 12,
+   "key": "minimart",
+   "name": "FreshMart",
+   "district_1_0": "Pusat",
+   "level": null,
+   "door": {
+    "id": "minimart_in",
+    "x": -15.08,
+    "z": -35.6
+   },
+   "arrive": [
+    -15.08,
+    -34.3,
+    0
+   ],
+   "interior_x": 800,
+   "exterior": {
+    "kind": "filler_body",
+    "filler_index": 3,
+    "center": [
+     -15.08,
+     -38.5
+    ],
+    "size_wxd": [
+     11.66,
+     5.8
+    ],
+    "height": 10,
+    "slot": [
+     -15,
+     -38.5
+    ],
+    "face": "s",
+    "note": "Ruko menempel pada gedung pengisi (filler.bodies) yang memuat titik slot; bukan gedung mandiri."
+   }
+  },
+  {
+   "no": 13,
+   "key": "neighbor_house",
+   "name": "Rumah Tetangga",
+   "district_1_0": "Pinggiran",
+   "level": null,
+   "door": {
+    "id": "neighbor_house_in",
+    "x": -51.5,
+    "z": 6.21
+   },
+   "arrive": [
+    -52.8,
+    6.21,
+    -1.57
+   ],
+   "interior_x": 860,
+   "exterior": {
+    "kind": "filler_body",
+    "filler_index": 8,
+    "center": [
+     -45.5,
+     6.21
+    ],
+    "size_wxd": [
+     12,
+     7.52
+    ],
+    "height": 10,
+    "slot": [
+     -45,
+     6
+    ],
+    "face": "w",
+    "note": "Ruko menempel pada gedung pengisi (filler.bodies) yang memuat titik slot; bukan gedung mandiri."
+   }
+  },
+  {
+   "no": 14,
+   "key": "restaurant",
+   "name": "Noodle House",
+   "district_1_0": "Pusat",
+   "level": null,
+   "door": {
+    "id": "restaurant_in",
+    "x": 22.8,
+    "z": -35.6
+   },
+   "arrive": [
+    22.8,
+    -34.3,
+    0
+   ],
+   "interior_x": 920,
+   "exterior": {
+    "kind": "filler_body",
+    "filler_index": 4,
+    "center": [
+     22.8,
+     -38.5
+    ],
+    "size_wxd": [
+     7.3,
+     5.8
+    ],
+    "height": 10,
+    "slot": [
+     22.75,
+     -38.5
+    ],
+    "face": "s",
+    "note": "Ruko menempel pada gedung pengisi (filler.bodies) yang memuat titik slot; bukan gedung mandiri."
+   }
+  },
+  {
+   "no": 15,
+   "key": "post_office",
+   "name": "Kantor Pos",
+   "district_1_0": "Pusat",
+   "level": null,
+   "door": {
+    "id": "post_office_in",
+    "x": -29,
+    "z": -35.6
+   },
+   "arrive": [
+    -29,
+    -34.3,
+    0
+   ],
+   "interior_x": 980,
+   "exterior": {
+    "kind": "filler_body",
+    "filler_index": 2,
+    "center": [
+     -29,
+     -38.5
+    ],
+    "size_wxd": [
+     12.98,
+     5.8
+    ],
+    "height": 10,
+    "slot": [
+     -29,
+     -38.5
+    ],
+    "face": "s",
+    "note": "Ruko menempel pada gedung pengisi (filler.bodies) yang memuat titik slot; bukan gedung mandiri."
+   }
+  },
+  {
+   "no": 16,
+   "key": "salon",
+   "name": "Fresh Cut",
+   "district_1_0": "Pinggiran",
+   "level": null,
+   "door": {
+    "id": "salon_in",
+    "x": -51.5,
+    "z": 17.46
+   },
+   "arrive": [
+    -52.8,
+    17.46,
+    -1.57
+   ],
+   "interior_x": 1040,
+   "exterior": {
+    "kind": "filler_body",
+    "filler_index": 9,
+    "center": [
+     -45.5,
+     17.46
+    ],
+    "size_wxd": [
+     12,
+     11.77
+    ],
+    "height": 10,
+    "slot": [
+     -45,
+     17.5
+    ],
+    "face": "w",
+    "note": "Ruko menempel pada gedung pengisi (filler.bodies) yang memuat titik slot; bukan gedung mandiri."
+   }
+  },
+  {
+   "no": 17,
+   "key": "hotel",
+   "name": "City Inn",
+   "district_1_0": "Pusat",
+   "level": null,
+   "door": {
+    "id": "hotel_in",
+    "x": 45.5,
+    "z": 23.4
+   },
+   "arrive": [
+    45.5,
+    24.7,
+    0
+   ],
+   "interior_x": 1100,
+   "exterior": {
+    "kind": "filler_body",
+    "filler_index": 13,
+    "center": [
+     45.5,
+     17.69
+    ],
+    "size_wxd": [
+     12,
+     11.41
+    ],
+    "height": 10,
+    "slot": [
+     45.5,
+     17.5
+    ],
+    "face": "s",
+    "note": "Ruko menempel pada gedung pengisi (filler.bodies) yang memuat titik slot; bukan gedung mandiri."
+   }
+  },
+  {
+   "no": 18,
+   "key": "garage",
+   "name": "Quick Fix",
+   "district_1_0": "Pinggiran",
+   "level": null,
+   "door": {
+    "id": "garage_in",
+    "x": -55.4,
+    "z": -38.5
+   },
+   "arrive": [
+    -56.7,
+    -38.5,
+    -1.57
+   ],
+   "interior_x": 1160,
+   "exterior": {
+    "kind": "filler_body",
+    "filler_index": 0,
+    "center": [
+     -51.08,
+     -38.5
+    ],
+    "size_wxd": [
+     8.64,
+     5.8
+    ],
+    "height": 5,
+    "slot": [
+     -51,
+     -38.5
+    ],
+    "face": "w",
+    "note": "Ruko menempel pada gedung pengisi (filler.bodies) yang memuat titik slot; bukan gedung mandiri."
+   }
+  },
+  {
+   "no": 19,
+   "key": "cinema",
+   "name": "Star Cinema",
+   "district_1_0": "Pusat",
+   "level": null,
+   "door": {
+    "id": "cinema_in",
+    "x": 38.66,
+    "z": -25
+   },
+   "arrive": [
+    38.66,
+    -26.3,
+    3.14
+   ],
+   "interior_x": 1220,
+   "exterior": {
+    "kind": "filler_body",
+    "filler_index": 10,
+    "center": [
+     38.66,
+     -19
+    ],
+    "size_wxd": [
+     10.12,
+     12
+    ],
+    "height": 12.5,
+    "slot": [
+     38.6,
+     -19
+    ],
+    "face": "n",
+    "note": "Ruko menempel pada gedung pengisi (filler.bodies) yang memuat titik slot; bukan gedung mandiri."
+   }
+  },
+  {
+   "no": 20,
+   "key": "gym",
+   "name": "Iron Gym",
+   "district_1_0": "Pinggiran",
+   "level": null,
+   "door": {
+    "id": "gym_in",
+    "x": -51.5,
+    "z": -18.97
+   },
+   "arrive": [
+    -52.8,
+    -18.97,
+    -1.57
+   ],
+   "interior_x": 1280,
+   "exterior": {
+    "kind": "filler_body",
+    "filler_index": 7,
+    "center": [
+     -45.5,
+     -18.97
+    ],
+    "size_wxd": [
+     12,
+     12.86
+    ],
+    "height": 10,
+    "slot": [
+     -45,
+     -19
+    ],
+    "face": "w",
+    "note": "Ruko menempel pada gedung pengisi (filler.bodies) yang memuat titik slot; bukan gedung mandiri."
+   }
+  }
+ ],
+ "exterior_buildings": [
+  {
+   "source": "addBuilding",
+   "source_line": 805,
+   "x0": -32,
+   "x1": -15,
+   "z0": -24,
+   "z1": -12,
+   "h": 11,
+   "color": "PAL.lavender",
+   "face": "s",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 0
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 806,
+   "x0": -15,
+   "x1": -6,
+   "z0": -22,
+   "z1": -12,
+   "h": 7.5,
+   "color": "PAL.mint",
+   "face": "s",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 1
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 807,
+   "x0": 6,
+   "x1": 14,
+   "z0": -22,
+   "z1": -12,
+   "h": 8.5,
+   "color": "PAL.yellow",
+   "face": "s",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 2
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 808,
+   "x0": 14,
+   "x1": 32,
+   "z0": -24,
+   "z1": -12,
+   "h": 13,
+   "color": "PAL.sky",
+   "face": "s",
+   "trim": "PAL.teal",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 3
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 810,
+   "x0": -26,
+   "x1": -12,
+   "z0": 22,
+   "z1": 34,
+   "h": 9,
+   "color": "PAL.coral",
+   "face": "ns",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 4
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 811,
+   "x0": -12,
+   "x1": -4,
+   "z0": 22,
+   "z1": 34,
+   "h": 12.5,
+   "color": "PAL.cream",
+   "face": "ns",
+   "trim": "PAL.teal",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 5
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 812,
+   "x0": 4,
+   "x1": 11,
+   "z0": 22,
+   "z1": 34,
+   "h": 7,
+   "color": "PAL.lavender",
+   "face": "ns",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 6
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 815,
+   "x0": -34,
+   "x1": -22,
+   "z0": -12,
+   "z1": -1,
+   "h": 8,
+   "color": "PAL.yellow",
+   "face": "e",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 7
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 816,
+   "x0": -34,
+   "x1": -22,
+   "z0": 10,
+   "z1": 22,
+   "h": 9.5,
+   "color": "PAL.cream",
+   "face": "e",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 8
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 819,
+   "x0": 22,
+   "x1": 32,
+   "z0": 0,
+   "z1": 12,
+   "h": 7.5,
+   "color": "PAL.cream",
+   "face": "w",
+   "trim": "PAL.coral",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 9
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 820,
+   "x0": 22,
+   "x1": 34,
+   "z0": 12,
+   "z1": 22,
+   "h": 12,
+   "color": "PAL.lavender",
+   "face": "w",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 10
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 918,
+   "x0": -6,
+   "x1": 6,
+   "z0": -20,
+   "z1": -12,
+   "h": 4.4,
+   "color": "PAL.cream",
+   "face": "s",
+   "trim": "PAL.navy",
+   "windows": false,
+   "firstFloor": 0,
+   "idx": 11
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 975,
+   "x0": -32,
+   "x1": -22,
+   "z0": -1,
+   "z1": 10,
+   "h": 12,
+   "color": "PAL.teal",
+   "face": "e",
+   "trim": "PAL.cream",
+   "windows": true,
+   "firstFloor": 1,
+   "idx": 12
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 1273,
+   "x0": -48,
+   "x1": -34.5,
+   "z0": 50,
+   "z1": 64.5,
+   "h": 7,
+   "color": "PAL.yellow",
+   "face": "e",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 13
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 1275,
+   "x0": 34.5,
+   "x1": 48,
+   "z0": 49,
+   "z1": 64.5,
+   "h": 12,
+   "color": "PAL.coral",
+   "face": "w",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 14
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 1276,
+   "x0": 11,
+   "x1": 48,
+   "z0": 64.5,
+   "z1": 76,
+   "h": 8,
+   "color": "PAL.cream",
+   "face": "n",
+   "trim": "PAL.teal",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 15
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 1277,
+   "x0": -48,
+   "x1": -30,
+   "z0": 72,
+   "z1": 82,
+   "h": 6,
+   "color": "PAL.coral",
+   "face": "n",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 16
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 1278,
+   "x0": -30,
+   "x1": -11,
+   "z0": 72,
+   "z1": 82,
+   "h": 9,
+   "color": "PAL.lavender",
+   "face": "n",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 17
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 1281,
+   "x0": -11,
+   "x1": 11,
+   "z0": 52,
+   "z1": 64,
+   "h": 9,
+   "color": "0x6fb3e0",
+   "face": "n",
+   "trim": "PAL.cream",
+   "windows": false,
+   "firstFloor": 0,
+   "idx": 18
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 1409,
+   "x0": -48,
+   "x1": -34.5,
+   "z0": 34,
+   "z1": 50,
+   "h": 10,
+   "color": "0xffe08a",
+   "face": "e",
+   "trim": "PAL.teal",
+   "windows": true,
+   "firstFloor": 1,
+   "idx": 19
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 1425,
+   "x0": 34.5,
+   "x1": 48,
+   "z0": 34,
+   "z1": 49,
+   "h": 9,
+   "color": "PAL.cream",
+   "face": "w",
+   "trim": "PAL.coral",
+   "windows": true,
+   "firstFloor": 1,
+   "idx": 20
+  },
+  {
+   "source": "addBuilding",
+   "source_line": 2168,
+   "x0": 11,
+   "x1": 26,
+   "z0": 22,
+   "z1": 34,
+   "h": 10.5,
+   "color": "0xdfe7ee",
+   "face": "n",
+   "trim": "PAL.navy",
+   "windows": true,
+   "firstFloor": 0,
+   "idx": 21
+  },
+  {
+   "source": "campus_layout.json (turunan)",
+   "source_line": 2511,
+   "note": "koordinat dihitung dari campus_layout.json saat runtime",
+   "idx": 22
+  },
+  {
+   "source": "campus_layout.json (turunan)",
+   "source_line": 2546,
+   "note": "koordinat dihitung dari campus_layout.json saat runtime",
+   "idx": 23
+  }
+ ],
+ "filler_bodies": [
+  {
+   "i": 0,
+   "x": -51.08,
+   "y": 2.5,
+   "z": -38.5,
+   "w": 8.64,
+   "h": 5,
+   "d": 5.8
+  },
+  {
+   "i": 1,
+   "x": -41.12,
+   "y": 6.25,
+   "z": -38.5,
+   "w": 8.07,
+   "h": 12.5,
+   "d": 5.8
+  },
+  {
+   "i": 2,
+   "x": -29,
+   "y": 5,
+   "z": -38.5,
+   "w": 12.98,
+   "h": 10,
+   "d": 5.8
+  },
+  {
+   "i": 3,
+   "x": -15.08,
+   "y": 5,
+   "z": -38.5,
+   "w": 11.66,
+   "h": 10,
+   "d": 5.8
+  },
+  {
+   "i": 4,
+   "x": 22.8,
+   "y": 5,
+   "z": -38.5,
+   "w": 7.3,
+   "h": 10,
+   "d": 5.8
+  },
+  {
+   "i": 5,
+   "x": 33.39,
+   "y": 2.5,
+   "z": -38.5,
+   "w": 10.69,
+   "h": 5,
+   "d": 5.8
+  },
+  {
+   "i": 6,
+   "x": 45.14,
+   "y": 6.25,
+   "z": -38.5,
+   "w": 9.6,
+   "h": 12.5,
+   "d": 5.8
+  },
+  {
+   "i": 7,
+   "x": -45.5,
+   "y": 5,
+   "z": -18.97,
+   "w": 12,
+   "h": 10,
+   "d": 12.86
+  },
+  {
+   "i": 8,
+   "x": -45.5,
+   "y": 5,
+   "z": 6.21,
+   "w": 12,
+   "h": 10,
+   "d": 7.52
+  },
+  {
+   "i": 9,
+   "x": -45.5,
+   "y": 5,
+   "z": 17.46,
+   "w": 12,
+   "h": 10,
+   "d": 11.77
+  },
+  {
+   "i": 10,
+   "x": 38.66,
+   "y": 6.25,
+   "z": -19,
+   "w": 10.12,
+   "h": 12.5,
+   "d": 12
+  },
+  {
+   "i": 11,
+   "x": 50.36,
+   "y": 6.25,
+   "z": -19,
+   "w": 10.08,
+   "h": 12.5,
+   "d": 12
+  },
+  {
+   "i": 12,
+   "x": 45.5,
+   "y": 2.5,
+   "z": 4.49,
+   "w": 12,
+   "h": 5,
+   "d": 11.79
+  },
+  {
+   "i": 13,
+   "x": 45.5,
+   "y": 5,
+   "z": 17.69,
+   "w": 12,
+   "h": 10,
+   "d": 11.41
+  },
+  {
+   "i": 14,
+   "x": -56.5,
+   "y": 2.5,
+   "z": 39.89,
+   "w": 12,
+   "h": 5,
+   "d": 9.58
+  },
+  {
+   "i": 15,
+   "x": 56.5,
+   "y": 3.75,
+   "z": 40.53,
+   "w": 12,
+   "h": 7.5,
+   "d": 10.86
+  },
+  {
+   "i": 16,
+   "x": 56.5,
+   "y": 6.25,
+   "z": 52.5,
+   "w": 12,
+   "h": 12.5,
+   "d": 9.87
+  },
+  {
+   "i": 17,
+   "x": -57.5,
+   "y": 5,
+   "z": -59,
+   "w": 11,
+   "h": 10,
+   "d": 10
+  },
+  {
+   "i": 18,
+   "x": -44.5,
+   "y": 6.25,
+   "z": -59,
+   "w": 11,
+   "h": 12.5,
+   "d": 10
+  },
+  {
+   "i": 19,
+   "x": -31.5,
+   "y": 5,
+   "z": -59,
+   "w": 11,
+   "h": 10,
+   "d": 10
+  },
+  {
+   "i": 20,
+   "x": -18.5,
+   "y": 5,
+   "z": -59,
+   "w": 11,
+   "h": 10,
+   "d": 10
+  },
+  {
+   "i": 21,
+   "x": -5.5,
+   "y": 6.25,
+   "z": -59,
+   "w": 11,
+   "h": 12.5,
+   "d": 10
+  },
+  {
+   "i": 22,
+   "x": 7.5,
+   "y": 7.5,
+   "z": -59,
+   "w": 11,
+   "h": 15,
+   "d": 10
+  },
+  {
+   "i": 23,
+   "x": 20.5,
+   "y": 10,
+   "z": -59,
+   "w": 11,
+   "h": 20,
+   "d": 10
+  },
+  {
+   "i": 24,
+   "x": 33.5,
+   "y": 8.75,
+   "z": -59,
+   "w": 11,
+   "h": 17.5,
+   "d": 10
+  },
+  {
+   "i": 25,
+   "x": 46.5,
+   "y": 7.5,
+   "z": -59,
+   "w": 11,
+   "h": 15,
+   "d": 10
+  },
+  {
+   "i": 26,
+   "x": 59.5,
+   "y": 7.5,
+   "z": -59,
+   "w": 11,
+   "h": 15,
+   "d": 10
+  },
+  {
+   "i": 27,
+   "x": 72.5,
+   "y": 5,
+   "z": -59,
+   "w": 11,
+   "h": 10,
+   "d": 10
+  },
+  {
+   "i": 28,
+   "x": 74.25,
+   "y": 9.5,
+   "z": -44.5,
+   "w": 11.5,
+   "h": 19,
+   "d": 11
+  },
+  {
+   "i": 29,
+   "x": 74.25,
+   "y": 4.5,
+   "z": -31.5,
+   "w": 11.5,
+   "h": 9,
+   "d": 11
+  },
+  {
+   "i": 30,
+   "x": 74.25,
+   "y": 9.5,
+   "z": -18.5,
+   "w": 11.5,
+   "h": 19,
+   "d": 11
+  },
+  {
+   "i": 31,
+   "x": 74.25,
+   "y": 8.25,
+   "z": -5.5,
+   "w": 11.5,
+   "h": 16.5,
+   "d": 11
+  },
+  {
+   "i": 32,
+   "x": 74.25,
+   "y": 4.5,
+   "z": 7.5,
+   "w": 11.5,
+   "h": 9,
+   "d": 11
+  },
+  {
+   "i": 33,
+   "x": 74.25,
+   "y": 5.75,
+   "z": 20.5,
+   "w": 11.5,
+   "h": 11.5,
+   "d": 11
+  },
+  {
+   "i": 34,
+   "x": 74.25,
+   "y": 4.5,
+   "z": 33.5,
+   "w": 11.5,
+   "h": 9,
+   "d": 11
+  },
+  {
+   "i": 35,
+   "x": -74.25,
+   "y": 8.25,
+   "z": 46.5,
+   "w": 11.5,
+   "h": 16.5,
+   "d": 11
+  },
+  {
+   "i": 36,
+   "x": 74.25,
+   "y": 5.75,
+   "z": 46.5,
+   "w": 11.5,
+   "h": 11.5,
+   "d": 11
+  },
+  {
+   "i": 37,
+   "x": -74.25,
+   "y": 8.25,
+   "z": 59.5,
+   "w": 11.5,
+   "h": 16.5,
+   "d": 11
+  },
+  {
+   "i": 38,
+   "x": 74.25,
+   "y": 8.25,
+   "z": 59.5,
+   "w": 11.5,
+   "h": 16.5,
+   "d": 11
+  },
+  {
+   "i": 39,
+   "x": -57.25,
+   "y": 4,
+   "z": 71,
+   "w": 17.5,
+   "h": 8,
+   "d": 10
+  },
+  {
+   "i": 40,
+   "x": 57.25,
+   "y": 4,
+   "z": 71,
+   "w": 17.5,
+   "h": 8,
+   "d": 10
+  }
+ ],
+ "campus_buildings": [
+  {
+   "key": "faculty_communication",
+   "name": "Gedung Komunikasi",
+   "door": [
+    -120.6,
+    -1.92
+   ],
+   "center": [
+    -133.2,
+    -1.92
+   ]
+  },
+  {
+   "key": "faculty_psychology",
+   "name": "Gedung Psikologi",
+   "door": [
+    -120.6,
+    7.32
+   ],
+   "center": [
+    -133.2,
+    7.32
+   ]
+  },
+  {
+   "key": "faculty_anthropology",
+   "name": "Gedung Antropologi",
+   "door": [
+    -120.6,
+    16.56
+   ],
+   "center": [
+    -133.2,
+    16.56
+   ]
+  },
+  {
+   "key": "faculty_economics",
+   "name": "Gedung Ekonomi",
+   "door": [
+    -103.8,
+    -1.92
+   ],
+   "center": [
+    -95.4,
+    -1.92
+   ]
+  },
+  {
+   "key": "faculty_cultural_studies",
+   "name": "Gedung Ilmu Budaya",
+   "door": [
+    -103.8,
+    7.32
+   ],
+   "center": [
+    -95.4,
+    7.32
+   ]
+  },
+  {
+   "key": "faculty_philosophy",
+   "name": "Gedung Filsafat",
+   "door": [
+    -103.8,
+    16.56
+   ],
+   "center": [
+    -95.4,
+    16.56
+   ]
+  },
+  {
+   "key": "rectorate",
+   "name": "Rektorat",
+   "door": [
+    -109.2,
+    -36.48
+   ],
+   "center": [
+    -109.2,
+    -42.48
+   ]
+  }
+ ],
+ "campus_layout_ref": "data/config/campus_layout.json (sumber koordinat kampus; tidak diduplikasi di sini kecuali pintu dan titik tengah dari runtime)",
+ "outdoor_doors": [
+  {
+   "id": "school_in",
+   "x": -34.5,
+   "z": 40,
+   "inside": "school",
+   "to": [
+    204.6,
+    0,
+    -1.57
+   ]
+  },
+  {
+   "id": "clinic_in",
+   "x": 34.5,
+   "z": 40,
+   "inside": "clinic",
+   "to": [
+    253.4,
+    -2,
+    1.57
+   ]
+  },
+  {
+   "id": "cafe_in",
+   "x": 2.6,
+   "z": -12,
+   "inside": "cafe",
+   "to": [
+    323,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "apartment_in",
+   "x": -22,
+   "z": 4.5,
+   "inside": "apartment",
+   "to": [
+    383,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "market_in",
+   "x": 22,
+   "z": 15.3,
+   "inside": "market",
+   "to": [
+    444.6,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "station_in",
+   "x": 0,
+   "z": 52,
+   "inside": "station",
+   "to": [
+    505.3,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "terminal_in",
+   "x": 17.17,
+   "z": 64.5,
+   "inside": "terminal",
+   "to": [
+    565.3,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "library_in",
+   "x": -18.4,
+   "z": -12,
+   "inside": "library",
+   "to": [
+    625.3,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "office_in",
+   "x": 17.6,
+   "z": -12,
+   "inside": "office",
+   "to": [
+    685.3,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "bank_in",
+   "x": 18.5,
+   "z": 34,
+   "inside": "bank",
+   "to": [
+    745.3,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "minimart_in",
+   "x": -15.08,
+   "z": -35.6,
+   "inside": "minimart",
+   "to": [
+    804,
+    3.2,
+    3.14
+   ]
+  },
+  {
+   "id": "neighbor_house_in",
+   "x": -51.5,
+   "z": 6.21,
+   "inside": "neighbor_house",
+   "to": [
+    863.8,
+    3.2,
+    3.14
+   ]
+  },
+  {
+   "id": "restaurant_in",
+   "x": 22.8,
+   "z": -35.6,
+   "inside": "restaurant",
+   "to": [
+    924.5,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "post_office_in",
+   "x": -29,
+   "z": -35.6,
+   "inside": "post_office",
+   "to": [
+    984,
+    3.2,
+    3.14
+   ]
+  },
+  {
+   "id": "salon_in",
+   "x": -51.5,
+   "z": 17.46,
+   "inside": "salon",
+   "to": [
+    1043.8,
+    3.2,
+    3.14
+   ]
+  },
+  {
+   "id": "hotel_in",
+   "x": 45.5,
+   "z": 23.4,
+   "inside": "hotel",
+   "to": [
+    1105.3,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "garage_in",
+   "x": -55.4,
+   "z": -38.5,
+   "inside": "garage",
+   "to": [
+    1165.3,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "cinema_in",
+   "x": 38.66,
+   "z": -25,
+   "inside": "cinema",
+   "to": [
+    1225.3,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "gym_in",
+   "x": -51.5,
+   "z": -18.97,
+   "inside": "gym",
+   "to": [
+    1285.3,
+    3.7,
+    3.14
+   ]
+  },
+  {
+   "id": "faculty_communication_in",
+   "x": -121.2,
+   "z": -1.92,
+   "inside": "faculty_communication",
+   "to": [
+    1394,
+    4.7,
+    3.14
+   ]
+  },
+  {
+   "id": "faculty_psychology_in",
+   "x": -121.2,
+   "z": 7.32,
+   "inside": "faculty_psychology",
+   "to": [
+    1454,
+    4.7,
+    3.14
+   ]
+  },
+  {
+   "id": "faculty_anthropology_in",
+   "x": -121.2,
+   "z": 16.56,
+   "inside": "faculty_anthropology",
+   "to": [
+    1514,
+    4.7,
+    3.14
+   ]
+  },
+  {
+   "id": "faculty_economics_in",
+   "x": -103.2,
+   "z": -1.92,
+   "inside": "faculty_economics",
+   "to": [
+    1574,
+    4.7,
+    3.14
+   ]
+  },
+  {
+   "id": "faculty_cultural_studies_in",
+   "x": -103.2,
+   "z": 7.32,
+   "inside": "faculty_cultural_studies",
+   "to": [
+    1634,
+    4.7,
+    3.14
+   ]
+  },
+  {
+   "id": "faculty_philosophy_in",
+   "x": -103.2,
+   "z": 16.56,
+   "inside": "faculty_philosophy",
+   "to": [
+    1694,
+    4.7,
+    3.14
+   ]
+  },
+  {
+   "id": "rectorate_in",
+   "x": -109.2,
+   "z": -37.08,
+   "inside": "rectorate",
+   "to": [
+    1760,
+    5.7,
+    3.14
+   ]
+  }
+ ]
+}
