@@ -474,6 +474,23 @@ Data turunan dihitung `tools/gen-world2-data.js` ke `road_network_2_0` di `city_
 - **Data dialog:** `lokasi` = "Blue Heron Cafe, Pasar District" di 10 berkas `dialog bram/`; `bram_dialogue_game.json` dan `bram_dialogues.json` tidak punya field lokasi (tidak ditambah) dan tidak menyebut Harbor Market.
 - **Audit lokasi NPC:** tiap `place` NPC di game harus sama dengan nama tempat di `city_layout.json` (atau "Taksi"); divalidasi `tools/check-city.js`. NPC luar ruangan tetap terikat ke akar gedung (Tahap 3); NPC interior berdiri di ruang jauh yang tidak ikut berpindah.
 
+### 7.4e Status lahan (Tahap 8, hanya data)
+
+Field `land_status` (terpisah dari `status` konten tempat, K12) di `city_layout.json`: `developed` (boleh berisi gedung), `reserved` (dicadangkan, kosong), `green_space` (taman, tanpa gedung), `road_reserve` (jalan dan koridor rel, tanpa gedung), `public_facility` (kampus dan ruang publik). Tidak ada fase visibilitas (D5): status hanya data dan dipakai validator serta pengisi blok.
+
+| Objek | land_status |
+|---|---|
+| blok `developed` (north_academic, west_res_a/b, pasar x4, station, terminal, riverside, harbor) | `developed` |
+| blok `reserved` (ne_reserved, sw_reserved_n/s) | `reserved` |
+| blok taman tengah (D3) | `green_space` |
+| blok kampus | `public_facility` |
+| plaza: `pocket_park` / plaza lain | `green_space` / `public_facility` |
+| tiap ruas jalan (lebar dari kelas) dan koridor rel | `road_reserve` |
+| promenade | `public_facility` |
+| zona: central_park / campus / empat distrik lain | `green_space` / `public_facility` / `developed` |
+
+Aturan validator (`check-city.js`): tiap blok, plaza, zona, rel, dan promenade punya status dari daftar; status sesuai jenis blok; **tidak ada gedung (jejak target) di `green_space`, `road_reserve`, atau `reserved`** dan tiap gedung berdiri di blok `developed` atau `public_facility`; zona konsisten dengan blok-bloknya.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

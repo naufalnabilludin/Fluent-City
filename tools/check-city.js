@@ -451,6 +451,39 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
   infos.push(`${(N6.bays || []).length} kantong parkir ruko, ${tun.length} terowongan rel`);
 }
 
+// ---- Tahap 8: status lahan (land_status; PLAN.md 7.4e). Bukan "status" konten tempat (K12) ----
+{
+  const N8 = L.road_network_2_0, U8 = L.masterplan_meters_per_unit, ENUM = ['developed', 'reserved', 'green_space', 'road_reserve', 'public_facility'];
+  const KIND = { developed: 'developed', reserved: 'reserved', green: 'green_space', campus: 'public_facility' }, okEnum = (v, what) => { if (!ENUM.includes(v)) err(`land_status ${what}: "${v}" bukan salah satu dari ${ENUM.join('/')}`); return ENUM.includes(v); };
+  const inter = (a, b) => Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0) > 0.01 && Math.min(a.z1, b.z1) - Math.max(a.z0, b.z0) > 0.01;
+  const counts = {};
+  for (const b of N8.blocks) {
+    if (okEnum(b.land_status, 'blok ' + b.id)) { counts[b.land_status] = (counts[b.land_status] || 0) + 1; if (b.land_status !== KIND[b.kind]) err(`land_status blok ${b.id}: ${b.land_status} tidak sesuai jenis blok "${b.kind}" (seharusnya ${KIND[b.kind]})`); }
+    for (const p of b.plazas || []) okEnum(p.land_status, 'plaza ' + p.id);
+  }
+  for (const d of L.districts) {
+    if (!okEnum(d.land_status, 'zona ' + d.id)) continue;
+    const bl = N8.blocks.filter((q) => q.district === d.id);
+    for (const q of bl) if (q.land_status !== d.land_status) err(`zona ${d.id} (${d.land_status}) tidak konsisten dengan blok ${q.id} (${q.land_status})`);
+  }
+  okEnum(N8.road_land_status, 'ruas jalan'); okEnum(N8.rail_line.land_status, 'koridor rel'); okEnum(N8.shoreline.promenade_land_status, 'promenade');
+  if (N8.road_land_status !== 'road_reserve' || N8.rail_line.land_status !== 'road_reserve') err('land_status ruas jalan dan koridor rel harus road_reserve');
+  // daerah terlarang untuk gedung: blok green_space/reserved, ruas jalan, koridor rel
+  const wOf8 = (e) => e.width_m || L.road_network.classes[e.class].width_m, noBuild = [];
+  for (const b of N8.blocks) if (['green_space', 'reserved', 'road_reserve'].includes(b.land_status)) noBuild.push({ r: b.world, what: `blok ${b.id} (${b.land_status})` });
+  for (const e of N8.edges) { const A = N8.nodes[e.a], B = N8.nodes[e.b], hw = wOf8(e) / 2, h = Math.abs(A.z - B.z) < 1e-6; noBuild.push({ r: h ? { x0: Math.min(A.x, B.x), x1: Math.max(A.x, B.x), z0: A.z - hw, z1: A.z + hw } : { x0: A.x - hw, x1: A.x + hw, z0: Math.min(A.z, B.z), z1: Math.max(A.z, B.z) }, what: `ruas ${e.name || e.road} (road_reserve)` }); }
+  { const R8 = N8.rail_line, hz = R8.half_width_units * U8; noBuild.push({ r: { x0: R8.x_from, x1: R8.x_to, z0: R8.z - hz, z1: R8.z + hz }, what: 'koridor rel (road_reserve)' }); }
+  for (const b of L.buildings) {
+    if (!b.target || !b.target.extent) continue;
+    const e = b.target.extent, blk = N8.blocks.find((q) => q.id === b.target.block);
+    if (!blk) { err(`#${b.place_no} ${b.id}: blok target "${b.target.block}" tidak ada`); continue; }
+    if (!['developed', 'public_facility'].includes(blk.land_status)) err(`#${b.place_no} ${b.id}: berdiri di blok ${blk.id} berstatus ${blk.land_status}`);
+    for (const z of noBuild) if (inter(e, z.r)) err(`#${b.place_no} ${b.id}: jejak gedung menimpa ${z.what}`);
+  }
+  const ca8 = L.campus.target.area; for (const z of noBuild) if (inter({ x0: ca8.x0, x1: ca8.x1, z0: ca8.z0, z1: ca8.z1 }, z.r)) err(`area kampus menimpa ${z.what}`);
+  infos.push(`status lahan: ${Object.entries(counts).map(([k, v]) => k + ' ' + v).join(', ')} blok; ${L.buildings.filter((b) => b.target).length} gedung tidak ada di green_space/road_reserve/reserved`);
+}
+
 // ---- salinan tertanam di index.html ----
 const m = read('index.html').match(/<script type="application\/json" id="cityLayoutFallback">([\s\S]*?)<\/script>/);
 if (!m) err('index.html: blok cityLayoutFallback tidak ada');
@@ -459,7 +492,7 @@ else { try { if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(L)) err('in
 // ---- info (bukan galat) ----
 const green = L.districts.find((d) => d.id === 'central_park').world;
 const inGreen = boxes.filter(({ bb }) => Math.min(bb.x1, green.x1) > Math.max(bb.x0, green.x0) && Math.min(bb.z1, green.z1) > Math.max(bb.z0, green.z0)).map((x) => x.b.id);
-infos.push(`${inGreen.length} bangunan posisi 1.0 berada di zona central_park (akan dipindah di Tahap 5; Tahap 8 menjadikannya galat)`);
+infos.push(`${inGreen.length} bangunan posisi 1.0 berada di zona central_park (pose dunia 1.0, tidak dipakai di 2.0; pose target dijaga oleh pemeriksaan status lahan)`);
 infos.push(`${L.buildings.filter((b) => b.placement === 'pending').length} tempat belum punya posisi (placement pending)`);
 
 infos.push(`${outdoor.length} penduduk luar ruangan terikat ke akar gedung`);

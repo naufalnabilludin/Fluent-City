@@ -159,6 +159,17 @@ NET.bike_lanes = {
 const bayDefs = [['cafe', 'Cafe', 3, 1], ['minimart', 'Mini Mart', 3, 1], ['restaurant', 'Restaurant', 3, 1], ['clinic', 'Clinic', 3, 1], ['hotel', 'Hotel', 3, 2]];
 NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, building: id, near: [r2(byId[id].target.door.x), r2(byId[id].target.door.z)], slots, pocket }));
 
+// ---------- 7. status lahan (Tahap 8, PLAN.md 7.4e): data saja, field land_status (status = status konten tempat, K12) ----------
+const LAND_OF_KIND = { developed: 'developed', reserved: 'reserved', green: 'green_space', campus: 'public_facility' };
+for (const b of NET.blocks) {
+  b.land_status = LAND_OF_KIND[b.kind];
+  for (const p of b.plazas || []) p.land_status = p.kind === 'pocket_park' ? 'green_space' : 'public_facility';
+}
+for (const d of L.districts) d.land_status = d.id === 'central_park' ? 'green_space' : d.id === 'campus' ? 'public_facility' : 'developed';
+NET.road_land_status = 'road_reserve';                                // semua ruas (lebar dari kelas jalan)
+NET.rail_line.land_status = 'road_reserve';                           // koridor rel
+NET.shoreline.promenade_land_status = 'public_facility';
+
 fs.writeFileSync(file, JSON.stringify(L, null, 1) + '\n');
 console.log(`spine: ${spineNodes.length} node, ${simp.length} titik, ${NET.pedestrian_spine.length_m} m, ${crossings.length} penyeberangan`);
 for (const c of crossings) console.log('  zebra', c.name, `(${c.x}, ${c.z})`, c.dir, c.length_m + ' m');
