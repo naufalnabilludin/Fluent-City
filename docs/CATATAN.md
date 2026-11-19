@@ -1057,3 +1057,4 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 - Kios stasiun layang kini setinggi dek (7 m) menyatu dengan peron; belokan lintasan radius 26 m dan arah kereta dihaluskan di pathAt. Belum diuji pemilik.
 - Kereta layang masuk peta penuh dan minimap (garis rel putus-putus, stasiun persegi kuning, legenda).
 - Stasiun layang Fluent Central digabung dengan gedung Stasiun Fluent: lift ke kereta ada di dalam gedung (dinding timur ruang tunggu), keluar di depan pintu; tidak ada kios lift di luar. Belum diuji pemilik.
+- Mobil pribadi: kecepatan maks 50 km/j (Shift: 79 km/j), setir berputar pelan dan belokan makin tumpul saat kencang, M membuka peta dari mobil.

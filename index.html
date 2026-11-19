@@ -5902,7 +5902,7 @@ function enterCar(c) {
   if (ui.mode !== 'play' || P.inside) return false;
   drive.car = c; c.noCol = true; c.v = 0; c.steer = 0; placeVeh(c);
   setMode('drive'); sfx('door');
-  $('vehHud').textContent = 'W maju · S mundur · A D belok · Spasi rem · E keluar';
+  $('vehHud').textContent = 'W maju · S mundur · A D belok pelan · Shift ngebut · Spasi rem · M peta · E keluar';
   console.log('[Lingo District] Naik mobil');
   return true;
 }
@@ -5921,13 +5921,15 @@ function updateDrive(dt) {
   const acc = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0);
   const st = (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) - (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0);
   const toward = (a, b, r) => (a < b ? Math.min(b, a + r) : Math.max(b, a - r));
-  if (keys.has('Space')) c.v = toward(c.v, 0, 14 * dt);
-  else if (acc > 0) c.v = Math.min(8, c.v + (c.v < 0 ? 12 : 5) * dt);
-  else if (acc < 0) c.v = Math.max(-3, c.v - (c.v > 0 ? 12 : 4) * dt);
+  const turbo = keys.has('ShiftLeft') || keys.has('ShiftRight'), vmax = turbo ? 22 : 14;     // 50 km/j biasa, 79 km/j ngebut
+  if (keys.has('Space')) c.v = toward(c.v, 0, 18 * dt);
+  else if (acc > 0) c.v = c.v > vmax ? toward(c.v, vmax, 6 * dt) : Math.min(vmax, c.v + (c.v < 0 ? 14 : turbo ? 8 : 6) * dt);
+  else if (acc < 0) c.v = Math.max(-4, c.v - (c.v > 0 ? 14 : 4) * dt);
   else c.v = toward(c.v, 0, 2.5 * dt);
-  c.steer = lerp(c.steer, st, damp(dt, 0.12));
+  c.steer = toward(c.steer, st, (st === 0 ? 3.2 : 1.3) * dt);                  // setir berputar pelan: butuh ± 0,8 dtk untuk penuh, kembali lurus lebih cepat
   const px = c.pos.x, pz = c.pos.z, ph = c.h;
-  c.h = wrapAngle(c.h + c.steer * c.v * 0.42 * dt);
+  const yawMax = 1.5 / (1 + Math.abs(c.v) / 5);                                     // makin kencang makin tumpul belokannya
+  c.h = wrapAngle(c.h + clamp(c.steer * c.v * 0.42, -yawMax, yawMax) * dt);
   c.pos.x += Math.sin(c.h) * c.v * dt; c.pos.z += Math.cos(c.h) * c.v * dt;
   if (c.v !== 0 && !carFits(c)) { c.pos.x = px; c.pos.z = pz; c.h = ph; c.v = 0; drive.bumps++; }   // menabrak / keluar jalan → berhenti
   placeVeh(c);
@@ -5935,7 +5937,7 @@ function updateDrive(dt) {
   cam.yaw = wrapAngle(cam.yaw + wrapAngle(c.h - cam.yaw) * damp(dt, 0.35));
   cam.pitch = lerp(cam.pitch, 0.24, damp(dt, 0.5));
   const kmh = Math.round(Math.abs(c.v) * 3.6);
-  if (kmh !== drive.kmh) { drive.kmh = kmh; $('vehHud').textContent = `${kmh} km/j · W maju · S mundur · A D belok · Spasi rem · E keluar`; }
+  if (kmh !== drive.kmh) { drive.kmh = kmh; $('vehHud').textContent = `${kmh} km/j · W maju · S mundur · A D belok pelan · Shift ngebut · Spasi rem · M peta · E keluar`; }
 }
 
 // ---------- Taksi ----------
@@ -6620,7 +6622,8 @@ function zoomMap(f, sx, sy) {           // perbesar di sekitar titik layar (sx, 
   mapState.zoom = z; clampMapView(); drawFullMap();
 }
 function openMap() {
-  if (ui.mode !== 'play' || !started) return false;
+  if ((ui.mode !== 'play' && ui.mode !== 'drive') || !started) return false;
+  mapState.prev = ui.mode; if (drive.car) drive.car.v = 0; keys.clear();
   setMode('map'); $('mapModal').hidden = false; mapState.open = true;
   mapState.zoom = 1; mapState.cx = (MAP_AREA.minX + MAP_AREA.maxX) / 2; mapState.cz = (MAP_AREA.minZ + MAP_AREA.maxZ) / 2;
   $('mapStats').textContent = `${CITY_PLACES.length} tempat · ${save.world.visited.length} sudah dikunjungi`;
@@ -6629,7 +6632,7 @@ function openMap() {
   console.log('[Lingo District] Peta dibuka');
   return true;
 }
-function closeMap() { $('mapModal').hidden = true; mapState.open = false; mapState.drag = null; setMode('play'); }
+function closeMap() { $('mapModal').hidden = true; mapState.open = false; mapState.drag = null; setMode(mapState.prev === 'drive' && drive.car ? 'drive' : 'play'); mapState.prev = null; }
 function toggleMinimap() {
   save.settings.minimap = !save.settings.minimap; persist();
   $('mapMini').textContent = 'Minimap: ' + (save.settings.minimap ? 'tampil' : 'sembunyi');
@@ -6769,7 +6772,7 @@ window.addEventListener('keydown', (e) => {
   if (ui.mode === 'bram') return bramKey(e.code);
   if (ui.mode === 'settings') { if (e.code === 'Escape' || e.code === 'KeyP') closeSettings(); return; }
   if (ui.mode === 'book') { if (e.code === 'Escape') closeBook(); return; }
-  if (ui.mode === 'drive') { keys.add(e.code); if (e.code === 'KeyE') exitCar(); return; }     // mengemudi: E keluar
+  if (ui.mode === 'drive') { keys.add(e.code); if (e.code === 'KeyE') exitCar(); else if (e.code === 'KeyM' && !e.shiftKey) openMap(); return; }     // mengemudi: E keluar
   if (ui.mode === 'ride') return rideKey(e.code);
   if (ui.mode === 'map') return mapKey(e.code);
   keys.add(e.code);
