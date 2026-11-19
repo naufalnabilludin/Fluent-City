@@ -193,6 +193,18 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
   rail.train = { speed_m_s: 17, dwell_s: 12, length_m: 50.4 };
 }
 
+// ---------- 11. rute bus (PLAN.md 7.4g): lima lingkar di jalan boulevard dan kolektor (tanpa jalan lokal); stop = {wp: indeks simpul awal ruas, after: m setelah simpul itu} ----------
+{
+  const R = (id, name, color, seq, stops) => ({ id, name, color, nodes: seq.split(' '), buses: 2, stops: stops.map(([wp, after, nm]) => { const seqN = seq.split(' '), e = NET.edges.find((q) => (q.a === seqN[wp] && q.b === seqN[(wp + 1) % seqN.length]) || (q.b === seqN[wp] && q.a === seqN[(wp + 1) % seqN.length])), L = Math.hypot(NET.nodes[e.a].x - NET.nodes[e.b].x, NET.nodes[e.a].z - NET.nodes[e.b].z); return { wp, after: Math.round(Math.max(12, Math.min(after, L - 16))), name: nm }; }).sort((p, q) => p.wp - q.wp || p.after - q.after) });
+  NET.bus_routes = { note: 'Dihasilkan tools/gen-world2-data.js. Bus berjalan di lajur kanan lingkar tertutup (simpul terakhir tersambung ke simpul pertama), berhenti di tiap halte, dan bisa dinaiki (E di halte).', speed_note: 'kecepatan mengikuti VEH.speed (7 m/dtk) dan lampu lalu lintas', dwell_s: 8, routes: [
+    R('r1', 'Garis Biru · Lingkar Boulevard', 0x2f80ed, 'NV AV GV BV BE BL BO PO KO NO NE', [[0, 60, 'North Academic'], [1, 60, 'Central Park Utara'], [3, 60, 'Stasiun Fluent Central'], [4, 60, 'Terminal Bus'], [6, 110, 'Pasar Timur'], [9, 60, 'Jalan Utara Timur'], [10, 40, 'Education Plaza']]),
+    R('r2', 'Garis Hijau · Kampus dan Hunian', 0x27ae60, 'GW GM GV BV BM BW', [[0, 70, 'Gerbang Kampus'], [1, 35, 'Apartemen'], [2, 60, 'Taman Tengah Barat'], [3, 40, 'Pocket Park'], [5, 50, 'Hunian Barat']]),
+    R('r3', 'Garis Kuning · Pasar', 0xf2c94c, 'KE KL KO PO BO BL BE PE AE', [[0, 45, 'Bay Clinic'], [2, 80, 'Star Cinema'], [5, 32, 'City Inn'], [6, 80, 'Skyline Tower'], [7, 49, 'Blue Heron Café']]),
+    R('r4', 'Garis Merah · Stasiun dan Harbor', 0xeb5757, 'BV BE RE SE SO RO BO BL BE', [[0, 70, 'Taman Tengah Selatan'], [2, 14, 'Jalan Pelabuhan Barat'], [3, 80, 'Harbor Market'], [4, 14, 'Stasiun Harbor'], [6, 70, 'Pasar Selatan'], [8, 40, 'Stasiun Fluent Central Barat']]),
+    R('r5', 'Garis Ungu · Avenue Tengah', 0x9b51e0, 'NV AV GV BV RV SV SE RE BE PE AE KE NE', [[1, 40, 'Education Plaza Barat'], [2, 45, 'Gerbang Kampus Timur'], [3, 40, 'Boulevard Barat'], [5, 45, 'Taman Riverside'], [7, 12, 'Terminal Bus Barat'], [9, 40, 'Pasar Barat'], [11, 40, 'Jalan Niaga']])
+  ] };
+}
+
 // ---------- 7. status lahan (Tahap 8, PLAN.md 7.4e): data saja, field land_status (status = status konten tempat, K12) ----------
 const LAND_OF_KIND = { developed: 'developed', reserved: 'reserved', green: 'green_space', campus: 'public_facility' };
 for (const b of NET.blocks) {

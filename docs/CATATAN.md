@@ -1034,3 +1034,8 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 - Dibangun sesuai PLAN.md 7.4f (K56): data stasiun (`gen-world2-data.js`, validator `check-city`), kios dan lift (`buildWorld2Extras`), jadwal kereta (`updateTrain2`, `trainGo`), perjalanan (`RAIL`: lift, peron, pilih tujuan, kamera jendela, tiba), tes D3 di `test-world2`. Terverifikasi di game dengan tombol sungguhan: Fluent Central → Harbor (14 dtk menunggu, 26 dtk di kereta, pemain tiba di lift Harbor, mode play).
 - Catatan uji: panel pratinjau kadang sangat lambat (kereta bergerak pelan karena jarang ada frame); tes memakai `L.step` agar deterministik.
 - Belum: bus, lantai Skyline Tower, rute lingkaran, suara kereta.
+
+## Fluent City 2.2.0: bus (19 Nov 2026)
+- Dibangun sesuai PLAN.md 7.4g (K57): data rute dan halte, validator (`check-city`: simpul bersambung, bukan jalan lokal, halte di dalam ruas), bus berjalan (`BUS`, `busStep`), halte dan antrean, naik/turun (`openBusStop`, `openBusChoices`), tes D4 di `test-world2`. Diverifikasi di game: semua bus bergerak 850-1.050 m dalam 4 menit; E di halte Apartemen → menunggu 61 dtk → pilih halte → tiba dan turun (tes D4: kelima rute).
+- Cacat saat membangun: halte "Pocket Park" semula diberi indeks ruas keliru (x -170 bukan -99); ditangkap saat uji dan diperbaiki di data.
+- Belum: lantai Skyline Tower, rute lingkaran kereta, suara kendaraan, rute bus di peta penuh.

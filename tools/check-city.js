@@ -536,6 +536,36 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
   }
 }
 
+// ---- rute bus (PLAN.md 7.4g): hanya boulevard dan kolektor, lingkar tertutup, halte di dalam ruas ----
+{
+  const N11 = L.road_network_2_0, B11 = N11.bus_routes;
+  if (!B11 || !Array.isArray(B11.routes) || B11.routes.length < 4) err('2.0 bus_routes: minimal 4 rute (jalankan node tools/gen-world2-data.js)');
+  else {
+    const CLS11 = L.road_network.classes, edgeOf = (a, b) => N11.edges.find((e) => (e.a === a && e.b === b) || (e.a === b && e.b === a)), wlen = (e) => Math.hypot(N11.nodes[e.a].x - N11.nodes[e.b].x, N11.nodes[e.a].z - N11.nodes[e.b].z);
+    let nStops = 0, km = 0, usedRoads = new Set();
+    for (const r of B11.routes) {
+      if (r.nodes.length < 4) err(`bus ${r.id}: kurang dari 4 simpul`);
+      r.nodes.forEach((k, i) => {
+        if (!N11.nodes[k]) { err(`bus ${r.id}: simpul ${k} tidak ada`); return; }
+        const nx = r.nodes[(i + 1) % r.nodes.length], e = edgeOf(k, nx);
+        if (!e) { err(`bus ${r.id}: ${k} dan ${nx} tidak bersambung`); return; }
+        if (e.class === 'local') err(`bus ${r.id}: ruas ${k}-${nx} adalah jalan lokal (bus hanya di boulevard dan kolektor)`);
+        km += wlen(e); usedRoads.add(e.road);
+      });
+      if (r.stops.length < 4) err(`bus ${r.id}: kurang dari 4 halte`);
+      const names = new Set();
+      for (const st of r.stops) {
+        nStops++; if (names.has(st.name)) err(`bus ${r.id}: nama halte ganda ${st.name}`); names.add(st.name);
+        const k = r.nodes[st.wp], nx = r.nodes[(st.wp + 1) % r.nodes.length], e = k && edgeOf(k, nx);
+        if (!e) { err(`bus ${r.id} halte ${st.name}: wp ${st.wp} tidak valid`); continue; }
+        if (st.after < 10 || st.after > wlen(e) - 14) err(`bus ${r.id} halte ${st.name}: after ${st.after} m di luar ruas ${wlen(e).toFixed(0)} m`);
+      }
+      if (!(r.buses >= 1)) err(`bus ${r.id}: jumlah bus`);
+    }
+    infos.push(`bus: ${B11.routes.length} rute, ${nStops} halte, ${B11.routes.reduce((s, r) => s + r.buses, 0)} bus, ${usedRoads.size} jalan bernama dilalui (hanya boulevard/kolektor)`);
+  }
+}
+
 // ---- salinan tertanam di index.html ----
 const m = read('index.html').match(/<script type="application\/json" id="cityLayoutFallback">([\s\S]*?)<\/script>/);
 if (!m) err('index.html: blok cityLayoutFallback tidak ada');

@@ -3416,6 +3416,261 @@
      "z1": -23.11
     }
    }
+  },
+  "bus_routes": {
+   "note": "Dihasilkan tools/gen-world2-data.js. Bus berjalan di lajur kanan lingkar tertutup (simpul terakhir tersambung ke simpul pertama), berhenti di tiap halte, dan bisa dinaiki (E di halte).",
+   "speed_note": "kecepatan mengikuti VEH.speed (7 m/dtk) dan lampu lalu lintas",
+   "dwell_s": 8,
+   "routes": [
+    {
+     "id": "r1",
+     "name": "Garis Biru · Lingkar Boulevard",
+     "color": 3113197,
+     "nodes": [
+      "NV",
+      "AV",
+      "GV",
+      "BV",
+      "BE",
+      "BL",
+      "BO",
+      "PO",
+      "KO",
+      "NO",
+      "NE"
+     ],
+     "buses": 2,
+     "stops": [
+      {
+       "wp": 0,
+       "after": 60,
+       "name": "North Academic"
+      },
+      {
+       "wp": 1,
+       "after": 47,
+       "name": "Central Park Utara"
+      },
+      {
+       "wp": 3,
+       "after": 60,
+       "name": "Stasiun Fluent Central"
+      },
+      {
+       "wp": 4,
+       "after": 55,
+       "name": "Terminal Bus"
+      },
+      {
+       "wp": 6,
+       "after": 93,
+       "name": "Pasar Timur"
+      },
+      {
+       "wp": 9,
+       "after": 60,
+       "name": "Jalan Utara Timur"
+      },
+      {
+       "wp": 10,
+       "after": 40,
+       "name": "Education Plaza"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "name": "Garis Hijau · Kampus dan Hunian",
+     "color": 2600544,
+     "nodes": [
+      "GW",
+      "GM",
+      "GV",
+      "BV",
+      "BM",
+      "BW"
+     ],
+     "buses": 2,
+     "stops": [
+      {
+       "wp": 0,
+       "after": 55,
+       "name": "Gerbang Kampus"
+      },
+      {
+       "wp": 1,
+       "after": 35,
+       "name": "Apartemen"
+      },
+      {
+       "wp": 2,
+       "after": 60,
+       "name": "Taman Tengah Barat"
+      },
+      {
+       "wp": 3,
+       "after": 40,
+       "name": "Pocket Park"
+      },
+      {
+       "wp": 5,
+       "after": 50,
+       "name": "Hunian Barat"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "name": "Garis Kuning · Pasar",
+     "color": 15911244,
+     "nodes": [
+      "KE",
+      "KL",
+      "KO",
+      "PO",
+      "BO",
+      "BL",
+      "BE",
+      "PE",
+      "AE"
+     ],
+     "buses": 2,
+     "stops": [
+      {
+       "wp": 0,
+       "after": 45,
+       "name": "Bay Clinic"
+      },
+      {
+       "wp": 2,
+       "after": 80,
+       "name": "Star Cinema"
+      },
+      {
+       "wp": 5,
+       "after": 32,
+       "name": "City Inn"
+      },
+      {
+       "wp": 6,
+       "after": 80,
+       "name": "Skyline Tower"
+      },
+      {
+       "wp": 7,
+       "after": 49,
+       "name": "Blue Heron Café"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "name": "Garis Merah · Stasiun dan Harbor",
+     "color": 15423319,
+     "nodes": [
+      "BV",
+      "BE",
+      "RE",
+      "SE",
+      "SO",
+      "RO",
+      "BO",
+      "BL",
+      "BE"
+     ],
+     "buses": 2,
+     "stops": [
+      {
+       "wp": 0,
+       "after": 70,
+       "name": "Taman Tengah Selatan"
+      },
+      {
+       "wp": 2,
+       "after": 12,
+       "name": "Jalan Pelabuhan Barat"
+      },
+      {
+       "wp": 3,
+       "after": 80,
+       "name": "Harbor Market"
+      },
+      {
+       "wp": 4,
+       "after": 12,
+       "name": "Stasiun Harbor"
+      },
+      {
+       "wp": 6,
+       "after": 51,
+       "name": "Pasar Selatan"
+      },
+      {
+       "wp": 8,
+       "after": 40,
+       "name": "Stasiun Fluent Central Barat"
+      }
+     ]
+    },
+    {
+     "id": "r5",
+     "name": "Garis Ungu · Avenue Tengah",
+     "color": 10179040,
+     "nodes": [
+      "NV",
+      "AV",
+      "GV",
+      "BV",
+      "RV",
+      "SV",
+      "SE",
+      "RE",
+      "BE",
+      "PE",
+      "AE",
+      "KE",
+      "NE"
+     ],
+     "buses": 2,
+     "stops": [
+      {
+       "wp": 1,
+       "after": 40,
+       "name": "Education Plaza Barat"
+      },
+      {
+       "wp": 2,
+       "after": 45,
+       "name": "Gerbang Kampus Timur"
+      },
+      {
+       "wp": 3,
+       "after": 30,
+       "name": "Boulevard Barat"
+      },
+      {
+       "wp": 5,
+       "after": 45,
+       "name": "Taman Riverside"
+      },
+      {
+       "wp": 7,
+       "after": 12,
+       "name": "Terminal Bus Barat"
+      },
+      {
+       "wp": 9,
+       "after": 40,
+       "name": "Pasar Barat"
+      },
+      {
+       "wp": 11,
+       "after": 40,
+       "name": "Jalan Niaga"
+      }
+     ]
+    }
+   ]
   }
  }
 }

@@ -126,6 +126,26 @@
       trips[A.id + '>' + B.id] = +(n / 30).toFixed(0); if (!ok) fail(`kereta ${A.id}→${B.id}: tidak tiba di lift tujuan (state ${L.RAIL.state}, mode ${L.ui.mode}, pos ${L.P.pos.x.toFixed(1)}, ${L.P.pos.z.toFixed(1)})`);
     }
     W2.detail.trips = trips; L.ui.mode = 'play'; L.P.pos.set(L.START.x, 0, L.START.z); }
+  // ---- D4. bus: lima rute, tiap bus bergerak, E di halte -> menunggu -> naik -> tiba di halte berikut ----
+  W2.step = 'D4: bus';
+  { const B = L.BUS; if (B.routes.length < 4 || B.buses.length < 8) fail(`bus kurang: ${B.routes.length} rute, ${B.buses.length} bus`);
+    const bres = {}, prev = B.buses.map((b) => b.s), dist = B.buses.map(() => 0);
+    L.ui.mode = 'play'; L.P.pos.set(L.START.x, 0, L.START.z);
+    for (let i = 0; i < 30 * 150; i++) { t += 1 / 30; L.step(1 / 30, t, false); B.buses.forEach((b, k) => { let d = b.s - prev[k]; if (d < -b.route.len / 2) d += b.route.len; dist[k] += Math.max(0, d); prev[k] = b.s; }); }
+    W2.detail.busMoved = dist.map((d) => Math.round(d)); if (Math.min(...dist) < 300) fail(`ada bus yang nyaris diam (${Math.round(Math.min(...dist))} m dalam 150 dtk)`);
+    for (const r of B.routes) {
+      const st = r.stops[0]; L.ui.mode = 'play'; L.P.inside = null; L.P.pos.set(st.board.x - st.nx * 0.6, 0, st.board.z - st.nz * 0.6); L.P.vel.set(0, 0, 0); frames(8);
+      keyE(); await sleep(150); frames(2);
+      if (B.state !== 'waiting' && B.state !== 'choose') { fail(`bus ${r.id}: E di halte tidak memulai (state ${B.state})`); B.state = 'idle'; continue; }
+      let n = 0; while (B.state === 'waiting' && n++ < 30 * 180) frames(1);
+      if (B.state !== 'choose') { fail(`bus ${r.id}: bus tidak tiba di halte (state ${B.state})`); B.state = 'idle'; L.ui.mode = 'play'; continue; }
+      const dest = B.opts[0].st; window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Digit1', key: '1' }));
+      if (B.state !== 'riding') { fail(`bus ${r.id}: memilih tujuan tidak berangkat (state ${B.state})`); B.state = 'idle'; L.ui.mode = 'play'; continue; }
+      n = 0; while (B.state === 'riding' && n++ < 30 * 240) frames(1);
+      const dd = Math.hypot(L.P.pos.x - dest.board.x, L.P.pos.z - dest.board.z), ok = B.state === 'idle' && L.ui.mode === 'play' && dd < 0.5;
+      bres[r.id] = [dest.name, Math.round(n / 30)]; if (!ok) fail(`bus ${r.id}: tidak turun di halte ${dest.name} (state ${B.state}, mode ${L.ui.mode}, jarak ${dd.toFixed(1)} m)`);
+    }
+    W2.detail.busRides = bres; L.ui.mode = 'play'; L.P.pos.set(L.START.x, 0, L.START.z); }
   // ---- E. lalu lintas ----
   W2.step = 'E: lalu lintas';
   const s0 = { ...L.TRAFFIC.stats }, p0 = L.TRAFFIC.cars.map((c) => c.tr.moved); L.P.pos.set(L.START.x, 0, L.START.z); L.P.inside = null;

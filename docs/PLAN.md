@@ -511,6 +511,13 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 **Data:** `road_network_2_0.rail_line.stations` (id, x, z, nama, lift) dihasilkan `tools/gen-world2-data.js`; validator: stasiun di strip bebas gedung/jalan/jalur, urut dari barat, jarak ≥ 40 m. **Uji:** E di lift tiap stasiun, perjalanan antar semua pasangan, pemain tiba di lift tujuan tanpa collider, mode kembali `play`.
 **Default yang saya pilih (ubah bila tidak sesuai):** gratis (tanpa ongkos dan tanpa kunci level, seperti taksi); kamera mengikuti dari samping; bolak-balik; dibangun setelah pemain meninjau tiga stasiun pertama. Bus dan lantai Skyline Tower mengikuti sebagai tahap terpisah.
 
+### 7.4g Bus (permintaan pemilik 19 Nov 2026: "bus jalan, penumpang ramai, rute lebih banyak, melintas di jalan besar")
+
+- **Rute:** 5 lingkar tertutup di boulevard dan kolektor saja (tidak ada jalan lokal): Biru (lingkar Boulevard + Jalan Utara/Timur), Hijau (kampus, Apartemen, Pocket Park, hunian), Kuning (pasar), Merah (stasiun, Harbor, lewat dua terowongan rel), Ungu (Avenue Tengah). 10 bus (2 per rute), 30 halte bernama, data `road_network_2_0.bus_routes`; `check-city` menegakkan simpul bersambung, bukan jalan lokal, halte di dalam ruas.
+- **Perilaku:** bus mengikuti lajur kanan, berhenti di tiap halte (8 dtk), patuh lampu lalu lintas dan menghindari kendaraan lain (mobil NPC juga menghindari bus). Penumpang ramai: tiap bus menampilkan 4-16 penumpang di jendela (berubah di tiap halte); halte berantre orang yang berkurang saat bus datang dan bertambah lagi.
+- **Naik:** E di halte → menunggu (perkiraan kedatangan) → bus berhenti di halte itu dan pemain dekat → daftar tujuan (halte berikutnya di rute itu, jarak, gratis) → naik, kamera di dalam bus, bus berhenti di tiap halte → tiba di halte tujuan → pemain turun di halte. Esc membatalkan. Transfer: halte di dekat stasiun kereta (Fluent Central, Harbor), Terminal Bus, dan halte taksi.
+- **Uji:** tiap rute: E di halte, naik, tiba di halte berikut; semua bus menempuh lap tanpa macet permanen.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:
