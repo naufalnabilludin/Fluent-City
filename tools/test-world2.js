@@ -3,7 +3,9 @@
 // Hasil bertahap di window.W2 ({ done, ok, failures[], detail }); tunggu W2.done. JANGAN di 5173 (simpanan pemain). Butuh ± 2 menit.
 // Memeriksa: pose tiap gedung = target; tidak ada tabrakan gedung dengan jalan atau gedung lain; setiap pintu bisa dimasuki dan
 // dikeluarkan di titik yang benar; rute taksi ada ke semua tempat dari semua halte; satu perjalanan taksi sungguhan sampai;
-// lalu lintas berjalan tanpa galat dan tanpa mobil yang macet.
+// lalu lintas berjalan tanpa galat dan tanpa mobil yang macet; (Tahap 6) collider rel tanpa celah di luar terowongan, pemain sungguhan tidak bisa menembus rel
+// tetapi bisa lewat tiap terowongan, mengikuti spine dari gerbang kampus sampai Harbor Market tanpa tersangkut dan tanpa menyusuri jalan kendaraan,
+// lalu pengisi blok, pejalan kaki, kantong parkir, dan tinggi Skyline Tower. Butuh ± 6 menit.
 (async () => {
   const L = window.LINGO, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), close = (a, b, t = 0.05) => Math.abs(a - b) < t;
   const W2 = window.W2 = { done: false, ok: false, failures: [], detail: {}, step: 'mulai' };
@@ -26,6 +28,7 @@
   }
   for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) if (boxes[i].id !== boxes[j].id && ov(boxes[i].c, boxes[j].c)) { fail(`${boxes[i].id} dan ${boxes[j].id}: collider saling menimpa`); n2++; }
   W2.detail.colliderBoxes = boxes.length; W2.detail.overlapRoad = n1; W2.detail.overlapEachOther = n2;
+  for (const [k, o] of Object.entries(L.INTERIOR)) if (Math.abs(o.x) < 215 && Math.abs(o.z) < 215) fail(`ruang dalam ${k} (x ${o.x}, z ${o.z}) berada di dalam wilayah kota`);   // ruang dalam harus jauh di luar peta
   frames(30);
 
   // ---- B. pintu ----
@@ -80,6 +83,75 @@
   W2.detail.traffic = { cars: L.TRAFFIC.cars.length, movedMin: Math.round(Math.min(...moved)), movedMax: Math.round(Math.max(...moved)), ...d };
   if (L.TRAFFIC.cars.length < 12) fail('mobil NPC kurang dari 12'); if (Math.min(...moved) < 40) fail(`ada mobil yang nyaris diam (${Math.round(Math.min(...moved))} m dalam 90 dtk)`);
   if (d.crashes > 6) fail(`terlalu banyak tabrakan (${d.crashes})`);
+  // ---- F. rel, terowongan, spine (Tahap 6) ----
+  W2.step = 'F: rel dan terowongan';
+  const NET = lay.road_network_2_0, RAIL = NET.rail_line, U6 = lay.masterplan_meters_per_unit, rzc = RAIL.z, rz0 = rzc - RAIL.half_width_units * U6, rz1 = rzc + RAIL.half_width_units * U6;
+  const gaps = RAIL.tunnels.map((q) => [q.x - q.width_m / 2, q.x + q.width_m / 2]);
+  const inGap = (x, m = 0) => gaps.some(([a, b]) => x > a - m && x < b + m);
+  const blockedAt = (x, z) => L.colliders.some((c) => !c.off && c.type === 'box' && x > c.minX && x < c.maxX && z > c.minZ && z < c.maxZ);
+  let railHoles = 0, gapBlocked = 0;
+  for (let x = -208; x <= 208; x += 0.5) { if (!inGap(x, 0.3) && !blockedAt(x, rzc)) railHoles++; if (inGap(x, -0.8) && blockedAt(x, rzc)) gapBlocked++; }
+  if (railHoles) fail(`rel: ${railHoles} titik di sepanjang rel tanpa collider di luar terowongan`);
+  if (gapBlocked) fail(`rel: ${gapBlocked} titik di dalam mulut terowongan terhalang collider`);
+  W2.detail.rail = { tunnels: RAIL.tunnels.map((q) => q.id), railHoles, gapBlocked };
+  const keys = L.keys, SP = NET.pedestrian_spine, SW = SP.width_m;
+  const walk = (x0, z0, x1, z1, maxF, run = true, dt = 1 / 20) => {                    // pemain sungguhan: kunci W menuju titik, collider memutuskan
+    if (L.ui.mode !== 'play') { if (L.closeAnnouncement) L.closeAnnouncement(); L.ui.mode = 'play'; }
+    L.P.inside = null; L.P.pos.set(x0, 0, z0); L.P.vel.set(0, 0, 0); let f = 0, reached = false;
+    keys.add('KeyW'); if (run) keys.add('ShiftLeft');
+    while (f++ < maxF) { const dx = x1 - L.P.pos.x, dz = z1 - L.P.pos.z; if (Math.hypot(dx, dz) < 0.8) { reached = true; break; } L.cam.yaw = Math.atan2(dx, dz); t += dt; L.step(dt, t, false); }
+    keys.clear(); return { reached, frames: f };
+  };
+  L.ui.mode = 'play'; L.P.inside = null;
+  { walk(-100, rz0 - 8, -100, rz0 - 4, 40, false); if (Math.abs(L.P.pos.z - (rz0 - 8)) < 1) fail('gerak pemain tidak berfungsi di uji (permainan belum dimulai? klik mulai dulu)'); }
+  const tryBlock = (x, zFrom, zTo, label) => { const w = walk(x, zFrom, x, zTo, 140); const crossed = zFrom < zTo ? L.P.pos.z > rz1 - 0.1 : L.P.pos.z < rz0 + 0.1; if (w.reached || crossed) fail(`rel: pemain menembus rel di ${label} (x ${x})`); };
+  const freeXs = [-190, -150, -100, -30, 15, 80, 120, 170, 4.5, -4.5].filter((x) => ![rz0 - 6, rz0 - 3, rz1 + 3, rz1 + 6].some((z) => blockedAt(x, z)));
+  W2.detail.railTestXs = freeXs; if (freeXs.length < 6) fail('terlalu sedikit titik uji rel yang bebas');
+  for (const x of freeXs) { tryBlock(x, rz0 - 1.5, rz1 + 3, 'utara→selatan'); tryBlock(x, rz1 + 1.5, rz0 - 3, 'selatan→utara'); }
+  const passes = {};
+  for (const q of RAIL.tunnels) { const a = walk(q.x, rz0 - 6, q.x, rz1 + 6, 200), b = walk(q.x, rz1 + 6, q.x, rz0 - 6, 200); passes[q.id] = [a.reached, b.reached]; if (!a.reached || !b.reached) fail(`terowongan ${q.id}: pemain tidak bisa lewat (${a.reached}/${b.reached})`); }
+  W2.detail.rail.tunnelWalk = passes;
+  W2.step = 'F: mengikuti spine';
+  const crossZone = (x, z) => SP.crossings.some((c) => (c.dir === 'x' ? Math.abs(z - c.z) < SW / 2 + 1 && Math.abs(x - c.x) < c.length_m / 2 + 1.6 : Math.abs(x - c.x) < SW / 2 + 1 && Math.abs(z - c.z) < c.length_m / 2 + 1.6));
+  const vroads = L.ROADS.filter((r) => r.name && !/^Parkir|^Kampus ·|^P · /.test(r.name));
+  const onVRoad = (x, z) => vroads.some((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1);
+  let stuckAt = null, offRoad = 0, frames6 = 0, passedNodes = [];
+  const wasOff = L.walkers.map((w) => w.col.off); for (const w of L.walkers) w.col.off = true;       // pejalan kaki NPC boleh dilewati (pemain sungguhan menyingkir); yang diuji jalurnya
+  L.P.inside = null; L.P.pos.set(SP.points[0][0], 0, SP.points[0][1]);
+  for (let i = 1; i < SP.points.length && !stuckAt; i++) {
+    const a = SP.points[i - 1], b = SP.points[i], dist = Math.hypot(b[0] - a[0], b[1] - a[1]); let f = 0, ok = false;
+    keys.add('KeyW'); keys.add('ShiftLeft');
+    while (f++ < dist / 0.15 + 120) {                       // lari 4,5 m/dtk = 0,225 m per frame (1/20 dtk); batas waktu 1,5x
+      const dx = b[0] - L.P.pos.x, dz = b[1] - L.P.pos.z; if (Math.hypot(dx, dz) < 0.9) { ok = true; break; }
+      L.cam.yaw = Math.atan2(dx, dz); t += 1 / 20; L.step(1 / 20, t, false); frames6++;
+      if (onVRoad(L.P.pos.x, L.P.pos.z) && !crossZone(L.P.pos.x, L.P.pos.z)) offRoad++;
+      if (f % 400 === 0) await sleep(0);
+    }
+    keys.clear();
+    if (!ok) stuckAt = { segment: i, at: [+L.P.pos.x.toFixed(1), +L.P.pos.z.toFixed(1)], target: b };
+    SP.nodes.forEach((n) => { if (n.index === i && ok) passedNodes.push(n.id); });
+  }
+  keys.clear(); L.walkers.forEach((w, i) => { w.col.off = wasOff[i]; });
+  W2.detail.spine = { points: SP.points.length, lengthM: SP.length_m, frames: frames6, simSeconds: +(frames6 / 20).toFixed(0), nodesReached: passedNodes, framesOnRoadOutsideZebra: offRoad, stuckAt };
+  if (stuckAt) fail(`spine: pemain tersangkut di ruas ${stuckAt.segment} di ${stuckAt.at} menuju ${stuckAt.target}`);
+  if (offRoad) fail(`spine: ${offRoad} frame pemain berada di jalan kendaraan di luar zebra`);
+  if (!stuckAt && passedNodes.length < 5) fail(`spine: hanya ${passedNodes.length} node tercapai`);
+  // ---- G. isi blok: pengisi, pejalan kaki, kantong parkir, Skyline Tower ----
+  W2.step = 'G: isi blok';
+  const inWorld = (c) => c.minX > -212 && c.maxX < 212 && c.minZ > -212 && c.maxZ < 212;           // tanpa ruang dalam jauh dan dinding tepi dunia
+  const allBoxes = L.colliders.filter((c) => c.type === 'box' && !c.off && !c.wall && inWorld(c) && (c.maxX - c.minX) * (c.maxZ - c.minZ) > 6);
+  const roadsG = L.ROADS.filter((r) => r.name && !/^simpul|^Kampus ·|^P · /.test(r.name));
+  let ovRoad = 0, ovBox = 0; const ov2 = (a, b) => Math.min(a.maxX, b.maxX) - Math.max(a.minX, b.minX) > 0.2 && Math.min(a.maxZ, b.maxZ) - Math.max(a.minZ, b.minZ) > 0.2;
+  for (const c of allBoxes) for (const r of roadsG) if (Math.min(c.maxX, r.x1) - Math.max(c.minX, r.x0) > 0.2 && Math.min(c.maxZ, r.z1) - Math.max(c.minZ, r.z0) > 0.2) { ovRoad++; if (ovRoad < 4) fail(`collider (${c.minX.toFixed(0)},${c.minZ.toFixed(0)}) menimpa jalan ${r.name}`); }
+  for (let i = 0; i < allBoxes.length; i++) for (let j = i + 1; j < allBoxes.length; j++) if (ov2(allBoxes[i], allBoxes[j])) { ovBox++; if (ovBox < 4) fail(`collider (${allBoxes[i].minX.toFixed(0)},${allBoxes[i].minZ.toFixed(0)}) dan (${allBoxes[j].minX.toFixed(0)},${allBoxes[j].minZ.toFixed(0)}) saling menimpa`); }
+  const nFill = (L.filler.bodies || []).length;
+  W2.detail.isi = { colliderBoxes: allBoxes.length, overlapRoad: ovRoad, overlapEachOther: ovBox, fillers: nFill, walkers: L.walkers.length, bays: L.TRAFFIC.bays.length, parkedInBays: L.TRAFFIC.stats.parked };
+  if (nFill < 40) fail(`pengisi blok hanya ${nFill} (blok terlihat lengang)`);
+  if (L.walkers.length < 12) fail(`pejalan kaki hanya ${L.walkers.length}`);
+  for (const w of L.walkers) if (blockedAt(w.ch.root.position.x, w.ch.root.position.z)) { fail('pejalan kaki berada di dalam collider'); break; }
+  if (L.TRAFFIC.bays.length < 5) fail(`kantong parkir ruko hanya ${L.TRAFFIC.bays.length}`);
+  if ((L.TRAFFIC.log || []).some((m) => /kantong parkir/.test(m))) fail('kantong parkir gagal: ' + L.TRAFFIC.log.filter((m) => /kantong parkir/.test(m)).join('; '));
+  { const root = L.BUILDINGS.office.root; root.updateMatrixWorld(true); let top = 0; root.traverse((o) => { if (o.isMesh && o.geometry) { o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); top = Math.max(top, bb.max.y); } }); W2.detail.skylineTopM = +top.toFixed(1); if (top < 29) fail(`Skyline Tower hanya ${top.toFixed(1)} m (T11: 30 m)`); }
   window.removeEventListener('error', onErr); W2.detail.jsErrors = errs.slice(0, 5); if (errs.length) fail(`galat JS: ${errs[0]}`);
   W2.ok = W2.failures.length === 0; W2.done = true; W2.step = 'selesai';
 })();

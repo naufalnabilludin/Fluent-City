@@ -1,0 +1,165 @@
+// Tahap 6: menghitung data turunan dunia 2.0 dan menuliskannya ke data/config/city_layout.json (road_network_2_0):
+//   rail_line.tunnels, pedestrian_spine (A*), bike_lanes, bays (kantong parkir ruko).
+// Jalankan: node tools/gen-world2-data.js   (lalu node tools/sync-dialog.js dan node tools/check-city.js)
+// Idempoten: hasil sama bila masukan sama. Aturan ada di docs/PLAN.md 7.4c.
+const fs = require('fs'), path = require('path');
+const root = path.join(__dirname, '..');
+const file = path.join(root, 'data/config/city_layout.json');
+const L = JSON.parse(fs.readFileSync(file, 'utf8'));
+const CAMPUS = JSON.parse(fs.readFileSync(path.join(root, 'data/config/campus_layout.json'), 'utf8'));
+const NET = L.road_network_2_0, CLS = L.road_network.classes, U = L.masterplan_meters_per_unit;
+const r2 = (v) => Math.round(v * 100) / 100;
+const wOf = (e) => e.width_m || CLS[e.class].width_m;
+
+// ---------- 1. rel: terowongan (underpass jalan + lintasan pejalan kaki) ----------
+const rail = NET.rail_line;
+rail.embankment_height_m = 5.6;          // tinggi permukaan rel di atas tanah = tinggi bebas 4,5 m + dek 1,1 m (D13, K25)
+rail.deck_m = 1.1;
+rail.tunnels = [];
+for (const c of rail.crossings) {
+  if (c.type === 'underpass') {
+    const n = NET.nodes[c.node], e = NET.edges.find((q) => q.a === c.node || q.b === c.node);
+    rail.tunnels.push({ id: c.id, kind: 'road', node: c.node, x: n.x, width_m: wOf(e) + 2, clearance_m: c.clearance_m, ramp_m: c.ramp_m });
+  } else rail.tunnels.push({ id: c.id, kind: 'pedestrian', x: c.x, width_m: 4, clearance_m: 3.2 });
+}
+const railZ0 = rail.z - rail.half_width_units * U, railZ1 = rail.z + rail.half_width_units * U;
+
+// ---------- 2. rintangan untuk spine ----------
+const byId = Object.fromEntries(L.buildings.map((b) => [b.id, b]));
+const obst = [];                                                    // kotak terlarang [x0,x1,z0,z1]
+const CLEAR = 2.2, CLEAR_TIGHT = 0.6;                              // gedung bersetback 1,3 m (stasiun, terminal, pasar): margin kecil
+const clearOf = (b) => (b.target.setback_m < 2 ? CLEAR_TIGHT : CLEAR);
+for (const b of L.buildings) if (b.target && b.target.extent) { const e = b.target.extent, c = clearOf(b); obst.push([e.x0 - c, e.x1 + c, e.z0 - c, e.z1 + c, b.id]); }
+const ca = L.campus.target.area; obst.push([ca.x0 - 0.5, ca.x1 + 0.5, ca.z0 - 0.5, ca.z1 + 0.5, 'campus']);
+// tanggul rel: seluruh lebar kecuali celah terowongan pejalan kaki (jalan kendaraan tidak untuk spine)
+const ped = rail.tunnels.find((t) => t.kind === 'pedestrian');
+obst.push([-211, ped.x - ped.width_m / 2 + 0.8, railZ0 - 0.5, railZ1 + 0.5, 'rel']);
+obst.push([ped.x + ped.width_m / 2 - 0.8, 211, railZ0 - 0.5, railZ1 + 0.5, 'rel']);
+obst.push([-211, 211, NET.shoreline.z - 0.8, 211, 'laut']);
+// lahan blok yang ditutup: gedung pengisi mengisi blok "developed", tetapi spine tetap boleh lewat (pengisi menghindari spine)
+const roadRects = [];                                               // jalan kendaraan [x0,x1,z0,z1, edge]
+for (const e of NET.edges) {
+  const A = NET.nodes[e.a], B = NET.nodes[e.b], hw = wOf(e) / 2, horiz = Math.abs(A.z - B.z) < 1e-6;
+  roadRects.push(horiz ? [Math.min(A.x, B.x), Math.max(A.x, B.x), A.z - hw, A.z + hw, e] : [A.x - hw, A.x + hw, Math.min(A.z, B.z), Math.max(A.z, B.z), e]);
+}
+const junc = {};                                                    // persegi simpul
+for (const e of NET.edges) for (const k of [e.a, e.b]) junc[k] = Math.max(junc[k] || 0, wOf(e));
+const nodeRects = Object.entries(junc).map(([k, w]) => [NET.nodes[k].x - w / 2, NET.nodes[k].x + w / 2, NET.nodes[k].z - w / 2, NET.nodes[k].z + w / 2, k]);
+const inR = (x, z, r) => x > r[0] && x < r[1] && z > r[2] && z < r[3];
+const plazas = []; for (const b of NET.blocks) for (const p of b.plazas || []) plazas.push([p.world.x0, p.world.x1, p.world.z0, p.world.z1, p.id || p.kind]);
+
+// ---------- 3. A* di grid 1 m, jalan orthogonal dengan penalti belok ----------
+const X0 = -210, N = 420;
+const cellX = (i) => X0 + i + 0.5;
+const idx = (i, j) => j * N + i;
+const blocked = new Uint8Array(N * N), cost = new Float32Array(N * N).fill(1);
+for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+  const x = cellX(i), z = cellX(j);
+  if (obst.some((o) => inR(x, z, o))) blocked[idx(i, j)] = 1;
+  else if (nodeRects.some((r) => inR(x, z, r))) cost[idx(i, j)] = 600;
+  else if (roadRects.some((r) => inR(x, z, r))) cost[idx(i, j)] = 45;
+  else if (roadRects.some((r) => inR(x, z, [r[0] - 3, r[1] + 3, r[2] - 3, r[3] + 3]))) cost[idx(i, j)] = 3;   // jangan menyusuri tepi jalan
+  else if (plazas.some((r) => inR(x, z, r))) cost[idx(i, j)] = 0.8;
+}
+const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+function astar(sx, sz, gx, gz) {
+  const si = Math.floor(sx - X0), sj = Math.floor(sz - X0), gi = Math.floor(gx - X0), gj = Math.floor(gz - X0);
+  if (blocked[idx(si, sj)] || blocked[idx(gi, gj)]) throw new Error(`titik awal/tujuan terblokir: ${sx},${sz} -> ${gx},${gz}`);
+  const key = (i, j, d) => (idx(i, j) * 4 + d), g = new Map(), from = new Map(), open = [];
+  const h = (i, j) => Math.abs(i - gi) + Math.abs(j - gj);
+  const push = (k, f) => { open.push([f, k]); let c = open.length - 1; while (c > 0) { const p = (c - 1) >> 1; if (open[p][0] <= open[c][0]) break; [open[p], open[c]] = [open[c], open[p]]; c = p; } };
+  const pop = () => { const top = open[0], last = open.pop(); if (open.length) { open[0] = last; let c = 0; for (;;) { let l = 2 * c + 1, r = l + 1, m = c; if (l < open.length && open[l][0] < open[m][0]) m = l; if (r < open.length && open[r][0] < open[m][0]) m = r; if (m === c) break; [open[m], open[c]] = [open[c], open[m]]; c = m; } } return top; };
+  for (let d = 0; d < 4; d++) { g.set(key(si, sj, d), 0); push(key(si, sj, d), h(si, sj)); }
+  while (open.length) {
+    const [, k] = pop(), d = k % 4, cell = (k - d) / 4, i = cell % N, j = (cell - i) / N;
+    if (i === gi && j === gj) { const pts = []; let cur = k; while (cur !== undefined) { const dd = cur % 4, cc = (cur - dd) / 4; pts.push([cellX(cc % N), cellX((cc - (cc % N)) / N)]); cur = from.get(cur); } return pts.reverse(); }
+    const gk = g.get(k);
+    for (let nd = 0; nd < 4; nd++) {
+      const ni = i + DIRS[nd][0], nj = j + DIRS[nd][1]; if (ni < 0 || nj < 0 || ni >= N || nj >= N || blocked[idx(ni, nj)]) continue;
+      const nk = key(ni, nj, nd), ng = gk + cost[idx(ni, nj)] + (nd === d ? 0 : 6);
+      if (!g.has(nk) || ng < g.get(nk)) { g.set(nk, ng); from.set(nk, k); push(nk, ng + h(ni, nj)); }
+    }
+  }
+  throw new Error('tidak ada jalur');
+}
+
+// ---------- 4. enam node spine ----------
+function front(id, dist = 3.2) {                                      // titik di depan pintu gedung, di luar jejak
+  const b = byId[id], t = b.target, e = t.extent, f = [Math.sin(t.rotation), Math.cos(t.rotation)];
+  let x = t.door ? t.door.x : (e.x0 + e.x1) / 2, z = t.door ? t.door.z : (e.z0 + e.z1) / 2;   // taman dan pasar tanpa pintu di data: pusat jejak
+  for (let k = 0; k < 200; k++) { if (x < e.x0 - CLEAR || x > e.x1 + CLEAR || z < e.z0 - CLEAR || z > e.z1 + CLEAR) break; x += f[0] * 0.5; z += f[1] * 0.5; }
+  return [x + f[0] * dist, z + f[1] * dist];
+}
+const cg = (() => { const t = L.campus.target, s = CAMPUS.world.scale, g = CAMPUS.gate; return [t.origin_x + (g.x + g.w / 2) * s, t.area.z1 + 1.6]; })();
+const plazaC = (id) => { const p = plazas.find((q) => q[4] === id); return [(p[0] + p[1]) / 2, (p[2] + p[3]) / 2]; };
+const snap = (v) => Math.floor(v) + 0.5;                            // pusat sel grid
+const sn = (p) => [snap(p[0]), snap(p[1])];
+const eOf = (id) => byId[id].target.extent;
+const nodes = [
+  { id: 'campus_gate', name: 'Gerbang Kampus', en: 'Campus Gate', at: sn(cg) },
+  { id: 'north_academic', name: 'North Academic (Education Plaza)', en: 'Education Plaza', at: sn([plazaC('education_plaza')[0], -138.5]) },
+  { id: 'commercial_plaza', name: 'Commercial Plaza', en: 'Commercial Plaza', at: sn([plazaC('commercial_plaza')[0], 30.5]) },
+  { id: 'station_forecourt', name: 'Stasiun Fluent Central', en: 'Fluent Central Station', at: sn(front('station', 4)) },
+  { id: 'riverside_park', name: 'Taman Riverside', en: 'Riverside Park', at: sn([eOf('park').x1 + CLEAR + 1.3, (eOf('park').z0 + eOf('park').z1) / 2]) },   // sisi timur taman, di jalur ke pantai
+  { id: 'harbor_market', name: 'Harbor Market', en: 'Harbor Market', at: sn([eOf('market').x0 - CLEAR_TIGHT - 1.3, byId.market.target.door.z]) },   // sisi barat pasar
+];
+// titik antara: lintasan pejalan kaki di bawah rel, supaya A* tidak mencari jalan memutar
+const viaTunnel = [ped.x, railZ0 - 3], viaTunnelS = [ped.x, railZ1 + 3];
+let poly = [];
+function leg(a, b, via) {
+  let pts = [];
+  const seq = [a, ...(via || []), b];
+  for (let i = 0; i < seq.length - 1; i++) { const p = astar(seq[i][0], seq[i][1], seq[i + 1][0], seq[i + 1][1]); pts = pts.concat(i ? p.slice(1) : p); }
+  for (const p of pts.slice(1, -1)) cost[idx(Math.floor(p[0] - X0), Math.floor(p[1] - X0))] += 30;   // jangan menapak ulang jalur yang sudah dipakai
+  return pts;
+}
+const legs = [[0, 1], [1, 2], [2, 3], [3, 4, [viaTunnel, viaTunnelS]], [4, 5]];
+const nodeIdx = [];
+for (const [a, b, via] of legs) { const p = leg(nodes[a].at, nodes[b].at, via); if (!poly.length) nodeIdx.push(0); poly = poly.length ? poly.concat(p.slice(1)) : p; nodeIdx.push(poly.length - 1); }
+// sederhanakan: buang titik segaris
+const simp = [poly[0]], keepIdx = new Set(nodeIdx);
+const simpIdx = [0];
+for (let i = 1; i < poly.length - 1; i++) {
+  const a = poly[i - 1], b = poly[i], c = poly[i + 1];
+  if (keepIdx.has(i) || (b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]) !== 0) { simp.push(b); simpIdx.push(i); }
+}
+simp.push(poly[poly.length - 1]); simpIdx.push(poly.length - 1);
+// tiap node → indeks titik di simp
+const spineNodes = nodes.map((n, k) => { const pi = nodeIdx[k], si = simpIdx.indexOf(pi); return { id: n.id, name: n.name, en: n.en, x: r2(simp[si][0]), z: r2(simp[si][1]), index: si }; });
+
+// penyeberangan jalan: rangkaian sel di dalam persegi jalan
+const crossings = [];
+for (let i = 0; i < simp.length - 1; i++) {
+  const a = simp[i], b = simp[i + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+  let inside = null;
+  for (let t = 0; t <= len + 1e-6; t += 0.25) {
+    const x = a[0] + d[0] * t, z = a[1] + d[1] * t, r = roadRects.find((q) => inR(x, z, q)) || nodeRects.find((q) => inR(x, z, q));
+    if (r && !inside) inside = { t0: t, r };
+    if ((!r || t + 0.25 > len + 1e-6) && inside) {
+      const t1 = r ? t : t - 0.25, run = t1 - inside.t0 + 0.25, tc = (inside.t0 + t1) / 2;
+      const road = inside.r[4]; const name = typeof road === 'string' ? 'simpul ' + road : (NET.roads[road.road] || {}).name || road.road;
+      crossings.push({ x: r2(a[0] + d[0] * tc), z: r2(a[1] + d[1] * tc), dir: Math.abs(d[0]) > 0.5 ? 'x' : 'z', length_m: r2(run), road: typeof road === 'string' ? road : road.road, name, segment: i });
+      inside = null;
+    }
+  }
+}
+NET.pedestrian_spine = {
+  note: 'Dihasilkan tools/gen-world2-data.js (A* orthogonal, 1 m): jalur pejalan kaki dari gerbang kampus sampai Harbor Market. Memotong jalan kendaraan hanya di crossings (zebra); memotong rel hanya di terowongan rc_stasiun.',
+  width_m: 3.2, nodes: spineNodes, points: simp.map((p) => [r2(p[0]), r2(p[1])]), crossings,
+  length_m: r2(simp.reduce((s, p, i) => i ? s + Math.hypot(p[0] - simp[i - 1][0], p[1] - simp[i - 1][1]) : 0, 0)),
+};
+
+// ---------- 5. jalur sepeda ----------
+NET.bike_lanes = {
+  note: 'Jalur sepeda dicat di tepi luar aspal kedua boulevard (Avenue Tengah dan Boulevard Utama) yang menghubungkan kelima distrik. Terputus di simpang dan di terowongan rel.',
+  width_m: 1.6, gap_m: 0.15, roads: ['r_V', 'r_B'],
+};
+
+// ---------- 6. kantong parkir ruko (traffic.js memilih lajur terdekat di sisi gedung) ----------
+const bayDefs = [['cafe', 'Cafe', 3, 1], ['minimart', 'Mini Mart', 3, 1], ['restaurant', 'Restaurant', 3, 1], ['clinic', 'Clinic', 3, 1], ['hotel', 'Hotel', 3, 2]];
+NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, building: id, near: [r2(byId[id].target.door.x), r2(byId[id].target.door.z)], slots, pocket }));
+
+fs.writeFileSync(file, JSON.stringify(L, null, 1) + '\n');
+console.log(`spine: ${spineNodes.length} node, ${simp.length} titik, ${NET.pedestrian_spine.length_m} m, ${crossings.length} penyeberangan`);
+for (const c of crossings) console.log('  zebra', c.name, `(${c.x}, ${c.z})`, c.dir, c.length_m + ' m');
+console.log('terowongan:', rail.tunnels.map((t) => `${t.id}@x${r2(t.x)} lebar ${t.width_m}`).join(', '));

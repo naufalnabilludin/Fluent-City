@@ -2458,6 +2458,44 @@
      "type": "pedestrian",
      "note": "lintasan pejalan kaki lewat stasiun (spine menuju Harbor Market), bukan jalan kendaraan"
     }
+   ],
+   "embankment_height_m": 5.6,
+   "deck_m": 1.1,
+   "tunnels": [
+    {
+     "id": "rc_avenue",
+     "kind": "road",
+     "node": "RV",
+     "x": -58.8,
+     "width_m": 16,
+     "clearance_m": 4.5,
+     "ramp_m": 26
+    },
+    {
+     "id": "rc_timur_tengah",
+     "kind": "road",
+     "node": "RE",
+     "x": 63,
+     "width_m": 9,
+     "clearance_m": 4.5,
+     "ramp_m": 26
+    },
+    {
+     "id": "rc_timur",
+     "kind": "road",
+     "node": "RO",
+     "x": 201.6,
+     "width_m": 9,
+     "clearance_m": 4.5,
+     "ramp_m": 26
+    },
+    {
+     "id": "rc_stasiun",
+     "kind": "pedestrian",
+     "x": 0,
+     "width_m": 4,
+     "clearance_m": 3.2
+    }
    ]
   },
   "shoreline": {
@@ -2921,6 +2959,253 @@
      "z0": 173.59,
      "z1": 199.5
     }
+   }
+  ],
+  "pedestrian_spine": {
+   "note": "Dihasilkan tools/gen-world2-data.js (A* orthogonal, 1 m): jalur pejalan kaki dari gerbang kampus sampai Harbor Market. Memotong jalan kendaraan hanya di crossings (zebra); memotong rel hanya di terowongan rc_stasiun.",
+   "width_m": 3.2,
+   "nodes": [
+    {
+     "id": "campus_gate",
+     "name": "Gerbang Kampus",
+     "en": "Campus Gate",
+     "x": -131.5,
+     "z": -37.5,
+     "index": 0
+    },
+    {
+     "id": "north_academic",
+     "name": "North Academic (Education Plaza)",
+     "en": "Education Plaza",
+     "x": 0.5,
+     "z": -138.5,
+     "index": 4
+    },
+    {
+     "id": "commercial_plaza",
+     "name": "Commercial Plaza",
+     "en": "Commercial Plaza",
+     "x": 102.5,
+     "z": 30.5,
+     "index": 7
+    },
+    {
+     "id": "station_forecourt",
+     "name": "Stasiun Fluent Central",
+     "en": "Fluent Central Station",
+     "x": 37.5,
+     "z": 111.5,
+     "index": 10
+    },
+    {
+     "id": "riverside_park",
+     "name": "Taman Riverside",
+     "en": "Riverside Park",
+     "x": 3.5,
+     "z": 184.5,
+     "index": 14
+    },
+    {
+     "id": "harbor_market",
+     "name": "Harbor Market",
+     "en": "Harbor Market",
+     "x": 113.5,
+     "z": 185.5,
+     "index": 16
+    }
+   ],
+   "points": [
+    [
+     -131.5,
+     -37.5
+    ],
+    [
+     -69.5,
+     -37.5
+    ],
+    [
+     -69.5,
+     -119.5
+    ],
+    [
+     0.5,
+     -119.5
+    ],
+    [
+     0.5,
+     -138.5
+    ],
+    [
+     18.5,
+     -138.5
+    ],
+    [
+     18.5,
+     30.5
+    ],
+    [
+     102.5,
+     30.5
+    ],
+    [
+     102.5,
+     45.5
+    ],
+    [
+     37.5,
+     45.5
+    ],
+    [
+     37.5,
+     111.5
+    ],
+    [
+     0.5,
+     111.5
+    ],
+    [
+     0.5,
+     150.5
+    ],
+    [
+     3.5,
+     150.5
+    ],
+    [
+     3.5,
+     184.5
+    ],
+    [
+     113.5,
+     184.5
+    ],
+    [
+     113.5,
+     185.5
+    ]
+   ],
+   "crossings": [
+    {
+     "x": -58.87,
+     "z": -119.5,
+     "dir": "x",
+     "length_m": 14,
+     "road": "r_V",
+     "name": "Avenue Tengah",
+     "segment": 2
+    },
+    {
+     "x": 18.5,
+     "z": -92.37,
+     "dir": "z",
+     "length_m": 6,
+     "road": "r_A",
+     "name": "Jalan Akademi",
+     "segment": 5
+    },
+    {
+     "x": 63,
+     "z": 30.5,
+     "dir": "x",
+     "length_m": 6.75,
+     "road": "r_E",
+     "name": "Jalan Timur Tengah",
+     "segment": 6
+    },
+    {
+     "x": 63,
+     "z": 45.5,
+     "dir": "x",
+     "length_m": 6.75,
+     "road": "r_E",
+     "name": "Jalan Timur Tengah",
+     "segment": 8
+    },
+    {
+     "x": 37.5,
+     "z": 96.63,
+     "dir": "z",
+     "length_m": 14,
+     "road": "r_B",
+     "name": "Boulevard Utama",
+     "segment": 9
+    },
+    {
+     "x": 3.5,
+     "z": 170.13,
+     "dir": "z",
+     "length_m": 7,
+     "road": "r_S",
+     "name": "Jalan Pelabuhan",
+     "segment": 13
+    }
+   ],
+   "length_m": 874
+  },
+  "bike_lanes": {
+   "note": "Jalur sepeda dicat di tepi luar aspal kedua boulevard (Avenue Tengah dan Boulevard Utama) yang menghubungkan kelima distrik. Terputus di simpang dan di terowongan rel.",
+   "width_m": 1.6,
+   "gap_m": 0.15,
+   "roads": [
+    "r_V",
+    "r_B"
+   ]
+  },
+  "bays": [
+   {
+    "id": "bay_cafe",
+    "name": "Cafe",
+    "building": "cafe",
+    "near": [
+     72.39,
+     -59.81
+    ],
+    "slots": 3,
+    "pocket": 1
+   },
+   {
+    "id": "bay_minimart",
+    "name": "Mini Mart",
+    "building": "minimart",
+    "near": [
+     142.09,
+     -64.09
+    ],
+    "slots": 3,
+    "pocket": 1
+   },
+   {
+    "id": "bay_restaurant",
+    "name": "Restaurant",
+    "building": "restaurant",
+    "near": [
+     126.71,
+     30.38
+    ],
+    "slots": 3,
+    "pocket": 1
+   },
+   {
+    "id": "bay_clinic",
+    "name": "Clinic",
+    "building": "clinic",
+    "near": [
+     107.99,
+     -109.41
+    ],
+    "slots": 3,
+    "pocket": 1
+   },
+   {
+    "id": "bay_hotel",
+    "name": "Hotel",
+    "building": "hotel",
+    "near": [
+     102.49,
+     85.39
+    ],
+    "slots": 3,
+    "pocket": 2
    }
   ]
  }

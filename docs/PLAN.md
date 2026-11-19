@@ -456,6 +456,18 @@ Pose target (`target` di `city_layout.json`, gambar `docs/penempatan-2.0.svg`) m
 
 Relasi yang ditegakkan `check-city.js`: Junior High bersebelahan Language Academy di sisi timur dengan akses Jalan Akademi (D7); Perpustakaan dan Language Academy menghadap plaza pendidikan; Blue Heron Café dekat taman tengah (D9); Bank menghadap Commercial Plaza; Skyline Tower dan Noodle House dekat Commercial Plaza; Star Cinema dekat plaza hiburan; Quick Fix dekat FreshMart; FreshMart di Jalan Pasar; Terminal Bus berdekatan stasiun; City Inn dekat kawasan stasiun; Apartemen dekat jalan kolektor; Rumah Tetangga di pusat blok hunian; tidak ada gedung di taman tengah (D3), rel, atau koridor jalan.
 
+### 7.4c Rel, spine, jalur sepeda, taman, dan isi blok (Tahap 6, mode dunia 2.0)
+
+Data turunan dihitung `tools/gen-world2-data.js` ke `road_network_2_0` di `city_layout.json`; digambar `buildRoads2` dan `buildWorld2Extras` di `index.html` hanya saat `?world=2`.
+
+- **Rel (D4, D13, K25):** tanggul beton selebar 8,4 m (Z 138,6-147) setinggi **5,6 m** di atas tanah (tinggi bebas 4,5 m + dek 1,1 m), melintang X -210..210. Di atasnya balas, dua rel, bantalan, pagar, dan satu kereta yang lewat bolak-balik. **Underpass:** tiga terowongan jalan (Avenue Tengah, Jalan Timur Tengah, Jalan Timur; lebar = lebar jalan + 2 m) dan satu **terowongan pejalan kaki** 4 m x 3,2 m di X 0 (`rc_stasiun`). Dunia game tidak punya ketinggian medan, jadi underpass berwujud terowongan lurus menembus tanggul; tanjakan 26 m (`ramp_m`) tetap di data sebagai arsip rancangan (K41). Collider menutup seluruh tanggul kecuali mulut terowongan: pemain dan mobil tidak bisa menembus rel di luar perlintasan.
+- **Pedestrian spine (K8):** lebar 3,2 m, enam node berurutan (gerbang kampus, North Academic, Commercial Plaza, stasiun, Taman Riverside, Harbor Market), panjang ± 874 m, dihitung A* orthogonal. Memotong jalan kendaraan hanya di **penyeberangan zebra** yang tercatat (`pedestrian_spine.crossings`), dan memotong rel hanya lewat terowongan `rc_stasiun`. Perabot: lampu tiap ± 20 m, bangku tiap ± 45 m, papan nama node; pohon dan lampu jalan tidak boleh menutup jalurnya.
+- **Jalur sepeda:** dicat di tepi luar aspal Avenue Tengah dan Boulevard Utama (lebar 1,6 m), menyentuh kelima distrik; terputus di simpang dan terowongan.
+- **Taman tengah (D3):** jalur setapak, kolam dan air mancur, pohon, bangku, tanpa bangunan dan tanpa jalan kendaraan. **Pocket Park:** kolam kecil, bangku, ayunan, bunga, pohon. **Waterfront Promenade:** papan jalan tepi air, pagar pengaman (collider; air tidak bisa dimasuki), lampu, bangku.
+- **Isi blok (K14, K37 dicabut sebagian):** gedung pengisi tak bernama dibangkitkan saat dunia dibuat (seed tetap) di blok `developed` di sela gedung bernomor, plaza, dan spine; blok `reserved`, taman, dan kampus tetap kosong. Pejalan kaki berjalan di spine. **Kantong parkir ruko** (`road_network_2_0.bays`): lima ruko di jalan komersial.
+- **Skyline Tower (T11):** tinggi 30 m (± 10 lantai) di dunia 2.0; dunia 1.0 tetap 13 m.
+- **Ruang dalam jauh (K48):** kota 2.0 membentang sampai x 210, jadi ruang kelas Language Academy pindah dari x 200 ke x 2000 di dunia 2.0; ruang lain sudah di x >= 260 (di luar peta).
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

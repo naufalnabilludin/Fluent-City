@@ -377,6 +377,69 @@ const c = L.campus;
 if (!c || !fs.existsSync(path.join(root, c.ref || 'x'))) err('campus.ref tidak menunjuk ke berkas yang ada');
 else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings']) if (k in c) err(`campus: tidak boleh menduplikasi koordinat/gedung kampus (kunci "${k}")`);
 
+// ---- Tahap 6: terowongan rel, pedestrian spine, jalur sepeda, kantong parkir (road_network_2_0; dihasilkan tools/gen-world2-data.js) ----
+{
+  const N6 = L.road_network_2_0, U6 = L.masterplan_meters_per_unit, CLS6 = L.road_network.classes, wOf6 = (e) => e.width_m || CLS6[e.class].width_m;
+  const rl = N6.rail_line, rz0 = rl.z - rl.half_width_units * U6, rz1 = rl.z + rl.half_width_units * U6, inb = (x, z, r, m = 0) => x > r.x0 - m && x < r.x1 + m && z > r.z0 - m && z < r.z1 + m;
+  // terowongan: satu per perlintasan, lebar dan tinggi bebas cukup, tidak saling menimpa
+  const tun = rl.tunnels || [];
+  if (!tun.length) err('2.0 rail_line.tunnels kosong: jalankan node tools/gen-world2-data.js');
+  for (const c of rl.crossings || []) if (!tun.some((t) => t.id === c.id)) err(`2.0 perlintasan ${c.id}: tidak punya terowongan`);
+  for (const t of tun) {
+    if (t.kind === 'road') { const e = N6.edges.find((q) => q.a === t.node || q.b === t.node); if (!e || t.width_m < wOf6(e) + 1) err(`2.0 terowongan ${t.id}: lebih sempit dari jalan + 1 m`); if (t.clearance_m < 4.5) err(`2.0 terowongan ${t.id}: tinggi bebas < 4,5 m`); if (Math.abs(N6.nodes[t.node].x - t.x) > 0.01) err(`2.0 terowongan ${t.id}: tidak di simpul ${t.node}`); }
+    else if (t.clearance_m < 3) err(`2.0 terowongan ${t.id}: tinggi bebas pejalan kaki < 3 m`);
+    if (t.x - t.width_m / 2 < rl.x_from || t.x + t.width_m / 2 > rl.x_to) err(`2.0 terowongan ${t.id}: di luar rel`);
+  }
+  const ts = tun.slice().sort((a, b) => a.x - b.x); for (let i = 1; i < ts.length; i++) if (ts[i].x - ts[i].width_m / 2 < ts[i - 1].x + ts[i - 1].width_m / 2) err(`2.0 terowongan ${ts[i].id} menimpa ${ts[i - 1].id}`);
+  if (!(rl.embankment_height_m >= 4.5 + (rl.deck_m || 0.5) - 1e-6)) err('2.0 rail_line.embankment_height_m < tinggi bebas 4,5 m + dek');
+  // spine
+  const SP = N6.pedestrian_spine;
+  if (!SP) err('2.0 pedestrian_spine tidak ada');
+  else {
+    const want = ['campus_gate', 'north_academic', 'commercial_plaza', 'station_forecourt', 'riverside_park', 'harbor_market'];
+    if (SP.nodes.map((n) => n.id).join() !== want.join()) err('2.0 spine: enam node harus berurutan ' + want.join(' > '));
+    SP.nodes.forEach((n, i) => { const p = SP.points[n.index]; if (!p || Math.hypot(p[0] - n.x, p[1] - n.z) > 0.01) err(`2.0 spine node ${n.id}: tidak berada di titik jalur`); if (i && n.index <= SP.nodes[i - 1].index) err(`2.0 spine node ${n.id}: urutan indeks salah`); });
+    const bl = L.buildings.filter((b) => b.target && b.target.extent).map((b) => ({ id: b.id, ...b.target.extent })), ca = L.campus.target.area;
+    const roadsR = N6.edges.map((e) => { const A = N6.nodes[e.a], B = N6.nodes[e.b], hw = wOf6(e) / 2, h = Math.abs(A.z - B.z) < 1e-6; return h ? { x0: Math.min(A.x, B.x), x1: Math.max(A.x, B.x), z0: A.z - hw, z1: A.z + hw, e } : { x0: A.x - hw, x1: A.x + hw, z0: Math.min(A.z, B.z), z1: Math.max(A.z, B.z), e }; });
+    const wk = {}; for (const e of N6.edges) for (const k of [e.a, e.b]) wk[k] = Math.max(wk[k] || 0, wOf6(e));
+    const nodeSq = Object.entries(wk).map(([k, w]) => ({ x0: N6.nodes[k].x - w / 2, x1: N6.nodes[k].x + w / 2, z0: N6.nodes[k].z - w / 2, z1: N6.nodes[k].z + w / 2, k }));
+    const ped = tun.find((t) => t.kind === 'pedestrian') || { x: 1e9, width_m: 0, id: '(tidak ada)' }; if (ped.x === 1e9) err('2.0 rail_line: tidak ada terowongan pejalan kaki (rc_stasiun)'); let len = 0, inRoadLen = 0;
+    for (let i = 0; i < SP.points.length - 1; i++) {
+      const a = SP.points[i], b = SP.points[i + 1], L2 = Math.hypot(b[0] - a[0], b[1] - a[1]); len += L2;
+      if (Math.abs(a[0] - b[0]) > 1e-6 && Math.abs(a[1] - b[1]) > 1e-6) err(`2.0 spine ruas ${i}: tidak orthogonal`);
+      if (L2 < 0.5) err(`2.0 spine ruas ${i}: terlalu pendek`);
+      for (let t = 0; t <= L2 + 1e-6; t += 0.25) {
+        const x = a[0] + (b[0] - a[0]) * t / L2, z = a[1] + (b[1] - a[1]) * t / L2;
+        if (x < -210 || x > 210 || z < -210 || z > N6.shoreline.z - 0.5) { err(`2.0 spine (${x.toFixed(1)}, ${z.toFixed(1)}): di luar tanah`); break; }
+        const bb = bl.find((q) => inb(x, z, q, 0.5)); if (bb) { err(`2.0 spine (${x.toFixed(1)}, ${z.toFixed(1)}): menembus jejak ${bb.id}`); break; }
+        if (inb(x, z, ca, 0.2)) { err(`2.0 spine (${x.toFixed(1)}, ${z.toFixed(1)}): di dalam area kampus`); break; }
+        if (z > rz0 - 0.2 && z < rz1 + 0.2 && Math.abs(x - ped.x) > ped.width_m / 2 - 0.5) { err(`2.0 spine (${x.toFixed(1)}, ${z.toFixed(1)}): memotong rel di luar terowongan pejalan kaki`); break; }
+        if (nodeSq.some((q) => inb(x, z, q))) { err(`2.0 spine (${x.toFixed(1)}, ${z.toFixed(1)}): di dalam persegi simpul (zebra hanya di ruas)`); break; }
+        if (roadsR.some((q) => inb(x, z, q))) inRoadLen += 0.25;
+      }
+    }
+    if (Math.abs(len - SP.length_m) > 1) err(`2.0 spine: length_m ${SP.length_m} != ${len.toFixed(1)}`);
+    // penyeberangan: tiap lintasan jalan tercatat, tegak lurus (panjang <= lebar jalan + 1,5 m), dan tidak ada jalan yang disusuri
+    const cLen = SP.crossings.reduce((s, c) => s + c.length_m, 0);
+    if (Math.abs(cLen - inRoadLen) > 1.5 * Math.max(1, SP.crossings.length)) err(`2.0 spine: ${inRoadLen.toFixed(1)} m berada di jalan kendaraan, tetapi penyeberangan tercatat hanya ${cLen.toFixed(1)} m (ada jalan yang disusuri)`);
+    for (const c of SP.crossings) { const r = roadsR.find((q) => inb(c.x, c.z, q)); if (!r) err(`2.0 spine penyeberangan (${c.x}, ${c.z}): bukan di jalan`); else if (c.length_m > wOf6(r.e) + 1.5) err(`2.0 spine penyeberangan ${c.name}: ${c.length_m} m lebih panjang dari jalan ${wOf6(r.e)} m`); }
+    infos.push(`spine: 6 node, ${SP.length_m} m, ${SP.crossings.length} zebra, memotong rel hanya di ${ped.id}`);
+  }
+  // jalur sepeda: kedua boulevard menyentuh kelima distrik
+  const BL6 = N6.bike_lanes;
+  if (!BL6) err('2.0 bike_lanes tidak ada');
+  else {
+    for (const r of BL6.roads) if (!N6.roads[r] || N6.roads[r].class !== 'boulevard') err(`2.0 bike_lanes: ${r} bukan boulevard`);
+    const gap = (blk, e) => { const A = N6.nodes[e.a], B = N6.nodes[e.b], hw = wOf6(e) / 2, w = blk.world, horiz = Math.abs(A.z - B.z) < 1e-6; const r = horiz ? { x0: Math.min(A.x, B.x), x1: Math.max(A.x, B.x), z0: A.z - hw, z1: A.z + hw } : { x0: A.x - hw, x1: A.x + hw, z0: Math.min(A.z, B.z), z1: Math.max(A.z, B.z) }; return Math.hypot(Math.max(w.x0 - r.x1, r.x0 - w.x1, 0), Math.max(w.z0 - r.z1, r.z0 - w.z1, 0)); };
+    const touched = new Set();
+    for (const blk of N6.blocks) for (const e of N6.edges.filter((q) => BL6.roads.includes(q.road))) if (blk.district && gap(blk, e) < 3) touched.add(blk.district);
+    for (const d of ['campus', 'north_academic', 'west_residential', 'pasar', 'transit_waterfront']) if (!touched.has(d)) err(`2.0 jalur sepeda tidak menyentuh distrik ${d}`);
+    infos.push(`jalur sepeda: ${BL6.roads.join(' + ')} menyentuh ${touched.size} distrik`);
+  }
+  for (const b of N6.bays || []) { const e = byIdL(b.building); if (!e || !e.target || !e.target.door) err(`2.0 kantong parkir ${b.id}: gedung/pintu tidak ada`); else if (Math.hypot(e.target.door.x - b.near[0], e.target.door.z - b.near[1]) > 0.1) err(`2.0 kantong parkir ${b.id}: near bukan pintu ${b.building}`); if (!(b.slots >= 1)) err(`2.0 kantong parkir ${b.id}: slots < 1`); }
+  infos.push(`${(N6.bays || []).length} kantong parkir ruko, ${tun.length} terowongan rel`);
+}
+
 // ---- salinan tertanam di index.html ----
 const m = read('index.html').match(/<script type="application\/json" id="cityLayoutFallback">([\s\S]*?)<\/script>/);
 if (!m) err('index.html: blok cityLayoutFallback tidak ada');

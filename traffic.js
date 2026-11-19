@@ -103,9 +103,24 @@
     }
 
     // ---------- 5. PARKIR ----------
-    for (const cfg of BAYS) {
-      const lane = sys.lanes[cfg.lane]; if (!lane) continue;
-      const along = lane.axis === 'x' ? (cfg.at - lane.start[0]) * lane.d[0] : (cfg.at - lane.start[1]) * lane.d[1];
+    // Dunia 2.0: env.bays = [{ name, near: [x, z], slots, pocket }]; lajur dipilih otomatis (sisi jalan yang menghadap titik near, sepanjang lajur), kantong dipusatkan di depan titik itu.
+    const bayCfgs = [];
+    for (const cfg of env.bays || BAYS) {
+      if (!cfg.near) { bayCfgs.push(cfg); continue; }
+      let best = null;
+      for (const ln of Object.values(sys.lanes)) {
+        if (ln.bay || bayCfgs.some((c) => c.laneObj === ln)) continue;
+        const [s, p] = proj(ln, cfg.near[0], cfg.near[1]);
+        if (p < 1 || p > 30 || s < 0 || s > ln.L) continue;                // di sisi kanan lajur (arah n), di sepanjang lajur
+        if (!best || p < best.p) best = { ln, s, p };
+      }
+      if (!best) { sys.log.push('kantong parkir: tidak ada lajur untuk ' + cfg.name); continue; }
+      const nn = cfg.slots + cfg.pocket, len = TAPER * 2 + CELL * nn;
+      bayCfgs.push({ name: cfg.name, laneObj: best.ln, slots: cfg.slots, pocket: cfg.pocket, sIn: clamp(best.s - len / 2, 0.5, Math.max(0.5, best.ln.L - len - 0.5)) });
+    }
+    for (const cfg of bayCfgs) {
+      const lane = cfg.laneObj || sys.lanes[cfg.lane]; if (!lane) continue;
+      const along = cfg.sIn !== undefined ? cfg.sIn : lane.axis === 'x' ? (cfg.at - lane.start[0]) * lane.d[0] : (cfg.at - lane.start[1]) * lane.d[1];
       const n = cfg.slots + cfg.pocket, sIn = along, sOut = sIn + TAPER + CELL * n, sEnd = sOut + TAPER;
       if (sIn < 0.5 || sEnd > lane.L - 0.5) { sys.log.push('kantong parkir tidak muat: ' + cfg.name); continue; }
       const bay = { name: cfg.name, lane, slots: cfg.slots, cap: n, sIn, sOut, sEnd, queue: [], pos: [] };

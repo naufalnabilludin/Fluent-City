@@ -8,6 +8,7 @@
 (async () => {
   const L = window.LINGO, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), close = (a, b, t = 1e-6) => Math.abs(a - b) < t;
   const fails = [], detail = {}, V3 = L.camera.position.constructor;
+  const LIM = L.WORLD2 ? 250 : 150;                                 // batas objek luar ruangan: ruang dalam jauh dimulai di x 150 (1.0) atau 260 (2.0, kota sampai x 210 dan terjemahan +40)
   const fail = (m) => fails.push(m);
   if (!L.BUILDINGS) { window.BUILDINGS_RESULT = { ok: false, failures: ['LINGO.BUILDINGS tidak ada'] }; return; }
   const ids = Object.keys(L.BUILDINGS).filter((id) => L.BUILDINGS[id].inner.children.length || L.BUILDINGS[id].cols.length);
@@ -18,7 +19,7 @@
   const val = (id) => { const d = L.DOORS.find((q) => q.id === id + '_in'), o = L.DOORS.find((q) => q.id === id + '_out'), c = L.CITY_PLACES.find((p) => p.key === id), pl = L.PLACES.find((p) => p.key === id), rk = L.RUKO.find((r) => r.key === id), b = L.BUILDINGS[id];
     return { door: d && [d.x, d.z], outTo: o && o.to.slice(), city: c && [c.x, c.z], arrive: pl && pl.arrive.slice(), rukoOut: rk && rk.out.slice(), rukoArr: rk && rk.arrive.slice(),
       npcs: (b.entry && b.entry.npcs || []).map((n) => { const q = L.NPCS.find((m) => m.id === n); return [q.x, q.z, q.pos.x, q.pos.z, q.anchor.x, q.anchor.z, q.ch.root.position.x, q.ch.root.position.z, q.col.x, q.col.z]; }),
-      objs: L.interiorObjects.concat(L.interiorBoards).filter((o2) => o2.place === id && o2.x < 150).map((o2) => [o2.x, o2.z]), cols: b.cols.map((c2) => c2.type === 'box' ? [c2.minX, c2.maxX, c2.minZ, c2.maxZ] : [c2.x, c2.z]) }; };
+      objs: L.interiorObjects.concat(L.interiorBoards).filter((o2) => o2.place === id && o2.x < LIM).map((o2) => [o2.x, o2.z]), cols: b.cols.map((c2) => c2.type === 'box' ? [c2.minX, c2.maxX, c2.minZ, c2.maxZ] : [c2.x, c2.z]) }; };
   const before = dump();
   const DX = 40, DZ = -30;
   for (const id of ids) {                                                       // 1. translasi
