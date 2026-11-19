@@ -2489,12 +2489,12 @@ function buildElevatedLoop(NET, N, wOf) {
   // 1. batas dari jalan terluar: simpul paling utara/barat/timur, 2,5 m di dalam tepi dalam jalan; selatan: tengah promenade
   const nodes = Object.values(N), outer = { n: Math.min(...nodes.map((q) => q.z)), w: Math.min(...nodes.map((q) => q.x)), e: Math.max(...nodes.map((q) => q.x)) };
   const outerHW = Math.max(...NET.edges.filter((e) => Math.abs(N[e.a].z - outer.n) < 1e-6 && Math.abs(N[e.b].z - outer.n) < 1e-6).map((e) => wOf(e) / 2)), IN = outerHW + 2.5;
-  const x0 = outer.w + IN, x1 = outer.e - IN, z0 = outer.n + IN, z1 = SH.z - SH.promenade_units * U / 2, C = 16;
+  const x0 = outer.w + IN, x1 = outer.e - IN, z0 = outer.n + IN, z1 = SH.z - SH.promenade_units * U / 2, C = 26;
   const loop = [], corners = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];       // sudut dibulatkan (Bezier kuadrat) supaya kereta berbelok halus
   corners.forEach((V, i) => {
     const P = corners[(i + 3) % 4], Q = corners[(i + 1) % 4], l1 = Math.hypot(V[0] - P[0], V[1] - P[1]), l2 = Math.hypot(Q[0] - V[0], Q[1] - V[1]);
     const d1 = [(V[0] - P[0]) / l1, (V[1] - P[1]) / l1], d2 = [(Q[0] - V[0]) / l2, (Q[1] - V[1]) / l2], S = [V[0] - d1[0] * C, V[1] - d1[1] * C], E = [V[0] + d2[0] * C, V[1] + d2[1] * C];
-    for (let k = 0; k <= 14; k++) { const t = k / 14, a = (1 - t) * (1 - t), b = 2 * t * (1 - t), c = t * t; loop.push([a * S[0] + b * V[0] + c * E[0], a * S[1] + b * V[1] + c * E[1]]); }
+    for (let k = 0; k <= 24; k++) { const t = k / 24, a = (1 - t) * (1 - t), b = 2 * t * (1 - t), c = t * t; loop.push([a * S[0] + b * V[0] + c * E[0], a * S[1] + b * V[1] + c * E[1]]); }
   });
   const stn = CITY_LAYOUT.buildings.find((q) => q.id === 'station').target, bx = Math.round(stn.x + 6);
   const branch = [];                                         // cabang ke stasiun lama dibuang (stasiun dipindah ke dekat lintasan, 7.4j)
@@ -2569,16 +2569,16 @@ function buildElevatedLoop(NET, N, wOf) {
     pathAt(path, S0.s, _lp); S0.h = _lp.h; stations.push(S0); rep.stations.push({ id: st.id, at: [+ch.ax.toFixed(1), +ch.az.toFixed(1)], s: Math.round(S0.s) });
     // kios di tanah
     const kw = nsw ? [5, 4] : [4, 5], ry = Math.atan2(inw[0], inw[1]);
-    box(kw[0], 3.3, kw[1], PAL.cream, ch.cx, 1.65, ch.cz); box(kw[0] + 0.4, 0.3, kw[1] + 0.4, PAL.navy, ch.cx, 3.45, ch.cz); addBoxCol(ch.cx - kw[0] / 2, ch.cx + kw[0] / 2, ch.cz - kw[1] / 2, ch.cz + kw[1] / 2);
-    plaque(st.name.toUpperCase(), 4.3, 0.6, ch.cx + inw[0] * 2.1, 2.95, ch.cz + inw[1] * 2.1, ry, '#1F2A44', '#FFD166');
+    box(kw[0], DECK_Y - 0.1, kw[1], PAL.cream, ch.cx, (DECK_Y - 0.1) / 2, ch.cz); box(kw[0] + 0.3, 0.35, kw[1] + 0.3, PAL.navy, ch.cx, 3.4, ch.cz); box(kw[0] + 0.3, 0.35, kw[1] + 0.3, PAL.navy, ch.cx, 6.1, ch.cz); addBoxCol(ch.cx - kw[0] / 2, ch.cx + kw[0] / 2, ch.cz - kw[1] / 2, ch.cz + kw[1] / 2);
+    plaque(st.name.toUpperCase(), 4.3, 0.6, ch.cx + inw[0] * 2.1, 4.8, ch.cz + inw[1] * 2.1, ry, '#1F2A44', '#FFD166');
     box(inw[0] ? 0.1 : 1.5, 2.4, inw[1] ? 0.1 : 1.5, PAL.teal, ch.cx + inw[0] * 2.05, 1.2, ch.cz + inw[1] * 2.05); plaque('LIFT', 1.2, 0.34, ch.cx + inw[0] * 2.13, 2.6, ch.cz + inw[1] * 2.13, ry, '#1F2A44', '#FFF8EE');
     interiorBoards.push({ place: 'rail_' + st.id, x: S0.board.x, z: S0.board.z, label: 'Tekan E untuk naik lift ke peron · ' + st.name, kind: 'rail', stationId: st.id, range: 2.4, any: true });
-    marker(ch.cx, 4.4, ch.cz);
+    marker(ch.cx, DECK_Y + 1.4, ch.cz);
     // peron beratap di dek (sisi kanan arah jalan = ke dalam kota)
     const g = new THREE.Group(); g.position.set(ch.ax, 0, ch.az); g.rotation.y = S0.h; scene.add(g);
-    box(3.9, 0.8, 34, CONC, -3.65, DECK_Y - 0.4, 0, g); box(0.2, 0.03, 34, PAL.yellow, -1.85, DECK_Y + 0.02, 0, g).castShadow = false;
+    box(5.8, 0.8, 34, CONC, -4.6, DECK_Y - 0.4, 0, g); box(0.2, 0.03, 34, PAL.yellow, -1.85, DECK_Y + 0.02, 0, g).castShadow = false;
     for (const dz of [-15, 15]) { cyl(0.07, 0.07, 3.2, 6, PAL.navy, -5.3, DECK_Y + 1.6, dz, g); }
-    box(5.4, 0.15, 32, PAL.teal, -3.5, DECK_Y + 3.25, 0, g);
+    box(7.4, 0.15, 32, PAL.teal, -4.6, DECK_Y + 3.25, 0, g);
     const pl = plaque(st.name, 3.6, 0.7, -3.6, DECK_Y + 2.45, 16, Math.PI, '#2A9D8F', '#FFF8EE'); g.add(pl); pl.position.set(-3.6, DECK_Y + 2.45, 16); pl.rotation.y = Math.PI;
   }
   stations.sort((a, b) => a.s - b.s); stations.forEach((q, i) => { q.idx = i; });
@@ -5792,7 +5792,10 @@ function pathAt(path, s, out) {
   let g = path.seg[path.seg.length - 1];
   for (const q of path.seg) if (s <= q.s0 + q.len) { g = q; break; }
   const u = clamp((s - g.s0) / g.len, 0, 1);
-  out.x = lerp(g.a[0], g.b[0], u); out.z = lerp(g.a[1], g.b[1], u); out.h = Math.atan2(g.b[0] - g.a[0], g.b[1] - g.a[1]);
+  out.x = lerp(g.a[0], g.b[0], u); out.z = lerp(g.a[1], g.b[1], u);
+  const hd = (q) => Math.atan2(q.b[0] - q.a[0], q.b[1] - q.a[1]), gi = path.seg.indexOf(g), n = path.seg.length, h0 = hd(g);
+  const nb = u < 0.5 ? (gi > 0 ? path.seg[gi - 1] : path.closed ? path.seg[n - 1] : null) : (gi < n - 1 ? path.seg[gi + 1] : path.closed ? path.seg[0] : null);
+  if (nb) { let dh = hd(nb) - h0; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); const w = u < 0.5 ? 0.5 - u : u - 0.5; out.h = h0 + dh * w; } else out.h = h0;   // arah dihaluskan antar ruas (belokan tidak patah)
   return out;
 }
 const onRoad = (x, z) => ROADS.some((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1);
