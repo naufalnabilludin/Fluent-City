@@ -1056,3 +1056,4 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 - Gedung latar mundur >= 11 m dari kereta layang; kereta dipercepat (15 m/dtk jalan, 40 dipanggil, 26 membawa penumpang, berhenti 8 dtk). Belum diuji pemilik.
 - Kios stasiun layang kini setinggi dek (7 m) menyatu dengan peron; belokan lintasan radius 26 m dan arah kereta dihaluskan di pathAt. Belum diuji pemilik.
 - Kereta layang masuk peta penuh dan minimap (garis rel putus-putus, stasiun persegi kuning, legenda).
+- Stasiun layang Fluent Central digabung dengan gedung Stasiun Fluent: lift ke kereta ada di dalam gedung (dinding timur ruang tunggu), keluar di depan pintu; tidak ada kios lift di luar. Belum diuji pemilik.

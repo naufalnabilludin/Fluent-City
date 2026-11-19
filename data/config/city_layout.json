@@ -3700,7 +3700,8 @@
      "name": "Stasiun Fluent Central",
      "en": "Fluent Central Station",
      "side": "s",
-     "pos": 0
+     "pos": 30,
+     "building": "station"
     },
     {
      "id": "hunian",

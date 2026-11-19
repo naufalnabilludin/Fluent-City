@@ -221,7 +221,7 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
     { id: 'north', name: 'Stasiun North Academic', en: 'North Academic Station', side: 'n', pos: 0 },
     { id: 'pasar', name: 'Stasiun Pasar Timur', en: 'East Market Station', side: 'e', pos: 0 },
     { id: 'harbor', name: 'Stasiun Harbor', en: 'Harbor Station', side: 's', pos: 121 },
-    { id: 'central', name: 'Stasiun Fluent Central', en: 'Fluent Central Station', side: 's', pos: 0 },
+    { id: 'central', name: 'Stasiun Fluent Central', en: 'Fluent Central Station', side: 's', pos: 30, building: 'station' },
     { id: 'hunian', name: 'Stasiun Hunian Barat', en: 'West Residential Station', side: 'w', pos: 50 },
     { id: 'kampus', name: 'Stasiun Kampus', en: 'Campus Station', side: 'w', pos: -60 } ], train: { cars: 3, speed_m_s: 15, call_speed_m_s: 40, ride_speed_m_s: 26, dwell_s: 8 } };
 }
