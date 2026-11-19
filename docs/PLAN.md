@@ -491,6 +491,8 @@ Field `land_status` (terpisah dari `status` konten tempat, K12) di `city_layout.
 
 Aturan validator (`check-city.js`): tiap blok, plaza, zona, rel, dan promenade punya status dari daftar; status sesuai jenis blok; **tidak ada gedung (jejak target) di `green_space`, `road_reserve`, atau `reserved`** dan tiap gedung berdiri di blok `developed` atau `public_facility`; zona konsisten dengan blok-bloknya.
 
+**Jalan-jalan penduduk (tinjauan pemilik, 19 Nov 2026):** di dunia 2.0 Naufal, Ruby, dan Ai tidak berdiri di tengah jalan; mereka berjalan bolak-balik dari samping Apartemen ke Pocket Park (jalur `road_network_2_0.npc_strolls`, dihitung `tools/gen-world2-data.js`, 55-67 m, 1,1 m/dtk), berhenti dan menoleh bila pemain dalam 5 m atau sedang berbicara. Jodi tetap di lobi. Jalur tidak boleh menyentuh jalan kendaraan, simpul, rel, jejak gedung, atau kampus (`check-city`); lampu, pohon, dan gedung pengisi menyingkir dari jalurnya.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

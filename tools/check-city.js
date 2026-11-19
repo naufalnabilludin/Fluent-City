@@ -484,6 +484,35 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
   infos.push(`status lahan: ${Object.entries(counts).map(([k, v]) => k + ' ' + v).join(', ')} blok; ${L.buildings.filter((b) => b.target).length} gedung tidak ada di green_space/road_reserve/reserved`);
 }
 
+// ---- jalan-jalan NPC (dunia 2.0): jalur penduduk tidak pernah di jalan kendaraan, simpul, jejak gedung, kampus, atau rel ----
+{
+  const N9 = L.road_network_2_0, S9 = N9.npc_strolls, U9 = L.masterplan_meters_per_unit, CLS9 = L.road_network.classes;
+  if (!S9 || !Array.isArray(S9.routes) || !S9.routes.length) err('2.0 npc_strolls tidak ada: jalankan node tools/gen-world2-data.js');
+  else {
+    const wOf9 = (e) => e.width_m || CLS9[e.class].width_m, inb9 = (x, z, r, m = 0) => x > r.x0 - m && x < r.x1 + m && z > r.z0 - m && z < r.z1 + m;
+    const roads9 = N9.edges.map((e) => { const A = N9.nodes[e.a], B = N9.nodes[e.b], hw = wOf9(e) / 2, h = Math.abs(A.z - B.z) < 1e-6; return h ? { x0: Math.min(A.x, B.x), x1: Math.max(A.x, B.x), z0: A.z - hw, z1: A.z + hw } : { x0: A.x - hw, x1: A.x + hw, z0: Math.min(A.z, B.z), z1: Math.max(A.z, B.z) }; });
+    const w9 = {}; for (const e of N9.edges) for (const k of [e.a, e.b]) w9[k] = Math.max(w9[k] || 0, wOf9(e));
+    for (const [k, w] of Object.entries(w9)) roads9.push({ x0: N9.nodes[k].x - w / 2, x1: N9.nodes[k].x + w / 2, z0: N9.nodes[k].z - w / 2, z1: N9.nodes[k].z + w / 2 });
+    const rl9 = N9.rail_line, hz9 = rl9.half_width_units * U9; roads9.push({ x0: rl9.x_from, x1: rl9.x_to, z0: rl9.z - hz9, z1: rl9.z + hz9 });
+    const bl9 = L.buildings.filter((b) => b.target && b.target.extent).map((b) => ({ id: b.id, ...b.target.extent })), ca9 = L.campus.target.area, owner9 = {};
+    for (const b of L.buildings) for (const id of b.npcs || []) owner9[id] = b.id;
+    for (const r of S9.routes) {
+      if (!owner9[r.npc]) err(`jalan-jalan ${r.npc}: bukan penduduk luar ruangan milik gedung`);
+      for (let i = 0; i < r.points.length - 1; i++) {
+        const a0 = r.points[i], b0 = r.points[i + 1], len = Math.hypot(b0[0] - a0[0], b0[1] - a0[1]);
+        if (Math.abs(a0[0] - b0[0]) > 1e-6 && Math.abs(a0[1] - b0[1]) > 1e-6) err(`jalan-jalan ${r.npc} ruas ${i}: tidak orthogonal`);
+        for (let t = 0; t <= len + 1e-6; t += 0.25) {
+          const x = a0[0] + (b0[0] - a0[0]) * t / Math.max(len, 1e-6), z = a0[1] + (b0[1] - a0[1]) * t / Math.max(len, 1e-6);
+          const rd = roads9.find((q) => inb9(x, z, q, 0.3)); if (rd) { err(`jalan-jalan ${r.npc} (${x.toFixed(1)}, ${z.toFixed(1)}): di jalan kendaraan, simpul, atau rel`); break; }
+          const bb = bl9.find((q) => inb9(x, z, q, 0.5)); if (bb) { err(`jalan-jalan ${r.npc} (${x.toFixed(1)}, ${z.toFixed(1)}): menembus jejak ${bb.id}`); break; }
+          if (inb9(x, z, ca9, 0.2)) { err(`jalan-jalan ${r.npc}: di dalam area kampus`); break; }
+        }
+      }
+    }
+    infos.push(`jalan-jalan NPC: ${S9.routes.map((r) => r.npc + ' ' + r.length_m + ' m').join(', ')}; tidak ada yang menyentuh jalan, simpul, rel, gedung, atau kampus`);
+  }
+}
+
 // ---- salinan tertanam di index.html ----
 const m = read('index.html').match(/<script type="application\/json" id="cityLayoutFallback">([\s\S]*?)<\/script>/);
 if (!m) err('index.html: blok cityLayoutFallback tidak ada');

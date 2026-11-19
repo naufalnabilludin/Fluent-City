@@ -8,6 +8,7 @@
 (async () => {
   const L = window.LINGO, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), close = (a, b, t = 1e-6) => Math.abs(a - b) < t;
   const fails = [], detail = {}, V3 = L.camera.position.constructor;
+  if (L.STROLL) { L.STROLL.on = false; L.STROLL.park(); }          // penduduk yang berjalan-jalan dikembalikan ke posisi terikat gedung supaya uji deterministik
   const LIM = L.WORLD2 ? 250 : 150;                                 // batas objek luar ruangan: ruang dalam jauh dimulai di x 150 (1.0) atau 260 (2.0, kota sampai x 210 dan terjemahan +40)
   const fail = (m) => fails.push(m);
   if (!L.BUILDINGS) { window.BUILDINGS_RESULT = { ok: false, failures: ['LINGO.BUILDINGS tidak ada'] }; return; }

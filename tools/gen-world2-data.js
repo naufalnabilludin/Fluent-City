@@ -159,6 +159,27 @@ NET.bike_lanes = {
 const bayDefs = [['cafe', 'Cafe', 3, 1], ['minimart', 'Mini Mart', 3, 1], ['restaurant', 'Restaurant', 3, 1], ['clinic', 'Clinic', 3, 1], ['hotel', 'Hotel', 3, 2]];
 NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, building: id, near: [r2(byId[id].target.door.x), r2(byId[id].target.door.z)], slots, pocket }));
 
+// ---------- 8. jalan-jalan penduduk apartemen (Naufal, Ruby, Ai): dari samping Apartemen ke Pocket Park, tidak pernah di jalan kendaraan ----------
+// Jalur A* orthogonal di sel bebas (jalan dan simpul dilarang), lalu sepanjang sisi utara plaza Pocket Park; dilalui bolak-balik oleh game (index.html updateStrolls).
+{
+  for (let i = 0; i < N * N; i++) if (cost[i] >= 45) blocked[i] = 1;      // sejak di sini jalan kendaraan dan simpul tertutup untuk A*
+  const ap = byId.apartment.target, pkz = NET.blocks.find((b) => b.id === 'blk_west_res_b').plazas.find((p) => p.kind === 'pocket_park').world, pcx = (pkz.x0 + pkz.x1) / 2;
+  const nearestFree = (x, z) => { for (let r = 0; r < 14; r++) for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { if (Math.max(Math.abs(di), Math.abs(dj)) !== r) continue; const i = Math.floor(x - X0) + di, j = Math.floor(z - X0) + dj; if (i >= 0 && j >= 0 && i < N && j < N && !blocked[idx(i, j)]) return [cellX(i), cellX(j)]; } throw new Error('tidak ada sel bebas dekat ' + x + ',' + z); };
+  const sx = ap.extent.x1 + CLEAR + 0.4, wx = ap.extent.x0 - CLEAR - 0.4, zs = ap.extent.z0 + 1;
+  const plan = [['naufal', nearestFree(wx, zs), [pcx - 10, pkz.z0 - 1.5], [pcx - 12, pkz.z0 + 3], [pcx - 2, pkz.z0 + 3], 0],
+    ['ruby', nearestFree(sx, zs), [pcx + 10, pkz.z0 - 1.5], [pcx + 2, pkz.z0 + 3], [pcx + 12, pkz.z0 + 3], 0.35],
+    ['ai', nearestFree(sx + 1, zs + 2), [pcx, pkz.z0 - 1.5], [pcx - 5, pkz.z0 + 3], [pcx + 5, pkz.z0 + 3], 0.65]];
+  NET.npc_strolls = { note: 'Dihasilkan tools/gen-world2-data.js. Penduduk berjalan bolak-balik di jalur ini (kecepatan speed_m_s), berhenti bila pemain dekat atau sedang berbicara. start_fraction = posisi awal sepanjang jalur.', speed_m_s: 1.1, routes: [] };
+  for (const [npc, home, entry, p1, p2, frac] of plan) {
+    const snap2 = (p) => nearestFree(p[0], p[1]);
+    const seq = [home, snap2(entry), snap2(p1), snap2(p2)];
+    let pts = []; for (let i = 0; i < seq.length - 1; i++) { const p = astar(seq[i][0], seq[i][1], seq[i + 1][0], seq[i + 1][1]); pts = pts.concat(i ? p.slice(1) : p); }
+    const out = [pts[0]]; for (let i = 1; i < pts.length - 1; i++) { const a0 = pts[i - 1], b0 = pts[i], c0 = pts[i + 1]; if ((b0[0] - a0[0]) * (c0[1] - b0[1]) - (b0[1] - a0[1]) * (c0[0] - b0[0]) !== 0) out.push(b0); } out.push(pts[pts.length - 1]);
+    NET.npc_strolls.routes.push({ npc, start_fraction: frac, points: out.map((p) => [r2(p[0]), r2(p[1])]), length_m: r2(out.reduce((sum, p, i) => i ? sum + Math.hypot(p[0] - out[i - 1][0], p[1] - out[i - 1][1]) : 0, 0)) });
+  }
+  console.log('jalan-jalan NPC:', NET.npc_strolls.routes.map((r) => r.npc + ' ' + r.length_m + ' m').join(', '));
+}
+
 // ---------- 7. status lahan (Tahap 8, PLAN.md 7.4e): data saja, field land_status (status = status konten tempat, K12) ----------
 const LAND_OF_KIND = { developed: 'developed', reserved: 'reserved', green: 'green_space', campus: 'public_facility' };
 for (const b of NET.blocks) {
