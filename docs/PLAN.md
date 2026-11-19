@@ -421,7 +421,7 @@ Tidak punya interior, kosakata, atau kunci level. Kolom "Kode" dipakai sebagai i
 | `bike_lane` | Bike Lane | lintas distrik | Jalur sepeda yang menghubungkan semua distrik | 6 |
 | `rail_line` | Rel kereta (D4) | South Transit & Waterfront | Rel baru bersama Stasiun Fluent Central, collider sepanjang rel, penyeberangan. Jalan yang memotong rel hanya di titik perlintasan atau underpass | 6 |
 
-Hierarki jalan (Tahap 4): `boulevard` (dua lajur tiap arah, median hijau, trotoar), `collector` (dua lajur, akses ke bangunan dan antardistrik), `local` (jalan lingkungan, kecepatan rendah), dan jalur pedestrian. Pola: satu boulevard barat-timur, satu avenue utara-selatan melewati pusat kota, kolektor menghubungkan hunian dan komersial, hindari jalan buntu, tiap distrik lebih dari satu akses.
+Rancangan jaringan 420 m (Tahap 4b, belum aktif; data `road_network_2_0` di `city_layout.json`, gambar `docs/jaringan-jalan-2.0.svg`, keputusan K21-K29 di `DECISIONS.md`): keliling kolektor, Avenue Tengah (X 36) dan Boulevard Utama (Z 73) sebagai boulevard, rel di Z 81 dengan tiga perlintasan kendaraan dan satu lintasan pejalan kaki di stasiun, 16 blok lahan. Hierarki jalan (Tahap 4): `boulevard` (dua lajur tiap arah, median hijau, trotoar), `collector` (dua lajur, akses ke bangunan dan antardistrik), `local` (jalan lingkungan, kecepatan rendah), dan jalur pedestrian. Pola: satu boulevard barat-timur, satu avenue utara-selatan melewati pusat kota, kolektor menghubungkan hunian dan komersial, hindari jalan buntu, tiap distrik lebih dari satu akses.
 
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 

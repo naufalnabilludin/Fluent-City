@@ -2,7 +2,7 @@
 // Memeriksa data/config/city_layout.json terhadap docs/PLAN.md (tiap tempat bernomor punya tepat satu entri), grid masterplan,
 // konsistensi geometri (kotak, arah muka, pintu di tepi), baseline 1.0 (docs/baseline/buildings.json), salinan tertanam di
 // index.html, dan aturan "dua skala tidak dicampur".
-// Tahap 3 menambah: baseline_pose (bingkai lokal geometri), penduduk luar ruangan milik gedung. Tahap 4a menambah: graf jalan (road_network). Tahap 8 akan menambah aturan status lahan.
+// Tahap 3 menambah: baseline_pose (bingkai lokal geometri), penduduk luar ruangan milik gedung. Tahap 4a menambah: graf jalan (road_network). Tahap 4b menambah: rancangan jaringan 420 m (road_network_2_0). Tahap 8 akan menambah aturan status lahan.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
@@ -167,7 +167,7 @@ else {
     const A = nodes[e.a], B = nodes[e.b], len = Math.hypot(B.x - A.x, B.z - A.z);
     if (len < 1) err(`${tag}: terlalu pendek (${len.toFixed(2)} m)`);
     // garis tengah ditebalkan setengah lebar kelas tidak boleh masuk ke footprint gedung bernomor
-    const hw = cls[e.class].width_m / 2;
+    const hw = (e.width_m || cls[e.class].width_m) / 2;      // penimpaan per ruas (mis. Jalan Stasiun) menang atas lebar kelas
     for (const { tag: bt, bb } of boxes) {
       let worst = 1e9;
       for (let u = 0; u <= len; u += 0.25) {
@@ -182,6 +182,101 @@ else {
   if (comp.size !== ids.length) err(`jaringan jalan tidak terhubung: ${ids.filter((k) => !comp.has(k)).join(', ')} terpisah`);
   const byClass = {}; for (const e of RN.edges) byClass[e.class] = (byClass[e.class] || 0) + 1;
   infos.push(`graf jalan: ${ids.length} simpul, ${RN.edges.length} ruas (${Object.entries(byClass).map(([k, v]) => k + ' ' + v).join(', ')}), status ${RN.status}`);
+}
+
+// ---- rancangan jaringan 420 m (Tahap 4b): aturan masterplan bagian 3 ----
+const P2 = L.road_network_2_0;
+if (!P2) err('road_network_2_0 tidak ada');
+else {
+  const cls = L.road_network.classes, U = L.masterplan_meters_per_unit, O = L.world_origin_nw;
+  const W = (g, i) => O[i] + g * U, near = (a, b, t = 0.011) => Math.abs(a - b) <= t;
+  const nodes = P2.nodes || {}, roads = P2.roads || {}, adj = {}, deg = {};
+  const zone = (id) => L.districts.find((d) => d.id === id);
+  for (const [k, n] of Object.entries(nodes)) {
+    if (!(n.gx >= 0 && n.gx <= 100 && n.gz >= 0 && n.gz <= 100)) err(`2.0 simpul ${k}: di luar grid 0..100`);
+    if (!near(n.x, W(n.gx, 0)) || !near(n.z, W(n.gz, 1))) err(`2.0 simpul ${k}: x,z tidak sesuai rumus grid_to_world`);
+  }
+  const corr = [];                                          // koridor tiap ruas dalam unit grid
+  const seen = new Set();
+  P2.edges.forEach((e, i) => {
+    const tag = `2.0 ruas #${i} ${e.a}-${e.b}`, A = nodes[e.a], B = nodes[e.b];
+    if (!A || !B) { err(`${tag}: simpul tidak ada`); return; }
+    if (!roads[e.road]) err(`${tag}: road "${e.road}" tidak ada di roads`); else if (roads[e.road].class !== e.class) err(`${tag}: kelas beda dengan road ${e.road}`);
+    if (!cls[e.class]) { err(`${tag}: kelas "${e.class}" tidak dikenal`); return; }
+    if (A.gx !== B.gx && A.gz !== B.gz) err(`${tag}: tidak lurus terhadap sumbu`);
+    const key = [e.a, e.b].sort().join('|'); if (seen.has(key)) err(`${tag}: ruas ganda`); seen.add(key);
+    const len = Math.hypot(B.gx - A.gx, B.gz - A.gz) * U;
+    if (len < 15) err(`${tag}: terlalu pendek (${len.toFixed(1)} m < 15 m; simpul berlampu perlu jarak)`);
+    (adj[e.a] = adj[e.a] || []).push(e.b); (adj[e.b] = adj[e.b] || []).push(e.a); deg[e.a] = (deg[e.a] || 0) + 1; deg[e.b] = (deg[e.b] || 0) + 1;
+    const h = (e.width_m || cls[e.class].width_m) / U / 2;
+    corr.push({ tag, road: e.road, cls: e.class, x0: Math.min(A.gx, B.gx) - (A.gz === B.gz ? 0 : h), x1: Math.max(A.gx, B.gx) + (A.gz === B.gz ? 0 : h), z0: Math.min(A.gz, B.gz) - (A.gx === B.gx ? 0 : h), z1: Math.max(A.gz, B.gz) + (A.gx === B.gx ? 0 : h), h });
+  });
+  for (const k of Object.keys(nodes)) if ((deg[k] || 0) < 2 && !nodes[k].dead_end_ok) err(`2.0 simpul ${k}: jalan buntu (derajat ${deg[k] || 0}); hindari jalan buntu`);
+  const ids = Object.keys(nodes), comp = new Set([ids[0]]), q = [ids[0]];
+  while (q.length) for (const nb of adj[q.shift()] || []) if (!comp.has(nb)) { comp.add(nb); q.push(nb); }
+  if (comp.size !== ids.length) err(`2.0 jaringan tidak terhubung: ${ids.filter((k) => !comp.has(k)).join(', ')} terpisah`);
+  const overlap = (a, b) => ({ w: Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0), d: Math.min(a.z1, b.z1) - Math.max(a.z0, b.z0) });
+  // hierarki: satu boulevard barat-timur dan satu avenue utara-selatan (boulevard)
+  const spans = (cls0, axis) => Object.entries(roads).filter(([, r]) => r.class === cls0).filter(([id]) => { const es = P2.edges.filter((e) => e.road === id); const g = es.flatMap((e) => [nodes[e.a], nodes[e.b]]); const xs = g.map((n) => n.gx), zs = g.map((n) => n.gz);
+    return axis === 'h' ? Math.min(...xs) <= 5 && Math.max(...xs) >= 95 && Math.min(...zs) === Math.max(...zs) : Math.min(...zs) <= 30 && Math.max(...zs) >= 80 && Math.min(...xs) === Math.max(...xs); }).map(([id]) => id);
+  const bH = spans('boulevard', 'h'), bV = spans('boulevard', 'v');
+  if (bH.length !== 1) err(`2.0 harus ada tepat satu boulevard barat-timur penuh, ada ${bH.length}`);
+  if (bV.length !== 1) err(`2.0 harus ada tepat satu avenue utara-selatan (boulevard), ada ${bV.length}`);
+  // taman tengah tanpa jalan kendaraan: koridor boleh menyentuh batas paling jauh 1 unit
+  const park = zone('central_park').grid, pz = { x0: park.x0, x1: park.x1, z0: park.z0, z1: park.z1 };
+  for (const c of corr) { const o = overlap(c, pz); if (o.w > 0.01 && o.d > 0.01 && Math.min(o.w, o.d) > 1.0) err(`${c.tag} (${c.road}) masuk taman tengah ${Math.min(o.w, o.d).toFixed(2)} unit (maks 1,0; D3: tanpa jalan kendaraan)`); }
+  // rel: jalan hanya memotong rel di simpul perlintasan
+  const rail = P2.rail_line;
+  if (!rail) err('2.0 rail_line tidak ada');
+  else {
+    const rz0 = rail.gz - rail.half_width_units, rz1 = rail.gz + rail.half_width_units, cross = new Set((rail.crossings || []).filter((c) => c.node).map((c) => c.node));
+    for (const k of cross) { const n = nodes[k]; if (!n) err(`2.0 perlintasan: simpul ${k} tidak ada`); else { if (n.gz !== rail.gz) err(`2.0 perlintasan ${k}: tidak tepat di garis rel (gz ${n.gz} != ${rail.gz})`);
+      const es = P2.edges.filter((e) => e.a === k || e.b === k), other = es.map((e) => nodes[e.a === k ? e.b : e.a]);
+      if (!other.some((o) => o.gz < rail.gz) || !other.some((o) => o.gz > rail.gz)) err(`2.0 perlintasan ${k}: jalan harus menerus di kedua sisi rel`); } }
+    for (const e of P2.edges) {
+      const A = nodes[e.a], B = nodes[e.b]; if (!A || !B) continue;
+      const lo = Math.min(A.gz, B.gz), hi = Math.max(A.gz, B.gz);
+      if (A.gz === B.gz) { if (A.gz > rz0 && A.gz < rz1) err(`2.0 ruas ${e.a}-${e.b} berada di dalam koridor rel`); continue; }
+      if (hi > rz0 && lo < rz1) {                           // ruas vertikal menyentuh koridor rel
+        const inBand = [[e.a, A], [e.b, B]].filter(([, n]) => n.gz >= rz0 && n.gz <= rz1);
+        if (!inBand.length || inBand.some(([k]) => !cross.has(k))) err(`2.0 ruas ${e.a}-${e.b} (${e.road}) memotong rel di luar simpul perlintasan`);
+      }
+    }
+    for (const c of rail.crossings || []) if (c.type === 'pedestrian' && !(c.gz === rail.gz && c.gx > 0 && c.gx < 100)) err(`2.0 perlintasan pejalan ${c.id}: harus di garis rel di dalam grid`);
+    const railRect = { x0: rail.gx_from, x1: rail.gx_to, z0: rz0, z1: rz1 };
+    for (const b of P2.blocks || []) { const o = overlap({ x0: b.rect.gx0, x1: b.rect.gx1, z0: b.rect.gz0, z1: b.rect.gz1 }, railRect); if (o.w > 0.01 && o.d > 0.01) err(`2.0 blok ${b.id}: menimpa koridor rel`); }
+  }
+  // tiap distrik punya lebih dari satu akses jalan (jalan berbeda yang koridornya <= 3 unit dari zona)
+  for (const d of L.districts.filter((z) => z.kind === 'district')) {
+    const r = { x0: d.grid.x0 - 3, x1: d.grid.x1 + 3, z0: d.grid.z0 - 3, z1: d.grid.z1 + 3 };
+    const acc = new Set(corr.filter((c) => { const o = overlap(c, r); return o.w > 0 && o.d > 0; }).map((c) => c.road));
+    if (acc.size < 2) err(`2.0 distrik ${d.id}: hanya ${acc.size} akses jalan (harus lebih dari satu)`);
+    else infos.push(`distrik ${d.id}: ${acc.size} jalan di tepinya (${[...acc].map((k) => roads[k].name).join(', ')})`);
+  }
+  // blok lahan
+  const blocks = P2.blocks || [], bids = new Set();
+  const zoneIds = new Set(L.districts.map((d) => d.id));
+  for (const b of blocks) {
+    const tag = `2.0 blok ${b.id}`, R = { x0: b.rect.gx0, x1: b.rect.gx1, z0: b.rect.gz0, z1: b.rect.gz1 };
+    if (bids.has(b.id)) err(`${tag}: id ganda`); bids.add(b.id);
+    if (b.district !== null && !zoneIds.has(b.district)) err(`${tag}: district "${b.district}" tidak dikenal`);
+    if (!(R.x1 > R.x0 && R.z1 > R.z0)) { err(`${tag}: ukuran tidak valid`); continue; }
+    if (!near(b.world.x0, W(R.x0, 0)) || !near(b.world.x1, W(R.x1, 0)) || !near(b.world.z0, W(R.z0, 1)) || !near(b.world.z1, W(R.z1, 1))) err(`${tag}: world tidak sesuai rumus grid`);
+    if (b.district) { const g = zone(b.district).grid, tol = 2.0; if (R.x0 < g.x0 - tol || R.x1 > g.x1 + tol || R.z0 < g.z0 - tol || R.z1 > g.z1 + tol) err(`${tag}: keluar dari zona ${b.district} lebih dari ${tol} unit`); }
+    for (const c of corr) { const o = overlap(R, c); if (o.w > 0.05 && o.d > 0.05) err(`${tag} menimpa koridor ${c.road} (${c.tag}) ${Math.min(o.w, o.d).toFixed(2)} unit`); }
+    const kind = b.kind, w = (R.x1 - R.x0) * U, dd = (R.z1 - R.z0) * U, big = Math.max(w, dd);
+    if (kind === 'developed' && big > 140) err(`${tag}: sisi ${big.toFixed(0)} m > 140 m (blok terlalu besar)`);
+    else if (kind === 'developed' && big > 110) infos.push(`blok ${b.id}: sisi terpanjang ${big.toFixed(0)} m (> 110 m, batas blok kecil ITDP)`);
+    if (kind === 'green' && b.district !== 'central_park') err(`${tag}: blok hijau harus central_park`);
+  }
+  for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) {
+    const a = blocks[i].rect, c = blocks[j].rect, o = overlap({ x0: a.gx0, x1: a.gx1, z0: a.gz0, z1: a.gz1 }, { x0: c.gx0, x1: c.gx1, z0: c.gz0, z1: c.gz1 });
+    if (o.w > 0.05 && o.d > 0.05) err(`2.0 blok ${blocks[i].id} dan ${blocks[j].id} saling tumpang tindih`);
+  }
+  for (const d of L.districts) if (!blocks.some((b) => b.district === d.id)) err(`2.0 zona ${d.id} tidak punya blok`);
+  const byClass = {}; for (const e of P2.edges) byClass[e.class] = (byClass[e.class] || 0) + 1;
+  const km = P2.edges.reduce((a, e) => a + Math.hypot(nodes[e.b].gx - nodes[e.a].gx, nodes[e.b].gz - nodes[e.a].gz) * U, 0) / 1000;
+  infos.push(`rancangan 2.0 (${P2.status}): ${ids.length} simpul, ${P2.edges.length} ruas (${Object.entries(byClass).map(([k, v]) => k + ' ' + v).join(', ')}), ${km.toFixed(1)} km, ${blocks.length} blok, ${(rail && rail.crossings || []).length} perlintasan rel`);
 }
 
 // ---- kampus: hanya rujukan ----

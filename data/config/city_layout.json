@@ -1073,9 +1073,9 @@
    "local": {
     "speed_mps": 4.5,
     "lanes_per_direction": 1,
-    "lane_offset": 1.9,
-    "width_m": 8,
-    "note": "Local Street. Di jaringan 1.0 hanya Jalan Stasiun (jalur servis, bukan jalan NPC)."
+    "lane_offset": 1.4,
+    "width_m": 6,
+    "note": "Local Street. Jalan Stasiun (1.0) memakai penimpaan lane_offset 1,9 dan width_m 8 di ruasnya."
    }
   },
   "nodes": {
@@ -1194,7 +1194,9 @@
     "b": "SN",
     "class": "local",
     "name": "Jalan Stasiun",
-    "npc_cars": false
+    "npc_cars": false,
+    "lane_offset": 1.9,
+    "width_m": 8
    },
    {
     "a": "SN",
@@ -1311,6 +1313,926 @@
     "name": "Jalan penghubung kampus",
     "optional": "campus",
     "npc_cars": false
+   }
+  ]
+ },
+ "road_network_2_0": {
+  "status": "planned",
+  "note": "Rancangan jaringan jalan 420 m (Tahap 4b), BELUM aktif. Game masih memakai road_network (1.0). Diaktifkan per distrik di Tahap 5 bersama penempatan gedung; traffic.js perlu dibuat data-driven (BAYS, TRIM) sebelum jaringan ini dipakai.",
+  "design_rules": "Masterplan bagian 3: satu boulevard barat-timur (r_B), satu avenue utara-selatan (r_V), kolektor menghubungkan permukiman dan komersial, jalan lingkungan membentuk blok, tiap distrik punya lebih dari satu akses, tanpa jalan buntu, jalan memotong rel hanya di perlintasan, taman tengah tanpa jalan kendaraan.",
+  "grid_note": "gx,gz = satuan grid masterplan (1 unit = 4,2 m, titik asal barat laut). x,z = dunia (meter) hasil rumus grid_to_world. Koridor jalan = garis tengah ± setengah width_m kelasnya.",
+  "roads": {
+   "r_N": {
+    "name": "Jalan Utara",
+    "class": "collector"
+   },
+   "r_W": {
+    "name": "Jalan Barat",
+    "class": "collector"
+   },
+   "r_G": {
+    "name": "Jalan Gerbang Kampus",
+    "class": "collector"
+   },
+   "r_V": {
+    "name": "Avenue Tengah",
+    "class": "boulevard"
+   },
+   "r_E": {
+    "name": "Jalan Timur Tengah",
+    "class": "collector"
+   },
+   "r_O": {
+    "name": "Jalan Timur",
+    "class": "collector"
+   },
+   "r_K": {
+    "name": "Jalan Niaga",
+    "class": "collector"
+   },
+   "r_A": {
+    "name": "Jalan Akademi",
+    "class": "local"
+   },
+   "r_P": {
+    "name": "Jalan Niaga Tengah",
+    "class": "local"
+   },
+   "r_L": {
+    "name": "Jalan Pasar",
+    "class": "collector"
+   },
+   "r_B": {
+    "name": "Boulevard Utama",
+    "class": "boulevard"
+   },
+   "r_M": {
+    "name": "Jalan Hunian",
+    "class": "local"
+   },
+   "r_S": {
+    "name": "Jalan Pelabuhan",
+    "class": "collector"
+   }
+  },
+  "nodes": {
+   "NW": {
+    "gx": 2,
+    "gz": 2,
+    "x": -201.6,
+    "z": -201.6
+   },
+   "NV": {
+    "gx": 36,
+    "gz": 2,
+    "x": -58.8,
+    "z": -201.6
+   },
+   "NE": {
+    "gx": 65,
+    "gz": 2,
+    "x": 63,
+    "z": -201.6
+   },
+   "NO": {
+    "gx": 98,
+    "gz": 2,
+    "x": 201.6,
+    "z": -201.6
+   },
+   "GW": {
+    "gx": 2,
+    "gz": 43,
+    "x": -201.6,
+    "z": -29.4
+   },
+   "BW": {
+    "gx": 2,
+    "gz": 73,
+    "x": -201.6,
+    "z": 96.6
+   },
+   "GM": {
+    "gx": 19,
+    "gz": 43,
+    "x": -130.2,
+    "z": -29.4,
+    "note": "depan gerbang kampus (titik taksi gerbang; ikut campus_taxi_node bila kampus dipindah)",
+    "campus_gate": true
+   },
+   "GV": {
+    "gx": 36,
+    "gz": 43,
+    "x": -58.8,
+    "z": -29.4,
+    "note": "Jalan Gerbang Kampus x Avenue Tengah"
+   },
+   "AV": {
+    "gx": 36,
+    "gz": 28,
+    "x": -58.8,
+    "z": -92.4
+   },
+   "BV": {
+    "gx": 36,
+    "gz": 73,
+    "x": -58.8,
+    "z": 96.6,
+    "note": "Boulevard Utama x Avenue Tengah"
+   },
+   "RV": {
+    "gx": 36,
+    "gz": 81,
+    "x": -58.8,
+    "z": 130.2,
+    "note": "perlintasan rel di Avenue Tengah"
+   },
+   "SV": {
+    "gx": 36,
+    "gz": 85,
+    "x": -58.8,
+    "z": 147
+   },
+   "KE": {
+    "gx": 65,
+    "gz": 22,
+    "x": 63,
+    "z": -117.6
+   },
+   "AE": {
+    "gx": 65,
+    "gz": 28,
+    "x": 63,
+    "z": -92.4
+   },
+   "PE": {
+    "gx": 65,
+    "gz": 47,
+    "x": 63,
+    "z": -12.6
+   },
+   "BE": {
+    "gx": 65,
+    "gz": 73,
+    "x": 63,
+    "z": 96.6
+   },
+   "RE": {
+    "gx": 65,
+    "gz": 81,
+    "x": 63,
+    "z": 130.2,
+    "note": "perlintasan rel di Jalan Timur Tengah"
+   },
+   "SE": {
+    "gx": 65,
+    "gz": 85,
+    "x": 63,
+    "z": 147
+   },
+   "KO": {
+    "gx": 98,
+    "gz": 22,
+    "x": 201.6,
+    "z": -117.6
+   },
+   "PO": {
+    "gx": 98,
+    "gz": 47,
+    "x": 201.6,
+    "z": -12.6
+   },
+   "BO": {
+    "gx": 98,
+    "gz": 73,
+    "x": 201.6,
+    "z": 96.6
+   },
+   "RO": {
+    "gx": 98,
+    "gz": 81,
+    "x": 201.6,
+    "z": 130.2,
+    "note": "perlintasan rel di Jalan Timur"
+   },
+   "SO": {
+    "gx": 98,
+    "gz": 85,
+    "x": 201.6,
+    "z": 147
+   },
+   "KL": {
+    "gx": 82,
+    "gz": 22,
+    "x": 134.4,
+    "z": -117.6
+   },
+   "PL": {
+    "gx": 82,
+    "gz": 47,
+    "x": 134.4,
+    "z": -12.6
+   },
+   "BL": {
+    "gx": 82,
+    "gz": 73,
+    "x": 134.4,
+    "z": 96.6
+   },
+   "BM": {
+    "gx": 19,
+    "gz": 73,
+    "x": -130.2,
+    "z": 96.6
+   }
+  },
+  "edges": [
+   {
+    "a": "NW",
+    "b": "NV",
+    "road": "r_N",
+    "class": "collector",
+    "name": "Jalan Utara"
+   },
+   {
+    "a": "NV",
+    "b": "NE",
+    "road": "r_N",
+    "class": "collector",
+    "name": "Jalan Utara"
+   },
+   {
+    "a": "NE",
+    "b": "NO",
+    "road": "r_N",
+    "class": "collector",
+    "name": "Jalan Utara"
+   },
+   {
+    "a": "NW",
+    "b": "GW",
+    "road": "r_W",
+    "class": "collector",
+    "name": "Jalan Barat"
+   },
+   {
+    "a": "GW",
+    "b": "BW",
+    "road": "r_W",
+    "class": "collector",
+    "name": "Jalan Barat"
+   },
+   {
+    "a": "GW",
+    "b": "GM",
+    "road": "r_G",
+    "class": "collector",
+    "name": "Jalan Gerbang Kampus"
+   },
+   {
+    "a": "GM",
+    "b": "GV",
+    "road": "r_G",
+    "class": "collector",
+    "name": "Jalan Gerbang Kampus"
+   },
+   {
+    "a": "NV",
+    "b": "AV",
+    "road": "r_V",
+    "class": "boulevard",
+    "name": "Avenue Tengah"
+   },
+   {
+    "a": "AV",
+    "b": "GV",
+    "road": "r_V",
+    "class": "boulevard",
+    "name": "Avenue Tengah"
+   },
+   {
+    "a": "GV",
+    "b": "BV",
+    "road": "r_V",
+    "class": "boulevard",
+    "name": "Avenue Tengah"
+   },
+   {
+    "a": "BV",
+    "b": "RV",
+    "road": "r_V",
+    "class": "boulevard",
+    "name": "Avenue Tengah"
+   },
+   {
+    "a": "RV",
+    "b": "SV",
+    "road": "r_V",
+    "class": "boulevard",
+    "name": "Avenue Tengah"
+   },
+   {
+    "a": "NE",
+    "b": "KE",
+    "road": "r_E",
+    "class": "collector",
+    "name": "Jalan Timur Tengah"
+   },
+   {
+    "a": "KE",
+    "b": "AE",
+    "road": "r_E",
+    "class": "collector",
+    "name": "Jalan Timur Tengah"
+   },
+   {
+    "a": "AE",
+    "b": "PE",
+    "road": "r_E",
+    "class": "collector",
+    "name": "Jalan Timur Tengah"
+   },
+   {
+    "a": "PE",
+    "b": "BE",
+    "road": "r_E",
+    "class": "collector",
+    "name": "Jalan Timur Tengah"
+   },
+   {
+    "a": "BE",
+    "b": "RE",
+    "road": "r_E",
+    "class": "collector",
+    "name": "Jalan Timur Tengah"
+   },
+   {
+    "a": "RE",
+    "b": "SE",
+    "road": "r_E",
+    "class": "collector",
+    "name": "Jalan Timur Tengah"
+   },
+   {
+    "a": "NO",
+    "b": "KO",
+    "road": "r_O",
+    "class": "collector",
+    "name": "Jalan Timur"
+   },
+   {
+    "a": "KO",
+    "b": "PO",
+    "road": "r_O",
+    "class": "collector",
+    "name": "Jalan Timur"
+   },
+   {
+    "a": "PO",
+    "b": "BO",
+    "road": "r_O",
+    "class": "collector",
+    "name": "Jalan Timur"
+   },
+   {
+    "a": "BO",
+    "b": "RO",
+    "road": "r_O",
+    "class": "collector",
+    "name": "Jalan Timur"
+   },
+   {
+    "a": "RO",
+    "b": "SO",
+    "road": "r_O",
+    "class": "collector",
+    "name": "Jalan Timur"
+   },
+   {
+    "a": "KE",
+    "b": "KL",
+    "road": "r_K",
+    "class": "collector",
+    "name": "Jalan Niaga"
+   },
+   {
+    "a": "KL",
+    "b": "KO",
+    "road": "r_K",
+    "class": "collector",
+    "name": "Jalan Niaga"
+   },
+   {
+    "a": "AV",
+    "b": "AE",
+    "road": "r_A",
+    "class": "local",
+    "name": "Jalan Akademi"
+   },
+   {
+    "a": "PE",
+    "b": "PL",
+    "road": "r_P",
+    "class": "local",
+    "name": "Jalan Niaga Tengah"
+   },
+   {
+    "a": "PL",
+    "b": "PO",
+    "road": "r_P",
+    "class": "local",
+    "name": "Jalan Niaga Tengah"
+   },
+   {
+    "a": "KL",
+    "b": "PL",
+    "road": "r_L",
+    "class": "collector",
+    "name": "Jalan Pasar"
+   },
+   {
+    "a": "PL",
+    "b": "BL",
+    "road": "r_L",
+    "class": "collector",
+    "name": "Jalan Pasar"
+   },
+   {
+    "a": "BW",
+    "b": "BM",
+    "road": "r_B",
+    "class": "boulevard",
+    "name": "Boulevard Utama"
+   },
+   {
+    "a": "BM",
+    "b": "BV",
+    "road": "r_B",
+    "class": "boulevard",
+    "name": "Boulevard Utama"
+   },
+   {
+    "a": "BV",
+    "b": "BE",
+    "road": "r_B",
+    "class": "boulevard",
+    "name": "Boulevard Utama"
+   },
+   {
+    "a": "BE",
+    "b": "BL",
+    "road": "r_B",
+    "class": "boulevard",
+    "name": "Boulevard Utama"
+   },
+   {
+    "a": "BL",
+    "b": "BO",
+    "road": "r_B",
+    "class": "boulevard",
+    "name": "Boulevard Utama"
+   },
+   {
+    "a": "GM",
+    "b": "BM",
+    "road": "r_M",
+    "class": "local",
+    "name": "Jalan Hunian"
+   },
+   {
+    "a": "SV",
+    "b": "SE",
+    "road": "r_S",
+    "class": "collector",
+    "name": "Jalan Pelabuhan"
+   },
+   {
+    "a": "SE",
+    "b": "SO",
+    "road": "r_S",
+    "class": "collector",
+    "name": "Jalan Pelabuhan"
+   }
+  ],
+  "rail_line": {
+   "status": "planned",
+   "note": "Rel dibangun di Tahap 6 bersama Stasiun Fluent Central (D4). Melintang barat-timur di selatan stasiun. Jalan hanya boleh memotong rel di simpul bertanda crossing.",
+   "gz": 81,
+   "half_width_units": 1,
+   "gx_from": 0,
+   "gx_to": 100,
+   "z": 130.2,
+   "x_from": -210,
+   "x_to": 210,
+   "crossings": [
+    {
+     "id": "rc_avenue",
+     "node": "RV",
+     "type": "level_crossing",
+     "note": "Avenue Tengah"
+    },
+    {
+     "id": "rc_timur_tengah",
+     "node": "RE",
+     "type": "level_crossing",
+     "note": "Jalan Timur Tengah"
+    },
+    {
+     "id": "rc_timur",
+     "node": "RO",
+     "type": "level_crossing",
+     "note": "Jalan Timur"
+    },
+    {
+     "id": "rc_stasiun",
+     "gx": 50,
+     "gz": 81,
+     "x": 0,
+     "z": 130.2,
+     "type": "pedestrian",
+     "note": "lintasan pejalan kaki lewat stasiun (spine menuju Harbor Market), bukan jalan kendaraan"
+    }
+   ]
+  },
+  "blocks": [
+   {
+    "id": "blk_campus",
+    "district": "campus",
+    "kind": "campus",
+    "bounds": {
+     "west": "r_W",
+     "east": "r_V",
+     "north": "r_N",
+     "south": "r_G"
+    },
+    "rect": {
+     "gx0": 2.83,
+     "gx1": 34.33,
+     "gz0": 2.83,
+     "gz1": 42.17
+    },
+    "note": "Jaringan jalan internal kampus ada di campus_layout.json",
+    "world": {
+     "x0": -198.11,
+     "x1": -65.81,
+     "z0": -198.11,
+     "z1": -32.89
+    }
+   },
+   {
+    "id": "blk_north_academic",
+    "district": "north_academic",
+    "kind": "developed",
+    "bounds": {
+     "west": "r_V",
+     "east": "r_E",
+     "north": "r_N",
+     "south": "r_A"
+    },
+    "rect": {
+     "gx0": 37.67,
+     "gx1": 64.17,
+     "gz0": 2.83,
+     "gz1": 27.29
+    },
+    "note": "Language Academy, Perpustakaan, Fluent Junior High School (akses Local Street = Jalan Akademi), plaza pendidikan di tengah",
+    "world": {
+     "x0": -51.79,
+     "x1": 59.51,
+     "z0": -198.11,
+     "z1": -95.38
+    }
+   },
+   {
+    "id": "blk_central_park",
+    "district": "central_park",
+    "kind": "green",
+    "bounds": {
+     "west": "r_V",
+     "east": "r_E",
+     "north": "r_A",
+     "south": "r_B"
+    },
+    "rect": {
+     "gx0": 37.67,
+     "gx1": 64.17,
+     "gz0": 28.71,
+     "gz1": 71.33
+    },
+    "note": "Taman tengah kota (D3): tanpa bangunan dan tanpa jalan kendaraan; hanya jalur pejalan kaki",
+    "world": {
+     "x0": -51.79,
+     "x1": 59.51,
+     "z0": -89.42,
+     "z1": 89.59
+    }
+   },
+   {
+    "id": "blk_west_res_a",
+    "district": "west_residential",
+    "kind": "developed",
+    "bounds": {
+     "west": "r_W",
+     "east": "r_M",
+     "north": "r_G",
+     "south": "r_B"
+    },
+    "rect": {
+     "gx0": 2.83,
+     "gx1": 18.29,
+     "gz0": 43.83,
+     "gz1": 71.33
+    },
+    "world": {
+     "x0": -198.11,
+     "x1": -133.18,
+     "z0": -25.91,
+     "z1": 89.59
+    }
+   },
+   {
+    "id": "blk_west_res_b",
+    "district": "west_residential",
+    "kind": "developed",
+    "bounds": {
+     "west": "r_M",
+     "east": "r_V",
+     "north": "r_G",
+     "south": "r_B"
+    },
+    "rect": {
+     "gx0": 19.71,
+     "gx1": 34.33,
+     "gz0": 43.83,
+     "gz1": 71.33
+    },
+    "note": "Pocket Park (satu per kawasan hunian)",
+    "world": {
+     "x0": -127.22,
+     "x1": -65.81,
+     "z0": -25.91,
+     "z1": 89.59
+    }
+   },
+   {
+    "id": "blk_pasar_nw",
+    "district": "pasar",
+    "kind": "developed",
+    "bounds": {
+     "west": "r_E",
+     "east": "r_L",
+     "north": "r_K",
+     "south": "r_P"
+    },
+    "rect": {
+     "gx0": 65.83,
+     "gx1": 81.17,
+     "gz0": 22.83,
+     "gz1": 46.29
+    },
+    "world": {
+     "x0": 66.49,
+     "x1": 130.91,
+     "z0": -114.11,
+     "z1": -15.58
+    }
+   },
+   {
+    "id": "blk_pasar_ne",
+    "district": "pasar",
+    "kind": "developed",
+    "bounds": {
+     "west": "r_L",
+     "east": "r_O",
+     "north": "r_K",
+     "south": "r_P"
+    },
+    "rect": {
+     "gx0": 82.83,
+     "gx1": 97.17,
+     "gz0": 22.83,
+     "gz1": 46.29
+    },
+    "world": {
+     "x0": 137.89,
+     "x1": 198.11,
+     "z0": -114.11,
+     "z1": -15.58
+    }
+   },
+   {
+    "id": "blk_pasar_sw",
+    "district": "pasar",
+    "kind": "developed",
+    "bounds": {
+     "west": "r_E",
+     "east": "r_L",
+     "north": "r_P",
+     "south": "r_B"
+    },
+    "rect": {
+     "gx0": 65.83,
+     "gx1": 81.17,
+     "gz0": 47.71,
+     "gz1": 71.33
+    },
+    "world": {
+     "x0": 66.49,
+     "x1": 130.91,
+     "z0": -9.62,
+     "z1": 89.59
+    }
+   },
+   {
+    "id": "blk_pasar_se",
+    "district": "pasar",
+    "kind": "developed",
+    "bounds": {
+     "west": "r_L",
+     "east": "r_O",
+     "north": "r_P",
+     "south": "r_B"
+    },
+    "rect": {
+     "gx0": 82.83,
+     "gx1": 97.17,
+     "gz0": 47.71,
+     "gz1": 71.33
+    },
+    "world": {
+     "x0": 137.89,
+     "x1": 198.11,
+     "z0": -9.62,
+     "z1": 89.59
+    }
+   },
+   {
+    "id": "blk_ne_reserved",
+    "district": null,
+    "kind": "reserved",
+    "bounds": {
+     "west": "r_E",
+     "east": "r_O",
+     "north": "r_N",
+     "south": "r_K"
+    },
+    "rect": {
+     "gx0": 65.83,
+     "gx1": 97.17,
+     "gz0": 2.83,
+     "gz1": 21.17
+    },
+    "note": "X 66-97 Z 0-24 belum ditetapkan di masterplan",
+    "world": {
+     "x0": 66.49,
+     "x1": 198.11,
+     "z0": -198.11,
+     "z1": -121.09
+    }
+   },
+   {
+    "id": "blk_station",
+    "district": "transit_waterfront",
+    "kind": "developed",
+    "bounds": {
+     "west": "r_V",
+     "east": "r_E",
+     "north": "r_B",
+     "south": "rail"
+    },
+    "rect": {
+     "gx0": 37.67,
+     "gx1": 64.17,
+     "gz0": 74.67,
+     "gz1": 80
+    },
+    "note": "Stasiun Fluent Central dan pelataran, muka ke Boulevard Utama",
+    "world": {
+     "x0": -51.79,
+     "x1": 59.51,
+     "z0": 103.61,
+     "z1": 126
+    }
+   },
+   {
+    "id": "blk_terminal",
+    "district": "transit_waterfront",
+    "kind": "developed",
+    "bounds": {
+     "west": "r_E",
+     "east": "r_O",
+     "north": "r_B",
+     "south": "rail"
+    },
+    "rect": {
+     "gx0": 65.83,
+     "gx1": 97.17,
+     "gz0": 74.67,
+     "gz1": 80
+    },
+    "note": "Terminal Bus, muka ke Boulevard Utama (tenggara, bersebelahan stasiun)",
+    "world": {
+     "x0": 66.49,
+     "x1": 198.11,
+     "z0": 103.61,
+     "z1": 126
+    }
+   },
+   {
+    "id": "blk_sw_reserved_n",
+    "district": null,
+    "kind": "reserved",
+    "bounds": {
+     "west": "open",
+     "east": "r_V",
+     "north": "r_B",
+     "south": "rail"
+    },
+    "rect": {
+     "gx0": 2,
+     "gx1": 34.33,
+     "gz0": 74.67,
+     "gz1": 80
+    },
+    "note": "X 4-34 Z 74-93 belum ditetapkan; sisi barat terbuka",
+    "world": {
+     "x0": -201.6,
+     "x1": -65.81,
+     "z0": 103.61,
+     "z1": 126
+    }
+   },
+   {
+    "id": "blk_sw_reserved_s",
+    "district": null,
+    "kind": "reserved",
+    "bounds": {
+     "west": "open",
+     "east": "r_V",
+     "north": "rail",
+     "south": "water"
+    },
+    "rect": {
+     "gx0": 2,
+     "gx1": 34.33,
+     "gz0": 82,
+     "gz1": 92
+    },
+    "note": "lanjutan blk_sw_reserved_n di selatan rel",
+    "world": {
+     "x0": -201.6,
+     "x1": -65.81,
+     "z0": 134.4,
+     "z1": 176.4
+    }
+   },
+   {
+    "id": "blk_riverside",
+    "district": "transit_waterfront",
+    "kind": "developed",
+    "bounds": {
+     "west": "r_V",
+     "east": "r_E",
+     "north": "r_S",
+     "south": "water"
+    },
+    "rect": {
+     "gx0": 37.67,
+     "gx1": 64.17,
+     "gz0": 85.83,
+     "gz1": 92
+    },
+    "note": "Taman Riverside dan Waterfront Promenade",
+    "world": {
+     "x0": -51.79,
+     "x1": 59.51,
+     "z0": 150.49,
+     "z1": 176.4
+    }
+   },
+   {
+    "id": "blk_harbor",
+    "district": "transit_waterfront",
+    "kind": "developed",
+    "bounds": {
+     "west": "r_E",
+     "east": "r_O",
+     "north": "r_S",
+     "south": "water"
+    },
+    "rect": {
+     "gx0": 65.83,
+     "gx1": 97.17,
+     "gz0": 85.83,
+     "gz1": 92
+    },
+    "note": "Harbor Market dan dermaga",
+    "world": {
+     "x0": 66.49,
+     "x1": 198.11,
+     "z0": 150.49,
+     "z1": 176.4
+    }
    }
   ]
  }

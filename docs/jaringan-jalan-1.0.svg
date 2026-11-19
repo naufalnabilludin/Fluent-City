@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="770" viewBox="0 0 700 770" font-family="sans-serif">
+<title>Jaringan jalan 1.0 pada grid Fluent City 100 x 100</title>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="50" y="26" font-size="16" font-weight="600" fill="#1f2a44">Jaringan jalan 1.0 (aktif) pada grid masterplan</text>
+<text x="50" y="42" font-size="11" fill="#5F5E5A">1 unit grid = 4.2 m · utara di atas · titik (0,0) = barat laut · koordinat dunia = -210 + unit × 4.2</text>
+<rect x="50" y="50" width="600" height="600" fill="#f7f6f2" stroke="#888780" stroke-width="0.5"/>
+<rect x="50" y="608" width="600" height="42" fill="#cfe6f7"/><text x="350" y="630.2" font-size="11" fill="#0C447C" text-anchor="middle">perairan (Z 93-100)</text>
+<line x1="110" y1="50" x2="110" y2="650" stroke="#e6e4dc" stroke-width="0.5"/><line x1="50" y1="110" x2="650" y2="110" stroke="#e6e4dc" stroke-width="0.5"/>
+<text x="110" y="46" font-size="8" fill="#888780" text-anchor="middle">10</text><text x="46" y="113" font-size="8" fill="#888780" text-anchor="end">10</text>
+<line x1="170" y1="50" x2="170" y2="650" stroke="#e6e4dc" stroke-width="0.5"/><line x1="50" y1="170" x2="650" y2="170" stroke="#e6e4dc" stroke-width="0.5"/>
+<text x="170" y="46" font-size="8" fill="#888780" text-anchor="middle">20</text><text x="46" y="173" font-size="8" fill="#888780" text-anchor="end">20</text>
+<line x1="230" y1="50" x2="230" y2="650" stroke="#e6e4dc" stroke-width="0.5"/><line x1="50" y1="230" x2="650" y2="230" stroke="#e6e4dc" stroke-width="0.5"/>
+<text x="230" y="46" font-size="8" fill="#888780" text-anchor="middle">30</text><text x="46" y="233" font-size="8" fill="#888780" text-anchor="end">30</text>
+<line x1="290" y1="50" x2="290" y2="650" stroke="#e6e4dc" stroke-width="0.5"/><line x1="50" y1="290" x2="650" y2="290" stroke="#e6e4dc" stroke-width="0.5"/>
+<text x="290" y="46" font-size="8" fill="#888780" text-anchor="middle">40</text><text x="46" y="293" font-size="8" fill="#888780" text-anchor="end">40</text>
+<line x1="350" y1="50" x2="350" y2="650" stroke="#e6e4dc" stroke-width="0.5"/><line x1="50" y1="350" x2="650" y2="350" stroke="#e6e4dc" stroke-width="0.5"/>
+<text x="350" y="46" font-size="8" fill="#888780" text-anchor="middle">50</text><text x="46" y="353" font-size="8" fill="#888780" text-anchor="end">50</text>
+<line x1="410" y1="50" x2="410" y2="650" stroke="#e6e4dc" stroke-width="0.5"/><line x1="50" y1="410" x2="650" y2="410" stroke="#e6e4dc" stroke-width="0.5"/>
+<text x="410" y="46" font-size="8" fill="#888780" text-anchor="middle">60</text><text x="46" y="413" font-size="8" fill="#888780" text-anchor="end">60</text>
+<line x1="470" y1="50" x2="470" y2="650" stroke="#e6e4dc" stroke-width="0.5"/><line x1="50" y1="470" x2="650" y2="470" stroke="#e6e4dc" stroke-width="0.5"/>
+<text x="470" y="46" font-size="8" fill="#888780" text-anchor="middle">70</text><text x="46" y="473" font-size="8" fill="#888780" text-anchor="end">70</text>
+<line x1="530" y1="50" x2="530" y2="650" stroke="#e6e4dc" stroke-width="0.5"/><line x1="50" y1="530" x2="650" y2="530" stroke="#e6e4dc" stroke-width="0.5"/>
+<text x="530" y="46" font-size="8" fill="#888780" text-anchor="middle">80</text><text x="46" y="533" font-size="8" fill="#888780" text-anchor="end">80</text>
+<line x1="590" y1="50" x2="590" y2="650" stroke="#e6e4dc" stroke-width="0.5"/><line x1="50" y1="590" x2="650" y2="590" stroke="#e6e4dc" stroke-width="0.5"/>
+<text x="590" y="46" font-size="8" fill="#888780" text-anchor="middle">90</text><text x="46" y="593" font-size="8" fill="#888780" text-anchor="end">90</text>
+<rect x="74" y="74" width="180" height="222" fill="#FAECE7" fill-opacity="0.55" stroke="#D85A30" stroke-width="0.8" />
+<text x="79" y="87" font-size="10" font-weight="600" fill="#3a3a36">Campus</text>
+<rect x="278" y="74" width="156" height="144" fill="#EEEDFE" fill-opacity="0.55" stroke="#7F77DD" stroke-width="0.8" />
+<text x="283" y="87" font-size="10" font-weight="600" fill="#3a3a36">North Academic</text>
+<rect x="74" y="320" width="180" height="150" fill="#EAF3DE" fill-opacity="0.55" stroke="#639922" stroke-width="0.8" />
+<text x="79" y="333" font-size="10" font-weight="600" fill="#3a3a36">West Residential</text>
+<rect x="446" y="194" width="186" height="276" fill="#FAEEDA" fill-opacity="0.55" stroke="#BA7517" stroke-width="0.8" />
+<text x="451" y="207" font-size="10" font-weight="600" fill="#3a3a36">Pasar</text>
+<rect x="254" y="494" width="378" height="114" fill="#E1F5EE" fill-opacity="0.55" stroke="#1D9E75" stroke-width="0.8" />
+<text x="259" y="507" font-size="10" font-weight="600" fill="#3a3a36">South Transit &amp; Waterfront</text>
+<rect x="278" y="218" width="156" height="264" fill="#E3F2D2" fill-opacity="0.55" stroke="#639922" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="283" y="231" font-size="10" font-weight="600" fill="#3a3a36">Taman tengah kota</text>
+<line x1="306.7857142857143" y1="408.2857142857143" x2="350" y2="408.2857142857143" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="350" y1="408.2857142857143" x2="393.21428571428567" y2="408.2857142857143" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="350" y1="408.2857142857143" x2="350" y2="377" stroke="#9aa3b5" stroke-width="11.43" stroke-linecap="butt" />
+<line x1="350" y1="377" x2="362.2857142857143" y2="377" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="362.2857142857143" y1="377" x2="362.2857142857143" y2="339.8571428571429" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="362.2857142857143" y1="339.8571428571429" x2="380" y2="339.8571428571429" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="380" y1="339.8571428571429" x2="436.4285714285714" y2="339.8571428571429" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="436.4285714285714" y1="390.7142857142857" x2="436.4285714285714" y2="339.8571428571429" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="436.4285714285714" y1="339.8571428571429" x2="436.4285714285714" y2="306.4285714285714" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="436.4285714285714" y1="306.4285714285714" x2="436.4285714285714" y2="283.57142857142856" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="306.7857142857143" y1="408.2857142857143" x2="306.7857142857143" y2="390.7142857142857" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="306.7857142857143" y1="390.7142857142857" x2="263.57142857142856" y2="390.7142857142857" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="263.57142857142856" y1="390.7142857142857" x2="263.57142857142856" y2="306.4285714285714" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="263.57142857142856" y1="306.4285714285714" x2="263.57142857142856" y2="283.57142857142856" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="263.57142857142856" y1="283.57142857142856" x2="350" y2="283.57142857142856" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="350" y1="283.57142857142856" x2="436.4285714285714" y2="283.57142857142856" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="350" y1="283.57142857142856" x2="350" y2="306.4285714285714" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="263.57142857142856" y1="306.4285714285714" x2="350" y2="306.4285714285714" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="350" y1="306.4285714285714" x2="436.4285714285714" y2="306.4285714285714" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="436.4285714285714" y1="390.7142857142857" x2="393.21428571428567" y2="390.7142857142857" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="393.21428571428567" y1="390.7142857142857" x2="393.21428571428567" y2="408.2857142857143" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="263.57142857142856" y1="390.7142857142857" x2="194" y2="390.7142857142857" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" stroke-dasharray="5 3"/>
+<circle cx="306.7857142857143" cy="408.2857142857143" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="310.7857142857143" y="405.2857142857143" font-size="7" fill="#1f2a44">MW</text>
+<circle cx="350" cy="408.2857142857143" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="354" y="405.2857142857143" font-size="7" fill="#1f2a44">MC</text>
+<circle cx="393.21428571428567" cy="408.2857142857143" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="397.21428571428567" y="405.2857142857143" font-size="7" fill="#1f2a44">ME</text>
+<circle cx="350" cy="377" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="354" y="374" font-size="7" fill="#1f2a44">SN</text>
+<circle cx="362.2857142857143" cy="377" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="366.2857142857143" y="374" font-size="7" fill="#1f2a44">CE</text>
+<circle cx="362.2857142857143" cy="339.8571428571429" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="366.2857142857143" y="336.8571428571429" font-size="7" fill="#1f2a44">PN</text>
+<circle cx="380" cy="339.8571428571429" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="384" y="336.8571428571429" font-size="7" fill="#1f2a44">OE</text>
+<circle cx="436.4285714285714" cy="339.8571428571429" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="440.4285714285714" y="336.8571428571429" font-size="7" fill="#1f2a44">GE</text>
+<circle cx="306.7857142857143" cy="390.7142857142857" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="310.7857142857143" y="387.7142857142857" font-size="7" fill="#1f2a44">PBN</text>
+<circle cx="263.57142857142856" cy="390.7142857142857" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="267.57142857142856" y="387.7142857142857" font-size="7" fill="#1f2a44">WS</text>
+<circle cx="263.57142857142856" cy="306.4285714285714" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="267.57142857142856" y="303.4285714285714" font-size="7" fill="#1f2a44">WB</text>
+<circle cx="263.57142857142856" cy="283.57142857142856" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="267.57142857142856" y="280.57142857142856" font-size="7" fill="#1f2a44">WN</text>
+<circle cx="350" cy="283.57142857142856" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="354" y="280.57142857142856" font-size="7" fill="#1f2a44">UC</text>
+<circle cx="436.4285714285714" cy="283.57142857142856" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="440.4285714285714" y="280.57142857142856" font-size="7" fill="#1f2a44">EN</text>
+<circle cx="350" cy="306.4285714285714" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="354" y="303.4285714285714" font-size="7" fill="#1f2a44">BC</text>
+<circle cx="436.4285714285714" cy="306.4285714285714" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="440.4285714285714" y="303.4285714285714" font-size="7" fill="#1f2a44">EB</text>
+<circle cx="436.4285714285714" cy="390.7142857142857" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="440.4285714285714" y="387.7142857142857" font-size="7" fill="#1f2a44">ES</text>
+<circle cx="393.21428571428567" cy="390.7142857142857" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="397.21428571428567" y="387.7142857142857" font-size="7" fill="#1f2a44">PTN</text>
+<circle cx="194" cy="390.7142857142857" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<text x="198" y="387.7142857142857" font-size="7" fill="#1f2a44">UG</text>
+<g font-size="10" fill="#333">
+<line x1="50" y1="672" x2="78" y2="672" stroke="#1f2a44" stroke-width="6"/><text x="84" y="675">Boulevard (9 m/dtk, 14 m, median)</text>
+<line x1="250" y1="672" x2="278" y2="672" stroke="#5b6478" stroke-width="4"/><text x="284" y="675">Collector (7 m/dtk, 7 m)</text>
+<line x1="450" y1="672" x2="478" y2="672" stroke="#9aa3b5" stroke-width="3"/><text x="484" y="675">Local (4,5 m/dtk, 6 m)</text>
+</g></svg>
