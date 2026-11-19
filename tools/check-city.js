@@ -2,7 +2,7 @@
 // Memeriksa data/config/city_layout.json terhadap docs/PLAN.md (tiap tempat bernomor punya tepat satu entri), grid masterplan,
 // konsistensi geometri (kotak, arah muka, pintu di tepi), baseline 1.0 (docs/baseline/buildings.json), salinan tertanam di
 // index.html, dan aturan "dua skala tidak dicampur".
-// Tahap 3 menambah: baseline_pose (bingkai lokal geometri), penduduk luar ruangan milik gedung. Tahap 4a menambah: graf jalan (road_network). Tahap 4b menambah: rancangan jaringan 420 m (road_network_2_0). Tahap 8 akan menambah aturan status lahan.
+// Tahap 3 menambah: baseline_pose (bingkai lokal geometri), penduduk luar ruangan milik gedung. Tahap 4a menambah: graf jalan (road_network). Tahap 4b menambah: rancangan jaringan 420 m (road_network_2_0). Tahap 5 menambah: pose target gedung (target) dan aturan penempatan masterplan. Tahap 8 akan menambah aturan status lahan.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
@@ -290,6 +290,87 @@ else {
   const km = P2.edges.reduce((a, e) => a + Math.hypot(nodes[e.b].gx - nodes[e.a].gx, nodes[e.b].gz - nodes[e.a].gz) * U, 0) / 1000;
   infos.push(`rancangan 2.0 (${P2.status}): ${ids.length} simpul, ${P2.edges.length} ruas (${Object.entries(byClass).map(([k, v]) => k + ' ' + v).join(', ')}), ${km.toFixed(1)} km, ${blocks.length} blok, ${(rail && rail.crossings || []).length} perlintasan rel`);
 }
+
+// ---- penempatan target (Tahap 5): tiap gedung punya pose target di blok yang benar ----
+if (P2) {
+  const rot = (x, z, th) => [x * Math.cos(th) + z * Math.sin(th), -x * Math.sin(th) + z * Math.cos(th)];
+  const U = L.masterplan_meters_per_unit, O = L.world_origin_nw, bks = Object.fromEntries((P2.blocks || []).map((b) => [b.id, b]));
+  const frame = (b) => b.id === 'junior_high' ? { px: 0, pz: 0, rot0: 0, ext: b.local_frame && b.local_frame.extent, door: b.local_frame && b.local_frame.door }
+    : { px: b.baseline_pose && b.baseline_pose.x, pz: b.baseline_pose && b.baseline_pose.z, rot0: b.baseline_pose && b.baseline_pose.rotation, ext: b.extent && [b.extent.x0, b.extent.x1, b.extent.z0, b.extent.z1], door: b.door ? [b.door.x, b.door.z] : null };
+  const rectDist = (a, b) => Math.hypot(Math.max(a.x0 - b.x1, 0, b.x0 - a.x1), Math.max(a.z0 - b.z1, 0, b.z0 - a.z1));
+  const grow = (r, m) => ({ x0: r.x0 - m, x1: r.x1 + m, z0: r.z0 - m, z1: r.z1 + m });
+  const inside = (p, r) => p.x >= r.x0 && p.x <= r.x1 && p.z >= r.z0 && p.z <= r.z1;
+  const nd = P2.nodes, corW = P2.edges.map((e) => { const A = nd[e.a], B = nd[e.b], h = (e.width_m || L.road_network.classes[e.class].width_m) / 2; return { road: e.road, cls: e.class, r: { x0: Math.min(A.x, B.x) - (A.z === B.z ? 0 : h), x1: Math.max(A.x, B.x) + (A.z === B.z ? 0 : h), z0: Math.min(A.z, B.z) - (A.x === B.x ? 0 : h), z1: Math.max(A.z, B.z) + (A.x === B.x ? 0 : h) } }; });
+  const rl = P2.rail_line, railW = rl && { x0: rl.x_from, x1: rl.x_to, z0: rl.z - rl.half_width_units * U, z1: rl.z + rl.half_width_units * U };
+  const parkW = L.districts.find((d) => d.id === 'central_park').world;
+  const T = [];                                             // { id, ext, door, n, block }
+  for (const b of L.buildings) {
+    const tag = `#${b.place_no} ${b.id}`, t = b.target;
+    if (!t) { err(`${tag}: tidak punya target (pose masterplan)`); continue; }
+    if (![0, Math.PI, Math.PI / 2, -Math.PI / 2].some((r) => close(r, t.rotation, 1e-6))) err(`${tag}: target.rotation harus kelipatan 90°`);
+    const blk = bks[t.block];
+    if (!blk) { err(`${tag}: target.block "${t.block}" tidak ada`); continue; }
+    if (blk.kind !== 'developed') err(`${tag}: target di blok ${t.block} yang bukan blok terbangun (kind ${blk.kind})`);
+    if (blk.district !== b.distrik_masterplan) err(`${tag}: distrik_masterplan ${b.distrik_masterplan} beda dengan distrik blok ${t.block} (${blk.district})`);
+    const fr = frame(b); if (!fr.ext || fr.px === undefined) { err(`${tag}: extent/baseline_pose tidak lengkap`); continue; }
+    const dy = t.rotation - fr.rot0;                        // hitung ulang extent dan pintu dari pose target; harus sama dengan yang tersimpan
+    const cs = [[fr.ext[0], fr.ext[2]], [fr.ext[0], fr.ext[3]], [fr.ext[1], fr.ext[2]], [fr.ext[1], fr.ext[3]]].map(([x, z]) => rot(x - fr.px, z - fr.pz, dy));
+    const ext = { x0: t.x + Math.min(...cs.map((c) => c[0])), x1: t.x + Math.max(...cs.map((c) => c[0])), z0: t.z + Math.min(...cs.map((c) => c[1])), z1: t.z + Math.max(...cs.map((c) => c[1])) };
+    if (!['x0', 'x1', 'z0', 'z1'].every((k) => close(ext[k], t.extent[k], 0.06))) err(`${tag}: target.extent tidak sesuai pose target`);
+    let door = null; if (fr.door) { const d = rot(fr.door[0] - fr.px, fr.door[1] - fr.pz, dy); door = { x: t.x + d[0], z: t.z + d[1] }; if (!t.door || !close(door.x, t.door.x, 0.06) || !close(door.z, t.door.z, 0.06)) err(`${tag}: target.door tidak sesuai pose target`); }
+    const W = blk.world, M = 1.0;
+    if (ext.x0 < W.x0 + M || ext.x1 > W.x1 - M || ext.z0 < W.z0 + M || ext.z1 > W.z1 - M) err(`${tag}: extent keluar dari blok ${t.block} (margin ${M} m)`);
+    for (const c of corW) if (rectDist(ext, c.r) < 0.5 && ext.x1 > c.r.x0 && ext.x0 < c.r.x1 && ext.z1 > c.r.z0 && ext.z0 < c.r.z1) err(`${tag}: extent menimpa koridor ${c.road}`);
+    if (railW && ext.x1 > railW.x0 && ext.x0 < railW.x1 && ext.z1 > railW.z0 && ext.z0 < railW.z1) err(`${tag}: extent menimpa rel`);
+    if (ext.x1 > parkW.x0 && ext.x0 < parkW.x1 && ext.z1 > parkW.z0 && ext.z0 < parkW.z1 && b.id !== 'junior_high') {
+      const o = Math.min(ext.x1, parkW.x1) - Math.max(ext.x0, parkW.x0), q = Math.min(ext.z1, parkW.z1) - Math.max(ext.z0, parkW.z0); if (Math.min(o, q) > 0.5) err(`${tag}: berada di taman tengah kota (D3)`);
+    }
+    for (const pz of blk.plazas || []) if (ext.x1 > pz.world.x0 && ext.x0 < pz.world.x1 && ext.z1 > pz.world.z0 && ext.z0 < pz.world.z1) err(`${tag}: extent menimpa ${pz.id}`);
+    const n = [Math.sin(t.rotation), Math.cos(t.rotation)];
+    const efront = { x: (ext.x0 + ext.x1) / 2 + n[0] * ((ext.x1 - ext.x0) / 2 + 3), z: (ext.z0 + ext.z1) / 2 + n[1] * ((ext.z1 - ext.z0) / 2 + 3) };   // sisi muka rakitan
+    T.push({ id: b.id, tag, ext, door, front: b.assembly ? efront : door ? { x: door.x + n[0] * 3, z: door.z + n[1] * 3 } : null, block: blk });
+  }
+  const tById = Object.fromEntries(T.map((q) => [q.id, q]));
+  for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const g = rectDist(T[i].ext, T[j].ext); if (g < 2) err(`${T[i].tag} dan ${T[j].tag}: jarak extent ${g.toFixed(1)} m < 2 m`); }
+  // akses: pintu punya jalan (<= 12 m dari koridor) atau plaza (<= 4 m) di depannya
+  const accessOf = (q) => { let best = { d: 1e9, what: null }; for (const c of corW) { const d = rectDist({ x0: q.front.x, x1: q.front.x, z0: q.front.z, z1: q.front.z }, c.r); if (d < best.d) best = { d, what: c.road, cls: c.cls }; }
+    for (const pz of q.block.plazas || []) if (inside(q.front, grow(pz.world, 4))) return { d: 0, what: pz.id, plaza: true }; return best; };
+  const acc = {};
+  for (const q of T) if (q.front) { const a = accessOf(q); acc[q.id] = a; if (!a.plaza && a.d > 12) err(`${q.tag}: pintu tidak punya akses (jalan terdekat ${a.what} ${a.d.toFixed(1)} m > 12 m)`); }
+  // relasi masterplan dan keputusan pemilik
+  const must = (cond, msg) => { if (!cond) err(msg); };
+  const g = (a, b) => (tById[a] && tById[b] ? rectDist(tById[a].ext, tById[b].ext) : Infinity);       // gedung tanpa target: relasi dianggap gagal (sudah dilaporkan di atas)
+  const dToRect = (id, r) => (tById[id] ? rectDist(tById[id].ext, r) : Infinity);
+  const plz = (bid, pid) => bks[bid].plazas.find((p) => p.id === pid).world;
+  if (tById.junior_high && tById.school) {
+    must(g('junior_high', 'school') <= 15, 'D7: Fluent Junior High School harus bersebelahan Language Academy (<= 15 m)');
+    must(tById.junior_high.ext.x0 > tById.school.ext.x1 - 1, 'D7: Fluent Junior High School harus di sisi timur Language Academy');
+    must(acc.junior_high && acc.junior_high.what === 'r_A', `D7: akses Fluent Junior High School harus dari Local Street (Jalan Akademi), bukan ${acc.junior_high && acc.junior_high.what}`);
+    must(byIdL('junior_high').distrik_masterplan === 'north_academic', 'D7: Fluent Junior High School harus di North Academic');
+  }
+  must(g('library', 'school') <= 30, 'Perpustakaan harus berdekatan Language Academy (<= 30 m)');
+  must(acc.school && acc.school.what === 'education_plaza', 'Language Academy harus menghadap plaza pendidikan');
+  must(acc.library && acc.library.what === 'education_plaza', 'Perpustakaan harus menghadap plaza pendidikan');
+  must(acc.apartment && acc.apartment.cls === 'collector' && acc.apartment.d <= 12, 'Apartemen harus dekat jalan kolektor');
+  must(acc.bank && acc.bank.what === 'commercial_plaza', 'Bank harus dekat Commercial Plaza (menghadapnya)');
+  must(dToRect('office', plz('blk_pasar_sw', 'commercial_plaza')) <= 25, 'Skyline Tower harus dekat Commercial Plaza (<= 25 m)');
+  must(dToRect('restaurant', plz('blk_pasar_sw', 'commercial_plaza')) <= 25, 'Noodle House harus dekat Commercial Plaza (<= 25 m)');
+  must(dToRect('cinema', plz('blk_pasar_se', 'entertainment_plaza')) <= 25, 'Star Cinema harus dekat plaza hiburan (<= 25 m)');
+  must(dToRect('cafe', parkW) <= 15, 'D9: Blue Heron Café harus dekat taman tengah kota (<= 15 m)');
+  must(g('garage', 'minimart') <= 40, 'Quick Fix harus dekat FreshMart (<= 40 m)');
+  must(g('station', 'terminal') <= 40, 'Terminal Bus harus terhubung (berdekatan) dengan stasiun (<= 40 m)');
+  must(Math.min(g('hotel', 'station'), g('hotel', 'terminal')) <= 60, 'City Inn harus dekat kawasan stasiun (<= 60 m dari stasiun atau terminal)');
+  must(tById.gym && tById.apartment && tById.gym.block.id === 'blk_west_res_a' && tById.apartment.block.id === 'blk_west_res_b', 'Iron Gym dan Apartemen harus di West Residential');
+  must(acc.minimart && acc.minimart.what === 'r_L', 'FreshMart harus di jalan utama perdagangan (Jalan Pasar)');
+  must(tById.clinic && acc.clinic && acc.clinic.cls === 'collector', 'Bay Clinic harus menghadap jalan kolektor');
+  const wa = bks.blk_west_res_a.world; must(tById.neighbor_house && rectDist(tById.neighbor_house.ext, { x0: (wa.x0 + wa.x1) / 2, x1: (wa.x0 + wa.x1) / 2, z0: (wa.z0 + wa.z1) / 2, z1: (wa.z0 + wa.z1) / 2 }) <= 30, 'Rumah Tetangga harus di pusat lingkungan permukiman (<= 30 m dari pusat blok)');
+  // kampus: posisi target di blok kampus
+  const ct = L.campus && L.campus.target;
+  if (!ct) err('campus.target tidak ada (D12: posisi kampus di Campus District)'); else { const cb = bks.blk_campus.world, a = ct.area; if (a.x0 < cb.x0 || a.x1 > cb.x1 || a.z0 < cb.z0 || a.z1 > cb.z1) err('campus.target.area keluar dari blok kampus'); }
+  const nTar = T.length, nPlz = (P2.blocks || []).reduce((q, b) => q + (b.plazas || []).length, 0);
+  infos.push(`penempatan target: ${nTar} gedung di blok masing-masing, ${nPlz} plaza, kampus di blok kampus; akses: ${Object.entries(acc).map(([k, v]) => k + '→' + v.what).slice(0, 4).join(', ')} ...`);
+}
+function byIdL(id) { return L.buildings.find((b) => b.id === id); }
 
 // ---- kampus: hanya rujukan ----
 const c = L.campus;

@@ -4,7 +4,7 @@
 <text x="50" y="26" font-size="16" font-weight="600" fill="#1f2a44">Rancangan jaringan jalan 2.0 (Tahap 4b, belum aktif)</text>
 <text x="50" y="42" font-size="11" fill="#5F5E5A">1 unit grid = 4.2 m · utara di atas · titik (0,0) = barat laut · koordinat dunia = -210 + unit × 4.2</text>
 <rect x="50" y="50" width="600" height="600" fill="#f7f6f2" stroke="#888780" stroke-width="0.5"/>
-<rect x="50" y="638" width="600" height="12" fill="#cfe6f7"/><text x="350" y="647" font-size="10" fill="#0C447C" text-anchor="middle">perairan (Z 98-100)</text>
+<rect x="50" y="644" width="600" height="6" fill="#cfe6f7"/><text x="350" y="650" font-size="10" fill="#0C447C" text-anchor="middle">perairan (Z 99-100)</text>
 <line x1="110" y1="50" x2="110" y2="650" stroke="#e6e4dc" stroke-width="0.5"/><line x1="50" y1="110" x2="650" y2="110" stroke="#e6e4dc" stroke-width="0.5"/>
 <text x="110" y="46" font-size="8" fill="#888780" text-anchor="middle">10</text><text x="46" y="113" font-size="8" fill="#888780" text-anchor="end">10</text>
 <line x1="170" y1="50" x2="170" y2="650" stroke="#e6e4dc" stroke-width="0.5"/><line x1="50" y1="170" x2="650" y2="170" stroke="#e6e4dc" stroke-width="0.5"/>
@@ -31,7 +31,7 @@
 <text x="79" y="333" font-size="10" font-weight="600" fill="#3a3a36">West Residential</text>
 <rect x="446" y="194" width="186" height="276" fill="#FAEEDA" fill-opacity="0.55" stroke="#BA7517" stroke-width="0.8" />
 <text x="451" y="207" font-size="10" font-weight="600" fill="#3a3a36">Pasar</text>
-<rect x="254" y="494" width="378" height="144" fill="#E1F5EE" fill-opacity="0.55" stroke="#1D9E75" stroke-width="0.8" />
+<rect x="254" y="494" width="378" height="150" fill="#E1F5EE" fill-opacity="0.55" stroke="#1D9E75" stroke-width="0.8" />
 <text x="259" y="507" font-size="10" font-weight="600" fill="#3a3a36">South Transit &amp; Waterfront</text>
 <rect x="278" y="218" width="156" height="264" fill="#E3F2D2" fill-opacity="0.55" stroke="#639922" stroke-width="0.8" stroke-dasharray="4 3"/>
 <text x="283" y="231" font-size="10" font-weight="600" fill="#3a3a36">Taman tengah kota</text>
@@ -55,21 +55,21 @@
 <text x="590" y="410.12" font-size="7.5" fill="#6b6b64" text-anchor="middle">pasar_se</text>
 <rect x="444.98" y="66.98" width="188.04000000000002" height="110.04000000000002" fill="none" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="2 3"/>
 <text x="539" y="125" font-size="7.5" fill="#6b6b64" text-anchor="middle">ne_reserved</text>
-<rect x="276.02" y="498.02" width="159" height="31.97999999999999" fill="#ffffff" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="none"/>
-<text x="355.52" y="517.01" font-size="7.5" fill="#6b6b64" text-anchor="middle">station</text>
-<rect x="444.98" y="498.02" width="188.04000000000002" height="31.97999999999999" fill="#ffffff" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="none"/>
-<text x="539" y="517.01" font-size="7.5" fill="#6b6b64" text-anchor="middle">terminal</text>
-<rect x="62" y="498.02" width="193.98" height="31.97999999999999" fill="none" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="2 3"/>
-<text x="158.99" y="517.01" font-size="7.5" fill="#6b6b64" text-anchor="middle">sw_reserved_n</text>
-<rect x="62" y="542" width="193.98" height="87" fill="none" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="2 3"/>
-<text x="158.99" y="588.5" font-size="7.5" fill="#6b6b64" text-anchor="middle">sw_reserved_s</text>
-<rect x="276.02" y="588.98" width="159" height="40.02000000000001" fill="#ffffff" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="none"/>
-<text x="355.52" y="611.99" font-size="7.5" fill="#6b6b64" text-anchor="middle">riverside</text>
-<rect x="444.98" y="588.98" width="188.04000000000002" height="40.02000000000001" fill="#ffffff" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="none"/>
-<text x="539" y="611.99" font-size="7.5" fill="#6b6b64" text-anchor="middle">harbor</text>
-<rect x="50" y="530" width="600" height="12" fill="#e9e6df"/>
-<line x1="50" y1="536" x2="650" y2="536" stroke="#222" stroke-width="2.5"/><line x1="50" y1="536" x2="650" y2="536" stroke="#fff" stroke-width="1.2" stroke-dasharray="6 6"/>
-<text x="68" y="527" font-size="9" fill="#222">rel kereta (Tahap 6)</text>
+<rect x="276.02" y="498.02" width="159" height="49.97999999999999" fill="#ffffff" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="none"/>
+<text x="355.52" y="526.01" font-size="7.5" fill="#6b6b64" text-anchor="middle">station</text>
+<rect x="444.98" y="498.02" width="188.04000000000002" height="49.97999999999999" fill="#ffffff" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="none"/>
+<text x="539" y="526.01" font-size="7.5" fill="#6b6b64" text-anchor="middle">terminal</text>
+<rect x="62" y="498.02" width="193.98" height="49.97999999999999" fill="none" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="158.99" y="526.01" font-size="7.5" fill="#6b6b64" text-anchor="middle">sw_reserved_n</text>
+<rect x="62" y="560" width="193.98" height="75" fill="none" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="2 3"/>
+<text x="158.99" y="600.5" font-size="7.5" fill="#6b6b64" text-anchor="middle">sw_reserved_s</text>
+<rect x="276.02" y="597.98" width="159" height="37.02000000000001" fill="#ffffff" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="none"/>
+<text x="355.52" y="619.49" font-size="7.5" fill="#6b6b64" text-anchor="middle">riverside</text>
+<rect x="444.98" y="597.98" width="188.04000000000002" height="37.02000000000001" fill="#ffffff" fill-opacity="0.6" stroke="#8b8b83" stroke-width="0.6" stroke-dasharray="none"/>
+<text x="539" y="619.49" font-size="7.5" fill="#6b6b64" text-anchor="middle">harbor</text>
+<rect x="50" y="548" width="600" height="12" fill="#e9e6df"/>
+<line x1="50" y1="554" x2="650" y2="554" stroke="#222" stroke-width="2.5"/><line x1="50" y1="554" x2="650" y2="554" stroke="#fff" stroke-width="1.2" stroke-dasharray="6 6"/>
+<text x="68" y="545" font-size="9" fill="#222">rel kereta (Tahap 6)</text>
 <line x1="62" y1="62" x2="266" y2="62" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
 <line x1="266" y1="62" x2="440" y2="62" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
 <line x1="440" y1="62" x2="638" y2="62" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
@@ -83,21 +83,21 @@
 <line x1="266" y1="218" x2="266" y2="308" stroke="#7fbf7f" stroke-width="1.6"/>
 <line x1="266" y1="308" x2="266" y2="488" stroke="#1f2a44" stroke-width="20.00" stroke-linecap="butt" />
 <line x1="266" y1="308" x2="266" y2="488" stroke="#7fbf7f" stroke-width="1.6"/>
-<line x1="266" y1="488" x2="266" y2="536" stroke="#1f2a44" stroke-width="20.00" stroke-linecap="butt" />
-<line x1="266" y1="488" x2="266" y2="536" stroke="#7fbf7f" stroke-width="1.6"/>
-<line x1="266" y1="536" x2="266" y2="584" stroke="#1f2a44" stroke-width="20.00" stroke-linecap="butt" />
-<line x1="266" y1="536" x2="266" y2="584" stroke="#7fbf7f" stroke-width="1.6"/>
+<line x1="266" y1="488" x2="266" y2="554" stroke="#1f2a44" stroke-width="20.00" stroke-linecap="butt" />
+<line x1="266" y1="488" x2="266" y2="554" stroke="#7fbf7f" stroke-width="1.6"/>
+<line x1="266" y1="554" x2="266" y2="593" stroke="#1f2a44" stroke-width="20.00" stroke-linecap="butt" />
+<line x1="266" y1="554" x2="266" y2="593" stroke="#7fbf7f" stroke-width="1.6"/>
 <line x1="440" y1="62" x2="440" y2="182" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
 <line x1="440" y1="182" x2="440" y2="218" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
 <line x1="440" y1="218" x2="440" y2="332" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
 <line x1="440" y1="332" x2="440" y2="488" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
-<line x1="440" y1="488" x2="440" y2="536" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
-<line x1="440" y1="536" x2="440" y2="584" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="440" y1="488" x2="440" y2="554" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="440" y1="554" x2="440" y2="593" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
 <line x1="638" y1="62" x2="638" y2="182" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
 <line x1="638" y1="182" x2="638" y2="332" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
 <line x1="638" y1="332" x2="638" y2="488" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
-<line x1="638" y1="488" x2="638" y2="536" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
-<line x1="638" y1="536" x2="638" y2="584" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="638" y1="488" x2="638" y2="554" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="638" y1="554" x2="638" y2="593" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
 <line x1="440" y1="182" x2="542" y2="182" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
 <line x1="542" y1="182" x2="638" y2="182" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
 <line x1="266" y1="218" x2="440" y2="218" stroke="#9aa3b5" stroke-width="8.57" stroke-linecap="butt" />
@@ -116,8 +116,8 @@
 <line x1="542" y1="488" x2="638" y2="488" stroke="#1f2a44" stroke-width="20.00" stroke-linecap="butt" />
 <line x1="542" y1="488" x2="638" y2="488" stroke="#7fbf7f" stroke-width="1.6"/>
 <line x1="164" y1="308" x2="164" y2="488" stroke="#9aa3b5" stroke-width="8.57" stroke-linecap="butt" />
-<line x1="266" y1="584" x2="440" y2="584" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
-<line x1="440" y1="584" x2="638" y2="584" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="266" y1="593" x2="440" y2="593" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
+<line x1="440" y1="593" x2="638" y2="593" stroke="#5b6478" stroke-width="10.00" stroke-linecap="butt" />
 <text x="353" y="62" font-size="8" font-weight="600" fill="#fff" stroke="#5b6478" stroke-width="2.4" paint-order="stroke" text-anchor="middle"  dy="-3">Jalan Utara</text>
 <text x="62" y="398" font-size="8" font-weight="600" fill="#fff" stroke="#5b6478" stroke-width="2.4" paint-order="stroke" text-anchor="middle" transform="rotate(-90 62 398)" dy="3">Jalan Barat</text>
 <text x="215" y="308" font-size="8" font-weight="600" fill="#fff" stroke="#5b6478" stroke-width="2.4" paint-order="stroke" text-anchor="middle"  dy="-3">Jalan Gerbang Kampus</text>
@@ -130,11 +130,11 @@
 <text x="542" y="410" font-size="8" font-weight="600" fill="#fff" stroke="#5b6478" stroke-width="2.4" paint-order="stroke" text-anchor="middle" transform="rotate(-90 542 410)" dy="3">Jalan Pasar</text>
 <text x="353" y="488" font-size="8" font-weight="600" fill="#fff" stroke="#1f2a44" stroke-width="2.4" paint-order="stroke" text-anchor="middle"  dy="-3">Boulevard Utama</text>
 <text x="164" y="398" font-size="8" font-weight="600" fill="#fff" stroke="#9aa3b5" stroke-width="2.4" paint-order="stroke" text-anchor="middle" transform="rotate(-90 164 398)" dy="3">Jalan Hunian</text>
-<text x="539" y="584" font-size="8" font-weight="600" fill="#fff" stroke="#5b6478" stroke-width="2.4" paint-order="stroke" text-anchor="middle"  dy="-3">Jalan Pelabuhan</text>
-<line x1="266" y1="498.8571428571429" x2="266" y2="573.1428571428571" stroke="#2c7be5" stroke-width="2" stroke-dasharray="2 2"/><rect x="260" y="530" width="12" height="12" fill="#2c7be5" fill-opacity="0.25" stroke="#2c7be5" stroke-width="1.6"/>
-<line x1="440" y1="498.8571428571429" x2="440" y2="573.1428571428571" stroke="#2c7be5" stroke-width="2" stroke-dasharray="2 2"/><rect x="434" y="530" width="12" height="12" fill="#2c7be5" fill-opacity="0.25" stroke="#2c7be5" stroke-width="1.6"/>
-<line x1="638" y1="498.8571428571429" x2="638" y2="573.1428571428571" stroke="#2c7be5" stroke-width="2" stroke-dasharray="2 2"/><rect x="632" y="530" width="12" height="12" fill="#2c7be5" fill-opacity="0.25" stroke="#2c7be5" stroke-width="1.6"/>
-<polygon points="350,527 358,542 342,542" fill="#f1c40f" stroke="#222" stroke-width="1"/><text x="350" y="524" font-size="8" text-anchor="middle" fill="#222">jalan kaki</text>
+<text x="539" y="593" font-size="8" font-weight="600" fill="#fff" stroke="#5b6478" stroke-width="2.4" paint-order="stroke" text-anchor="middle"  dy="-3">Jalan Pelabuhan</text>
+<line x1="266" y1="516.8571428571429" x2="266" y2="591.1428571428571" stroke="#2c7be5" stroke-width="2" stroke-dasharray="2 2"/><rect x="260" y="548" width="12" height="12" fill="#2c7be5" fill-opacity="0.25" stroke="#2c7be5" stroke-width="1.6"/>
+<line x1="440" y1="516.8571428571429" x2="440" y2="591.1428571428571" stroke="#2c7be5" stroke-width="2" stroke-dasharray="2 2"/><rect x="434" y="548" width="12" height="12" fill="#2c7be5" fill-opacity="0.25" stroke="#2c7be5" stroke-width="1.6"/>
+<line x1="638" y1="516.8571428571429" x2="638" y2="591.1428571428571" stroke="#2c7be5" stroke-width="2" stroke-dasharray="2 2"/><rect x="632" y="548" width="12" height="12" fill="#2c7be5" fill-opacity="0.25" stroke="#2c7be5" stroke-width="1.6"/>
+<polygon points="350,545 358,560 342,560" fill="#f1c40f" stroke="#222" stroke-width="1"/><text x="350" y="542" font-size="8" text-anchor="middle" fill="#222">jalan kaki</text>
 <circle cx="62" cy="62" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="266" cy="62" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="440" cy="62" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
@@ -146,19 +146,19 @@
 <circle cx="266" cy="308" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="266" cy="218" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="266" cy="488" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
-<circle cx="266" cy="536" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
-<circle cx="266" cy="584" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<circle cx="266" cy="554" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<circle cx="266" cy="593" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="440" cy="182" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="440" cy="218" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="440" cy="332" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="440" cy="488" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
-<circle cx="440" cy="536" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
-<circle cx="440" cy="584" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<circle cx="440" cy="554" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<circle cx="440" cy="593" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="638" cy="182" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="638" cy="332" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="638" cy="488" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
-<circle cx="638" cy="536" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
-<circle cx="638" cy="584" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<circle cx="638" cy="554" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
+<circle cx="638" cy="593" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="542" cy="182" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="542" cy="332" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>
 <circle cx="542" cy="488" r="2.2" fill="#fff" stroke="#1f2a44" stroke-width="0.8"/>

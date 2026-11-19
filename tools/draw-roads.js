@@ -4,7 +4,7 @@
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const L = JSON.parse(fs.readFileSync(path.join(root, 'data/config/city_layout.json'), 'utf8'));
-const live = process.argv.includes('--live');
+const live = process.argv.includes('--live'), place = process.argv.includes('--placement');
 const U = L.masterplan_meters_per_unit, O = L.world_origin_nw, S = 6, M = 50, SIZE = 100 * S;   // 6 px per unit grid
 const px = (g) => M + g * S;
 const toG = (x, i) => (x - O[i]) / U;
@@ -15,7 +15,7 @@ const out = [];
 out.push(`<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE + 2 * M}" height="${SIZE + 2 * M + 70}" viewBox="0 0 ${SIZE + 2 * M} ${SIZE + 2 * M + 70}" font-family="sans-serif">`);
 out.push(`<title>${live ? 'Jaringan jalan 1.0' : 'Rancangan jaringan jalan 2.0'} pada grid Fluent City 100 x 100</title>`);
 out.push(`<rect width="100%" height="100%" fill="#ffffff"/>`);
-out.push(`<text x="${M}" y="26" font-size="16" font-weight="600" fill="#1f2a44">${live ? 'Jaringan jalan 1.0 (aktif) pada grid masterplan' : 'Rancangan jaringan jalan 2.0 (Tahap 4b, belum aktif)'}</text>`);
+out.push(`<text x="${M}" y="26" font-size="16" font-weight="600" fill="#1f2a44">${live ? 'Jaringan jalan 1.0 (aktif) pada grid masterplan' : place ? 'Penempatan target gedung 2.0 (Tahap 5, belum aktif)' : 'Rancangan jaringan jalan 2.0 (Tahap 4b, belum aktif)'}</text>`);
 out.push(`<text x="${M}" y="42" font-size="11" fill="#5F5E5A">1 unit grid = ${U} m · utara di atas · titik (0,0) = barat laut · koordinat dunia = ${O[0]} + unit × ${U}</text>`);
 out.push(`<rect x="${M}" y="${M}" width="${SIZE}" height="${SIZE}" fill="#f7f6f2" stroke="#888780" stroke-width="0.5"/>`);
 const SH = (L.road_network_2_0.shoreline || { gz: 93 }).gz;
@@ -64,12 +64,26 @@ for (const [k, n] of Object.entries(net.nodes)) {
   if (live) out.push(`<text x="${x + 4}" y="${y - 3}" font-size="7" fill="#1f2a44">${k}</text>`);
   else if (n.campus_gate) out.push(`<text x="${x}" y="${y + 14}" font-size="8" fill="#D85A30" text-anchor="middle">gerbang kampus</text>`);
 }
+// penempatan target gedung (Tahap 5): kotak = footprint, putus-putus = jejak rakitan (extent), titik = pintu
+if (place) {
+  const gm = (x, i) => px(toG(x, i));
+  for (const b of net.blocks) for (const pz of b.plazas || []) out.push(`<rect x="${gm(pz.world.x0, 0)}" y="${gm(pz.world.z0, 1)}" width="${(pz.world.x1 - pz.world.x0) / U * S}" height="${(pz.world.z1 - pz.world.z0) / U * S}" fill="#fff3c4" stroke="#d4a017" stroke-width="0.8"/><text x="${gm((pz.world.x0 + pz.world.x1) / 2, 0)}" y="${gm((pz.world.z0 + pz.world.z1) / 2, 1) + 3}" font-size="7" fill="#8a6d00" text-anchor="middle">${esc(pz.id.replace('_', ' '))}</text>`);
+  const ct = L.campus.target; if (ct) out.push(`<rect x="${gm(ct.area.x0, 0)}" y="${gm(ct.area.z0, 1)}" width="${(ct.area.x1 - ct.area.x0) / U * S}" height="${(ct.area.z1 - ct.area.z0) / U * S}" fill="#FAECE7" stroke="#D85A30" stroke-width="1"/><text x="${gm((ct.area.x0 + ct.area.x1) / 2, 0)}" y="${gm((ct.area.z0 + ct.area.z1) / 2, 1)}" font-size="9" font-weight="600" fill="#993C1D" text-anchor="middle">Fluent University (target)</text>`);
+  const DC = { campus: '#D85A30', north_academic: '#7F77DD', west_residential: '#639922', pasar: '#BA7517', transit_waterfront: '#1D9E75' };
+  for (const b of L.buildings.filter((q) => q.target)) {
+    const t = b.target, e = t.extent, col = DC[b.distrik_masterplan] || '#555', ew = Math.abs(Math.abs(t.rotation) - Math.PI / 2) < 1e-6;
+    out.push(`<rect x="${gm(e.x0, 0)}" y="${gm(e.z0, 1)}" width="${(e.x1 - e.x0) / U * S}" height="${(e.z1 - e.z0) / U * S}" fill="none" stroke="${col}" stroke-width="0.7" stroke-dasharray="3 2"/>`);
+    if (b.footprint) { const fw = ew ? b.footprint.d : b.footprint.w, fd = ew ? b.footprint.w : b.footprint.d; out.push(`<rect x="${gm(t.x - fw / 2, 0)}" y="${gm(t.z - fd / 2, 1)}" width="${fw / U * S}" height="${fd / U * S}" fill="${col}" fill-opacity="0.75" stroke="#222" stroke-width="0.6"/>`); }
+    if (t.door) out.push(`<circle cx="${gm(t.door.x, 0)}" cy="${gm(t.door.z, 1)}" r="2" fill="#fff" stroke="#c0392b" stroke-width="1.3"/>`);
+    out.push(`<text x="${gm((e.x0 + e.x1) / 2, 0)}" y="${gm(e.z0, 1) - 2}" font-size="6.5" font-weight="600" fill="#222" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="2">${esc(b.name.replace('Language Academy', 'Lang. Academy').replace('Fluent Junior High School', 'Junior High'))}</text>`);
+  }
+}
 // legenda
 const ly = M + SIZE + 22;
 out.push(`<g font-size="10" fill="#333">`);
 [['boulevard', 'Boulevard (9 m/dtk, 14 m, median)'], ['collector', 'Collector (7 m/dtk, 7 m)'], ['local', 'Local (4,5 m/dtk, 6 m)']].forEach(([k, t], i) => out.push(`<line x1="${M + i * 200}" y1="${ly}" x2="${M + i * 200 + 28}" y2="${ly}" stroke="${COLOR[k]}" stroke-width="${k === 'boulevard' ? 6 : k === 'collector' ? 4 : 3}"/><text x="${M + i * 200 + 34}" y="${ly + 3}">${t}</text>`));
 if (!live) out.push(`<rect x="${M}" y="${ly + 14}" width="11" height="11" fill="#2c7be5" fill-opacity="0.25" stroke="#2c7be5" stroke-width="1.6"/><text x="${M + 16}" y="${ly + 23}">underpass di bawah rel (garis biru = tanjakan)</text><polygon points="${M + 215},${ly + 14} ${M + 223},${ly + 26} ${M + 207},${ly + 26}" fill="#f1c40f" stroke="#222"/><text x="${M + 229}" y="${ly + 23}">lintasan pejalan kaki di stasiun</text><text x="${M + 420}" y="${ly + 23}">kotak putus-putus = blok lahan</text>`);
 out.push(`</g></svg>`);
-const target = path.join(root, live ? 'docs/jaringan-jalan-1.0.svg' : 'docs/jaringan-jalan-2.0.svg');
+const target = path.join(root, live ? 'docs/jaringan-jalan-1.0.svg' : place ? 'docs/penempatan-2.0.svg' : 'docs/jaringan-jalan-2.0.svg');
 fs.writeFileSync(target, out.join('\n') + '\n');
 console.log('tulis', path.relative(root, target));
