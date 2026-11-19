@@ -1,4 +1,4 @@
-// Uji dunia 2.0 (Tahap 5) di browser (bukan Node): buka http://localhost:5174/?world=2 , klik "mulai", lalu jalankan
+// Uji dunia 2.0 (Tahap 5) di browser (bukan Node): buka http://localhost:5174/ (dunia 2.0 bawaan; ?world=1 = dunia 1.0), klik "mulai", lalu jalankan
 //   fetch('/tools/test-world2.js').then(r => r.text()).then(t => (0, eval)(t))
 // Hasil bertahap di window.W2 ({ done, ok, failures[], detail }); tunggu W2.done. JANGAN di 5173 (simpanan pemain). Butuh ± 2 menit.
 // Memeriksa: pose tiap gedung = target; tidak ada tabrakan gedung dengan jalan atau gedung lain; setiap pintu bisa dimasuki dan
@@ -11,7 +11,7 @@
   const W2 = window.W2 = { done: false, ok: false, failures: [], detail: {}, step: 'mulai' };
   const fail = (m) => W2.failures.push(m);
   const errs = []; const onErr = (e) => errs.push(String(e.message || e)); window.addEventListener('error', onErr);
-  if (!L.WORLD2) { fail('bukan dunia 2.0 (tambahkan ?world=2)'); W2.done = true; return; }
+  if (!L.WORLD2) { fail('bukan dunia 2.0 (hapus ?world=1)'); W2.done = true; return; }
   let t = 9000; const frames = (n, dt = 1 / 30) => { for (let i = 0; i < n; i++) { t += dt; L.step(dt, t, false); } };
   const lay = L.CITY_LAYOUT;
 

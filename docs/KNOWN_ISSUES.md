@@ -6,7 +6,7 @@ Hasil QA ada di `docs/CATATAN.md` (entri Tahap 9). Di bawah ini hanya yang belum
 
 | # | Hal | Keterangan |
 |---|---|---|
-| 1 | Dunia 2.0 belum bawaan | Aktif lewat `?world=2`; tanpa parameter tetap dunia 1.0. Kode 1.0 belum dihapus (T13 f). Menjadikan 2.0 bawaan dan menghapus kode 1.0 menunggu persetujuan dan tinjauan visual pemilik. |
+| 1 | Kode dunia 1.0 masih ada | Dunia 2.0 bawaan sejak 19 Nov 2026 (K54); dunia 1.0 hanya lewat `?world=1`. Kode 1.0 dan datanya belum dihapus (T13 f); penghapusan menunggu persetujuan. |
 | 2 | Underpass tanpa tanjakan (K41) | Jalan lurus lewat terowongan di bawah tanggul rel; tanjakan turun-naik 26 m (D13) tidak dibuat karena game tidak punya ketinggian medan. Tinggi bebas 4,5 m tetap. |
 | 3 | Tafsiran "spine tanpa melewati jalan" (K43) | Spine tidak menyusuri jalan; memotongnya hanya di enam zebra. Jembatan/terowongan di tiap persilangan belum ada. |
 | 4 | Kampus berstatus `public_facility` (K52) | Bukan `developed`; satu baris di generator bila ingin lain. |

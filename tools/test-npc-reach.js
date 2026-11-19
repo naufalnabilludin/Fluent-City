@@ -1,4 +1,4 @@
-// Uji jangkauan NPC di browser (checklist QA brief v4): buka http://localhost:5174/ (dunia 1.0) atau /?world=2, klik "mulai", lalu
+// Uji jangkauan NPC di browser (checklist QA brief v4): buka http://localhost:5174/ (dunia 2.0 bawaan) atau /?world=1 (dunia 1.0), klik "mulai", lalu
 //   fetch('/tools/test-npc-reach.js').then(r => r.text()).then(t => (0, eval)(t))
 // Hasil di window.NPCR ({ done, ok, failures[], detail }). JANGAN di 5173 (simpanan pemain). Butuh ± 1 menit.
 // Memeriksa untuk setiap NPC (kecuali sopir taksi): (1) ada titik berdiri yang bebas collider dan bisa dicapai dengan berjalan kaki dari

@@ -1,8 +1,13 @@
 # CHANGELOG, Fluent City
 
+## 2.0.1 (19 Nov 2026): peluncuran
+
+- Dunia 2.0 menjadi bawaan (K54): `index.html` membuka dunia 2.0 tanpa parameter; `?world=1` = dunia 1.0.
+- Penduduk apartemen (Naufal, Ruby, Ai) berjalan-jalan ke Pocket Park dan tidak lagi berdiri di tengah jalan (K53).
+
 ## 2.0.0 (19 Nov 2026): Compact University City
 
-Rilis tata ruang 2.0 sesuai masterplan (`docs/PLAN.md` bagian 7, brief `docs/handoff-claude-code-v4.md`). **Dunia 2.0 aktif lewat `?world=2`; tanpa parameter game tetap dunia 1.0** (disetujui pemilik, K36). Menjadikan 2.0 bawaan dan menghapus kode 1.0 adalah langkah terpisah yang menunggu tinjauan visual pemilik. Keputusan dan default lengkap: `docs/DECISIONS.md` (D1-D15, K1-K52, T1-T13); catatan per tahap: `docs/CATATAN.md`; sisa dan batasan: `docs/KNOWN_ISSUES.md`.
+Rilis tata ruang 2.0 sesuai masterplan (`docs/PLAN.md` bagian 7, brief `docs/handoff-claude-code-v4.md`). **Sejak 2.0.1 (19 Nov 2026) dunia 2.0 adalah bawaan** (K54); dunia 1.0 dibuka dengan `?world=1`. Penghapusan kode 1.0 adalah langkah terpisah yang menunggu persetujuan pemilik. Keputusan dan default lengkap: `docs/DECISIONS.md` (D1-D15, K1-K52, T1-T13); catatan per tahap: `docs/CATATAN.md`; sisa dan batasan: `docs/KNOWN_ISSUES.md`.
 
 ### Perubahan lokasi gedung (dunia 2.0)
 
@@ -64,7 +69,7 @@ Lahan: blok kampus, 11 blok terbangun, 3 blok cadangan kosong (timur laut dan ba
 
 ### Tidak berubah
 
-Dunia 1.0 (tanpa `?world=2`): mesh statis, collider, dan perilaku sama dengan sebelum Tahap 3-8 kecuali Bram di kafe. Save 1.0 (v5) termuat sama di 1.0 dan 2.0 (kode persistensi identik dengan tag `baseline-1.0`). Level buka tempat (A0-C1), kosakata (550 kata), dan semua id dialog tidak berubah.
+Dunia 1.0 (`?world=1`): mesh statis, collider, dan perilaku sama dengan sebelum Tahap 3-8 kecuali Bram di kafe. Save 1.0 (v5) termuat sama di 1.0 dan 2.0 (kode persistensi identik dengan tag `baseline-1.0`). Level buka tempat (A0-C1), kosakata (550 kata), dan semua id dialog tidak berubah.
 
 ### Cacat yang ditemukan dan diperbaiki selama pengerjaan
 

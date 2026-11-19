@@ -708,8 +708,8 @@ const addCircleCol = (x, z, r) => colliders.push({ type: 'circle', x, z, r });
 // Tabrakan, pintu luar, titik tiba, titik label luar ruangan, dan penduduk luar ruangan dilacak dan dihitung ulang dari
 // transformasi yang sama (bldApply). Interior adalah ruang teleport di koordinat jauh (x > REMOTE_X) dan tidak pernah ikut bergerak.
 const CITY_LAYOUT = (() => { try { const c = JSON.parse(document.getElementById('cityLayoutFallback').textContent); return c && c.buildings ? c : null; } catch (e) { return null; } })();
-// Dunia 2.0 (Tahap 5, D15): mode berflag di samping dunia 1.0. Aktif dengan ?world=2 dan bila road_network_2_0 ada. Bawaan tetap dunia 1.0.
-const WORLD2 = !!(CITY_LAYOUT && CITY_LAYOUT.road_network_2_0 && /[?&]world=2\b/.test(location.search));
+// Dunia 2.0 (Tahap 5, D15): BAWAAN sejak rilis 2.0 (19 Nov 2026, K54). Dunia 1.0 tetap bisa dibuka dengan ?world=1 (kode 1.0 belum dihapus).
+const WORLD2 = !!(CITY_LAYOUT && CITY_LAYOUT.road_network_2_0 && !/[?&]world=1\b/.test(location.search));
 const REMOTE_X = 150;
 const BUILDINGS = {};
 let CAP = null;                                          // jendela tangkap yang sedang terbuka

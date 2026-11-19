@@ -503,7 +503,7 @@ Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.jso
 
 ### 7.5b Mode dunia 2.0 (Tahap 5, berflag)
 
-Dunia 2.0 aktif dengan `http://localhost:5174/?world=2` (bawaan tetap dunia 1.0 sampai semua uji lolos dan pemilik memutuskan). Di mode itu semua gedung bernomor berpindah ke `target` (7.4b), jalan dan taksi memakai `road_network_2_0`, kampus di blok kampus, dan Fluent Junior High School (#21) berdiri sebagai kerangka dengan papan "Segera dibuka". Uji: `tools/test-world2.js`.
+**Sejak rilis 19 Nov 2026 dunia 2.0 adalah bawaan (K54):** `http://localhost:5174/` membuka dunia 2.0; `?world=1` membuka dunia 1.0 (kode 1.0 belum dihapus). Di mode itu semua gedung bernomor berpindah ke `target` (7.4b), jalan dan taksi memakai `road_network_2_0`, kampus di blok kampus, dan Fluent Junior High School (#21) berdiri sebagai kerangka dengan papan "Segera dibuka". Uji: `tools/test-world2.js`.
 
 ### 7.6 Data tata ruang
 
