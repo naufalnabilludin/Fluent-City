@@ -6545,6 +6545,20 @@ function drawMapView(g, W, H, cx, cz, scale, opts) {
     }
     g.restore();
   }
+  if (WORLD2 && ELOOP.ready && ELOOP.train) {              // kereta layang lingkar: garis rel bergantung (gelap + garis putus putih), stasiun persegi, legenda
+    const T = ELOOP.train; g.save(); g.lineCap = 'butt'; g.lineJoin = 'round';
+    const trace = () => { g.beginPath(); T.path.seg.forEach((q, k) => { const [ax, ay] = toS(q.a[0], q.a[1]), [bx, by] = toS(q.b[0], q.b[1]); if (k === 0) g.moveTo(ax, ay); g.lineTo(bx, by); }); g.closePath(); };
+    g.strokeStyle = '#1F2A44'; g.lineWidth = opts.names ? 5 : 3; trace(); g.stroke();
+    g.strokeStyle = '#FFF8EE'; g.lineWidth = opts.names ? 1.8 : 1; g.setLineDash(opts.names ? [7, 6] : [4, 4]); trace(); g.stroke(); g.setLineDash([]);
+    const fs2 = Math.max(11, Math.round(opts.icon * 0.8));
+    for (const st of ELOOP.stations) {
+      const [x, y] = toS(st.ax, st.az); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue; const r = opts.names ? 6 : 3.4;
+      g.fillStyle = '#FFD166'; g.strokeStyle = '#1F2A44'; g.lineWidth = 2; g.fillRect(x - r, y - r, r * 2, r * 2); g.strokeRect(x - r, y - r, r * 2, r * 2);
+      if (opts.names) { g.font = `700 ${fs2}px "Segoe UI",system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; const lx = x + st.inw[0] * (r + fs2 * 2.6), ly = y + st.inw[1] * (r + fs2 * 0.9), tw = g.measureText(st.name).width + 8; g.fillStyle = 'rgba(31,42,68,.88)'; g.fillRect(lx - tw / 2, ly - fs2 * 0.7, tw, fs2 * 1.4); g.fillStyle = '#FFF8EE'; g.fillText(st.name, lx, ly); }
+    }
+    if (opts.names) { const pad = fs2 * 0.6, w = fs2 * 11, h = fs2 * 2.4; g.fillStyle = 'rgba(31,42,68,.86)'; g.fillRect(pad, H - pad - h, w, h); g.strokeStyle = '#FFF8EE'; g.lineWidth = 2; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(pad * 2, H - pad - h / 2); g.lineTo(pad * 2 + fs2 * 1.8, H - pad - h / 2); g.stroke(); g.setLineDash([]); g.fillStyle = '#FFF8EE'; g.textAlign = 'left'; g.fillText('Kereta layang · stasiun ■', pad * 2 + fs2 * 2.2, H - pad - h / 2); }
+    g.restore();
+  }
   for (const p of CITY_PLACES) {
     const [sx, sy] = toS(p.x, p.z);
     if (sx < -40 || sy < -40 || sx > W + 40 || sy > H + 40) continue;
