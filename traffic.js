@@ -64,7 +64,7 @@
       const A = RN[a], B = RN[b], len = Math.hypot(B[0] - A[0], B[1] - A[1]), d = [(B[0] - A[0]) / len, (B[1] - A[1]) / len], n = [-d[1], d[0]];
       const ta = sys.nodes[a].trim, tb = sys.nodes[b].trim, L = Math.max(0.5, len - ta - tb);
       const lane = { id: a + '>' + b, from: sys.nodes[a], to: sys.nodes[b], d, n, o: e.o, vmax: e.speed || VMAX, cls: e.cls, L, h: Math.atan2(d[0], d[1]), axis: Math.abs(d[0]) > 0.5 ? 'x' : 'z',
-        start: [A[0] + d[0] * ta + n[0] * e.o, A[1] + d[1] * ta + n[1] * e.o], bay: null, conns: {} };
+        start: [A[0] + d[0] * ta + n[0] * e.o, A[1] + d[1] * ta + n[1] * e.o], bay: null, conns: {}, hw: e.hw || 6 };
       sys.lanes[lane.id] = lane; sys.nodes[a].out.push(lane); sys.nodes[b].inn.push(lane);
     }
     const lanePt = (lane, s, shift) => [lane.start[0] + lane.d[0] * s + lane.n[0] * shift, lane.start[1] + lane.d[1] * s + lane.n[1] * shift];
@@ -143,7 +143,7 @@
           const sb = lanePt(lane, lane.L + 2.0, 0), w = 2.6;                          // garis henti
           draw.box(lane.axis === 'x' ? 0.3 : w, 0.02, lane.axis === 'x' ? w : 0.3, draw.colors.line, sb[0], 0.045, sb[1]);
           if (nd.signal.main) continue;                                              // tiang lampu lama sudah ada
-          const lp = lanePt(lane, lane.L + 1.2, 2.7);                           // di tepi kanan jalan
+          const xh = Math.max(...lane.to.edges.map((q) => q.hw || 6)), lp = lanePt(lane, Math.min(lane.L + 1.2, lane.L + lane.to.trim - xh - 1.2), lane.hw + 1.1 - lane.o);   // lampu di trotoar tepi kanan, sebelum jalan yang memotong (bukan di badan jalan)
           nd.lights.push({ lane, light: draw.light(lp[0], lp[1]), state: '' });
         }
       }
@@ -154,7 +154,7 @@
           const p = lanePt(lane, bay.sIn + TAPER + CELL * k, BAY_SHIFT), slot = k >= bay.cap - bay.slots;
           draw.box(lane.axis === 'x' ? 0.12 : 2.5, 0.02, lane.axis === 'x' ? 2.5 : 0.12, slot ? draw.colors.slot : draw.colors.line, p[0], 0.05, p[1]);
         }
-        const sp = lanePt(lane, bay.sIn + 0.8, BAY_SHIFT + 1.1);                  // tanda P di pintu masuk kantong
+        const sp = lanePt(lane, bay.sIn + 0.8, lane.hw + 1.0 - lane.o);                  // tanda P di trotoar, bukan di badan jalan
         if (draw.sign) draw.sign(sp[0], sp[1], lane.h);
       }
     }

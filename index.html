@@ -2339,11 +2339,14 @@ function buildWorld2Extras(ctx) {
     if (k % 2 === 1) { const bx = p.x + p.d[1] * 2.4 * side, bz = p.z - p.d[0] * 2.4 * side; if (furnOk(bx, bz)) benches.push({ x: bx, z: bz, fx: -p.d[1] * side, fz: p.d[0] * side }); }
     if (k % 4 === 2) { const tx = p.x - p.d[1] * 2.3 * side, tz = p.z + p.d[0] * 2.3 * side; if (furnOk(tx, tz) && !lamps.some((l) => Math.hypot(l[0] - tx, l[1] - tz) < 3)) bins.push([tx, tz]); }
   }
+  const onCampusRoad = (x, z, m) => { try { const gl = CAMPUS_W && CAMPUS_W.roads.find((q) => q.id === 'gate_link'), jg = ROADS.find((q) => q.name === 'Jalan Gerbang Kampus'); if (gl && jg && x > gl.x0 - m && x < gl.x1 + m && z > gl.z1 - m && z < jg.z0 + m) return true;   // ruas sambungan gerbang kampus ke jalan
+    return !!CAMPUS_W && (CAMPUS_W.roads.some((r) => x > r.x0 - m && x < r.x1 + m && z > r.z0 - m && z < r.z1 + m) || (CAMPUS_W.gate && x > CAMPUS_W.gate.x0 - m && x < CAMPUS_W.gate.x1 + m && z > CAMPUS_W.gate.z0 - m && z < CAMPUS_W.gate.z1 + m)); } catch (e) { return false; } };
   SP.nodes.forEach((n, i) => {                               // papan nama node (enam node berurutan)
     const prev = SP.points[Math.max(0, n.index - 1)], next = SP.points[Math.min(SP.points.length - 1, n.index + 1)];
     let dx = next[0] - prev[0], dz = next[1] - prev[1]; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
     let sx = n.x - dz * 2.6, sz = n.z + dx * 2.6;
-    if (onRoad(sx, sz, 0.5) || inBld(sx, sz, 0.4)) { sx = n.x + dz * 2.6; sz = n.z - dx * 2.6; }
+    let okS = false;   // geser ke samping, lalu menyusuri jalur sampai keluar dari badan jalan (node di zebra/ jalan memotong)
+    for (const t of [0, 4, -4, 6, -6, 8, -8, 10, -10, 12, -12, 15, -15]) { for (const off of [2.6, -2.6, 4.5, -4.5]) { sx = n.x - dz * off + dx * t; sz = n.z + dx * off + dz * t; if (!onRoad(sx, sz, 0.8) && !inBld(sx, sz, 0.6) && !onCampusRoad(sx, sz, 0.8)) { okS = true; break; } } if (okS) break; }   // papan nama di trotoar, tidak di badan jalan
     cyl(0.07, 0.08, 3.1, 6, PAL.navy, sx, 1.55, sz); addCircleCol(sx, sz, 0.14);
     const ry = Math.abs(dx) > 0.5 ? Math.PI / 2 : 0;
     for (const f of [0, Math.PI]) plaque(`${i + 1} · ${n.en}`, 3.2, 0.7, sx + Math.sin(ry + f) * 0.06, 2.75, sz + Math.cos(ry + f) * 0.06, ry + f, '#2A9D8F', '#FFF8EE');
@@ -6328,7 +6331,7 @@ if (!ROAD_NET) throw new Error('road_network tidak ada di city_layout.json (jala
 const RN = Object.fromEntries(Object.entries(ROAD_NET.nodes).map(([k, n]) => [k, n.campus_taxi_node && CAMPUS_W ? CAMPUS_W.taxiNode : [n.x, n.z]]));   // UG: ujung jalan penghubung kampus
 const RE = ROAD_NET.edges.filter((e) => e.optional !== 'campus' || CAMPUS_W).map((e, i) => {
   const cls = (ROAD_NET.classes || CITY_LAYOUT.road_network.classes)[e.class], o = e.lane_offset !== undefined ? e.lane_offset : cls.lane_offset;
-  return { i, a: e.a, b: e.b, o, cls: e.class, speed: e.speed_mps !== undefined ? e.speed_mps : cls.speed_mps, npcCars: e.npc_cars !== false, name: e.name || '',
+  return { i, a: e.a, b: e.b, o, cls: e.class, speed: e.speed_mps !== undefined ? e.speed_mps : cls.speed_mps, npcCars: e.npc_cars !== false, name: e.name || '', hw: ((e.width_m || cls.width_m || 12) / 2),
     A: RN[e.a], B: RN[e.b], len: Math.hypot(RN[e.b][0] - RN[e.a][0], RN[e.b][1] - RN[e.a][1]) };
 });
 function projectOnEdge(e, x, z) {
