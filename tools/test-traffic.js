@@ -1,24 +1,25 @@
 // Uji sistem lalu lintas (traffic.js) tanpa browser.
-// Jaringan jalan (RN, RE) dibaca langsung dari index.html supaya tidak ada salinan kedua.
+// Jaringan jalan (RN, RE) dibaca dari data/config/city_layout.json (road_network), sumber yang sama dengan index.html.
 // Jalankan dari folder proyek:  node tools/test-traffic.js
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
 const T = require(path.join(root, 'traffic.js'));
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8').replace(/\r\n/g, '\n');
-const c = /const MAIN_C = ([\d.]+), LANE = ([\d.]+), CORR = ([\d.]+)/.exec(html);
-const net = /const RN = (\{[\s\S]*?\});[^\n]*\nconst RE = (\[[\s\S]*?\])\n\s*\.map/.exec(html);
-if (!c || !net) { console.error('Jaringan jalan (RN/RE) tidak ditemukan di index.html'); process.exit(2); }
-const [MAIN_C, LANE, CORR] = [+c[1], +c[2], +c[3]];
-const CAMPUS_W = null;                  // jalan penghubung kampus (WS|UG) tidak dipakai mobil NPC, jadi uji tanpa kampus
-const RN = new Function('MAIN_C', 'LANE', 'CORR', 'CAMPUS_W', 'return ' + net[1])(MAIN_C, LANE, CORR, CAMPUS_W);
-const RE = new Function('MAIN_C', 'LANE', 'CORR', 'CAMPUS_W', 'return ' + net[2])(MAIN_C, LANE, CORR, CAMPUS_W)
-  .map(([a, b, o], i) => ({ i, a, b, o, A: RN[a], B: RN[b], len: Math.hypot(RN[b][0] - RN[a][0], RN[b][1] - RN[a][1]) }));
+const layout = JSON.parse(fs.readFileSync(path.join(root, 'data/config/city_layout.json'), 'utf8'));
+const net = layout.road_network;
+if (!net) { console.error('road_network tidak ditemukan di data/config/city_layout.json'); process.exit(2); }
+const CAMPUS_W = null;                  // jalan penghubung kampus (WS|UG, optional: campus) tidak dipakai mobil NPC, jadi uji tanpa kampus
+const RN = Object.fromEntries(Object.entries(net.nodes).map(([k, n]) => [k, [n.x, n.z]]));
+const RE = net.edges.filter((e) => e.optional !== 'campus' || CAMPUS_W).map((e, i) => {   // sama dengan RE di index.html
+  const cls = net.classes[e.class], o = e.lane_offset !== undefined ? e.lane_offset : cls.lane_offset;
+  return { i, a: e.a, b: e.b, o, cls: e.class, speed: e.speed_mps !== undefined ? e.speed_mps : cls.speed_mps, npcCars: e.npc_cars !== false, name: e.name || '',
+    A: RN[e.a], B: RN[e.b], len: Math.hypot(RN[e.b][0] - RN[e.a][0], RN[e.b][1] - RN[e.a][1]) };
+});
 
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function world(opts) {
   const sig = { t: 0, main: 'green', side: 'red' }, ext = [];
-  const sys = T.create({ RN, RE, sig, count: opts.count || 0, rand: rng(opts.seed || 1), parkChance: opts.parkChance, externals: () => ext,
+  const sys = T.create({ RN, RE: opts.RE || RE, sig, count: opts.count || 0, rand: rng(opts.seed || 1), parkChance: opts.parkChance, externals: () => ext,
     makeCar: () => ({ pos: { x: 0, z: 0 }, h: 0, v: 0, hidden: false }), placeVeh: () => {} });
   const DT = 1 / 30;
   const run = (sec, each) => { for (let i = 0, n = Math.round(sec / DT); i < n; i++) {
@@ -149,6 +150,20 @@ function check(name, ok, detail) { results.push(ok); console.log(`${ok ? 'LOLOS'
   check('mobil tetap di lajurnya', wrong === 0, `${wrong} kali keluar lajur di luar menyalip/parkir`);
   console.log(`   catatan: tabrakan ${crashes}, muncul lagi ${respawns}, menyalip ${overtakes}, parkir ${parked}, dipindah karena macet ${unstuck}, tumpang tindih di akhir ${maxOver}`);
   results.push(maxOver === 0);
+}
+// ---------- F. kecepatan mengikuti kelas jalan (Tahap 4a) ----------
+{
+  console.log('\nF. Kecepatan mengikuti kelas jalan');
+  const classes = net.classes, seen = {};
+  for (const [name, cls] of Object.entries(classes)) {
+    const RE2 = RE.map((e) => ({ ...e, cls: name, speed: cls.speed_mps }));
+    const w = world({ count: 6, seed: 5, parkChance: 0, RE: RE2 }), { sys } = w; let top = 0, over = 0, total = 0;
+    w.run(10);                                                            // pemanasan: mobil muncul dengan kecepatan awal, lalu menyesuaikan diri
+    w.run(120, (dt) => { for (const v of sys.cars) if (v.tr.state === 'lane' && !v.tr.bay) { total += dt; if (v.v > cls.speed_mps + 0.05) over += dt; else top = Math.max(top, v.v); } });
+    seen[name] = top;
+    check(`kelas ${name}: mencapai ${cls.speed_mps} m/dtk dan hampir tidak pernah melampauinya`, top >= cls.speed_mps - 0.6 && over / total < 0.02, `tertinggi sesuai batas ${top.toFixed(2)} m/dtk; di atas batas ${(100 * over / total).toFixed(2)} % waktu (mobil muncul ulang melambat dulu)`);
+  }
+  check('urutan kecepatan boulevard > collector > local', seen.boulevard > seen.collector && seen.collector > seen.local, Object.entries(seen).map(([k, v]) => k + ' ' + v.toFixed(1)).join(', '));
 }
 const bad = results.filter((r) => !r).length;
 console.log(bad ? `\nADA ${bad} PEMERIKSAAN GAGAL` : '\nSemua pemeriksaan lolos.');

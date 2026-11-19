@@ -1,7 +1,7 @@
 {
  "_meta": {
   "title": "Tata ruang Fluent City 2.0",
-  "version": 2,
+  "version": 3,
   "created": "2026-11-19",
   "plan_ref": "docs/PLAN.md bagian 7. Edit PLAN.md dulu, baru berkas ini.",
   "note": "Setelah mengubah berkas ini: node tools/sync-dialog.js, lalu node tools/check-city.js.",
@@ -1049,5 +1049,269 @@
    "baseline_ref": null,
    "note": "Tempat baru 2.0 (D6, D7). Kerangka dulu (K5). Posisi ditetapkan di Tahap 5: North Academic, sisi timur, sebelah Language Academy, akses Local Street"
   }
- ]
+ ],
+ "road_network": {
+  "status": "baseline_1_0",
+  "note": "Graf jalan untuk taksi dan lalu lintas (Tahap 4a). Isi saat ini = jaringan 1.0 apa adanya, dipindah dari RN/RE di index.html; urutan simpul dan ruas dipertahankan karena menentukan fase lampu di traffic.js. Jaringan 420 m masterplan dirancang di Tahap 4b dan diaktifkan per distrik di Tahap 5.",
+  "coordinate_note": "x, z = dunia (meter), garis tengah jalan. Ruas dua lajur, satu per arah, lalu lintas kanan; lane_offset = jarak lajur dari garis tengah.",
+  "classes": {
+   "boulevard": {
+    "speed_mps": 9,
+    "lanes_per_direction": 2,
+    "lane_offset": 3,
+    "width_m": 14,
+    "median": true,
+    "note": "Primary Boulevard masterplan. Belum dipakai di jaringan 1.0 (Tahap 4b)."
+   },
+   "collector": {
+    "speed_mps": 7,
+    "lanes_per_direction": 1,
+    "lane_offset": 1.5,
+    "width_m": 7,
+    "note": "Secondary Collector. 7 m/dtk = kecepatan jaringan 1.0."
+   },
+   "local": {
+    "speed_mps": 4.5,
+    "lanes_per_direction": 1,
+    "lane_offset": 1.9,
+    "width_m": 8,
+    "note": "Local Street. Di jaringan 1.0 hanya Jalan Stasiun (jalur servis, bukan jalan NPC)."
+   }
+  },
+  "nodes": {
+   "MW": {
+    "x": -30.25,
+    "z": 40.8,
+    "note": "ujung barat Jalan Raya (z 40,8)"
+   },
+   "MC": {
+    "x": 0,
+    "z": 40.8,
+    "note": "persimpangan Jalan Raya x Jalan Stasiun (lampu lama)"
+   },
+   "ME": {
+    "x": 30.25,
+    "z": 40.8,
+    "note": "ujung timur Jalan Raya"
+   },
+   "SN": {
+    "x": 0,
+    "z": 18.9,
+    "note": "ujung utara Jalan Stasiun (lorong ke lapangan)"
+   },
+   "CE": {
+    "x": 8.6,
+    "z": 18.9,
+    "note": "jalur lapangan: belok timur"
+   },
+   "PN": {
+    "x": 8.6,
+    "z": -7.1,
+    "note": "jalur lapangan: depan Skyline Tower (belok utara)"
+   },
+   "OE": {
+    "x": 21,
+    "z": -7.1,
+    "note": "jalur lapangan: timur"
+   },
+   "GE": {
+    "x": 60.5,
+    "z": -7.1,
+    "note": "gerbang timur lapangan"
+   },
+   "PBN": {
+    "x": -30.25,
+    "z": 28.5,
+    "note": "Penghubung barat x Jalan Barat Daya"
+   },
+   "WS": {
+    "x": -60.5,
+    "z": 28.5,
+    "note": "persimpangan Jalan Barat x Jalan Barat Daya (ke kampus)"
+   },
+   "WB": {
+    "x": -60.5,
+    "z": -30.5,
+    "note": "persimpangan Jalan Barat x Jalan Belakang"
+   },
+   "WN": {
+    "x": -60.5,
+    "z": -46.5,
+    "note": "sudut barat laut (Jalan Barat x Jalan Utara)"
+   },
+   "UC": {
+    "x": 0,
+    "z": -46.5,
+    "note": "Jalan Utara x Jalan Tengah"
+   },
+   "EN": {
+    "x": 60.5,
+    "z": -46.5,
+    "note": "sudut timur laut"
+   },
+   "BC": {
+    "x": 0,
+    "z": -30.5,
+    "note": "Jalan Belakang x Jalan Tengah"
+   },
+   "EB": {
+    "x": 60.5,
+    "z": -30.5,
+    "note": "Jalan Timur x Jalan Belakang"
+   },
+   "ES": {
+    "x": 60.5,
+    "z": 28.5,
+    "note": "persimpangan Jalan Timur x Jalan Tenggara"
+   },
+   "PTN": {
+    "x": 30.25,
+    "z": 28.5,
+    "note": "Jalan Tenggara x Penghubung timur"
+   },
+   "UG": {
+    "x": -109.2,
+    "z": 28.5,
+    "campus_taxi_node": true,
+    "note": "ujung jalan penghubung kampus (gerbang); diganti titik taksi dari campus_layout.json bila kampus ada"
+   }
+  },
+  "edges": [
+   {
+    "a": "MW",
+    "b": "MC",
+    "class": "collector",
+    "name": "Jalan Raya"
+   },
+   {
+    "a": "MC",
+    "b": "ME",
+    "class": "collector",
+    "name": "Jalan Raya"
+   },
+   {
+    "a": "MC",
+    "b": "SN",
+    "class": "local",
+    "name": "Jalan Stasiun",
+    "npc_cars": false
+   },
+   {
+    "a": "SN",
+    "b": "CE",
+    "class": "collector",
+    "name": "Jalur lapangan"
+   },
+   {
+    "a": "CE",
+    "b": "PN",
+    "class": "collector",
+    "name": "Jalur lapangan"
+   },
+   {
+    "a": "PN",
+    "b": "OE",
+    "class": "collector",
+    "name": "Jalur lapangan"
+   },
+   {
+    "a": "OE",
+    "b": "GE",
+    "class": "collector",
+    "name": "Jalur lapangan"
+   },
+   {
+    "a": "ES",
+    "b": "GE",
+    "class": "collector",
+    "name": "Jalan Timur"
+   },
+   {
+    "a": "GE",
+    "b": "EB",
+    "class": "collector",
+    "name": "Jalan Timur"
+   },
+   {
+    "a": "EB",
+    "b": "EN",
+    "class": "collector",
+    "name": "Jalan Timur"
+   },
+   {
+    "a": "MW",
+    "b": "PBN",
+    "class": "collector",
+    "name": "Penghubung barat"
+   },
+   {
+    "a": "PBN",
+    "b": "WS",
+    "class": "collector",
+    "name": "Jalan Barat Daya"
+   },
+   {
+    "a": "WS",
+    "b": "WB",
+    "class": "collector",
+    "name": "Jalan Barat"
+   },
+   {
+    "a": "WB",
+    "b": "WN",
+    "class": "collector",
+    "name": "Jalan Barat"
+   },
+   {
+    "a": "WN",
+    "b": "UC",
+    "class": "collector",
+    "name": "Jalan Utara"
+   },
+   {
+    "a": "UC",
+    "b": "EN",
+    "class": "collector",
+    "name": "Jalan Utara"
+   },
+   {
+    "a": "UC",
+    "b": "BC",
+    "class": "collector",
+    "name": "Jalan Tengah"
+   },
+   {
+    "a": "WB",
+    "b": "BC",
+    "class": "collector",
+    "name": "Jalan Belakang"
+   },
+   {
+    "a": "BC",
+    "b": "EB",
+    "class": "collector",
+    "name": "Jalan Belakang"
+   },
+   {
+    "a": "ES",
+    "b": "PTN",
+    "class": "collector",
+    "name": "Jalan Tenggara"
+   },
+   {
+    "a": "PTN",
+    "b": "ME",
+    "class": "collector",
+    "name": "Penghubung timur"
+   },
+   {
+    "a": "WS",
+    "b": "UG",
+    "class": "collector",
+    "name": "Jalan penghubung kampus",
+    "optional": "campus",
+    "npc_cars": false
+   }
+  ]
+ }
 }

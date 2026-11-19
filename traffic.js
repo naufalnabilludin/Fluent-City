@@ -25,8 +25,7 @@
   const T_OVERTAKE = 6, T_UNSTUCK = 18, T_DEADLOCK = 22, T_CRASH = 3, T_FADE = 0.6;
   const CYCLE = 24;           // dtk: sumbu x hijau 0–9, kuning 9–11; sumbu z hijau 12–21, kuning 21–23; sisanya merah semua
 
-  // Ruas yang tidak dipakai mobil NPC: jalur servis sempit di dalam lapangan (taksi dan mobil pemain saja).
-  const SKIP = ['MC|SN', 'WS|UG'];   // WS|UG: jalan penghubung kampus (buntu, taksi saja)
+  // Ruas yang tidak dipakai mobil NPC (jalur servis Jalan Stasiun, jalan penghubung kampus buntu) ditandai `npcCars: false` di data graf (city_layout.json).
   // Jarak dari titik simpul ke ujung lajur (garis henti). MC = persimpangan lama Jalan Stasiun × jalan raya.
   const TRIM = { junction: 6.5, bend: 5.5, pass: 1, MC: 7.3 };
   // Kantong parkir: lajur, koordinat awal (sepanjang sumbu lajur), jumlah slot dan kantong tunggu.
@@ -48,7 +47,7 @@
       stats: { crashes: 0, respawns: 0, overtakes: 0, unstuck: 0, parked: 0, skippedFull: 0 } };
 
     // ---------- 1. LAJUR: simpul, ruas, dan dua lajur per ruas ----------
-    const edges = env.RE.filter((e) => e.o > 0 && !SKIP.includes(e.a + '|' + e.b) && !SKIP.includes(e.b + '|' + e.a));
+    const edges = env.RE.filter((e) => e.o > 0 && e.npcCars !== false);
     for (const e of edges) for (const k of [e.a, e.b]) if (!sys.nodes[k]) sys.nodes[k] = { k, p: RN[k], edges: [], out: [], inn: [], inside: [], signal: null, lights: [] };
     for (const e of edges) { sys.nodes[e.a].edges.push(e); sys.nodes[e.b].edges.push(e); }
     for (const nd of Object.values(sys.nodes)) {
@@ -64,7 +63,7 @@
     for (const e of edges) for (const [a, b] of [[e.a, e.b], [e.b, e.a]]) {
       const A = RN[a], B = RN[b], len = Math.hypot(B[0] - A[0], B[1] - A[1]), d = [(B[0] - A[0]) / len, (B[1] - A[1]) / len], n = [-d[1], d[0]];
       const ta = sys.nodes[a].trim, tb = sys.nodes[b].trim, L = Math.max(0.5, len - ta - tb);
-      const lane = { id: a + '>' + b, from: sys.nodes[a], to: sys.nodes[b], d, n, o: e.o, L, h: Math.atan2(d[0], d[1]), axis: Math.abs(d[0]) > 0.5 ? 'x' : 'z',
+      const lane = { id: a + '>' + b, from: sys.nodes[a], to: sys.nodes[b], d, n, o: e.o, vmax: e.speed || VMAX, cls: e.cls, L, h: Math.atan2(d[0], d[1]), axis: Math.abs(d[0]) > 0.5 ? 'x' : 'z',
         start: [A[0] + d[0] * ta + n[0] * e.o, A[1] + d[1] * ta + n[1] * e.o], bay: null, conns: {} };
       sys.lanes[lane.id] = lane; sys.nodes[a].out.push(lane); sys.nodes[b].inn.push(lane);
     }
@@ -326,6 +325,7 @@
         let limit = Infinity, reason = null, vcap = VMAX;
         if (tr.state === 'lane') {
           const lane = tr.lane, bay = lane.bay, dEnd = lane.L - tr.s;
+          vcap = lane.vmax;                                                        // batas kecepatan mengikuti kelas jalan (data graf)
           // parkir: masuk kantong hanya kalau masih ada tempat (slot + kantong tunggu). Penuh → lanjut, tidak berhenti di jalan.
           if (bay && tr.wantBay && !tr.bay && tr.s >= bay.sIn - 0.4 && tr.s < bay.sIn + 1.2) {
             if (bay.queue.length < bay.cap && !tr.overtake) { bay.queue.push(v); tr.bay = bay; tr.parkT = 6 + rand() * 10; tr.leaving = tr.merging = false; sys.stats.parked++; }

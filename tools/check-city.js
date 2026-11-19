@@ -2,7 +2,7 @@
 // Memeriksa data/config/city_layout.json terhadap docs/PLAN.md (tiap tempat bernomor punya tepat satu entri), grid masterplan,
 // konsistensi geometri (kotak, arah muka, pintu di tepi), baseline 1.0 (docs/baseline/buildings.json), salinan tertanam di
 // index.html, dan aturan "dua skala tidak dicampur".
-// Tahap 3 menambah: baseline_pose (bingkai lokal geometri), penduduk luar ruangan milik gedung. Tahap 8 akan menambah aturan status lahan.
+// Tahap 3 menambah: baseline_pose (bingkai lokal geometri), penduduk luar ruangan milik gedung. Tahap 4a menambah: graf jalan (road_network). Tahap 8 akan menambah aturan status lahan.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
@@ -137,6 +137,52 @@ const outdoor = npcBase.filter((n) => n.space === 'outdoor' && n.id !== 'hadi').
 const owned = {};
 for (const b of L.buildings) for (const id of b.npcs || []) { (owned[id] = owned[id] || []).push(b.id); if (!npcBase.some((n) => n.id === id && n.space === 'outdoor')) err(`#${b.place_no} ${b.id}: npcs "${id}" bukan penduduk luar ruangan di baseline`); }
 for (const id of outdoor) { const o = owned[id] || []; if (o.length !== 1) err(`penduduk luar "${id}": dimiliki ${o.length} gedung (harus tepat 1)`); }
+
+// ---- graf jalan (Tahap 4a): skema, konektivitas, dan tidak ada ruas yang memotong footprint ----
+const RN = L.road_network;
+if (!RN) err('road_network tidak ada');
+else {
+  const cls = RN.classes || {};
+  for (const k of ['boulevard', 'collector', 'local']) {
+    const c = cls[k];
+    if (!c) { err(`road_network.classes.${k} tidak ada`); continue; }
+    for (const q of ['speed_mps', 'lane_offset', 'width_m', 'lanes_per_direction']) if (!(c[q] > 0)) err(`road_network.classes.${k}.${q} harus > 0`);
+    if (c.lane_offset * 2 > c.width_m) err(`kelas ${k}: dua lajur (offset ${c.lane_offset}) tidak muat di lebar ${c.width_m} m`);
+  }
+  if (cls.boulevard && cls.collector && cls.local && !(cls.boulevard.speed_mps > cls.collector.speed_mps && cls.collector.speed_mps > cls.local.speed_mps)) err('kecepatan kelas harus boulevard > collector > local');
+  const nodes = RN.nodes || {}, half = L.world_size_m / 2;
+  for (const [k, n] of Object.entries(nodes)) {
+    if (!Number.isFinite(n.x) || !Number.isFinite(n.z)) err(`simpul ${k}: x,z bukan angka`);
+    else if (Math.abs(n.x) > half || Math.abs(n.z) > half) err(`simpul ${k}: di luar tanah dasar (${n.x}, ${n.z})`);
+    if (n.campus_taxi_node && k !== 'UG') err(`simpul ${k}: campus_taxi_node hanya untuk UG`);
+  }
+  const seen = new Set(), adj = {};
+  RN.edges.forEach((e, i) => {
+    const tag = `ruas #${i} ${e.a}-${e.b}`;
+    if (!nodes[e.a] || !nodes[e.b]) { err(`${tag}: simpul tidak ada`); return; }
+    if (e.a === e.b) err(`${tag}: simpul awal = akhir`);
+    const key = [e.a, e.b].sort().join('|'); if (seen.has(key)) err(`${tag}: ruas ganda`); seen.add(key);
+    if (!cls[e.class]) { err(`${tag}: kelas "${e.class}" tidak dikenal`); return; }
+    (adj[e.a] = adj[e.a] || []).push(e.b); (adj[e.b] = adj[e.b] || []).push(e.a);
+    const A = nodes[e.a], B = nodes[e.b], len = Math.hypot(B.x - A.x, B.z - A.z);
+    if (len < 1) err(`${tag}: terlalu pendek (${len.toFixed(2)} m)`);
+    // garis tengah ditebalkan setengah lebar kelas tidak boleh masuk ke footprint gedung bernomor
+    const hw = cls[e.class].width_m / 2;
+    for (const { tag: bt, bb } of boxes) {
+      let worst = 1e9;
+      for (let u = 0; u <= len; u += 0.25) {
+        const x = A.x + (B.x - A.x) * u / len, z = A.z + (B.z - A.z) * u / len;
+        worst = Math.min(worst, Math.hypot(Math.max(bb.x0 - x, 0, x - bb.x1), Math.max(bb.z0 - z, 0, z - bb.z1)));
+      }
+      if (worst < hw - 0.05) err(`${tag} (kelas ${e.class}, lebar ${hw * 2} m) memotong footprint ${bt}: jarak garis tengah ${worst.toFixed(2)} m < ${hw} m`);
+    }
+  });
+  const ids = Object.keys(nodes); const comp = new Set([ids[0]]), q = [ids[0]];
+  while (q.length) for (const nb of adj[q.shift()] || []) if (!comp.has(nb)) { comp.add(nb); q.push(nb); }
+  if (comp.size !== ids.length) err(`jaringan jalan tidak terhubung: ${ids.filter((k) => !comp.has(k)).join(', ')} terpisah`);
+  const byClass = {}; for (const e of RN.edges) byClass[e.class] = (byClass[e.class] || 0) + 1;
+  infos.push(`graf jalan: ${ids.length} simpul, ${RN.edges.length} ruas (${Object.entries(byClass).map(([k, v]) => k + ' ' + v).join(', ')}), status ${RN.status}`);
+}
 
 // ---- kampus: hanya rujukan ----
 const c = L.campus;
