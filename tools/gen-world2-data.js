@@ -223,7 +223,7 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
     { id: 'harbor', name: 'Stasiun Harbor', en: 'Harbor Station', side: 's', pos: 121 },
     { id: 'central', name: 'Stasiun Fluent Central', en: 'Fluent Central Station', side: 's', pos: 0 },
     { id: 'hunian', name: 'Stasiun Hunian Barat', en: 'West Residential Station', side: 'w', pos: 50 },
-    { id: 'kampus', name: 'Stasiun Kampus', en: 'Campus Station', side: 'w', pos: -60 } ], train: { cars: 3, speed_m_s: 8, call_speed_m_s: 26, ride_speed_m_s: 18, dwell_s: 12 } };
+    { id: 'kampus', name: 'Stasiun Kampus', en: 'Campus Station', side: 'w', pos: -60 } ], train: { cars: 3, speed_m_s: 15, call_speed_m_s: 40, ride_speed_m_s: 26, dwell_s: 8 } };
 }
 
 // ---------- 7. status lahan (Tahap 8, PLAN.md 7.4e): data saja, field land_status (status = status konten tempat, K12) ----------

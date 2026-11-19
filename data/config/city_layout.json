@@ -3719,10 +3719,10 @@
    ],
    "train": {
     "cars": 3,
-    "speed_m_s": 8,
-    "call_speed_m_s": 26,
-    "ride_speed_m_s": 18,
-    "dwell_s": 12
+    "speed_m_s": 15,
+    "call_speed_m_s": 40,
+    "ride_speed_m_s": 26,
+    "dwell_s": 8
    }
   }
  }

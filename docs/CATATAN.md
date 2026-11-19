@@ -1053,3 +1053,4 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 - PLAN 7.4i, K60. Cadangan: backups/index-2026-11-19-sebelum-kereta-layang.html. Diperiksa di game: dimuat tanpa galat, tiang dan dek terlihat, kereta berputar, V mengunci kamera dan menghentikan kereta, Esc melepas. Tes browser penuh tidak dijalankan.
 
 - 19 Nov 2026: tahap 2 kereta layang (rel lama dibuang, 6 stasiun, kereta bisa dinaiki), sudut lintasan halus, Stasiun Fluent dipindah ke blk_riverside. test-world2 D3/F ditulis ulang untuk kereta layang; belum dijalankan penuh (pemilik yang menguji).
+- Gedung latar mundur >= 11 m dari kereta layang; kereta dipercepat (15 m/dtk jalan, 40 dipanggil, 26 membawa penumpang, berhenti 8 dtk). Belum diuji pemilik.
