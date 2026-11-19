@@ -242,6 +242,15 @@ else {
         if (!inBand.length || inBand.some(([k]) => !cross.has(k))) err(`2.0 ruas ${e.a}-${e.b} (${e.road}) memotong rel di luar simpul perlintasan`);
       }
     }
+    for (const c of rail.crossings || []) {
+      if (!['underpass', 'level_crossing', 'pedestrian'].includes(c.type)) err(`2.0 perlintasan ${c.id}: type "${c.type}" tidak dikenal`);
+      if (c.type === 'underpass') {                          // D13: tanjakan di kedua sisi dan tanpa simpang di tanjakan
+        if (!(c.ramp_m > 0 && c.clearance_m >= 4)) err(`2.0 underpass ${c.id}: ramp_m > 0 dan clearance_m >= 4 wajib`);
+        const n = nodes[c.node], es = n ? P2.edges.filter((e) => e.a === c.node || e.b === c.node) : [];
+        if (es.length !== 2) err(`2.0 underpass ${c.id}: simpul ${c.node} harus tepat dua ruas (tanpa simpang di tanjakan), ada ${es.length}`);
+        for (const e of es) { const o = nodes[e.a === c.node ? e.b : e.a], L2 = Math.hypot(o.gx - n.gx, o.gz - n.gz) * U; if (L2 < c.ramp_m) err(`2.0 underpass ${c.id}: ruas ke ${e.a === c.node ? e.b : e.a} hanya ${L2.toFixed(1)} m < tanjakan ${c.ramp_m} m`); }
+      }
+    }
     for (const c of rail.crossings || []) if (c.type === 'pedestrian' && !(c.gz === rail.gz && c.gx > 0 && c.gx < 100)) err(`2.0 perlintasan pejalan ${c.id}: harus di garis rel di dalam grid`);
     const railRect = { x0: rail.gx_from, x1: rail.gx_to, z0: rz0, z1: rz1 };
     for (const b of P2.blocks || []) { const o = overlap({ x0: b.rect.gx0, x1: b.rect.gx1, z0: b.rect.gz0, z1: b.rect.gz1 }, railRect); if (o.w > 0.01 && o.d > 0.01) err(`2.0 blok ${b.id}: menimpa koridor rel`); }
@@ -256,6 +265,8 @@ else {
   // blok lahan
   const blocks = P2.blocks || [], bids = new Set();
   const zoneIds = new Set(L.districts.map((d) => d.id));
+  const shore = P2.shoreline;
+  if (!shore || !(shore.gz > 93 && shore.gz <= 100)) err('2.0 shoreline.gz harus di antara 93 dan 100 (D14)');
   for (const b of blocks) {
     const tag = `2.0 blok ${b.id}`, R = { x0: b.rect.gx0, x1: b.rect.gx1, z0: b.rect.gz0, z1: b.rect.gz1 };
     if (bids.has(b.id)) err(`${tag}: id ganda`); bids.add(b.id);
@@ -267,6 +278,7 @@ else {
     const kind = b.kind, w = (R.x1 - R.x0) * U, dd = (R.z1 - R.z0) * U, big = Math.max(w, dd);
     if (kind === 'developed' && big > 140) err(`${tag}: sisi ${big.toFixed(0)} m > 140 m (blok terlalu besar)`);
     else if (kind === 'developed' && big > 110) infos.push(`blok ${b.id}: sisi terpanjang ${big.toFixed(0)} m (> 110 m, batas blok kecil ITDP)`);
+    if (shore && R.z1 > shore.gz - (shore.promenade_units || 0) + 0.01) err(`${tag}: melewati promenade/garis pantai (Z ${R.z1} > ${shore.gz - (shore.promenade_units || 0)})`);
     if (kind === 'green' && b.district !== 'central_park') err(`${tag}: blok hijau harus central_park`);
   }
   for (let i = 0; i < blocks.length; i++) for (let j = i + 1; j < blocks.length; j++) {

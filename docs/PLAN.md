@@ -357,6 +357,9 @@ Menyusun ulang tata ruang kota menurut masterplan Compact University City (`mast
 | D10 | Ukuran kota (19 Nov 2026) | **Kota diperluas ke 420 m.** Grid 100 × 100 unit mengisi seluruh tanah dasar 420 × 420 m; 4,2 m/unit berlaku. Kota 1.0 (± 132 × 116 m) bukan lagi batas kota. Default pemetaan: `x_dunia = -210 + X × 4,2`, `z_dunia = -210 + Z × 4,2` (lihat `DECISIONS.md` K10). |
 | D12 | Posisi kampus (19 Nov 2026) | **Kampus boleh bergeser** ke Campus District menurut pemetaan D10/K10. Menggantikan default "posisi kampus dipertahankan". Keputusan posisi final dan pengerjaannya di Tahap 5; menyentuh `campus_layout.json` dan data taksi. |
 | D11 | Ruko menjadi gedung bernama (19 Nov 2026) | Sembilan ruko (#12-#20) dipisahkan dari gedung pengisi generator dan dijadikan gedung bernama di Tahap 3, supaya bisa punya akar gedung sendiri. Dikerjakan dengan hati-hati: posisi dan tampilan di Tahap 3 harus sama dengan 1.0 (tanda tangan collider `b361edf1`). |
+| D13 | Perlintasan rel (19 Nov 2026) | **Underpass.** Jalan kendaraan memotong rel lewat underpass, bukan perlintasan sebidang (tanjakan turun dan naik di kedua sisi). Rel dibangun di Tahap 6. |
+| D14 | Garis pantai (19 Nov 2026) | Digeser ke selatan: air mulai Z 98 (semula Z 93), promenade Z 96,5-98. Zona South Transit & Waterfront menjadi X 34-97 · Z 74-98. |
+| D15 | Pengaktifan jaringan jalan 2.0 (19 Nov 2026) | **Diaktifkan sekaligus** di awal Tahap 5, bukan per distrik: keliling kolektor dan boulevard saling bergantung. `traffic.js`, area kendaraan, aspal, halte, dan lampu dibuat data-driven dari graf. |
 
 ### 7.2 Distrik masterplan dan tempat
 
@@ -368,7 +371,7 @@ Lima distrik. Koordinat relatif konseptual: peta 100 × 100, X barat ke timur, Z
 | North Academic District (utara tengah) | `north_academic` | 38-64 · 4-28 | Perluasan pendidikan dan literasi |
 | West Residential District (barat tengah) | `west_residential` | 4-34 · 45-70 | Hunian, kebugaran, interaksi warga |
 | **Pasar District** (timur tengah; dulu "Central & East Commercial", D2) | `pasar` | 66-97 · 24-70 | Pusat ekonomi, bangunan rapat, menara |
-| South Transit & Waterfront District (selatan) | `transit_waterfront` | 34-97 · 74-93 | Transportasi dan rekreasi tepi air |
+| South Transit & Waterfront District (selatan) | `transit_waterfront` | 34-97 · 74-98 | Transportasi dan rekreasi tepi air (garis pantai digeser ke Z 98, D14) |
 | Taman tengah kota (D3) | `central_park` | 38-64 · 28-72 | Ruang terbuka, tanpa bangunan |
 
 Pemetaan tempat bernomor ke distrik masterplan. Field baru `distrik_masterplan` ditambahkan di data; field distrik lama (Pusat/Pinggiran) **tidak diganti**.
@@ -421,7 +424,7 @@ Tidak punya interior, kosakata, atau kunci level. Kolom "Kode" dipakai sebagai i
 | `bike_lane` | Bike Lane | lintas distrik | Jalur sepeda yang menghubungkan semua distrik | 6 |
 | `rail_line` | Rel kereta (D4) | South Transit & Waterfront | Rel baru bersama Stasiun Fluent Central, collider sepanjang rel, penyeberangan. Jalan yang memotong rel hanya di titik perlintasan atau underpass | 6 |
 
-Rancangan jaringan 420 m (Tahap 4b, belum aktif; data `road_network_2_0` di `city_layout.json`, gambar `docs/jaringan-jalan-2.0.svg`, keputusan K21-K29 di `DECISIONS.md`): keliling kolektor, Avenue Tengah (X 36) dan Boulevard Utama (Z 73) sebagai boulevard, rel di Z 81 dengan tiga perlintasan kendaraan dan satu lintasan pejalan kaki di stasiun, 16 blok lahan. Hierarki jalan (Tahap 4): `boulevard` (dua lajur tiap arah, median hijau, trotoar), `collector` (dua lajur, akses ke bangunan dan antardistrik), `local` (jalan lingkungan, kecepatan rendah), dan jalur pedestrian. Pola: satu boulevard barat-timur, satu avenue utara-selatan melewati pusat kota, kolektor menghubungkan hunian dan komersial, hindari jalan buntu, tiap distrik lebih dari satu akses.
+Rancangan jaringan 420 m (Tahap 4b, belum aktif; data `road_network_2_0` di `city_layout.json`, gambar `docs/jaringan-jalan-2.0.svg`, keputusan K21-K29 di `DECISIONS.md`): keliling kolektor, Avenue Tengah (X 36) dan Boulevard Utama (Z 73) sebagai boulevard, rel di Z 81 dengan tiga underpass kendaraan (D13) dan satu lintasan pejalan kaki di stasiun, garis pantai di Z 98 (D14), 16 blok lahan. Hierarki jalan (Tahap 4): `boulevard` (dua lajur tiap arah, median hijau, trotoar), `collector` (dua lajur, akses ke bangunan dan antardistrik), `local` (jalan lingkungan, kecepatan rendah), dan jalur pedestrian. Pola: satu boulevard barat-timur, satu avenue utara-selatan melewati pusat kota, kolektor menghubungkan hunian dan komersial, hindari jalan buntu, tiap distrik lebih dari satu akses.
 
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 

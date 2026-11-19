@@ -98,18 +98,18 @@
    "id": "transit_waterfront",
    "name": "South Transit & Waterfront District",
    "kind": "district",
-   "note": "Selatan. Transportasi dan rekreasi tepi air",
+   "note": "Selatan. Transportasi dan rekreasi tepi air (garis pantai digeser ke Z 98, D14)",
    "grid": {
     "x0": 34,
     "x1": 97,
     "z0": 74,
-    "z1": 93
+    "z1": 98
    },
    "world": {
     "x0": -67.2,
     "x1": 197.4,
     "z0": 100.8,
-    "z1": 180.6
+    "z1": 201.6
    }
   },
   {
@@ -1445,13 +1445,13 @@
     "gz": 81,
     "x": -58.8,
     "z": 130.2,
-    "note": "perlintasan rel di Avenue Tengah"
+    "note": "underpass di bawah rel (Avenue Tengah)"
    },
    "SV": {
     "gx": 36,
-    "gz": 85,
+    "gz": 89,
     "x": -58.8,
-    "z": 147
+    "z": 163.8
    },
    "KE": {
     "gx": 65,
@@ -1482,13 +1482,13 @@
     "gz": 81,
     "x": 63,
     "z": 130.2,
-    "note": "perlintasan rel di Jalan Timur Tengah"
+    "note": "underpass di bawah rel (Jalan Timur Tengah)"
    },
    "SE": {
     "gx": 65,
-    "gz": 85,
+    "gz": 89,
     "x": 63,
-    "z": 147
+    "z": 163.8
    },
    "KO": {
     "gx": 98,
@@ -1513,13 +1513,13 @@
     "gz": 81,
     "x": 201.6,
     "z": 130.2,
-    "note": "perlintasan rel di Jalan Timur"
+    "note": "underpass di bawah rel (Jalan Timur)"
    },
    "SO": {
     "gx": 98,
-    "gz": 85,
+    "gz": 89,
     "x": 201.6,
-    "z": 147
+    "z": 163.8
    },
    "KL": {
     "gx": 82,
@@ -1816,7 +1816,7 @@
   ],
   "rail_line": {
    "status": "planned",
-   "note": "Rel dibangun di Tahap 6 bersama Stasiun Fluent Central (D4). Melintang barat-timur di selatan stasiun. Jalan hanya boleh memotong rel di simpul bertanda crossing.",
+   "note": "Rel dibangun di Tahap 6 bersama Stasiun Fluent Central (D4). Melintang barat-timur di selatan stasiun, di atas jembatan di tiga underpass (D13). Jalan hanya boleh memotong rel di simpul bertanda crossing.",
    "gz": 81,
    "half_width_units": 1,
    "gx_from": 0,
@@ -1828,19 +1828,25 @@
     {
      "id": "rc_avenue",
      "node": "RV",
-     "type": "level_crossing",
+     "type": "underpass",
+     "ramp_m": 26,
+     "clearance_m": 4.5,
      "note": "Avenue Tengah"
     },
     {
      "id": "rc_timur_tengah",
      "node": "RE",
-     "type": "level_crossing",
+     "type": "underpass",
+     "ramp_m": 26,
+     "clearance_m": 4.5,
      "note": "Jalan Timur Tengah"
     },
     {
      "id": "rc_timur",
      "node": "RO",
-     "type": "level_crossing",
+     "type": "underpass",
+     "ramp_m": 26,
+     "clearance_m": 4.5,
      "note": "Jalan Timur"
     },
     {
@@ -1853,6 +1859,12 @@
      "note": "lintasan pejalan kaki lewat stasiun (spine menuju Harbor Market), bukan jalan kendaraan"
     }
    ]
+  },
+  "shoreline": {
+   "gz": 98,
+   "z": 201.6,
+   "promenade_units": 1.5,
+   "note": "D14: air mulai Z 98; promenade Z 96,5-98 (Tahap 6)."
   },
   "blocks": [
    {
@@ -2176,14 +2188,14 @@
      "gx0": 2,
      "gx1": 34.33,
      "gz0": 82,
-     "gz1": 92
+     "gz1": 96.5
     },
     "note": "lanjutan blk_sw_reserved_n di selatan rel",
     "world": {
      "x0": -201.6,
      "x1": -65.81,
      "z0": 134.4,
-     "z1": 176.4
+     "z1": 195.3
     }
    },
    {
@@ -2199,15 +2211,15 @@
     "rect": {
      "gx0": 37.67,
      "gx1": 64.17,
-     "gz0": 85.83,
-     "gz1": 92
+     "gz0": 89.83,
+     "gz1": 96.5
     },
     "note": "Taman Riverside dan Waterfront Promenade",
     "world": {
      "x0": -51.79,
      "x1": 59.51,
-     "z0": 150.49,
-     "z1": 176.4
+     "z0": 167.29,
+     "z1": 195.3
     }
    },
    {
@@ -2223,15 +2235,15 @@
     "rect": {
      "gx0": 65.83,
      "gx1": 97.17,
-     "gz0": 85.83,
-     "gz1": 92
+     "gz0": 89.83,
+     "gz1": 96.5
     },
     "note": "Harbor Market dan dermaga",
     "world": {
      "x0": 66.49,
      "x1": 198.11,
-     "z0": 150.49,
-     "z1": 176.4
+     "z0": 167.29,
+     "z1": 195.3
     }
    }
   ]

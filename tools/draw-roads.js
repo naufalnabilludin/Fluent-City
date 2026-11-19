@@ -18,7 +18,8 @@ out.push(`<rect width="100%" height="100%" fill="#ffffff"/>`);
 out.push(`<text x="${M}" y="26" font-size="16" font-weight="600" fill="#1f2a44">${live ? 'Jaringan jalan 1.0 (aktif) pada grid masterplan' : 'Rancangan jaringan jalan 2.0 (Tahap 4b, belum aktif)'}</text>`);
 out.push(`<text x="${M}" y="42" font-size="11" fill="#5F5E5A">1 unit grid = ${U} m · utara di atas · titik (0,0) = barat laut · koordinat dunia = ${O[0]} + unit × ${U}</text>`);
 out.push(`<rect x="${M}" y="${M}" width="${SIZE}" height="${SIZE}" fill="#f7f6f2" stroke="#888780" stroke-width="0.5"/>`);
-out.push(`<rect x="${M}" y="${px(93)}" width="${SIZE}" height="${7 * S}" fill="#cfe6f7"/><text x="${M + SIZE / 2}" y="${px(96.7)}" font-size="11" fill="#0C447C" text-anchor="middle">perairan (Z 93-100)</text>`);
+const SH = (L.road_network_2_0.shoreline || { gz: 93 }).gz;
+out.push(`<rect x="${M}" y="${px(SH)}" width="${SIZE}" height="${(100 - SH) * S}" fill="#cfe6f7"/><text x="${M + SIZE / 2}" y="${px(SH) + (100 - SH) * S / 2 + 3}" font-size="10" fill="#0C447C" text-anchor="middle">perairan (Z ${SH}-100)</text>`);
 for (let g = 10; g < 100; g += 10) { out.push(`<line x1="${px(g)}" y1="${M}" x2="${px(g)}" y2="${M + SIZE}" stroke="#e6e4dc" stroke-width="0.5"/><line x1="${M}" y1="${px(g)}" x2="${M + SIZE}" y2="${px(g)}" stroke="#e6e4dc" stroke-width="0.5"/>`); out.push(`<text x="${px(g)}" y="${M - 4}" font-size="8" fill="#888780" text-anchor="middle">${g}</text><text x="${M - 4}" y="${px(g) + 3}" font-size="8" fill="#888780" text-anchor="end">${g}</text>`); }
 for (const d of L.districts) {
   const [fill, stroke] = ZCOL[d.id] || ['#eee', '#999'], g = d.grid;
@@ -53,7 +54,8 @@ if (!live) {
     out.push(`<text x="${mx}" y="${my}" font-size="8" font-weight="600" fill="#fff" stroke="${COLOR[e.class]}" stroke-width="2.4" paint-order="stroke" text-anchor="middle" ${vert ? `transform="rotate(-90 ${mx} ${my})"` : ''} dy="${vert ? 3 : -3}">${esc(r.name)}</text>`);
   }
   for (const c of net.rail_line.crossings) {
-    if (c.node) { const [x, y] = pos(c.node); out.push(`<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="none" stroke="#c0392b" stroke-width="1.6"/><line x1="${x - 6}" y1="${y - 6}" x2="${x + 6}" y2="${y + 6}" stroke="#c0392b" stroke-width="1.4"/><line x1="${x - 6}" y1="${y + 6}" x2="${x + 6}" y2="${y - 6}" stroke="#c0392b" stroke-width="1.4"/>`); }
+    if (c.node && c.type === 'underpass') { const [x, y] = pos(c.node); const rp = (c.ramp_m || 26) / U * S; out.push(`<line x1="${x}" y1="${y - rp}" x2="${x}" y2="${y + rp}" stroke="#2c7be5" stroke-width="2" stroke-dasharray="2 2"/><rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="#2c7be5" fill-opacity="0.25" stroke="#2c7be5" stroke-width="1.6"/>`); }
+    else if (c.node) { const [x, y] = pos(c.node); out.push(`<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="none" stroke="#c0392b" stroke-width="1.6"/><line x1="${x - 6}" y1="${y - 6}" x2="${x + 6}" y2="${y + 6}" stroke="#c0392b" stroke-width="1.4"/><line x1="${x - 6}" y1="${y + 6}" x2="${x + 6}" y2="${y - 6}" stroke="#c0392b" stroke-width="1.4"/>`); }
     else out.push(`<polygon points="${px(c.gx)},${px(c.gz) - 9} ${px(c.gx) + 8},${px(c.gz) + 6} ${px(c.gx) - 8},${px(c.gz) + 6}" fill="#f1c40f" stroke="#222" stroke-width="1"/><text x="${px(c.gx)}" y="${px(c.gz) - 12}" font-size="8" text-anchor="middle" fill="#222">jalan kaki</text>`);
   }
 }
@@ -66,7 +68,7 @@ for (const [k, n] of Object.entries(net.nodes)) {
 const ly = M + SIZE + 22;
 out.push(`<g font-size="10" fill="#333">`);
 [['boulevard', 'Boulevard (9 m/dtk, 14 m, median)'], ['collector', 'Collector (7 m/dtk, 7 m)'], ['local', 'Local (4,5 m/dtk, 6 m)']].forEach(([k, t], i) => out.push(`<line x1="${M + i * 200}" y1="${ly}" x2="${M + i * 200 + 28}" y2="${ly}" stroke="${COLOR[k]}" stroke-width="${k === 'boulevard' ? 6 : k === 'collector' ? 4 : 3}"/><text x="${M + i * 200 + 34}" y="${ly + 3}">${t}</text>`));
-if (!live) out.push(`<rect x="${M}" y="${ly + 14}" width="11" height="11" fill="none" stroke="#c0392b" stroke-width="1.6"/><text x="${M + 16}" y="${ly + 23}">perlintasan rel (jalan kendaraan)</text><polygon points="${M + 215},${ly + 14} ${M + 223},${ly + 26} ${M + 207},${ly + 26}" fill="#f1c40f" stroke="#222"/><text x="${M + 229}" y="${ly + 23}">lintasan pejalan kaki di stasiun</text><text x="${M + 420}" y="${ly + 23}">kotak putus-putus = blok lahan</text>`);
+if (!live) out.push(`<rect x="${M}" y="${ly + 14}" width="11" height="11" fill="#2c7be5" fill-opacity="0.25" stroke="#2c7be5" stroke-width="1.6"/><text x="${M + 16}" y="${ly + 23}">underpass di bawah rel (garis biru = tanjakan)</text><polygon points="${M + 215},${ly + 14} ${M + 223},${ly + 26} ${M + 207},${ly + 26}" fill="#f1c40f" stroke="#222"/><text x="${M + 229}" y="${ly + 23}">lintasan pejalan kaki di stasiun</text><text x="${M + 420}" y="${ly + 23}">kotak putus-putus = blok lahan</text>`);
 out.push(`</g></svg>`);
 const target = path.join(root, live ? 'docs/jaringan-jalan-1.0.svg' : 'docs/jaringan-jalan-2.0.svg');
 fs.writeFileSync(target, out.join('\n') + '\n');
