@@ -464,6 +464,10 @@ Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.jso
 - Tidak diubah karena belum diputuskan: Ruby, Daniel, Ms. Reyes, dan Mr. Okafor berdiri di luar ruangan, bukan di interior tempatnya (itu kondisi 1.0 dan tidak diubah 2.0 kecuali ada keputusan).
 - Status tabel bagian 2 untuk #4-#11 diperbarui dari "Belum" menjadi "Ada" (semuanya sudah dibangun, lihat CATATAN).
 
+### 7.5b Mode dunia 2.0 (Tahap 5, berflag)
+
+Dunia 2.0 aktif dengan `http://localhost:5174/?world=2` (bawaan tetap dunia 1.0 sampai semua uji lolos dan pemilik memutuskan). Di mode itu semua gedung bernomor berpindah ke `target` (7.4b), jalan dan taksi memakai `road_network_2_0`, kampus di blok kampus, dan Fluent Junior High School (#21) berdiri sebagai kerangka dengan papan "Segera dibuka". Uji: `tools/test-world2.js`.
+
 ### 7.6 Data tata ruang
 
 `data/config/city_layout.json` (dibuat di Tahap 2) menyimpan grid masterplan, enam zona (lima distrik + taman tengah), dan satu entri per tempat bernomor (`place_no` mengacu ke tabel bagian 2). Kampus hanya dirujuk ke `campus_layout.json`, koordinatnya tidak diduplikasi. Sejak Tahap 3 tiap tempat bernomor punya akar gedung di `index.html` (`BUILDINGS`): mengubah `x, z, rotation` entri itu memindahkan eksterior, tabrakan, pintu luar, titik tiba, ikon peta, dan penduduk luar ruangan milik gedung (`npcs`); interior tidak ikut. Graf jalan (`road_network`: simpul, ruas, kelas boulevard/collector/local, kecepatan per kelas) juga ada di berkas itu sejak Tahap 4a; isinya masih jaringan 1.0 sampai rancangan 420 m (Tahap 4b) aktif. Setiap perubahan tempat diedit di PLAN.md dulu, lalu di berkas itu, lalu `node tools/sync-dialog.js` dan `node tools/check-city.js` (yang menolak bila ada tempat PLAN tanpa entri atau sebaliknya).

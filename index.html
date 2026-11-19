@@ -708,6 +708,8 @@ const addCircleCol = (x, z, r) => colliders.push({ type: 'circle', x, z, r });
 // Tabrakan, pintu luar, titik tiba, titik label luar ruangan, dan penduduk luar ruangan dilacak dan dihitung ulang dari
 // transformasi yang sama (bldApply). Interior adalah ruang teleport di koordinat jauh (x > REMOTE_X) dan tidak pernah ikut bergerak.
 const CITY_LAYOUT = (() => { try { const c = JSON.parse(document.getElementById('cityLayoutFallback').textContent); return c && c.buildings ? c : null; } catch (e) { return null; } })();
+// Dunia 2.0 (Tahap 5, D15): mode berflag di samping dunia 1.0. Aktif dengan ?world=2 dan bila road_network_2_0 ada. Bawaan tetap dunia 1.0.
+const WORLD2 = !!(CITY_LAYOUT && CITY_LAYOUT.road_network_2_0 && /[?&]world=2\b/.test(location.search));
 const REMOTE_X = 150;
 const BUILDINGS = {};
 let CAP = null;                                          // jendela tangkap yang sedang terbuka
@@ -716,7 +718,8 @@ function getBuilding(id) {
   const e = CITY_LAYOUT ? CITY_LAYOUT.buildings.find((q) => q.id === id) || null : null;
   const bp = e && e.baseline_pose;
   const base = bp ? { x: bp.x, z: bp.z, rot: bp.rotation } : { x: 0, z: 0, rot: 0 };
-  const pose = e && typeof e.x === 'number' && typeof e.z === 'number' ? { x: e.x, z: e.z, rot: typeof e.rotation === 'number' ? e.rotation : base.rot } : { ...base };
+  const tp = WORLD2 && e && e.target;                      // dunia 2.0: pose dari target masterplan
+  const pose = tp ? { x: tp.x, z: tp.z, rot: tp.rotation } : e && typeof e.x === 'number' && typeof e.z === 'number' ? { x: e.x, z: e.z, rot: typeof e.rotation === 'number' ? e.rotation : base.rot } : { ...base };
   const root = new THREE.Group(), inner = new THREE.Group();
   root.name = 'bld:' + id; root.add(inner); scene.add(root);
   return (BUILDINGS[id] = { id, entry: e, base, pose, root, inner, cols: [], pts: [], moved: false });
@@ -838,7 +841,10 @@ function buildGround() {
 }
 
 // `owner` (opsional): id gedung bernama di city_layout.json; seluruh blok (badan, lis atap, jendela, tabrakan) masuk ke akarnya.
-function addBuilding(o) { return o.owner ? inBuilding(o.owner, () => addBuildingRaw(o)) : addBuildingRaw(o); }
+function addBuilding(o) {
+  if (WORLD2 && !o.owner && !o.keep && !CAP) return null;     // dunia 2.0: gedung latar 1.0 tidak dibangun (K14)
+  return o.owner ? inBuilding(o.owner, () => addBuildingRaw(o)) : addBuildingRaw(o);
+}
 function addBuildingRaw({ x0, x1, z0, z1, h, color, face, trim = PAL.navy, windows = true, firstFloor = 0 }) {
   const w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
   const body = box(w, h, d, color, cx, h / 2, cz);
@@ -1315,22 +1321,28 @@ function buildBus(x, z, color, label) {
 
 function buildDistrict() {
   // --- tanah ---
+  if (!WORLD2) {
   flat(8, 12, 0xf2ead9, 0, 0.012, 28);                                      // Jalan Stasiun
   flat(69, 30.5, 0xf2ead9, 0, 0.012, 49.25);                                // trotoar distrik
   flat(69, 8, 0x4a556f, 0, 0.02, 40);                                       // jalan raya z 36..44
   for (let x = -32; x <= 32; x += 4) if (Math.abs(x) > 4) box(1.6, 0.02, 0.16, PAL.cream, x, 0.03, 40).castShadow = false;
   for (let i = 0; i < 7; i++) box(0.55, 0.02, 7, PAL.cream, -3 + i, 0.032, 40).castShadow = false;   // penyeberangan
   flat(22, 7.4, 0xe3effa, 0, 0.024, 48.3);                                  // pelataran stasiun
+  } else { inBuilding('station', () => flat(22, 7.4, 0xe3effa, 0, 0.024, 48.3)); inBuilding('terminal', () => flat(20.5, 19.5, 0x5d6885, 24.25, 0.024, 54.75)); }
   inBuilding('park', () => flat(20.5, 15.5, 0xbfe6c4, -24.25, 0.024, 52.75));   // rumput taman (ikut akar taman)
+  if (!WORLD2) {
   flat(20.5, 19.5, 0x5d6885, 24.25, 0.024, 54.75);                          // aspal terminal
   flat(37, 11.5, PAL.sky, -29.5, 0.03, 66.25, { roughness: 0.2 });          // Sungai Fluent
+  }
 
   // --- gerbang lorong dari lapangan ---
+  if (!WORLD2) {
   box(8.6, 0.95, 0.16, PAL.navy, 0, 4.4, 22.12);
   signPlane('Station · Bus Terminal · Park', 'train', 6.6, 0, 4.4, 22.03, Math.PI);
   signPlane('Plaza · Café · Market', 'home', 6.6, 0, 4.4, 22.21, 0);
   planter(-3.5, 23.2, PAL.yellow); planter(3.5, 23.2, PAL.yellow);
   buildLamp(-3.5, 28.5, false); buildLamp(3.3, 33.2, false);
+  }
 
   // --- gedung latar di tepi distrik ---
   inBuilding('school', buildSchoolExterior);
@@ -2140,21 +2152,116 @@ function buildCentralFronts() {                          // papan di atas pintu 
 }
 // ---------- Fase 2c: jalan untuk kendaraan, halte taksi, lampu lalu lintas ----------
 // Kendaraan hanya boleh berada di persegi-persegi ini (bukan trotoar atau lapangan).
-const ROADS = [
+const ROADS = WORLD2 ? [] : [
   { x0: -34.5, x1: 34.5, z0: 36, z1: 44 },       // jalan raya distrik selatan (termasuk lajur parkir di tepi utara)
   { x0: -4, x1: 4, z0: 21.7, z1: 36 },           // Jalan Stasiun
   { x0: -4, x1: 11.2, z0: 16.0, z1: 21.9 },      // penghubung di tepi selatan lapangan (dua jalur)
   { x0: 6.0, x1: 11.2, z0: -9.4, z1: 21.9 },     // jalur lapangan (utara–selatan, dua jalur)
   { x0: 8.4, x1: 21, z0: -9.5, z1: -4.5 },       // depan Skyline Tower (dua jalur)
 ];
-const TAXI_STOPS = [   // en = nama Inggris untuk dialog; stop = tempat taksi berhenti; drop = tempat pemain turun
+const TAXI_STOPS = WORLD2 ? [] : [   // en = nama Inggris untuk dialog; stop = tempat taksi berhenti; drop = tempat pemain turun
   { key: 'station', name: 'Stasiun Fluent Central', en: 'Fluent Central Station', sign: [-10, 44.45], stop: { main: -10 }, drop: [-10, 44.25, 0], stand: true },   // sedikit di barat garis henti lampu merah
   { key: 'terminal', name: 'Terminal Bus', en: 'the Bus Terminal', sign: [13.2, 44.6], stop: { main: 13.2 }, drop: [13.2, 44.3, 0], stand: true },
   { key: 'office', name: 'Skyline Tower', en: 'Skyline Tower', sign: [20.6, -10.2], stop: { office: true }, drop: [18.5, -10.3, Math.PI], stand: true },
   { key: 'park', name: 'Taman Riverside', en: 'Riverside Park', sign: null, stop: { main: -24 }, drop: [-24, 44.4, 0], stand: false },
 ];
 const trafficLights = [];
+// ---------- Dunia 2.0 (Tahap 5, D15): jalan, lahan, halte taksi, dan Junior High dari data city_layout.json ----------
+function buildRoads2() {
+  const NET = CITY_LAYOUT.road_network_2_0, CLS = CITY_LAYOUT.road_network.classes, ASPHALT = 0x4a556f, N = NET.nodes, fr = rng(20261120);
+  const wOf = (e) => e.width_m || CLS[e.class].width_m;
+  // 1. lahan: tanah dasar, blok, plaza, laut, promenade, dan penanda jalur rel (rel dibangun di Tahap 6)
+  flat(CITY.maxX * 2, CITY.maxZ * 2, 0xcfd8c4, 0, 0.003, 0);
+  const LAND = { developed: 0xe9e2d3, green: 0xbfe6c4, reserved: 0xd9e8c9, campus: 0xece4d2 };
+  for (const b of NET.blocks) {
+    const w = b.world; flat(w.x1 - w.x0, w.z1 - w.z0, LAND[b.kind] || 0xe9e2d3, (w.x0 + w.x1) / 2, 0.006, (w.z0 + w.z1) / 2);
+    for (const pz of b.plazas || []) flat(pz.world.x1 - pz.world.x0, pz.world.z1 - pz.world.z0, pz.kind === 'pocket_park' ? 0xcfeec2 : 0xf6ecd8, (pz.world.x0 + pz.world.x1) / 2, 0.008, (pz.world.z0 + pz.world.z1) / 2);
+  }
+  const sh = NET.shoreline, promD = sh.promenade_units * CITY_LAYOUT.masterplan_meters_per_unit;
+  flat(CITY.maxX * 2, CITY.maxZ - sh.z, 0x8ccbf2, 0, 0.01, (sh.z + CITY.maxZ) / 2, { roughness: 0.2 });
+  flat(CITY.maxX * 2, promD, 0xe6dfd0, 0, 0.009, sh.z - promD / 2);
+  flat(CITY.maxX * 2, NET.rail_line.half_width_units * 2 * CITY_LAYOUT.masterplan_meters_per_unit, 0x9aa0ab, 0, 0.012, NET.rail_line.z);
+  // 2. aspal tiap ruas, persegi simpul, garis tengah, median boulevard, dan area kendaraan (ROADS)
+  const deg = {}, maxw = {};
+  for (const e of NET.edges) for (const k of [e.a, e.b]) { deg[k] = (deg[k] || 0) + 1; maxw[k] = Math.max(maxw[k] || 0, wOf(e)); }
+  const dashes = [], zebra = [];
+  for (const e of NET.edges) {
+    const A = N[e.a], B = N[e.b], hw = wOf(e) / 2, horiz = Math.abs(A.z - B.z) < 1e-6;
+    const x0 = Math.min(A.x, B.x), x1 = Math.max(A.x, B.x), z0 = Math.min(A.z, B.z), z1 = Math.max(A.z, B.z);
+    const r = horiz ? { x0, x1, z0: A.z - hw, z1: A.z + hw } : { x0: A.x - hw, x1: A.x + hw, z0, z1 };
+    flat(r.x1 - r.x0, r.z1 - r.z0, ASPHALT, (r.x0 + r.x1) / 2, 0.022, (r.z0 + r.z1) / 2);
+    ROADS.push({ ...r, name: e.name });
+    const len = horiz ? x1 - x0 : z1 - z0, trim = Math.max(maxw[e.a], maxw[e.b]) / 2 + 3;
+    for (let t = trim; t < len - trim; t += 4.5) dashes.push(horiz ? [x0 + t, A.z, 1] : [A.x, z0 + t, 0]);
+    if (e.class === 'boulevard' && len > 2 * trim + 2) flat(horiz ? len - 2 * trim : 1.4, horiz ? 1.4 : len - 2 * trim, 0x7fbf7f, horiz ? (x0 + x1) / 2 : A.x, 0.03, horiz ? A.z : (z0 + z1) / 2);
+  }
+  for (const [k, n] of Object.entries(N)) {
+    const w = maxw[k]; flat(w, w, ASPHALT, n.x, 0.0225, n.z);
+    ROADS.push({ x0: n.x - w / 2, x1: n.x + w / 2, z0: n.z - w / 2, z1: n.z + w / 2, name: 'simpul ' + k });
+    if (deg[k] < 3) continue;
+    for (const e of NET.edges) {                          // penyeberangan zebra di tiap lengan simpang
+      if (e.a !== k && e.b !== k) continue;
+      const o = N[e.a === k ? e.b : e.a], L2 = Math.hypot(o.x - n.x, o.z - n.z), d = [(o.x - n.x) / L2, (o.z - n.z) / L2], ew = wOf(e), off = w / 2 + 1.4, pr = [-d[1], d[0]];
+      for (let p = -(ew / 2 - 1); p <= ew / 2 - 1 + 1e-6; p += 1.0) zebra.push([n.x + d[0] * off + pr[0] * p, n.z + d[1] * off + pr[1] * p, Math.abs(d[0]) > 0.5 ? 1 : 0]);
+    }
+  }
+  const strip = (list, geo, mat0) => { const m = instanced(geo, mat0, list, (it, p, q, s) => { p.set(it[0], 0.04, it[1]); s.setScalar(1); if (!it[2]) q.setFromEuler(new THREE.Euler(0, Math.PI / 2, 0)); }); m.castShadow = false; };
+  strip(dashes, new THREE.BoxGeometry(1.5, 0.02, 0.14), mat(PAL.cream)); strip(zebra, new THREE.BoxGeometry(3.0, 0.02, 0.5), mat(PAL.cream));
+  // 3. lampu jalan dan pohon di tepi jalan, menghindari gedung target, plaza, kampus, dan simpul
+  const keepOut = [];
+  for (const b of CITY_LAYOUT.buildings) if (b.target) keepOut.push({ x0: b.target.extent.x0 - 3.5, x1: b.target.extent.x1 + 3.5, z0: b.target.extent.z0 - 3.5, z1: b.target.extent.z1 + 3.5 });
+  for (const b of NET.blocks) for (const pz of b.plazas || []) keepOut.push({ x0: pz.world.x0 - 1, x1: pz.world.x1 + 1, z0: pz.world.z0 - 1, z1: pz.world.z1 + 1 });
+  const ca = CITY_LAYOUT.campus.target && CITY_LAYOUT.campus.target.area; if (ca) keepOut.push({ x0: ca.x0 - 2, x1: ca.x1 + 2, z0: ca.z0 - 2, z1: ca.z1 + 2 });
+  const free = (x, z) => !keepOut.some((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1) && !Object.entries(N).some(([k, n]) => Math.hypot(n.x - x, n.z - z) < maxw[k] / 2 + 5);
+  const lamps = [], trees = [];
+  let flip = 1;
+  for (const e of NET.edges) {
+    if (e.class === 'local') continue;
+    const A = N[e.a], B = N[e.b], len = Math.hypot(B.x - A.x, B.z - A.z), ux = (B.x - A.x) / len, uz = (B.z - A.z) / len, hw = wOf(e) / 2;
+    for (let t = 12; t < len - 12; t += 24) { flip = -flip; const x = A.x + ux * t - uz * (hw + 1.1) * flip, z = A.z + uz * t + ux * (hw + 1.1) * flip; if (free(x, z)) lamps.push([x, z]); }
+    for (let t = 8; t < len - 8; t += 16) for (const s of [-1, 1]) { const x = A.x + ux * t - uz * (hw + 2.6) * s, z = A.z + uz * t + ux * (hw + 2.6) * s; if (free(x, z)) trees.push([x, z, 0.8 + fr() * 0.45, fr()]); }
+  }
+  for (const [x, z] of lamps) addCircleCol(x, z, 0.14);
+  for (const [x, z] of trees) addCircleCol(x, z, 0.26);
+  instanced(new THREE.CylinderGeometry(0.06, 0.08, 3.5, 6), mat(PAL.navy), lamps, (it, p, q, s) => { p.set(it[0], 1.75, it[1]); s.setScalar(1); });
+  instanced(new THREE.BoxGeometry(0.4, 0.12, 0.4), mat(PAL.yellow, { emissive: PAL.yellow, emissiveIntensity: 0.6 }), lamps, (it, p, q, s) => { p.set(it[0], 3.55, it[1]); s.setScalar(1); }).castShadow = false;
+  instanced(new THREE.CylinderGeometry(0.14, 0.2, 1.6, 5), mat(0x8a6a55), trees, (it, p, q, s) => { p.set(it[0], 0.8 * it[2], it[1]); s.setScalar(it[2]); });
+  instanced(new THREE.IcosahedronGeometry(1.15, 0), new THREE.MeshStandardMaterial({ flatShading: true, roughness: 0.9 }), trees, (it, p, q, s) => { p.set(it[0], 2.35 * it[2], it[1]); s.setScalar(it[2]); q.setFromEuler(new THREE.Euler(it[3] * 3, it[3] * 5, 0)); return it[3] < 0.5 ? PAL.teal : 0x58c7b0; });
+  trafficLights.DARK = mat(0x2a2f3d);                     // bahan lampu lalu lintas untuk tiang yang dibuat traffic.js
+  trafficLights.ON = { red: new THREE.MeshBasicMaterial({ color: 0xff5a4f }), yellow: new THREE.MeshBasicMaterial({ color: 0xffd24a }), green: new THREE.MeshBasicMaterial({ color: 0x3ddc84 }) };
+  console.log(`[Lingo District] Dunia 2.0: ${NET.edges.length} ruas, ${Object.keys(N).length} simpul, ${lamps.length} lampu, ${trees.length} pohon, ${NET.blocks.length} blok`);
+}
+function buildStands2() {                                // halte taksi: tiang di tepi jalan di depan stasiun, terminal, Skyline Tower, dan Bank
+  const CLS = CITY_LAYOUT.road_network.classes;
+  for (const [key, name, en] of [['station', 'Stasiun Fluent Central', 'Fluent Central Station'], ['terminal', 'Terminal Bus', 'the Bus Terminal'], ['office', 'Skyline Tower', 'Skyline Tower'], ['bank', 'Bank', 'the Bank']]) {
+    const b = CITY_LAYOUT.buildings.find((q) => q.id === key), t = b.target, n = [Math.sin(t.rotation), Math.cos(t.rotation)], ex = t.extent;
+    const fp = b.assembly ? { x: (ex.x0 + ex.x1) / 2 + n[0] * ((ex.x1 - ex.x0) / 2 + 3), z: (ex.z0 + ex.z1) / 2 + n[1] * ((ex.z1 - ex.z0) / 2 + 3) } : { x: t.door.x + n[0] * 3, z: t.door.z + n[1] * 3 };
+    const S = nearestRoad(fp.x, fp.z, false), e = S.e, ux = (e.B[0] - e.A[0]) / e.len, uz = (e.B[1] - e.A[1]) / e.len;
+    let dx = ux, dz = uz, fromStart = true; if ((fp.x - S.pt[0]) * (-dz) + (fp.z - S.pt[1]) * dx < 0) { dx = -ux; dz = -uz; fromStart = false; }   // gedung di sisi kanan lajur (lalu lintas kanan)
+    const nx = -dz, nz = dx, hw = CLS[e.cls].width_m / 2, back = fromStart ? Math.hypot(S.pt[0] - e.A[0], S.pt[1] - e.A[1]) : Math.hypot(S.pt[0] - e.B[0], S.pt[1] - e.B[1]);
+    const stop = [S.pt[0] + nx * (hw - 1.8), S.pt[1] + nz * (hw - 1.8)], dist = Math.max(8, Math.min(26, back)), sx = S.pt[0] + nx * (hw + 1.0), sz = S.pt[1] + nz * (hw + 1.0);
+    TAXI_STOPS.push({ key, name, en, sign: [sx, sz], stop: {}, start: [[stop[0] - dx * dist, stop[1] - dz * dist], stop], drop: [sx + nx * 1.4, sz + nz * 1.4, Math.atan2(nx, nz)], stand: true });
+    cyl(0.05, 0.06, 2.5, 6, PAL.navy, sx, 1.25, sz); addCircleCol(sx, sz, 0.12);
+    for (const [off, rot] of [[-0.04, Math.PI], [0.04, 0]]) iconPlaque((g, W, H) => { g.fillStyle = '#FFC857'; g.fillRect(0, 0, W, H); g.fillStyle = '#1F2A44'; g.fillRect(W * 0.16, H * 0.46, W * 0.68, H * 0.22); g.fillRect(W * 0.3, H * 0.28, W * 0.4, H * 0.2);
+      g.beginPath(); g.arc(W * 0.3, H * 0.72, W * 0.09, 0, Math.PI * 2); g.arc(W * 0.7, H * 0.72, W * 0.09, 0, Math.PI * 2); g.fill(); }, 0.6, 0.6, sx, 2.3, sz + off, rot);
+    interiorBoards.push({ place: key, x: sx, z: sz, label: 'Tekan E untuk memanggil taksi', kind: 'taxi', stopKey: key, range: 2.4, any: true });
+    marker(sx, 2.95, sz);
+  }
+}
+function buildJuniorHigh() {                             // Fluent Junior High School (#21): kerangka 20 x 14 m, muka ke selatan, pintu "segera dibuka" (K5, K32)
+  inBuilding('junior_high', () => {
+    addBuildingRaw({ x0: -10, x1: 10, z0: -7, z1: 7, h: 8, color: PAL.cream, face: 'sn', trim: PAL.teal, firstFloor: 1 });
+    const dz = 7;
+    box(1.7, 2.6, 0.14, PAL.navy, 0, 1.3, dz + 0.04); box(1.4, 2.36, 0.1, PAL.coral, 0, 1.2, dz + 0.1); box(0.8, 0.8, 0.04, PAL.sky, 0, 1.7, dz + 0.15, null, GLASS);
+    box(1.6, 0.04, 0.9, PAL.teal, 0, 0.04, dz + 0.5).castShadow = false; box(2.2, 0.12, 1.2, PAL.teal, 0, 2.75, dz + 0.6);
+    box(6.8, 0.9, 0.16, PAL.navy, 0, 3.75, dz + 0.08); signPlane('Fluent Junior High School', 'book', 5.8, 0, 3.75, dz + 0.17, 0);
+    plaque('SEGERA DIBUKA', 2.6, 0.4, 3.6, 1.6, dz + 0.1, 0, '#FFC857', '#1F2A44');
+    planter(-2.2, dz + 1.0, PAL.coral); planter(2.2, dz + 1.0, PAL.coral);
+  });
+}
+
 function buildRoadsAndStands() {
+  if (WORLD2) { buildRoads2(); return; }
   const ASPHALT = 0x4a556f;
   flat(8, 14.3, ASPHALT, 0, 0.034, 28.85); flat(15.2, 5.9, ASPHALT, 3.6, 0.035, 18.95);
   flat(5.2, 31.3, ASPHALT, 8.6, 0.036, 6.25); flat(12.6, 5.0, ASPHALT, 14.7, 0.037, -7.0);
@@ -2192,7 +2299,7 @@ function buildRoadsAndStands() {
 // Batas kota lama (bisa dijalani): x -34,5..34,5 · z -12..64,5. Batas baru: x -66..66 · z -52..64,5.
 // Tempat lama tidak digeser. Tiga gedung pengisi lama (tanpa nama, tanpa pintu) diubah: gedung koral di selatan dipendekkan
 // untuk penghubung barat, gedung mint dipendekkan dan menjadi Bank, gedung koral di timur lapangan dibuang untuk gerbang timur.
-const CITY = { minX: -66, maxX: 66, minZ: -52, maxZ: 64.5 };
+const CITY = WORLD2 ? { minX: -210, maxX: 210, minZ: -210, maxZ: 210 } : { minX: -66, maxX: 66, minZ: -52, maxZ: 64.5 };
 const NEW_ROADS = [
   { x0: -64, x1: -57, z0: -50, z1: 32, name: 'Jalan Barat' },        // utara–selatan
   { x0: 57, x1: 64, z0: -50, z1: 32, name: 'Jalan Timur' },
@@ -2205,8 +2312,8 @@ const NEW_ROADS = [
   { x0: 26, x1: 34.5, z0: 25, z1: 36.5, name: 'Penghubung timur' },
   { x0: 20.5, x1: 57.5, z0: -10.2, z1: -4.0, name: 'Gerbang timur' },        // menyambung jalur lapangan ke Jalan Timur
 ];
-for (const r of NEW_ROADS) ROADS.push(r);
-TAXI_STOPS.push({ key: 'bank', name: 'Bank', en: 'the Bank', sign: [21, 35.7], stop: { main: 21, north: true }, drop: [21, 35.2, Math.PI], stand: true });
+if (!WORLD2) for (const r of NEW_ROADS) ROADS.push(r);
+if (!WORLD2) TAXI_STOPS.push({ key: 'bank', name: 'Bank', en: 'the Bank', sign: [21, 35.7], stop: { main: 21, north: true }, drop: [21, 35.2, Math.PI], stand: true });
 
 PROPS.gate = (o, it) => {                                 // gerbang pengaman di pintu masuk
   const x = o.x + it.x, z = o.z + it.z;
@@ -2297,6 +2404,7 @@ function dirSign(x, z, arrows) {                          // penanda arah: panah
   });
 }
 function buildExpansion() {
+  if (WORLD2) { inBuilding('bank', buildBankExterior); return; }   // dunia 2.0: pengisi, trotoar, dan jalan 1.0 tidak dibangun
   const PAVE = 0xe6dfd0, ASPHALT = 0x4a556f;
   // trotoar baru: potongan yang tidak menumpuk lapangan lama maupun trotoar distrik selatan
   flat(132, 40, PAVE, 0, 0.012, -32); flat(44, 34, PAVE, -44, 0.012, 5); flat(44, 34, PAVE, 44, 0.012, 5);
@@ -2533,11 +2641,18 @@ function addRukoBody(RB) {                                // di dalam jendela ge
   occluders.push(piece(RB.body, fm(RB.body[6])));
   if (RB.trim) piece(RB.trim, fm(RB.trim[6]));
   for (const it of RB.bands) piece(it, mat(PAL.navy, GLASS));
-  if (RB.col) bldAdopt(CAP.b, RB.col);
+  if (RB.col) bldAdopt(CAP.b, RB.col); else if (RB.synth) addBoxCol(...RB.synth);   // dunia 2.0: collider baru, ikut akar lewat jendela tangkap
+}
+function rukoBodyFromLayout(key) {                        // dunia 2.0: badan ruko dari city_layout.json (tanpa generator pengisi)
+  const e = CITY_LAYOUT.buildings.find((q) => q.id === key); if (!e || !e.footprint || !e.baseline_pose) return null;
+  const x = e.baseline_pose.x, z = e.baseline_pose.z, ew = Math.abs(Math.abs(e.baseline_pose.rotation) - Math.PI / 2) < 1e-6, w = ew ? e.footprint.d : e.footprint.w, d = ew ? e.footprint.w : e.footprint.d, hh = e.footprint.h;
+  const color = FILL_COLORS[(e.place_no * 3) % FILL_COLORS.length], bands = [];
+  for (let y = 2.0; y + 0.9 < hh; y += 3) bands.push([x, y, z, w + 0.08, 0.9, d + 0.08, PAL.navy]);
+  return { body: [x, hh / 2, z, w, hh, d, color], trim: [x, hh + 0.17, z, w + 0.3, 0.35, d + 0.3, PAL.navy], bands, col: null, synth: [x - w / 2, x + w / 2, z - d / 2, z + d / 2] };
 }
 function buildRuko() {
   for (const r of RUKO) {
-    const RB = RUKO_BODY[r.key], b = RB && RB.body;
+    const RB = WORLD2 ? rukoBodyFromLayout(r.key) : RUKO_BODY[r.key], b = RB && RB.body;
     if (!b) { console.warn('[Lingo District] Slot ruko tidak ditemukan:', r.key); continue; }
     beginBuilding(r.key); addRukoBody(RB);
     const x0 = b[0] - b[3] / 2, z1 = b[2] + b[5] / 2, cz = b[2];
@@ -2564,9 +2679,10 @@ function buildRuko() {
 const CAMPUS = (() => { try { const c = JSON.parse(document.getElementById('campusLayoutFallback').textContent); return c && c.campus_id ? c : null; } catch (e) { return null; } })();
 const CAMPUS_W = (() => {                    // koordinat dunia (m) dari koordinat denah
   if (!CAMPUS) return null;
-  const s = CAMPUS.world.scale, ox = CAMPUS.world.origin_x, oz = CAMPUS.world.origin_z;
+  const ct = WORLD2 && CITY_LAYOUT.campus && CITY_LAYOUT.campus.target;                   // dunia 2.0: kampus di blok kampus (D12)
+  const s = CAMPUS.world.scale, ox = ct ? ct.origin_x : CAMPUS.world.origin_x, oz = ct ? ct.origin_z : CAMPUS.world.origin_z;
   const R = (r) => ({ x0: ox + r.x * s, x1: ox + (r.x + r.w) * s, z0: oz + r.y * s, z1: oz + (r.y + r.h) * s });
-  const out = { area: R(CAMPUS.area), gate: R(CAMPUS.gate), roads: CAMPUS.roads.map((r) => ({ id: r.id, ...R(r) })), link: CAMPUS.link_to_city.world_rect,
+  const out = { area: R(CAMPUS.area), gate: R(CAMPUS.gate), roads: CAMPUS.roads.map((r) => ({ id: r.id, ...R(r) })), link: WORLD2 ? null : CAMPUS.link_to_city.world_rect,
     taxiNode: CAMPUS.link_to_city.taxi_node, lm: {}, slots: [] };
   for (const l of CAMPUS.landmarks) out.lm[l.id] = l.shape === 'ellipse' ? { cx: ox + l.cx * s, cz: oz + l.cy * s, rx: l.rx * s, rz: l.ry * s, name: l.name } : { ...R(l), name: l.name };
   for (const f of CAMPUS.faculty_slots) out.slots.push({ ...f, ...R(f.position) });
@@ -2590,7 +2706,7 @@ function buildCampus() {
   const C = CAMPUS_W, ASPHALT = 0x4a556f, a = C.area;
   flat(a.x1 - a.x0, a.z1 - a.z0, 0xece4d2, (a.x0 + a.x1) / 2, 0.011, (a.z0 + a.z1) / 2);                       // latar kawasan
   // jalan kampus + penghubung ke Jalan Barat (bisa dilalui pemain dan mobil)
-  for (const r of [...C.roads, { id: 'link', ...C.link }]) {
+  for (const r of [...C.roads, ...(WORLD2 ? [] : [{ id: 'link', ...C.link }])]) {
     flat(r.x1 - r.x0, r.z1 - r.z0, ASPHALT, (r.x0 + r.x1) / 2, 0.023, (r.z0 + r.z1) / 2);
     ROADS.push({ x0: r.x0, x1: r.x1, z0: r.z0, z1: r.z1, name: r.id === 'link' ? CAMPUS.link_to_city.name : 'Kampus · ' + r.id });
     const horiz = (r.x1 - r.x0) > (r.z1 - r.z0), len = horiz ? r.x1 - r.x0 : r.z1 - r.z0;
@@ -2607,7 +2723,7 @@ function buildCampus() {
   signPlane(CAMPUS.gate.name, 'book', 7.5, g.cx, 5.0, gz - 0.31, Math.PI);
   // rektorat (utara; pintu dan ruang dalam dibuat di buildCampusInteriors)
   const rk = C.lm.rektorat;
-  addBuilding({ x0: rk.x0, x1: rk.x1, z0: rk.z0, z1: rk.z1, h: 12, color: PAL.cream, face: 's', trim: PAL.navy });
+  addBuilding({ x0: rk.x0, x1: rk.x1, z0: rk.z0, z1: rk.z1, h: 12, color: PAL.cream, face: 's', trim: PAL.navy, keep: true });
   box(rk.x1 - rk.x0 + 0.2, 0.5, 0.3, PAL.navy, (rk.x0 + rk.x1) / 2, 0.25, rk.z1 + 0.05);
   for (let x = rk.x0 + 2; x <= rk.x1 - 2; x += 3.3) cyl(0.3, 0.3, 5.2, 8, 0xffffff, x, 2.6, rk.z1 + 0.6);                // tiang depan
   box(rk.x1 - rk.x0, 0.5, 1.6, PAL.navy, (rk.x0 + rk.x1) / 2, 5.4, rk.z1 + 0.6);
@@ -2642,7 +2758,7 @@ function buildCampus() {
   const COLORS = [PAL.lavender, PAL.mint, 0xf4d6a0, PAL.sky, 0xf2c9a0, 0xd9c2e8];
   C.slots.forEach((f, i) => {
     const west = f.side === 'west', dx = west ? f.x1 : f.x0, sg = west ? 1 : -1, zc = (f.z0 + f.z1) / 2, rot = west ? Math.PI / 2 : -Math.PI / 2;
-    addBuilding({ x0: f.x0, x1: f.x1, z0: f.z0, z1: f.z1, h: 8, color: COLORS[i % COLORS.length], face: west ? 'e' : 'w', trim: PAL.navy });
+    addBuilding({ x0: f.x0, x1: f.x1, z0: f.z0, z1: f.z1, h: 8, color: COLORS[i % COLORS.length], face: west ? 'e' : 'w', trim: PAL.navy, keep: true });
     box(0.14, 2.6, 1.9, PAL.navy, dx + sg * 0.07, 1.3, zc); box(0.1, 2.36, 1.6, PAL.coral, dx + sg * 0.13, 1.2, zc);
     box(0.1, 0.12, 0.5, 0x9aa3b5, dx + sg * 0.2, 1.15, zc + 0.5);                                                     // gagang pintu
     signPlane(f.name_id, 'book', 4.4, dx + sg * 0.1, 4.1, zc, rot);                                                     // papan nama jurusan
@@ -2650,6 +2766,7 @@ function buildCampus() {
     box(1.6, 0.04, 1.0, PAL.teal, dx + sg * 0.6, 0.04, zc).castShadow = false;                                          // keset
   });
   // dinding tak terlihat: kawasan kampus tertutup kecuali gerbang; jalan penghubung terbuka ke kota
+  if (!WORLD2) {
   const L = C.link, gx0 = C.roads.find((r) => r.id === 'gate_link').x0, gx1 = C.roads.find((r) => r.id === 'gate_link').x1;
   campusWall(-200, a.x0, -100, 110);                    // barat kawasan
   campusWall(a.x0, CITY.minX, -100, a.z0);              // utara kawasan
@@ -2657,6 +2774,7 @@ function buildCampus() {
   campusWall(a.x0, gx0, L.z0 - 0.8, 110);               // selatan kawasan, barat gerbang (dan barat jalan penghubung)
   campusWall(gx1, CITY.minX, L.z0 - 0.8, L.z0);         // selatan kawasan, timur gerbang
   campusWall(gx0, CITY.minX, L.z1, 110);                // selatan jalan penghubung
+  }
   buildCampusInteriors();                                // Kampus Tahap 2
   console.log(`[Lingo District] Kawasan kampus: ${C.slots.length} gedung jurusan + Rektorat, gerbang di x ${g.cx.toFixed(1)} z ${gz.toFixed(1)}`);
 }
@@ -3127,11 +3245,16 @@ buildRoadsAndStands();                                   // Fase 2c
 buildExpansion();                                        // Fase 2d
 buildRuko();                                             // Fase 3f
 buildCampus();                                           // Kampus Tahap 1
+if (WORLD2) buildJuniorHigh();                           // Fluent Junior High School (#21, kerangka)
 // pengaman (Fase 2d): dinding tak terlihat di tepi kota yang baru. Dinding lama di tepi lapangan dan distrik dilepas;
 // lapangan tetap dikelilingi gedung, kecuali gerbang timur.
+if (WORLD2) {                                                                         // dunia 2.0: tepi tanah dasar 420 m
+  const W = CITY.maxX, B = 400; addBoxCol(-W - B, W + B, -W - B, -W); addBoxCol(-W - B, W + B, W, W + B); addBoxCol(-W - B, -W, -W - B, W + B); addBoxCol(W, W + B, -W - B, W + B);
+} else {
 addBoxCol(-120, 120, -100, CITY.minZ);                                                  // utara
 if (!CAMPUS_W) addBoxCol(-120, CITY.minX, -100, 110); addBoxCol(CITY.maxX, 120, -100, 110);   // barat (diganti dinding kampus) & timur
 addBoxCol(-120, 120, CITY.maxZ, 110);                                                   // selatan
+}
 
 // Pemain — mulai di depan pintu apartemen, menghadap lapangan (timur)
 const START = { x: -16.4, z: 4.5, face: Math.PI / 2 };
@@ -4080,12 +4203,12 @@ function addCrowd(x, z, yaw, look) {
   colliders.push(col);
   crowd.push({ ch, col, x, z, k: 0 });
 }
-addCrowd(-7.5, -9.5, -2.64, { skin: 0xe8b796, hair: 0x2b2018, shirt: 0x7fb069, pants: PAL.navy, shoes: PAL.cream });            // antre di gerobak Afwa
+if (!WORLD2) { addCrowd(-7.5, -9.5, -2.64, { skin: 0xe8b796, hair: 0x2b2018, shirt: 0x7fb069, pants: PAL.navy, shoes: PAL.cream });            // antre di gerobak Afwa
 addCrowd(-7.1, -8.5, -2.75, { skin: 0xb9805c, hair: 0x1b1b24, shirt: 0xe07a5f, pants: 0x4a5878, shoes: PAL.navy, pack: PAL.teal });
 addCrowd(-4.85, -9.7, 0, { skin: 0xf0c9a4, hair: 0x8a5a2b, shirt: 0x3d5a80, pants: 0x6b5b4a, shoes: PAL.navy, sit: true });      // duduk di bangku meja
 addCrowd(4.1, -10.4, -2.39, { skin: 0xc98e6b, hair: 0x4a2f2a, shirt: 0xf4d35e, pants: PAL.navy, shoes: PAL.coral, bun: true });  // dekat pintu kafe
 addCrowd(5.2, -7.9, Math.PI / 2, { skin: 0xf3cfae, hair: 0x2a2233, shirt: 0x9d8189, pants: 0x4a5878, shoes: PAL.cream, longHair: true }); // dua orang mengobrol
-addCrowd(6.3, -7.8, -Math.PI / 2, { skin: 0xa8734f, hair: 0x2b2b2b, shirt: 0x84a59d, pants: 0x2b2b3a, shoes: PAL.yellow, hat: PAL.navy });
+addCrowd(6.3, -7.8, -Math.PI / 2, { skin: 0xa8734f, hair: 0x2b2b2b, shirt: 0x84a59d, pants: 0x2b2b3a, shoes: PAL.yellow, hat: PAL.navy }); }
 function updateCrowd(dt, t) {
   const morning = clock.phase === 'Pagi';
   crowd.forEach((c, i) => {
@@ -5139,7 +5262,7 @@ function renderBookVocab() {
 // =============================================================================
 // KENDARAAN (Fase 2c) — taksi, mobil pribadi, mobil NPC, lampu lalu lintas, pejalan kaki
 // =============================================================================
-const VEH = { speed: 7, accel: 4.5, brake: 9, taxiCount: 1, npcCars: 12, parkedCars: 2, walkers: 8 };   // m/s; batas jumlah objek bergerak
+const VEH = { speed: 7, accel: 4.5, brake: 9, taxiCount: 1, npcCars: 12, parkedCars: WORLD2 ? 0 : 2, walkers: WORLD2 ? 0 : 8 };   // m/s; batas jumlah objek bergerak
 const MAIN_C = 40.8, LANE = 1.5, CORR = 1.9;      // garis tengah jalan raya, setengah jarak lajur, lajur Jalan Stasiun
 VOICE_GENDER.hadi = 'm'; HADI.voice = 'm';
 function makeCar(color, taxi) {
@@ -5314,7 +5437,7 @@ function callTaxi(b) {
   if (ride.state !== 'idle') { toast('Taksi sudah dipanggil. Tunggu di halte.'); return false; }
   const t = stopOf(b.stopKey); ride.from = t;
   // taksi muncul ± 26 m dari halte dan datang dalam beberapa detik
-  const start = t.stop.office ? [[9.8, 12], [9.8, -8], [18.5, -8]]
+  const start = WORLD2 ? t.start : t.stop.office ? [[9.8, 12], [9.8, -8], [18.5, -8]]
     : t.stop.north ? [[clamp(t.stop.main + 26, -30, 30), laneZ(-1)], [t.stop.main, laneZ(-1)]]      // halte di sisi utara jalan raya (Bank)
     : [[clamp(t.stop.main - 26, -27, 27), laneZ(1)], [t.stop.main, laneZ(1)]];
   ride.path = makePath(start, false); ride.s = 0; ride.state = 'coming';
@@ -5459,11 +5582,11 @@ const cityPlace = (key) => CITY_PLACES.find((p) => p.key === key);
 // --- jaringan jalan untuk taksi dan lalu lintas: graf di city_layout.json `road_network` (Tahap 4a), satu-satunya sumber ---
 // Simpul = persimpangan/belokan, ruas = garis tengah jalan. Kelas jalan (boulevard/collector/local) menentukan kecepatan dan jarak lajur.
 // Urutan simpul dan ruas di data dipertahankan: traffic.js memakainya untuk fase lampu. 0 = jalan sempit satu jalur.
-const ROAD_NET = CITY_LAYOUT && CITY_LAYOUT.road_network;
+const ROAD_NET = CITY_LAYOUT && (WORLD2 ? CITY_LAYOUT.road_network_2_0 : CITY_LAYOUT.road_network);   // dunia 2.0 memakai rancangan 4b
 if (!ROAD_NET) throw new Error('road_network tidak ada di city_layout.json (jalankan: node tools/sync-dialog.js)');
 const RN = Object.fromEntries(Object.entries(ROAD_NET.nodes).map(([k, n]) => [k, n.campus_taxi_node && CAMPUS_W ? CAMPUS_W.taxiNode : [n.x, n.z]]));   // UG: ujung jalan penghubung kampus
 const RE = ROAD_NET.edges.filter((e) => e.optional !== 'campus' || CAMPUS_W).map((e, i) => {
-  const cls = ROAD_NET.classes[e.class], o = e.lane_offset !== undefined ? e.lane_offset : cls.lane_offset;
+  const cls = (ROAD_NET.classes || CITY_LAYOUT.road_network.classes)[e.class], o = e.lane_offset !== undefined ? e.lane_offset : cls.lane_offset;
   return { i, a: e.a, b: e.b, o, cls: e.class, speed: e.speed_mps !== undefined ? e.speed_mps : cls.speed_mps, npcCars: e.npc_cars !== false, name: e.name || '',
     A: RN[e.a], B: RN[e.b], len: Math.hypot(RN[e.b][0] - RN[e.a][0], RN[e.b][1] - RN[e.a][1]) };
 });
@@ -5554,6 +5677,7 @@ function cityRoute(fromPos, heading, t) {
   return path;
 }
 
+if (WORLD2) buildStands2();                             // halte taksi dunia 2.0, dari graf jalan dan pose gedung
 // --- sistem lalu lintas (traffic.js): memakai jaringan jalan RN/RE yang sama dengan taksi ---
 function carAlpha(v, a) {               // memudar: bahan mobil disalin sekali supaya mobil lain tidak ikut berubah
   v.mesh.traverse((m) => {
@@ -5614,7 +5738,7 @@ function updateMap(dt) {
 }
 
 // --- gambar peta ---
-const MAPB = { x0: CAMPUS_W ? Math.floor(CAMPUS_W.area.x0) - 6 : -72, x1: 72, z0: -60, z1: 74, res: 4 };
+const MAPB = WORLD2 ? { x0: -214, x1: 214, z0: -214, z1: 214, res: 2 } : { x0: CAMPUS_W ? Math.floor(CAMPUS_W.area.x0) - 6 : -72, x1: 72, z0: -60, z1: 74, res: 4 };
 const MAP_AREA = { minX: CAMPUS_W ? CAMPUS_W.area.x0 : CITY.minX, maxX: CITY.maxX, minZ: CAMPUS_W ? Math.min(CITY.minZ, CAMPUS_W.area.z0) : CITY.minZ, maxZ: CITY.maxZ };
 function mapBase() {                    // lapisan diam: tanah, jalan, gedung (sekali saja)
   if (mapState.base) return mapState.base;
@@ -5629,8 +5753,8 @@ function mapBase() {                    // lapisan diam: tanah, jalan, gedung (s
     g.fillStyle = '#bfe6c4'; g.beginPath(); g.ellipse((tm.cx - MAPB.x0) * R, (tm.cz - MAPB.z0) * R, tm.rx * R, tm.rz * R, 0, 0, Math.PI * 2); g.fill();
   }
   rect(PLAZA.minX, PLAZA.maxX, PLAZA.minZ, PLAZA.maxZ, '#f6ecd8');
-  rect(-34.5, -14, 45, 60.3, '#bfe6c4');                  // taman
-  rect(-48, -11, 60.5, 72, '#8ccbf2');                    // sungai
+  if (!WORLD2) { rect(-34.5, -14, 45, 60.3, '#bfe6c4'); rect(-48, -11, 60.5, 72, '#8ccbf2'); }   // taman dan sungai 1.0
+  if (WORLD2) { const N2 = CITY_LAYOUT.road_network_2_0; for (const b of N2.blocks) if (b.kind === 'green') rect(b.world.x0, b.world.x1, b.world.z0, b.world.z1, '#bfe6c4'); rect(CITY.minX, CITY.maxX, N2.shoreline.z, CITY.maxZ, '#8ccbf2'); const rl = N2.rail_line; rect(rl.x_from, rl.x_to, rl.z - 3, rl.z + 3, '#9aa0ab'); }
   for (const r of ROADS) rect(r.x0, r.x1, r.z0, r.z1, '#6b7590');
   for (const b of colliders) {
     if (b.type !== 'box') continue;
@@ -6141,6 +6265,10 @@ function step(dt, t, snap) {
   updateLabels();
   updateTutorial(dt);
   updateClock(dt);
+  if (WORLD2 && !P.inside) {                               // peta 420 m: kamera bayangan mengikuti pemain (T7), dipatok per 8 m
+    const sx = Math.round(P.pos.x / 8) * 8, sz = Math.round(P.pos.z / 8) * 8;
+    if (sx !== SUN_TARGET.x || sz !== SUN_TARGET.z) { sun.position.x += sx - SUN_TARGET.x; sun.position.z += sz - SUN_TARGET.z; SUN_TARGET.set(sx, 0, sz); sun.target.position.copy(SUN_TARGET); sun.target.updateMatrixWorld(); }
+  }
   updateCrowd(dt, t);
   updateStation();
   updateDaily(dt);
@@ -6193,6 +6321,11 @@ function moveBuilding(id, x, z, rot) {                    // pindah gedung saat 
   bldApply(b); onBuildingsMoved(); return true;
 }
 bindBuildings();
+if (WORLD2) {                                              // dunia 2.0: awal permainan di depan pintu apartemen baru; pengumuman stasiun di jejak stasiun
+  const ap = PLACES.find((p) => p.key === 'apartment').arrive; START.x = ap[0]; START.z = ap[1]; START.face = ap[2];
+  P.pos.set(START.x, 0, START.z); P.face = START.face; cam.yaw = START.face;
+  const se = CITY_LAYOUT.buildings.find((b) => b.id === 'station').target.extent; ANN_ZONE.minX = se.x0 - 2; ANN_ZONE.maxX = se.x1 + 2; ANN_ZONE.minZ = se.z0 - 2; ANN_ZONE.maxZ = se.z1 + 2;
+}
 
 let last = performance.now(), time = 0;
 function frame(now) {
@@ -6247,7 +6380,7 @@ window.LINGO = {
   audio, sfx, audioInit, applyAudioSettings, surfaceAt, voiceFor, openSettings, closeSettings, changeSetting, VOICE_GENDER,
   READ, rd, openReading, closeReading, openStory, answerStory, advanceReading, vocabMatcher, linkWords, speak,
   BRAM, openBram, closeBram, openBramTopic, bramKey, CAMPUS, CAMPUS_W, campusTaxiDests, MAP_AREA, CAMPUS_BLD, CAMPUS_NPCS, vocabFor, openHonor,
-  BUILDINGS, CITY_LAYOUT, moveBuilding, bldWorld,
+  WORLD2, BUILDINGS, CITY_LAYOUT, moveBuilding, bldWorld,
   PLACE_DATA, PROPS, roomLights, VOCAB, SEED, interiorObjects, interiorBoards, markers, vocabStatus, markKnown, hear, hearVocab, openBoard, closeBoard, findBoard,
   setHour(h) { clock.hour = ((h % 24) + 24) % 24; return clock.hour; },
   get save() { return save; }, get activeNpc() { return activeNpc; },

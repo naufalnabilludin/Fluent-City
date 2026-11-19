@@ -39,7 +39,7 @@
     for (const rot of [Math.PI / 2, Math.PI, -Math.PI / 2]) {
       L.moveBuilding(id, p0.x + 10, p0.z + 5, p0.rot + rot);
       const d = L.DOORS.find((q) => q.id === id + '_in'), to = L.DOORS.find((q) => q.id === id + '_out').to;
-      const rx = door0[0] - b.base.x, rz = door0[1] - b.base.z, c = Math.cos(rot), s = Math.sin(rot);
+      const rx = door0[0] - p0.x, rz = door0[1] - p0.z, c = Math.cos(rot), s = Math.sin(rot);   // relatif terhadap pose saat ini (sama dengan pose dasar di dunia 1.0)
       if (!close(d.x, p0.x + 10 + rx * c + rz * s, 0.01) || !close(d.z, p0.z + 5 - rx * s + rz * c, 0.01)) fail(`${id}: pintu salah setelah rotasi ${rot.toFixed(2)}`);
       let near = 1e9; for (const v of meshes(b)) if (v.y > 0.5 && v.y < 2.5) near = Math.min(near, Math.hypot(v.x - d.x, v.z - d.z));
       if (near > 0.5) fail(`${id}: tidak ada mesh pintu di titik pintu baru (rotasi ${rot.toFixed(2)})`);
@@ -48,18 +48,22 @@
     L.moveBuilding(id, p0.x, p0.z, p0.rot);
   }
   if (dump() !== before) fail('setelah rotasi lalu kembali, data tidak PERSIS sama dengan semula');
-  {                                                                             // 3. fungsional: Apartemen (A0, terbuka) dipindah
-    const b = L.BUILDINGS.apartment, p0 = { ...b.pose }; L.moveBuilding('apartment', p0.x + DX, p0.z + DZ);
+  {                                                                             // 3. fungsional: Apartemen (A0, terbuka) dipindah; semua posisi relatif terhadap pose awalnya (berlaku di dunia 1.0 dan 2.0)
+    const b = L.BUILDINGS.apartment, p0 = { ...b.pose };
+    const din0 = L.DOORS.find((d) => d.id === 'apartment_in'), dout0 = L.DOORS.find((d) => d.id === 'apartment_out'), to0 = dout0.to.slice(), door0 = [din0.x, din0.z];
+    const main = b.cols.filter((c) => c.type === 'box').reduce((m, c) => (!m || (c.maxX - c.minX) * (c.maxZ - c.minZ) > (m.maxX - m.minX) * (m.maxZ - m.minZ) ? c : m), null), oldC = [(main.minX + main.maxX) / 2, (main.minZ + main.maxZ) / 2];
+    L.moveBuilding('apartment', p0.x + DX, p0.z + DZ);
     const din = L.DOORS.find((d) => d.id === 'apartment_in'), dout = L.DOORS.find((d) => d.id === 'apartment_out');
-    L.P.pos.set(-20.7, 0, 4.5); L.P.face = -Math.PI / 2; if (L.findDoor()) fail('pintu lama masih ditemukan di lokasi lama');
-    L.P.pos.set(din.x + 1.3, 0, din.z); L.P.face = -Math.PI / 2; const f = L.findDoor();
+    L.ui.mode === 'play' || (L.ui.mode = 'play'); L.P.inside = null;
+    L.P.pos.set(to0[0], 0, to0[1]); L.P.face = Math.atan2(door0[0] - to0[0], door0[1] - to0[1]); if (L.findDoor()) fail('pintu lama masih ditemukan di lokasi lama');
+    L.P.pos.set(dout.to[0], 0, dout.to[1]); L.P.face = Math.atan2(din.x - dout.to[0], din.z - dout.to[1]); const f = L.findDoor();
     if (!f || f.id !== 'apartment_in') fail('pintu baru tidak ditemukan'); else { L.useDoor(f); await sleep(1800); if (L.P.inside !== 'apartment') fail('tidak masuk apartemen lewat pintu baru'); }
     L.P.pos.set(dout.x, 0, dout.z - 1.3); L.P.face = 0; const fo = L.findDoor(); if (fo) { L.useDoor(fo); await sleep(1800); }
-    if (L.P.inside !== null || !close(L.P.pos.x, -20.7 + DX, 0.05) || !close(L.P.pos.z, 4.5 + DZ, 0.05)) fail(`keluar apartemen tidak di titik baru: ${L.P.pos.x.toFixed(2)}, ${L.P.pos.z.toFixed(2)}`);
-    const hit = (x, z) => L.colliders.some((c) => !c.off && c.type === 'box' && x >= c.minX && x <= c.maxX && z >= c.minZ && z <= c.maxZ);
-    if (hit(-27, 4.5)) fail('lokasi lama apartemen masih memblokir'); if (!hit(-27 + DX, 4.5 + DZ)) fail('lokasi baru apartemen tidak memblokir');
-    L.moveBuilding('apartment', p0.x, p0.z); L.P.inside = null; L.P.pos.set(-16.4, 0, 4.5);
-    if (!hit(-27, 4.5)) fail('lokasi lama apartemen tidak memblokir lagi setelah dikembalikan');
+    if (L.P.inside !== null || !close(L.P.pos.x, to0[0] + DX, 0.05) || !close(L.P.pos.z, to0[1] + DZ, 0.05)) fail(`keluar apartemen tidak di titik baru: ${L.P.pos.x.toFixed(2)}, ${L.P.pos.z.toFixed(2)}`);
+    const hit = (x, z) => L.colliders.some((c) => !c.off && !c.wall && c.type === 'box' && x >= c.minX && x <= c.maxX && z >= c.minZ && z <= c.maxZ);
+    if (hit(oldC[0], oldC[1])) fail('lokasi lama apartemen masih memblokir'); if (!hit(oldC[0] + DX, oldC[1] + DZ)) fail('lokasi baru apartemen tidak memblokir');
+    L.moveBuilding('apartment', p0.x, p0.z); L.P.inside = null; L.P.pos.set(to0[0], 0, to0[1]);
+    if (!hit(oldC[0], oldC[1])) fail('lokasi lama apartemen tidak memblokir lagi setelah dikembalikan');
   }
   if (dump() !== before) fail('setelah uji fungsional, data tidak PERSIS sama dengan semula');
   window.BUILDINGS_RESULT = { ok: fails.length === 0, failures: fails, buildingsTested: ids.length, detail };
