@@ -1042,3 +1042,6 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 
 ## Perbaikan bus (19 Nov 2026, permintaan pemilik; tidak diuji oleh Claude atas permintaan pemilik)
 - Peta penuh menampilkan rute bus berwarna (garis per rute, titik halte, legenda "Rute bus"; minimap menampilkan garis tipis). Kamera di dalam bus kini bertransisi halus dari/ke kamera biasa (0,9 dtk masuk, 0,7 dtk keluar), bukan langsung berpindah. Perubahan hanya tampilan; pemilik yang menguji.
+
+## Kompleks apartemen tiga tower (19 Nov 2026)
+- PLAN 7.4h, K58. Tower 1: lobi, lift, lorong, kamar 202; tower 2 dan 3 kosong. Dicek di game dengan tombol sungguhan: pintu jalan -> lobi -> lift (lantai 3-5 "Belum dibuka") -> lantai 2 -> 202 (interior lama) -> keluar ke lorong -> kamar 201 "Kamar ini belum dibuka" -> lift ke lobi -> jalan. Tes penuh browser (test-world2, test-buildings) belum dijalankan ulang setelah perubahan ini; tesnya sudah disesuaikan (apartemen -> apartment_lobby).

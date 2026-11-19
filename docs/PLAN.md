@@ -518,6 +518,12 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - **Naik:** E di halte → menunggu (perkiraan kedatangan) → bus berhenti di halte itu dan pemain dekat → daftar tujuan (halte berikutnya di rute itu, jarak, gratis) → naik, kamera di dalam bus, bus berhenti di tiap halte → tiba di halte tujuan → pemain turun di halte. Esc membatalkan. Transfer: halte di dekat stasiun kereta (Fluent Central, Harbor), Terminal Bus, dan halte taksi.
 - **Uji:** tiap rute: E di halte, naik, tiba di halte berikut; semua bus menempuh lap tanpa macet permanen.
 
+### 7.4h Kompleks apartemen tiga tower (permintaan pemilik 19 Nov 2026; dunia 2.0)
+
+- **Tower 1 = Apartemen (#1), 5 lantai (tinggi 15 m).** Pintu dari jalan kini membuka **lantai 1 = lobi** (interior baru `apartment_lobby`: resepsionis dekoratif, meja, sofa, kotak surat, tanaman, papan nama; **lift di sisi kanan** dari pintu masuk, pola lift Language Academy). **Lantai 2 = lorong** (`apartment_f2`): lift, pintu 201, 202, 203; **hanya 202** bisa dimasuki dan membuka **interior apartemen lama tanpa diubah** (`apartment`, x 380); 201 dan 203 menampilkan "Kamar ini belum dibuka". Lantai 3-5 belum dibangun: tombol lift tampil "Belum dibuka". Pintu keluar interior lama kini kembali ke lorong lantai 2; interior lama tidak muncul di lantai 1. Data lantai: `APARTMENT_T1_FLOORS`.
+- **Tower 2 dan 3:** dua bangunan kosong berukuran dan bermaterial sama dengan tower 1 (5 lantai), papan besar "Akan Dibuka" di sisi utara dan selatan, tanpa interior, tanpa pintu, bukan tempat di peta, tanpa interaksi E. Tower 2 di timur tower 1, tower 3 di belakang (selatan) tower 1, di blok West Residential (blok B) yang sama; jalan, trotoar, pintu tower 1, kantong parkir, halte, dan jalur jalan-jalan dijaga bebas (`road_network_2_0.apartment_complex`, dihitung `gen-world2-data.js`, divalidasi `check-city`). Pengisi blok dan lampu/pohon menyingkir.
+- Dunia 1.0: hanya tinggi Apartemen menjadi 15 m dan pintu tetap ke interior lama (kompleks hanya di dunia 2.0).
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

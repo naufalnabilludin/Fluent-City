@@ -566,6 +566,32 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
   }
 }
 
+// ---- kompleks apartemen (PLAN.md 7.4h): tower 2 dan 3 sama ukuran dengan tower 1, tidak menimpa apa pun ----
+{
+  const N12 = L.road_network_2_0, C12 = N12.apartment_complex;
+  if (!C12 || !C12.towers || C12.towers.length !== 2) err('2.0 apartment_complex: harus 2 tower tambahan (jalankan node tools/gen-world2-data.js)');
+  else {
+    const ap = byIdL('apartment').target.extent, W12 = ap.x1 - ap.x0, D12 = ap.z1 - ap.z0, ix = (a, b, m = 0) => a.x1 + m > b.x0 && a.x0 - m < b.x1 && a.z1 + m > b.z0 && a.z0 - m < b.z1;
+    const CLS12 = L.road_network.classes, w12 = (e) => e.width_m || CLS12[e.class].width_m;
+    const roads12 = N12.edges.map((e) => { const A = N12.nodes[e.a], B = N12.nodes[e.b], hw = w12(e) / 2, h = Math.abs(A.z - B.z) < 1e-6; return h ? { x0: Math.min(A.x, B.x), x1: Math.max(A.x, B.x), z0: A.z - hw, z1: A.z + hw } : { x0: A.x - hw, x1: A.x + hw, z0: Math.min(A.z, B.z), z1: Math.max(A.z, B.z) }; });
+    const blk = N12.blocks.find((b) => b.id === byIdL('apartment').target.block).world, others = L.buildings.filter((b) => b.id !== 'apartment' && b.target && b.target.extent).map((b) => b.target.extent);
+    const pocket = N12.player_cars && N12.player_cars.apartment && N12.player_cars.apartment.pocket, plz = (N12.blocks.find((b) => b.id === 'blk_west_res_b').plazas || []).map((p) => p.world);
+    C12.towers.forEach((t) => {
+      const e = t.extent;
+      if (Math.abs((e.x1 - e.x0) - W12) > 0.02 || Math.abs((e.z1 - e.z0) - D12) > 0.02) err(`${t.id}: ukuran tidak sama dengan tower 1`);
+      if (e.x0 < blk.x0 || e.x1 > blk.x1 || e.z0 < blk.z0 || e.z1 > blk.z1) err(`${t.id}: di luar blok West Residential`);
+      if (ix(e, ap, 3)) err(`${t.id}: kurang dari 3 m dari tower 1`);
+      for (const r of roads12) if (ix(e, r, 1)) err(`${t.id}: menimpa jalan`);
+      for (const o of others) if (ix(e, o, 2)) err(`${t.id}: menimpa gedung lain`);
+      for (const p of plz) if (ix(e, p, 1)) err(`${t.id}: menimpa plaza/Pocket Park`);
+      if (pocket && ix(e, pocket, 1)) err(`${t.id}: menimpa kantong parkir`);
+      if (ix(e, { x0: ap.x0 - 4, x1: ap.x1 + 4, z0: ap.z0 - 6, z1: ap.z0 }, 0)) err(`${t.id}: menutup depan pintu tower 1`);
+    });
+    if (ix(C12.towers[0].extent, C12.towers[1].extent, 3)) err('tower 2 dan 3 saling berdekatan < 3 m');
+    infos.push(`kompleks apartemen: tower 1 (${((ap.x0 + ap.x1) / 2).toFixed(1)}, ${((ap.z0 + ap.z1) / 2).toFixed(1)}), ${C12.towers.map((t) => t.id + ' (' + ((t.extent.x0 + t.extent.x1) / 2).toFixed(1) + ', ' + ((t.extent.z0 + t.extent.z1) / 2).toFixed(1) + ')').join(', ')}`);
+  }
+}
+
 // ---- salinan tertanam di index.html ----
 const m = read('index.html').match(/<script type="application\/json" id="cityLayoutFallback">([\s\S]*?)<\/script>/);
 if (!m) err('index.html: blok cityLayoutFallback tidak ada');

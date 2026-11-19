@@ -59,7 +59,7 @@
     L.ui.mode === 'play' || (L.ui.mode = 'play'); L.P.inside = null;
     L.P.pos.set(to0[0], 0, to0[1]); L.P.face = Math.atan2(door0[0] - to0[0], door0[1] - to0[1]); if (L.findDoor()) fail('pintu lama masih ditemukan di lokasi lama');
     L.P.pos.set(dout.to[0], 0, dout.to[1]); L.P.face = Math.atan2(din.x - dout.to[0], din.z - dout.to[1]); const f = L.findDoor();
-    if (!f || f.id !== 'apartment_in') fail('pintu baru tidak ditemukan'); else { L.useDoor(f); await sleep(1800); if (L.P.inside !== 'apartment') fail('tidak masuk apartemen lewat pintu baru'); }
+    if (!f || f.id !== 'apartment_in') fail('pintu baru tidak ditemukan'); else { L.useDoor(f); await sleep(1800); if (L.P.inside !== (L.WORLD2 ? 'apartment_lobby' : 'apartment')) fail('tidak masuk apartemen lewat pintu baru'); }
     L.P.pos.set(dout.x, 0, dout.z - 1.3); L.P.face = 0; const fo = L.findDoor(); if (fo) { L.useDoor(fo); await sleep(1800); }
     if (L.P.inside !== null || !close(L.P.pos.x, to0[0] + DX, 0.05) || !close(L.P.pos.z, to0[1] + DZ, 0.05)) fail(`keluar apartemen tidak di titik baru: ${L.P.pos.x.toFixed(2)}, ${L.P.pos.z.toFixed(2)}`);
     const hit = (x, z) => L.colliders.some((c) => !c.off && !c.wall && c.type === 'box' && x >= c.minX && x <= c.maxX && z >= c.minZ && z <= c.maxZ);

@@ -159,10 +159,19 @@ NET.bike_lanes = {
 const bayDefs = [['cafe', 'Cafe', 3, 1], ['minimart', 'Mini Mart', 3, 1], ['restaurant', 'Restaurant', 3, 1], ['clinic', 'Clinic', 3, 1], ['hotel', 'Hotel', 3, 2]];
 NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, building: id, near: [r2(byId[id].target.door.x), r2(byId[id].target.door.z)], slots, pocket }));
 
+// ---------- 7b. kompleks apartemen: tower 2 (timur tower 1) dan tower 3 (selatan tower 1), ukuran sama (PLAN.md 7.4h) ----------
+{
+  const ap = byId.apartment.target.extent, w = ap.x1 - ap.x0, d = ap.z1 - ap.z0, GAP = 5.5;
+  const T = (id, name, x0, z0) => ({ id, name, extent: { x0: r2(x0), x1: r2(x0 + w), z0: r2(z0), z1: r2(z0 + d) }, floors: 5, height_m: 15, sign: 'Akan Dibuka' });
+  NET.apartment_complex = { note: 'Tower 1 = Apartemen (#1, interior di index.html). Tower 2 dan 3: bangunan kosong "Akan Dibuka", bukan tempat di peta.', tower1: { id: 't1', extent: { ...ap }, floors: 5, height_m: 15 }, towers: [T('t2', 'Tower 2', ap.x1 + GAP, ap.z0), T('t3', 'Tower 3', ap.x0, ap.z1 + GAP)] };
+  for (const t of NET.apartment_complex.towers) obst.push([t.extent.x0 - CLEAR, t.extent.x1 + CLEAR, t.extent.z0 - CLEAR, t.extent.z1 + CLEAR, t.id]);
+}
+
 // ---------- 8. jalan-jalan penduduk apartemen (Naufal, Ruby, Ai): dari samping Apartemen ke Pocket Park, tidak pernah di jalan kendaraan ----------
 // Jalur A* orthogonal di sel bebas (jalan dan simpul dilarang), lalu sepanjang sisi utara plaza Pocket Park; dilalui bolak-balik oleh game (index.html updateStrolls).
 {
   for (let i = 0; i < N * N; i++) if (cost[i] >= 45) blocked[i] = 1;      // sejak di sini jalan kendaraan dan simpul tertutup untuk A*
+  for (const t of NET.apartment_complex.towers) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = cellX(i), z = cellX(j); if (x > t.extent.x0 - CLEAR && x < t.extent.x1 + CLEAR && z > t.extent.z0 - CLEAR && z < t.extent.z1 + CLEAR) blocked[idx(i, j)] = 1; }   // tower 2 dan 3
   const ap = byId.apartment.target, pkz = NET.blocks.find((b) => b.id === 'blk_west_res_b').plazas.find((p) => p.kind === 'pocket_park').world, pcx = (pkz.x0 + pkz.x1) / 2;
   const nearestFree = (x, z) => { for (let r = 0; r < 14; r++) for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { if (Math.max(Math.abs(di), Math.abs(dj)) !== r) continue; const i = Math.floor(x - X0) + di, j = Math.floor(z - X0) + dj; if (i >= 0 && j >= 0 && i < N && j < N && !blocked[idx(i, j)]) return [cellX(i), cellX(j)]; } throw new Error('tidak ada sel bebas dekat ' + x + ',' + z); };
   const sx = ap.extent.x1 + CLEAR + 0.4, wx = ap.extent.x0 - CLEAR - 0.4, zs = ap.extent.z0 + 1;
