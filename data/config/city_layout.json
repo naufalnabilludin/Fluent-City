@@ -523,23 +523,23 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": 37.96,
-    "z": 131.1,
+    "x": 30,
+    "z": 188,
     "rotation": 3.141592653589793,
-    "block": "blk_station",
+    "block": "blk_riverside",
     "edge": "south",
     "face": "inward",
-    "along_m": 90,
-    "setback_m": 1.3,
+    "along_m": 30,
+    "setback_m": 6,
     "extent": {
-     "x0": 25.16,
-     "x1": 51.26,
-     "z0": 117.9,
-     "z1": 137.3
+     "x0": 17.2,
+     "x1": 43.3,
+     "z0": 174.8,
+     "z1": 194.2
     },
     "door": {
-     "x": 37.96,
-     "z": 125.1
+     "x": 30,
+     "z": 182
     }
    },
    "assembly": true
@@ -2504,93 +2504,7 @@
     }
    ],
    "land_status": "road_reserve",
-   "stations": [
-    {
-     "id": "barat",
-     "name": "Stasiun Barat",
-     "en": "West Station",
-     "x": -130,
-     "kiosk": {
-      "x0": -132.5,
-      "x1": -127.5,
-      "z0": 148.5,
-      "z1": 152.5
-     },
-     "lift": {
-      "x": -130,
-      "z": 154.5
-     },
-     "board": {
-      "x": -130,
-      "z": 153.9
-     }
-    },
-    {
-     "id": "central",
-     "name": "Fluent Central",
-     "en": "Fluent Central",
-     "x": -9,
-     "kiosk": {
-      "x0": -11.5,
-      "x1": -6.5,
-      "z0": 148.5,
-      "z1": 152.5
-     },
-     "lift": {
-      "x": -9,
-      "z": 154.5
-     },
-     "board": {
-      "x": -9,
-      "z": 153.9
-     }
-    },
-    {
-     "id": "pasar",
-     "name": "Pasar Timur",
-     "en": "East Market",
-     "x": 134,
-     "kiosk": {
-      "x0": 131.5,
-      "x1": 136.5,
-      "z0": 148.5,
-      "z1": 152.5
-     },
-     "lift": {
-      "x": 134,
-      "z": 154.5
-     },
-     "board": {
-      "x": 134,
-      "z": 153.9
-     }
-    },
-    {
-     "id": "harbor",
-     "name": "Harbor",
-     "en": "Harbor Station",
-     "x": 185,
-     "kiosk": {
-      "x0": 182.5,
-      "x1": 187.5,
-      "z0": 148.5,
-      "z1": 152.5
-     },
-     "lift": {
-      "x": 185,
-      "z": 154.5
-     },
-     "board": {
-      "x": 185,
-      "z": 153.9
-     }
-    }
-   ],
-   "train": {
-    "speed_m_s": 17,
-    "dwell_s": 12,
-    "length_m": 50.4
-   }
+   "removed": true
   },
   "shoreline": {
    "gz": 99,
@@ -3108,9 +3022,9 @@
      "id": "station_forecourt",
      "name": "Stasiun Fluent Central",
      "en": "Fluent Central Station",
-     "x": 37.5,
-     "z": 111.5,
-     "index": 10
+     "x": 30.5,
+     "z": 168.5,
+     "index": 12
     },
     {
      "id": "riverside_park",
@@ -3118,7 +3032,7 @@
      "en": "Riverside Park",
      "x": 3.5,
      "z": 184.5,
-     "index": 14
+     "index": 17
     },
     {
      "id": "harbor_market",
@@ -3126,7 +3040,7 @@
      "en": "Harbor Market",
      "x": 113.5,
      "z": 185.5,
-     "index": 16
+     "index": 20
     }
    ],
    "points": [
@@ -3167,32 +3081,48 @@
      45.5
     ],
     [
-     37.5,
+     0.5,
      45.5
     ],
     [
-     37.5,
-     111.5
-    ],
-    [
      0.5,
-     111.5
+     163.5
     ],
     [
-     0.5,
-     150.5
+     30.5,
+     163.5
     ],
     [
-     3.5,
-     150.5
+     30.5,
+     168.5
+    ],
+    [
+     29.5,
+     168.5
+    ],
+    [
+     29.5,
+     166.5
+    ],
+    [
+     14.5,
+     166.5
+    ],
+    [
+     14.5,
+     184.5
     ],
     [
      3.5,
      184.5
+    ],
+    [
+     3.5,
+     196.5
     ],
     [
      113.5,
-     184.5
+     196.5
     ],
     [
      113.5,
@@ -3237,7 +3167,7 @@
      "segment": 8
     },
     {
-     "x": 37.5,
+     "x": 0.5,
      "z": 96.63,
      "dir": "z",
      "length_m": 14,
@@ -3246,16 +3176,43 @@
      "segment": 9
     },
     {
-     "x": 3.5,
+     "x": 30.5,
+     "z": 167.63,
+     "dir": "z",
+     "length_m": 2,
+     "road": "r_S",
+     "name": "Jalan Pelabuhan",
+     "segment": 11
+    },
+    {
+     "x": 30,
+     "z": 168.5,
+     "dir": "x",
+     "length_m": 1.25,
+     "road": "r_S",
+     "name": "Jalan Pelabuhan",
+     "segment": 12
+    },
+    {
+     "x": 29.5,
+     "z": 167.63,
+     "dir": "z",
+     "length_m": 2,
+     "road": "r_S",
+     "name": "Jalan Pelabuhan",
+     "segment": 13
+    },
+    {
+     "x": 14.5,
      "z": 170.13,
      "dir": "z",
      "length_m": 7,
      "road": "r_S",
      "name": "Jalan Pelabuhan",
-     "segment": 13
+     "segment": 15
     }
    ],
-   "length_m": 874
+   "length_m": 954
   },
   "bike_lanes": {
    "note": "Jalur sepeda dicat di tepi luar aspal kedua boulevard (Avenue Tengah dan Boulevard Utama) yang menghubungkan kelima distrik. Terputus di simpang dan di terowongan rel.",
@@ -3713,6 +3670,60 @@
      "sign": "Akan Dibuka"
     }
    ]
+  },
+  "loop_rail": {
+   "note": "Satu-satunya rel di dunia 2.0 (kereta layang lingkar, geometri di index.html buildElevatedLoop). Stasiun diurutkan searah jarum jam dari barat laut. side n/e/s/w = sisi lintasan, pos = x (n, s) atau z (e, w).",
+   "stations": [
+    {
+     "id": "north",
+     "name": "Stasiun North Academic",
+     "en": "North Academic Station",
+     "side": "n",
+     "pos": 0
+    },
+    {
+     "id": "pasar",
+     "name": "Stasiun Pasar Timur",
+     "en": "East Market Station",
+     "side": "e",
+     "pos": 0
+    },
+    {
+     "id": "harbor",
+     "name": "Stasiun Harbor",
+     "en": "Harbor Station",
+     "side": "s",
+     "pos": 121
+    },
+    {
+     "id": "central",
+     "name": "Stasiun Fluent Central",
+     "en": "Fluent Central Station",
+     "side": "s",
+     "pos": 0
+    },
+    {
+     "id": "hunian",
+     "name": "Stasiun Hunian Barat",
+     "en": "West Residential Station",
+     "side": "w",
+     "pos": 50
+    },
+    {
+     "id": "kampus",
+     "name": "Stasiun Kampus",
+     "en": "Campus Station",
+     "side": "w",
+     "pos": -60
+    }
+   ],
+   "train": {
+    "cars": 3,
+    "speed_m_s": 8,
+    "call_speed_m_s": 26,
+    "ride_speed_m_s": 18,
+    "dwell_s": 12
+   }
   }
  }
 }

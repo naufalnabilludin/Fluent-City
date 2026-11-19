@@ -113,7 +113,7 @@ function leg(a, b, via) {
   for (const p of pts.slice(1, -1)) cost[idx(Math.floor(p[0] - X0), Math.floor(p[1] - X0))] += 30;   // jangan menapak ulang jalur yang sudah dipakai
   return pts;
 }
-const legs = [[0, 1], [1, 2], [2, 3], [3, 4, [viaTunnel, viaTunnelS]], [4, 5]];
+const legs = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5]];
 const nodeIdx = [];
 for (const [a, b, via] of legs) { const p = leg(nodes[a].at, nodes[b].at, via); if (!poly.length) nodeIdx.push(0); poly = poly.length ? poly.concat(p.slice(1)) : p; nodeIdx.push(poly.length - 1); }
 // sederhanakan: buang titik segaris
@@ -212,6 +212,18 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
     R('r4', 'Garis Merah · Stasiun dan Harbor', 0xeb5757, 'BV BE RE SE SO RO BO BL BE', [[0, 70, 'Taman Tengah Selatan'], [2, 14, 'Jalan Pelabuhan Barat'], [3, 80, 'Harbor Market'], [4, 14, 'Stasiun Harbor'], [6, 70, 'Pasar Selatan'], [8, 40, 'Stasiun Fluent Central Barat']]),
     R('r5', 'Garis Ungu · Avenue Tengah', 0x9b51e0, 'NV AV GV BV RV SV SE RE BE PE AE KE NE', [[1, 40, 'Education Plaza Barat'], [2, 45, 'Gerbang Kampus Timur'], [3, 40, 'Boulevard Barat'], [5, 45, 'Taman Riverside'], [7, 12, 'Terminal Bus Barat'], [9, 40, 'Pasar Barat'], [11, 40, 'Jalan Niaga']])
   ] };
+}
+
+// ---------- 12. rel lama dibuang; kereta layang lingkar punya enam stasiun (PLAN.md 7.4j) ----------
+{
+  rail.removed = true; delete rail.stations; delete rail.train;
+  NET.loop_rail = { note: 'Satu-satunya rel di dunia 2.0 (kereta layang lingkar, geometri di index.html buildElevatedLoop). Stasiun diurutkan searah jarum jam dari barat laut. side n/e/s/w = sisi lintasan, pos = x (n, s) atau z (e, w).', stations: [
+    { id: 'north', name: 'Stasiun North Academic', en: 'North Academic Station', side: 'n', pos: 0 },
+    { id: 'pasar', name: 'Stasiun Pasar Timur', en: 'East Market Station', side: 'e', pos: 0 },
+    { id: 'harbor', name: 'Stasiun Harbor', en: 'Harbor Station', side: 's', pos: 121 },
+    { id: 'central', name: 'Stasiun Fluent Central', en: 'Fluent Central Station', side: 's', pos: 0 },
+    { id: 'hunian', name: 'Stasiun Hunian Barat', en: 'West Residential Station', side: 'w', pos: 50 },
+    { id: 'kampus', name: 'Stasiun Kampus', en: 'Campus Station', side: 'w', pos: -60 } ], train: { cars: 3, speed_m_s: 8, call_speed_m_s: 26, ride_speed_m_s: 18, dwell_s: 12 } };
 }
 
 // ---------- 7. status lahan (Tahap 8, PLAN.md 7.4e): data saja, field land_status (status = status konten tempat, K12) ----------

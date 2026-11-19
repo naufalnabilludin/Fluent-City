@@ -133,3 +133,9 @@ Dicatat di `docs/CATATAN.md` (entri Tahap 0). Singkatnya:
 | 2026-11-19 | Tahap 4b: rancangan jaringan 420 m (K21-K29) dan pertanyaan T9-T10; kelas local menjadi 6 m (K29) |
 | 2026-11-19 | Pemilik menjawab T1 (kota diperluas ke 420 m, D10) dan T2 (ruko jadi gedung bernama, D11). Ditambah default K10-K11 dan pertanyaan T7 (kinerja 420 m); T4 diperjelas |
 | 2026-11-19 | Tahap 2: pemilik menjawab T4 (kampus boleh bergeser, D12) dan mengonfirmasi K5 (Junior High dibuat dulu sebagai kerangka). Ditambah K12-K15 (arti `status`, arti x/z, gedung latar ditunda, check-city) |
+
+## K61 · Rel lama dibuang, stasiun di kereta layang, stasiun Fluent dipindah (19 Nov 2026)
+- Pemilik: rel lurus lama dibuang; hanya kereta layang lingkar. Enam stasiun kecil (north, pasar, harbor, central, hunian, kampus) di dekat tempat ramai; cabang ke stasiun lama dibuang.
+- Sudut lintasan dibulatkan (Bezier, radius 16 m) supaya kereta berbelok halus.
+- Gedung Stasiun Fluent (#5) dipindah ke blk_riverside (x 30, z 188, pintu menghadap utara) dekat lintasan selatan; aturan "terminal berdekatan stasiun" dicabut. Stasiun layang "central" bergeser ke x -30 karena spine pejalan kaki memakai z 196,5.
+- Pasar Harbor tidak bisa mundur lebih jauh (blok sudah mentok jalan); jarak ke rel sekitar 5-6 m. Belum diuji pemilik.

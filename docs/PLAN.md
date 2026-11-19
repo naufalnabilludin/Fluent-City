@@ -532,6 +532,12 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - **Tiang:** satu per ± 13,5 m; hanya di lahan bebas: tidak di jalan kendaraan, simpul, kantong parkir, parkiran kampus, depan pintu atau gerbang (jarak ≥ 4,5 m), jejak gedung, plaza, jalur spine dan jalan-jalan penduduk, dan tidak menimpa collider yang ada (pohon, lampu, bangku, pengisi). Bila tabrakan, tiang digeser ke posisi bebas terdekat (maks ± 6 m) dan dilaporkan. Di persimpangan lintasan melayang tanpa tiang di jalan.
 - **Kereta:** 3 gerbong, 5,5 m/dtk konstan, searah jarum jam. Berhenti hanya saat kamera dikunci (V di dekatnya; V atau Esc melepas). Bukan tempat (place), tidak ada di peta, tanpa interaksi E. Stasiun menyusul di tahap berikutnya.
 
+### 7.4j Kereta layang lingkar menggantikan rel lama (tahap 2; keputusan pemilik 19 Nov 2026: "jalan kereta yang lama buang saja, pakai yang melingkar, stasiun dipindah dekat tempat keramaian, termasuk stasiun lama")
+
+- **Rel lama dibuang di dunia 2.0:** tanggul 5,6 m, empat terowongan (underpass), kereta lama, dan empat kios lift lama tidak dibangun lagi (`rail_line.removed = true`; data geometri lama dipertahankan hanya sebagai arsip validator). Jalan di Z 143 kembali jalan biasa; lintasan pejalan kaki spine tidak perlu terowongan.
+- **Satu-satunya rel = kereta layang lingkar (7.4i).** Kereta berhenti di enam stasiun kecil di dekat tempat ramai, searah jarum jam: North Academic (utara, x 0), Pasar Timur (timur, z 0, dekat bioskop dan plaza hiburan), Harbor (selatan, x 121, dekat Harbor Market), Fluent Central (selatan, x 62; stasiun lama dipindah ke sini, cabang x 38 menuju gedung stasiun), Hunian Barat (barat, z 50), dan Kampus (barat, z -60). Data: `road_network_2_0.loop_rail.stations`.
+- **Stasiun:** kios 5 x 4 m di tanah, 5,5 m di dalam garis rel (digeser di sepanjang rel ke lahan bebas bila perlu), lift (E, layar memudar) ke peron beratap di atas dek. **Naik:** peron → daftar stasiun tujuan (jarak ke depan, gratis) → kamera di jendela → turun di lift tujuan. Kereta berhenti 12 dtk di tiap stasiun (8 dtk di tujuan), 8 m/dtk; dipanggil/membawa penumpang lebih cepat (26 / 18 m/dtk).
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

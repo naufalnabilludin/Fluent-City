@@ -108,19 +108,20 @@
   L.ui.mode = 'play'; L.P.pos.set(L.START.x, 0, L.START.z);
   // ---- D3. kereta: E di lift tiap stasiun, perjalanan antar semua pasangan stasiun, tiba di lift tujuan dan bisa berjalan ----
   W2.step = 'D3: kereta';
-  { const sts = lay.road_network_2_0.rail_line.stations, trips = {}, hitC = (x, z) => L.colliders.some((c) => !c.off && c.type === 'box' && x > c.minX - 0.3 && x < c.maxX + 0.3 && z > c.minZ - 0.3 && z < c.maxZ + 0.3);
-    if (sts.length !== 4) fail('stasiun kereta bukan 4');
-    for (let a = 0; a < sts.length; a++) for (let b = 0; b < sts.length; b++) {
-      if (a === b) continue; const A = sts[a], B = sts[b];
-      L.ui.mode = 'play'; L.P.inside = null; L.P.pos.set(A.board.x + 0.3, 0, A.board.z + 0.8); L.P.vel.set(0, 0, 0); L.P.face = Math.PI; frames(10);
+  { const sts = L.ELOOP.stations, trips = {}, hitC = (x, z) => L.colliders.some((c) => !c.off && c.type === 'box' && x > c.minX - 0.3 && x < c.maxX + 0.3 && z > c.minZ - 0.3 && z < c.maxZ + 0.3);
+    if (sts.length < 5) fail('stasiun kereta layang kurang dari 5');
+    const pairs = []; for (let a = 0; a < sts.length; a++) { pairs.push([a, (a + 1) % sts.length]); pairs.push([a, (a + 3) % sts.length]); }
+    for (const [a, b] of pairs) {
+      const A = sts[a], B = sts[b];
+      L.ui.mode = 'play'; L.P.inside = null; L.P.pos.set(A.board.x + 0.3, 0, A.board.z + 0.3); L.P.vel.set(0, 0, 0); L.P.face = Math.PI; frames(10);
       keyE(); await sleep(1500); frames(5);
       if (L.RAIL.state !== 'platform' && L.RAIL.state !== 'choose') { fail(`kereta ${A.id}: E di lift tidak membawa ke peron (state ${L.RAIL.state})`); L.RAIL.state = 'idle'; continue; }
-      let n = 0; while (L.RAIL.state === 'platform' && n++ < 30 * 90) frames(1);
-      if (L.RAIL.state !== 'choose') { fail(`kereta ${A.id}: kereta tidak tiba (state ${L.RAIL.state})`); L.closeBoard && 0; L.RAIL.state = 'idle'; L.ui.mode = 'play'; continue; }
+      let n = 0; while (L.RAIL.state === 'platform' && n++ < 30 * 240) frames(1);
+      if (L.RAIL.state !== 'choose') { fail(`kereta ${A.id}: kereta tidak tiba (state ${L.RAIL.state})`); L.RAIL.state = 'idle'; L.ui.mode = 'play'; continue; }
       const k = L.RAIL.opts.findIndex((o) => o.q.id === B.id); if (k < 0) { fail(`kereta ${A.id}: tujuan ${B.id} tidak ada di daftar`); L.RAIL.state = 'idle'; L.ui.mode = 'play'; continue; }
       window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Digit' + (k + 1), key: String(k + 1) }));
       if (L.RAIL.state !== 'moving') { fail(`kereta ${A.id}→${B.id}: pilihan tujuan tidak memberangkatkan (state ${L.RAIL.state})`); L.RAIL.state = 'idle'; L.ui.mode = 'play'; continue; }
-      n = 0; while (L.RAIL.state === 'moving' && n++ < 30 * 120) frames(1);
+      n = 0; while (L.RAIL.state === 'moving' && n++ < 30 * 240) frames(1);
       frames(5); await sleep(2500); frames(5);
       const ok = L.RAIL.state === 'idle' && L.ui.mode === 'play' && Math.abs(L.P.pos.x - B.lift.x) < 0.5 && Math.abs(L.P.pos.z - B.lift.z) < 0.5 && !hitC(L.P.pos.x, L.P.pos.z);
       trips[A.id + '>' + B.id] = +(n / 30).toFixed(0); if (!ok) fail(`kereta ${A.id}→${B.id}: tidak tiba di lift tujuan (state ${L.RAIL.state}, mode ${L.ui.mode}, pos ${L.P.pos.x.toFixed(1)}, ${L.P.pos.z.toFixed(1)})`);
@@ -157,14 +158,9 @@
   // ---- F. rel, terowongan, spine (Tahap 6) ----
   W2.step = 'F: rel dan terowongan';
   const NET = lay.road_network_2_0, RAIL = NET.rail_line, U6 = lay.masterplan_meters_per_unit, rzc = RAIL.z, rz0 = rzc - RAIL.half_width_units * U6, rz1 = rzc + RAIL.half_width_units * U6;
-  const gaps = RAIL.tunnels.map((q) => [q.x - q.width_m / 2, q.x + q.width_m / 2]);
-  const inGap = (x, m = 0) => gaps.some(([a, b]) => x > a - m && x < b + m);
   const blockedAt = (x, z) => L.colliders.some((c) => !c.off && c.type === 'box' && x > c.minX && x < c.maxX && z > c.minZ && z < c.maxZ);
-  let railHoles = 0, gapBlocked = 0;
-  for (let x = -208; x <= 208; x += 0.5) { if (!inGap(x, 0.3) && !blockedAt(x, rzc)) railHoles++; if (inGap(x, -0.8) && blockedAt(x, rzc)) gapBlocked++; }
-  if (railHoles) fail(`rel: ${railHoles} titik di sepanjang rel tanpa collider di luar terowongan`);
-  if (gapBlocked) fail(`rel: ${gapBlocked} titik di dalam mulut terowongan terhalang collider`);
-  W2.detail.rail = { tunnels: RAIL.tunnels.map((q) => q.id), railHoles, gapBlocked };
+  if (!RAIL.removed) fail('rel lama belum dibuang (rail_line.removed)'); if (L.ELOOP.stations.some((q) => q.kiosk.x === undefined)) fail('stasiun tanpa kios');
+  W2.detail.rail = { removed: RAIL.removed, loopStations: L.ELOOP.stations.map((q) => q.id) };
   const keys = L.keys, SP = NET.pedestrian_spine, SW = SP.width_m;
   const walk = (x0, z0, x1, z1, maxF, run = true, dt = 1 / 20) => {                    // pemain sungguhan: kunci W menuju titik, collider memutuskan
     if (L.ui.mode !== 'play') { if (L.closeAnnouncement) L.closeAnnouncement(); L.ui.mode = 'play'; }
@@ -175,13 +171,8 @@
   };
   L.ui.mode = 'play'; L.P.inside = null;
   { walk(-100, rz0 - 8, -100, rz0 - 4, 40, false); if (Math.abs(L.P.pos.z - (rz0 - 8)) < 1) fail('gerak pemain tidak berfungsi di uji (permainan belum dimulai? klik mulai dulu)'); }
-  const tryBlock = (x, zFrom, zTo, label) => { const w = walk(x, zFrom, x, zTo, 140); const crossed = zFrom < zTo ? L.P.pos.z > rz1 - 0.1 : L.P.pos.z < rz0 + 0.1; if (w.reached || crossed) fail(`rel: pemain menembus rel di ${label} (x ${x})`); };
-  const freeXs = [-190, -150, -100, -30, 15, 80, 120, 170, 4.5, -4.5].filter((x) => ![rz0 - 6, rz0 - 3, rz1 + 3, rz1 + 6].some((z) => blockedAt(x, z)));
-  W2.detail.railTestXs = freeXs; if (freeXs.length < 6) fail('terlalu sedikit titik uji rel yang bebas');
-  for (const x of freeXs) { tryBlock(x, rz0 - 1.5, rz1 + 3, 'utara→selatan'); tryBlock(x, rz1 + 1.5, rz0 - 3, 'selatan→utara'); }
-  const passes = {};
-  for (const q of RAIL.tunnels) { const a = walk(q.x, rz0 - 6, q.x, rz1 + 6, 200), b = walk(q.x, rz1 + 6, q.x, rz0 - 6, 200); passes[q.id] = [a.reached, b.reached]; if (!a.reached || !b.reached) fail(`terowongan ${q.id}: pemain tidak bisa lewat (${a.reached}/${b.reached})`); }
-  W2.detail.rail.tunnelWalk = passes;
+  { let crossed = 0, tried = 0; for (const x of [-190, -150, -100, -30, 15, 80, 120, 170]) { if ([rz0 - 6, rzc, rz1 + 6].some((z) => blockedAt(x, z))) continue; tried++; const w = walk(x, rz0 - 6, x, rz1 + 6, 200); if (w.reached) crossed++; }
+    W2.detail.railFree = { tried, crossed }; if (tried < 4 || crossed < tried) fail(`bekas rel lama masih menghalang (${crossed}/${tried} titik bisa dilewati)`); }
   W2.step = 'F: mengikuti spine';
   const crossZone = (x, z) => SP.crossings.some((c) => (c.dir === 'x' ? Math.abs(z - c.z) < SW / 2 + 1 && Math.abs(x - c.x) < c.length_m / 2 + 1.6 : Math.abs(x - c.x) < SW / 2 + 1 && Math.abs(z - c.z) < c.length_m / 2 + 1.6));
   const vroads = L.ROADS.filter((r) => r.name && !/^Parkir|^Kampus ·|^P · /.test(r.name));

@@ -369,7 +369,7 @@ if (P2) {
   must(dToRect('cinema', plz('blk_pasar_se', 'entertainment_plaza')) <= 25, 'Star Cinema harus dekat plaza hiburan (<= 25 m)');
   must(dToRect('cafe', parkW) <= 15, 'D9: Blue Heron Café harus dekat taman tengah kota (<= 15 m)');
   must(g('garage', 'minimart') <= 40, 'Quick Fix harus dekat FreshMart (<= 40 m)');
-  must(g('station', 'terminal') <= 40, 'Terminal Bus harus terhubung (berdekatan) dengan stasiun (<= 40 m)');
+  // (dicabut 7.4j: stasiun Fluent dipindah ke dekat kereta layang, tidak lagi bersebelahan dengan terminal)
   must(Math.min(g('hotel', 'station'), g('hotel', 'terminal')) <= 60, 'City Inn harus dekat kawasan stasiun (<= 60 m dari stasiun atau terminal)');
   must(tById.gym && tById.apartment && tById.gym.block.id === 'blk_west_res_a' && tById.apartment.block.id === 'blk_west_res_b', 'Iron Gym dan Apartemen harus di West Residential');
   must(acc.minimart && acc.minimart.what === 'r_L', 'FreshMart harus di jalan utama perdagangan (Jalan Pasar)');
@@ -516,8 +516,9 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
 // ---- stasiun kecil kereta (PLAN.md 7.4f) ----
 {
   const N10 = L.road_network_2_0, R10 = N10.rail_line, U10 = L.masterplan_meters_per_unit, S10 = R10.stations;
-  if (!S10 || S10.length !== 4) err('2.0 rail_line.stations harus 4 stasiun: jalankan node tools/gen-world2-data.js');
-  else {
+  if (R10.removed) { const LS = (N10.loop_rail || {}).stations || []; if (LS.length < 5) err('2.0 loop_rail.stations: minimal 5 stasiun'); const sd = new Set(LS.map((q) => q.side + q.pos)); if (sd.size !== LS.length) err('loop_rail: stasiun ganda'); for (const q of LS) if (!['n', 'e', 's', 'w'].includes(q.side) || !Number.isFinite(q.pos)) err('loop_rail ' + q.id + ': sisi/pos salah'); infos.push('kereta layang: ' + LS.length + ' stasiun (' + LS.map((q) => q.id).join(', ') + '); rel lama dibuang'); }
+  else if (!S10 || S10.length !== 4) err('2.0 rail_line.stations harus 4 stasiun: jalankan node tools/gen-world2-data.js');
+  if (!R10.removed && S10 && S10.length === 4) {
     const z1 = R10.z + R10.half_width_units * U10, inb10 = (r, q, m = 0) => r.x1 + m > q.x0 && r.x0 - m < q.x1 && r.z1 + m > q.z0 && r.z0 - m < q.z1;
     const CLS10 = L.road_network.classes, w10 = (e) => e.width_m || CLS10[e.class].width_m;
     const roads10 = N10.edges.map((e) => { const A = N10.nodes[e.a], B = N10.nodes[e.b], hw = w10(e) / 2, h = Math.abs(A.z - B.z) < 1e-6; return h ? { x0: Math.min(A.x, B.x), x1: Math.max(A.x, B.x), z0: A.z - hw, z1: A.z + hw } : { x0: A.x - hw, x1: A.x + hw, z0: Math.min(A.z, B.z), z1: Math.max(A.z, B.z) }; });
