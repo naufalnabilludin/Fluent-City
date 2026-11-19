@@ -61,8 +61,8 @@ Catatan: "Ada" berarti bangunan luar dan NPC sudah ada di `index.html`; interior
 
 NPC per tempat (nama final):
 - Apartemen: Naufal, Ai, Jodi (tetangga/penjaga lobi), Ruby (tetangga; ada di game sejak Fase 1, salah satu dari tiga penduduk awal; ditambahkan ke PLAN 19 Nov 2026 agar sinkron)
-- Kafe: Maya (barista), Bram (financial coach). **Bram pindah dari Harbor Market ke Blue Heron Café (D8, 2.0).** Perpindahan dikerjakan di Tahap 7; sampai saat itu Bram masih berdiri di interior Harbor Market.
-- Pasar: Mr. Okafor, Kiki (menggantikan Azwa), Ojak, Adam, Hayat. (Bram, financial coach, ditambahkan di sini lewat chat 16 Nov 2026, lihat karakter-bram-financial-coach.md; per D8 dipindah ke Kafe, lihat baris Kafe.)
+- Kafe: Maya (barista), Bram (financial coach). **Bram pindah dari Harbor Market ke Blue Heron Café (D8, 2.0).** **Dikerjakan di Tahap 7:** Bram duduk di Money Corner di sudut tenggara interior kafe; interior Harbor Market tidak lagi punya meja Bram.
+- Pasar: Mr. Okafor, Kiki (menggantikan Azwa), Ojak, Adam, Hayat. (Bram, financial coach, ditambahkan di sini lewat chat 16 Nov 2026, lihat karakter-bram-financial-coach.md; per D8 dipindah ke Kafe (Tahap 7), lihat baris Kafe.)
 - Sekolah: Ms. Nita (guru), Bu Ratna (tutor Jejak English, lantai 2; ada di game, ditambahkan ke PLAN 19 Nov 2026 agar sinkron)
 - Fluent Junior High School (#21): belum ada NPC (kerangka, bagian 7.3)
 - Stasiun: Daniel (loket)
@@ -147,7 +147,7 @@ Objek (9, sesuai `type: object` di vocab.json; anchor: menu_01, counter_01, mug_
 Lorong pasar terbuka dengan beberapa kios: buah, sayur, ikan/daging, pakaian.
 Objek: basket, scale, price tag, stall, fruit crate, vegetable crate, fish counter, clothing rack, cash box, plastic bag
 
-**Bram's Money Corner** (ditambahkan lewat chat 16 Nov 2026; **per D8 pindah ke interior Blue Heron Café di Tahap 7 brief 2.0**, posisi pojok di kafe ditentukan saat itu; uraian di bawah menggambarkan kondisi 1.0): meja kecil di sudut pasar, NPC Bram (financial coach). Isi percakapan bukan kosakata vocab.json, melainkan 50 dialog cerita dari `karakter-bram-financial-coach.md` → `bram_dialogues.json`, ditampilkan sebagai panel baca dua bahasa (lihat `bram-dialog-loader.js`), bukan mesin dialog pilihan/rating seperti NPC lain. Tidak menambah kata baru ke vocab.json.
+**Bram's Money Corner** (ditambahkan lewat chat 16 Nov 2026; **per D8 pindah ke interior Blue Heron Café di Tahap 7 brief 2.0; selesai**: meja kecil di sudut tenggara kafe, 3 m di sebelah pintu, NPC Bram (financial coach). Isi percakapan bukan kosakata vocab.json, melainkan 50 dialog cerita dari `karakter-bram-financial-coach.md` → `bram_dialogues.json`, ditampilkan sebagai panel baca dua bahasa (lihat `bram-dialog-loader.js`), bukan mesin dialog pilihan/rating seperti NPC lain. Tidak menambah kata baru ke vocab.json.
 
 ### 3.4 Sekolah Language Academy (A1)
 Satu ruang kelas dengan papan tulis di depan, meja murid berjajar, rak buku kecil di pojok.
@@ -468,11 +468,17 @@ Data turunan dihitung `tools/gen-world2-data.js` ke `road_network_2_0` di `city_
 - **Skyline Tower (T11):** tinggi 30 m (± 10 lantai) di dunia 2.0; dunia 1.0 tetap 13 m.
 - **Ruang dalam jauh (K48):** kota 2.0 membentang sampai x 210, jadi ruang kelas Language Academy pindah dari x 200 ke x 2000 di dunia 2.0; ruang lain sudah di x >= 260 (di luar peta).
 
+### 7.4d Re-binding NPC dan dialog (Tahap 7)
+
+- **Bram (D8):** NPC `bram` berdiri di interior Blue Heron Café (`place: 'Blue Heron Café'`), di Money Corner (meja, kursi, papan) sudut tenggara kafe. Percakapannya tetap panel baca lewat tombol E (id dialog tidak berubah; `place` percakapan menjadi `cafe`). Meja Bram dihapus dari interior Harbor Market, yang tetap menjadi tempat dengan Mr. Okafor, Kiki, Ojak, Adam, Hayat.
+- **Data dialog:** `lokasi` = "Blue Heron Cafe, Pasar District" di 10 berkas `dialog bram/`; `bram_dialogue_game.json` dan `bram_dialogues.json` tidak punya field lokasi (tidak ditambah) dan tidak menyebut Harbor Market.
+- **Audit lokasi NPC:** tiap `place` NPC di game harus sama dengan nama tempat di `city_layout.json` (atau "Taksi"); divalidasi `tools/check-city.js`. NPC luar ruangan tetap terikat ke akar gedung (Tahap 3); NPC interior berdiri di ruang jauh yang tidak ikut berpindah.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:
 - Ditambahkan ke daftar NPC: Ruby (Apartemen), Bu Ratna / `tutor_jejak` (Language Academy lantai 2), enam dosen pengajar kampus (bagian 2c).
-- Bram ditandai pindah ke Kafe (D8); belum dipindah di game.
+- Bram ditandai pindah ke Kafe (D8); dipindah di game pada Tahap 7 (lihat 7.4d).
 - Tidak diubah karena belum diputuskan: Ruby, Daniel, Ms. Reyes, dan Mr. Okafor berdiri di luar ruangan, bukan di interior tempatnya (itu kondisi 1.0 dan tidak diubah 2.0 kecuali ada keputusan).
 - Status tabel bagian 2 untuk #4-#11 diperbarui dari "Belum" menjadi "Ada" (semuanya sudah dibangun, lihat CATATAN).
 

@@ -138,6 +138,17 @@ const owned = {};
 for (const b of L.buildings) for (const id of b.npcs || []) { (owned[id] = owned[id] || []).push(b.id); if (!npcBase.some((n) => n.id === id && n.space === 'outdoor')) err(`#${b.place_no} ${b.id}: npcs "${id}" bukan penduduk luar ruangan di baseline`); }
 for (const id of outdoor) { const o = owned[id] || []; if (o.length !== 1) err(`penduduk luar "${id}": dimiliki ${o.length} gedung (harus tepat 1)`); }
 
+// ---- audit lokasi NPC (Tahap 7): place tiap NPC di game = nama tempat di data tata ruang ----
+{
+  const html = read('index.html'), names = new Set(L.buildings.map((b) => b.name)); names.add('Taksi');
+  const re = /addNpc\(\{ id: '([a-z_]+)', name: '[^']*', role: '[^']*', place: '([^']*)'/g; let m, n = 0;
+  while ((m = re.exec(html))) { n++; if (!names.has(m[2])) err(`NPC "${m[1]}": place "${m[2]}" bukan nama tempat di city_layout.json`); }
+  if (n < 30) err(`audit NPC: hanya ${n} addNpc terbaca`);
+  const bram = /addNpc\(\{ id: 'bram'[^\n]*place: '([^']*)'/.exec(html);
+  if (!bram || bram[1] !== byIdL('cafe').name) err('Bram harus ber-place nama Blue Heron Café (D8)');
+  infos.push(`${n} NPC: place sesuai nama tempat di data; Bram di ${bram && bram[1]}`);
+}
+
 // ---- graf jalan (Tahap 4a): skema, konektivitas, dan tidak ada ruas yang memotong footprint ----
 const RN = L.road_network;
 if (!RN) err('road_network tidak ada');

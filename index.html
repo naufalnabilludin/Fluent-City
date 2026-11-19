@@ -1955,11 +1955,7 @@ const PLACE_DATA = [
       { a: 'basket_01', p: 'bin', x: -2.6, z: 1.3, r: 0.32, h: 0.4, c: 0xc9a877 },
       { a: 'stall_01', p: 'stall', x: -6.3, z: 0.2 },
       { a: 'clothing_rack_01', p: 'rack', x: -5.0, z: 3.8, w: 1.8, h: 1.7, d: 0.5, bars: true, hang: true },
-      // Bram's Money Corner: meja kecil + kursi + papan nama (ditambahkan lewat chat 16 Nov 2026)
-      { p: 'table', x: 1.4, z: 2.0, w: 1.3, d: 0.8 },
-      { p: 'chair', x: 2.0, z: 2.0, c: PAL.teal },
-      { p: 'item', x: 1.4, z: 1.75, y: 0.79, shape: 'cyl', w: 0.22, h: 0.18, c: PAL.yellow },
-      { p: 'panel', x: 1.4, z: 2.42, f: 's', y: 1.1, w: 1.0, h: 0.4, c: PAL.navy, fr: PAL.yellow, thick: 0.08 },
+      // (Bram's Money Corner pindah ke interior Blue Heron Café di Tahap 7, D8: lihat buildBramCorner)
     ] },
   { key: 'school', at: [SCHOOL_X, 0],                         // ruang kelas dari Fase 2b
     board: { x: -5.0, z: 5, f: 's', w: 1.6 },
@@ -3494,6 +3490,14 @@ buildSchoolFloor2();
 inBuilding('clinic', buildClinicInterior);
 inBuilding('cafe', buildCafeInterior);
 for (const cfg of PLACE_DATA) inBuilding(cfg.key, () => buildPlaceFromData(cfg));   // Fase 3d + 3a: tempat dari data
+function buildBramCorner() {                              // Tahap 7 (D8): Money Corner Bram di sudut tenggara kafe (meja, kursi, toples, papan), di sisi timur jalur pintu-bar
+  const o = { x: INTERIOR.cafe.x, z: 0 };
+  PROPS.table(o, { x: 4.5, z: 0.9, w: 0.8, d: 1.3 });
+  PROPS.chair(o, { x: 3.7, z: 0.9, c: PAL.teal });
+  PROPS.item(o, { x: 4.5, z: 0.9, y: 0.79, shape: 'cyl', w: 0.22, h: 0.18, c: PAL.yellow });
+  PROPS.panel(o, { x: 4.5, z: 1.95, f: 's', y: 1.1, w: 1.0, h: 0.4, c: PAL.navy, fr: PAL.yellow, thick: 0.08 });
+}
+inBuilding('cafe', buildBramCorner);
 buildCentralFronts();
 buildRoadsAndStands();                                   // Fase 2c
 buildExpansion();                                        // Fase 2d
@@ -3503,7 +3507,8 @@ if (WORLD2) buildJuniorHigh();                           // Fluent Junior High S
 // pengaman (Fase 2d): dinding tak terlihat di tepi kota yang baru. Dinding lama di tepi lapangan dan distrik dilepas;
 // lapangan tetap dikelilingi gedung, kecuali gerbang timur.
 if (WORLD2) {                                                                         // dunia 2.0: tepi tanah dasar 420 m
-  const W = CITY.maxX, B = 400; addBoxCol(-W - B, W + B, -W - B, -W); addBoxCol(-W - B, W + B, W, W + B); addBoxCol(-W - B, -W, -W - B, W + B); addBoxCol(W, W + B, -W - B, W + B);
+  const W = CITY.maxX, B = 6;                                                          // tebal 6 m saja: ruang dalam jauh (x 260, 320, ... ) harus tetap terjangkau (cacat 5b: B = 400 menelan semuanya)
+  addBoxCol(-W - B, W + B, -W - B, -W); addBoxCol(-W - B, W + B, W, W + B); addBoxCol(-W - B, -W, -W - B, W + B); addBoxCol(W, W + B, -W - B, W + B);
 } else {
 addBoxCol(-120, 120, -100, CITY.minZ);                                                  // utara
 if (!CAMPUS_W) addBoxCol(-120, CITY.minX, -100, 110); addBoxCol(CITY.maxX, 120, -100, 110);   // barat (diganti dinding kampus) & timur
@@ -3575,7 +3580,7 @@ addNpc({ id: 'kiki', name: 'Kiki', role: 'Penjual pakaian', place: 'Harbor Marke
   look: { skin: 0xf0c4a0, hair: 0x6b3f2a, shirt: 0xf2a7c3, pants: 0x4a5878, shoes: PAL.yellow, apron: PAL.lavender } });
 // Bram's Money Corner (ditambahkan lewat chat 16 Nov 2026, lihat PLAN.md 3.3 dan karakter-bram-financial-coach.md).
 // Bukan NPC pilot: dialognya 50 cerita dua bahasa tanpa pilihan/rating, dibuka lewat panel #bram (bukan #dlg).
-const BRAM_NPC = addNpc({ id: 'bram', name: 'Bram', role: 'Financial coach', place: 'Harbor Market', x: INTERIOR.market.x + 2.0, z: 2.0, home: -Math.PI / 2, voicePitch: 0.85,
+const BRAM_NPC = addNpc({ id: 'bram', name: 'Bram', role: 'Financial coach', place: 'Blue Heron Café', x: INTERIOR.cafe.x + 3.7, z: 0.9, home: Math.PI / 2, voicePitch: 0.85,   // Tahap 7 (D8): dari Harbor Market ke kafe
   look: { skin: 0xc9966b, hair: 0x5a5a5a, shirt: 0x3d5a73, pants: 0x4a5878, shoes: PAL.navy } });
 // Pasar Harbor Market
 addNpc({ id: 'ojak', name: 'Ojak', role: 'Penjual ikan', place: 'Harbor Market', x: INTERIOR.market.x + 5.4, z: -1.1, home: -Math.PI / 2, voicePitch: 0.7,   // sesi 3: konter ikan
@@ -4826,7 +4831,7 @@ async function loadJsonOrFallback(url, fallbackId) {
     catch (e) { return [null, 'tidak ada (gagal dimuat)']; }
   }
 }
-// ---------- Bram's Money Corner (Harbor Market): mesin dialog #dlg yang sama dipakai NPC lain ----------
+// ---------- Bram's Money Corner (Blue Heron Café, sejak Tahap 7): mesin dialog #dlg yang sama dipakai NPC lain ----------
 // Data interaktif (bukan vocab.json) dari bram_dialogue_game.json: Bram bicara dulu tiap giliran, pemain pilih
 // 1 dari 3 jawaban (best/ok/poor→rude), Bram membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.
 const BRAM = { game: null, loader: null };
@@ -4866,7 +4871,7 @@ function buildBramConv(dialogId) {
         choices: lastGiliran ? [] : [{ text: 'Lanjutkan', rating: 'best', feedback: ' ', cosmetic: true, next: 'n' + (gi + 2), vocabIds: [] }] };
     });
   });
-  return { id: dialogId, title: `Bram's Money Corner · ${d.id} · ${d.judul}`, place: 'market', npc: 'bram', new_words: [], nodes, turnsReal: nGiliran };
+  return { id: dialogId, title: `Bram's Money Corner · ${d.id} · ${d.judul}`, place: 'cafe', npc: 'bram', new_words: [], nodes, turnsReal: nGiliran };
 }
 function openBramTopic(dialogId) {
   const conv = buildBramConv(dialogId); if (!conv) return;

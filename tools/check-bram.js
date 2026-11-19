@@ -52,5 +52,28 @@ if (fs.existsSync(gamePath)) {
   console.log(`${game.length} dialog interaktif (D01-D50) di bram_dialogue_game.json, masing-masing 3 giliran × 3 pilihan`);
 } else console.log('bram_dialogue_game.json belum ada (lewati validasi format interaktif).');
 
+// ---- Tahap 7 (D8): Bram di Blue Heron Café ----
+{
+  const LOK = 'Blue Heron Cafe, Pasar District', dir = path.join(root, 'dialog bram');
+  let nLok = 0;
+  for (const f of fs.readdirSync(dir).filter((q) => q.endsWith('.json'))) {
+    const j = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
+    if (j.lokasi !== LOK) problems.push(`dialog bram/${f}: lokasi "${j.lokasi}", seharusnya "${LOK}"`); else nLok++;
+  }
+  for (const f of ['data/stories/bram_dialogue_game.json', 'data/stories/bram_dialogues.json']) if (/harbor/i.test(fs.readFileSync(path.join(root, f), 'utf8'))) problems.push(f + ': menyebut Harbor Market (Bram sudah di Blue Heron Café)');
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const npc = html.match(/const BRAM_NPC = addNpc\(\{[^\n]*/);
+  if (!npc) problems.push('index.html: BRAM_NPC tidak ditemukan');
+  else {
+    if (!/place: 'Blue Heron Café'/.test(npc[0])) problems.push('index.html: BRAM_NPC.place bukan "Blue Heron Café"');
+    if (!/x: INTERIOR\.cafe\.x \+/.test(npc[0])) problems.push('index.html: BRAM_NPC tidak berdiri di interior kafe (x: INTERIOR.cafe.x + ...)');
+  }
+  if (!/place: 'cafe', npc: 'bram'/.test(html)) problems.push("index.html: percakapan Bram harus place: 'cafe'");
+  if (!/function buildBramCorner\(\)/.test(html) || !/inBuilding\('cafe', buildBramCorner\)/.test(html)) problems.push('index.html: buildBramCorner tidak dipanggil di dalam kafe');
+  const mk = html.match(/\{ key: 'market', at: \[440, 0\][\s\S]*?\n  \{ key: 'school'/);
+  if (mk && /Money Corner: meja/.test(mk[0])) problems.push('index.html: interior Harbor Market masih memuat meja Money Corner');
+  console.log(`Tahap 7: ${nLok}/10 berkas dialog bram/ berlokasi di Blue Heron Café; Bram di interior kafe; tidak ada sebutan Harbor Market di data Bram`);
+}
+
 console.log(problems.length ? `\nADA ${problems.length} MASALAH:\n` + problems.join('\n') : '\nSemua lolos.');
 process.exit(problems.length ? 1 : 0);

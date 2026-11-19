@@ -46,6 +46,7 @@
     if (!f || f.id !== din.id) { fail(`${p.key}: pintu masuk tidak ditemukan dari depan pintu (${f && f.id})`); continue; }
     L.useDoor(f); await sleep(1000); frames(2);
     if (L.P.inside !== p.key) { fail(`${p.key}: tidak masuk (inside=${L.P.inside})`); L.P.inside = null; continue; }
+    { const ar = din.to, dd0 = Math.hypot(L.P.pos.x - ar[0], L.P.pos.z - ar[1]); if (dd0 > 2.5) { fail(`${p.key}: di dalam ruangan, pemain terdorong keluar titik masuk (${L.P.pos.x.toFixed(1)}, ${L.P.pos.z.toFixed(1)} vs ${ar[0].toFixed(1)}, ${ar[1].toFixed(1)}): dinding dunia menelan ruangan?`); L.P.inside = null; continue; } }
     L.P.pos.set(dout.x, 0, dout.z - 1.3); L.P.face = 0; const fo = L.findDoor();
     if (!fo || fo.id !== dout.id) { fail(`${p.key}: pintu keluar tidak ditemukan`); L.P.inside = null; continue; }
     L.useDoor(fo); await sleep(1000); frames(2);
