@@ -19,8 +19,9 @@ const seedIds = fs.existsSync(path.join(root, 'data/config/dialog_seed.json')) ?
 const PLACE_OF = { ai: 'apartment', naufal: 'apartment', jodi: 'apartment' };   // tempat wajib untuk NPC pilot apartemen
 
 const sets = [['data/npc/npc_profiles.json', 'data/npc/npc_pilot_dialog.json']];
-for (let n = 1; n < 20; n++) if (fs.existsSync(path.join(root, `npc_sesi${n}_profiles.json`))) sets.push([`npc_sesi${n}_profiles.json`, `npc_sesi${n}_dialog.json`]);
-if (fs.existsSync(path.join(root, 'data/campus/npc_kampus_profiles.json'))) sets.push(['data/campus/npc_kampus_profiles.json', 'data/campus/npc_kampus_dialog_intro.json']);   // Kampus Tahap 2 (cek khusus: tools/check-kampus.js)
+for (let n = 1; n < 20; n++) if (fs.existsSync(path.join(root, `data/npc/npc_sesi${n}_profiles.json`))) sets.push([`data/npc/npc_sesi${n}_profiles.json`, `data/npc/npc_sesi${n}_dialog.json`]);
+if (fs.existsSync(path.join(root, 'data/campus/npc_kampus_profiles.json'))) sets.push(['data/campus/npc_kampus_profiles.json', 'data/campus/npc_kampus_dialog_intro.json']);
+if (fs.existsSync(path.join(root, 'data/campus/npc_kampus_pengajar_profiles.json'))) sets.push(['data/campus/npc_kampus_pengajar_profiles.json', 'data/campus/npc_kampus_pengajar_dialog.json']);   // dosen pengajar lantai 2   // Kampus Tahap 2 (cek khusus: tools/check-kampus.js)
 
 const problems = [];
 const allDialogs = new Map(), allProfiles = new Map();

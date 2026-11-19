@@ -6,6 +6,12 @@
       "runtimeExecutable": "node",
       "runtimeArgs": ["tools/serve.js"],
       "port": 5173
+    },
+    {
+      "name": "lingo-test",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["-e", "process.env.PORT='5174'; require('./tools/serve.js')"],
+      "port": 5174
     }
   ]
 }

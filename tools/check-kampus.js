@@ -82,7 +82,7 @@ for (const [place, prefix] of Object.entries(PLACES)) {
   // anchor di index.html: bagian CAMPUS_ITEMS milik tempat ini
   const sec = (itemsBlock.split(new RegExp(`\\n  ${place}: \\[`))[1] || '').split(/\n  \],?\n/)[0];
   for (const a of anchors) if (!sec.includes(`'${a}'`)) err(`index.html: anchor ${a} (${place}) tidak dipasang di CAMPUS_ITEMS`);
-  const file = place === 'rectorate' ? data/campus/'campus_vocab_rectorate.json' : `campus_vocab_${place}.json`;
+  const file = place === 'rectorate' ? 'data/campus/campus_vocab_rectorate.json' : `data/campus/campus_vocab_${place}.json`;
   if (fs.existsSync(path.join(root, file))) {
     const src = J(file);
     for (const w of src) { const v = byId.get(w.id); if (!v || JSON.stringify(v) !== JSON.stringify(w)) err(`vocab.json: ${w.id} tidak sama dengan ${file}`); }
@@ -91,7 +91,7 @@ for (const [place, prefix] of Object.entries(PLACES)) {
 if (total !== 350) err(`vocab.json: total kata kampus ${total}, harus 350`);
 
 // --- papan penghormatan sama dengan tabel di kampus_dosen_dan_papan_penghormatan.md ---
-const md = fs.readFileSync(path.join(root, 'kampus_dosen_dan_papan_penghormatan.md'), 'utf8');
+const md = fs.readFileSync(path.join(root, 'data/campus/kampus_dosen_dan_papan_penghormatan.md'), 'utf8');
 const rows = md.split('\n').filter((l) => /^\| (Gedung \d|Rektorat) \|/.test(l)).map((l) => l.split('|').map((x) => x.trim()).filter(Boolean));
 const boards = [...campus.faculty_slots.map((f) => [f.name_id, f.honor]), ['(administrasi)', rk.honor]];
 for (const [name, h] of boards) {

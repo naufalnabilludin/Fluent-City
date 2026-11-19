@@ -6,6 +6,7 @@
 //   dialog_seed.json     → #seedFallback    (Fase 3c)
 //   dialog_ruko.json     → #rukoFallback    (integrasi ruko)
 //   npc_profiles.json    → #npcProfilesFallback, npc_pilot_dialog.json → #npcPilotFallback (NPC pilot)
+//   (path file sudah mengikuti struktur data/ sejak reorganisasi 19 Nov 2026; daftar lengkap ada di baris embed(...) di bawah)
 const fs = require('fs');
 const path = require('path');
 
@@ -31,23 +32,25 @@ function embed(relPath, blockId, required) {
 const dialog = embed(path.join('content', 'dialog.json'), 'dialogFallback', true);
 const vocab = embed('data/config/vocab.json', 'vocabFallback', false);
 const seed = embed('data/config/dialog_seed.json', 'seedFallback', false);
-const ruko = embed('dialog_ruko.json', 'rukoFallback', false);        // integrasi ruko
+const ruko = embed('data/stories/dialog_ruko.json', 'rukoFallback', false);        // integrasi ruko
 const npcProf = embed('data/npc/npc_profiles.json', 'npcProfilesFallback', false);   // NPC pilot
 const npcPilot = embed('data/npc/npc_pilot_dialog.json', 'npcPilotFallback', false);
-const npcS1P = embed('npc_sesi1_profiles.json', 'npcSesi1ProfilesFallback', false);   // NPC sesi 1
-const npcS1D = embed('npc_sesi1_dialog.json', 'npcSesi1DialogFallback', false);
-const npcS2P = embed('npc_sesi2_profiles.json', 'npcSesi2ProfilesFallback', false);   // NPC sesi 2
-const npcS2D = embed('npc_sesi2_dialog.json', 'npcSesi2DialogFallback', false);
-const npcS3P = embed('npc_sesi3_profiles.json', 'npcSesi3ProfilesFallback', false);   // NPC sesi 3
-const npcS3D = embed('npc_sesi3_dialog.json', 'npcSesi3DialogFallback', false);
-const npcS4P = embed('npc_sesi4_profiles.json', 'npcSesi4ProfilesFallback', false);   // NPC sesi 4
-const npcS4D = embed('npc_sesi4_dialog.json', 'npcSesi4DialogFallback', false);
-const npcS5P = embed('npc_sesi5_profiles.json', 'npcSesi5ProfilesFallback', false);   // NPC sesi 5
-const npcS5D = embed('npc_sesi5_dialog.json', 'npcSesi5DialogFallback', false);
+const npcS1P = embed('data/npc/npc_sesi1_profiles.json', 'npcSesi1ProfilesFallback', false);   // NPC sesi 1
+const npcS1D = embed('data/npc/npc_sesi1_dialog.json', 'npcSesi1DialogFallback', false);
+const npcS2P = embed('data/npc/npc_sesi2_profiles.json', 'npcSesi2ProfilesFallback', false);   // NPC sesi 2
+const npcS2D = embed('data/npc/npc_sesi2_dialog.json', 'npcSesi2DialogFallback', false);
+const npcS3P = embed('data/npc/npc_sesi3_profiles.json', 'npcSesi3ProfilesFallback', false);   // NPC sesi 3
+const npcS3D = embed('data/npc/npc_sesi3_dialog.json', 'npcSesi3DialogFallback', false);
+const npcS4P = embed('data/npc/npc_sesi4_profiles.json', 'npcSesi4ProfilesFallback', false);   // NPC sesi 4
+const npcS4D = embed('data/npc/npc_sesi4_dialog.json', 'npcSesi4DialogFallback', false);
+const npcS5P = embed('data/npc/npc_sesi5_profiles.json', 'npcSesi5ProfilesFallback', false);   // NPC sesi 5
+const npcS5D = embed('data/npc/npc_sesi5_dialog.json', 'npcSesi5DialogFallback', false);
 const npcKP = embed('data/campus/npc_kampus_profiles.json', 'npcKampusProfilesFallback', false);   // NPC kampus (Tahap 2)
 const npcKD = embed('data/campus/npc_kampus_dialog_intro.json', 'npcKampusDialogFallback', false);
-const bram = embed('bram_dialogues.json', 'bramDialoguesFallback', false);   // Bram's Money Corner
-const bramGame = embed('bram_dialogue_game.json', 'bramGameFallback', false);   // dialog interaktif Bram (3 giliran × 3 pilihan)
+const npcKPP = embed('data/campus/npc_kampus_pengajar_profiles.json', 'npcKampusPengajarProfilesFallback', false);   // dosen pengajar lantai 2 (kampus Tahap 2)
+const npcKPD = embed('data/campus/npc_kampus_pengajar_dialog.json', 'npcKampusPengajarDialogFallback', false);
+const bram = embed('data/stories/bram_dialogues.json', 'bramDialoguesFallback', false);   // Bram's Money Corner
+const bramGame = embed('data/stories/bram_dialogue_game.json', 'bramGameFallback', false);   // dialog interaktif Bram (3 giliran × 3 pilihan)
 const campus = embed('data/config/campus_layout.json', 'campusLayoutFallback', false);   // Kampus Tahap 1
 const reading = embed(path.join('content', 'reading.json'), 'readingFallback', false);   // Fase 3a
 fs.writeFileSync(htmlPath, html);
@@ -70,6 +73,8 @@ if (npcS5P) console.log(`OK: npc_sesi5_profiles.json ${npcS5P.length} NPC`);
 if (npcS5D) console.log(`OK: npc_sesi5_dialog.json ${npcS5D.length} dialog`);
 if (npcKP) console.log(`OK: npc_kampus_profiles.json ${npcKP.length} NPC`);
 if (npcKD) console.log(`OK: npc_kampus_dialog_intro.json ${npcKD.length} dialog`);
+if (npcKPP) console.log(`OK: npc_kampus_pengajar_profiles.json ${npcKPP.length} NPC`);
+if (npcKPD) console.log(`OK: npc_kampus_pengajar_dialog.json ${npcKPD.length} dialog`);
 if (bram) console.log(`OK: bram_dialogues.json ${bram.length} baris dialog`);
 if (bramGame) console.log(`OK: bram_dialogue_game.json ${bramGame.length} dialog interaktif`);
 if (campus) console.log(`OK: campus_layout.json ${campus.faculty_slots.length} gedung jurusan`);

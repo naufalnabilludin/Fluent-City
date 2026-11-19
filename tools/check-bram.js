@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
-const rows = JSON.parse(fs.readFileSync(path.join(root, 'bram_dialogues.json'), 'utf8'));
+const rows = JSON.parse(fs.readFileSync(path.join(root, 'data/stories/bram_dialogues.json'), 'utf8'));
 
 const problems = [];
 const ids = new Set();
@@ -31,7 +31,7 @@ for (const [k, lines] of Object.entries(byDialog)) {
 console.log(`${rows.length} baris · ${dialogIds.length} dialog unik (D01-D50) · ${ids.size} id baris unik`);
 
 // bram_dialogue_game.json: format interaktif (Bram bicara dulu, 3 pilihan best/ok/poor, masing-masing punya balasan sendiri)
-const gamePath = path.join(root, 'bram_dialogue_game.json');
+const gamePath = path.join(root, 'data/stories/bram_dialogue_game.json');
 if (fs.existsSync(gamePath)) {
   const game = JSON.parse(fs.readFileSync(gamePath, 'utf8'));
   const gids = new Set();
