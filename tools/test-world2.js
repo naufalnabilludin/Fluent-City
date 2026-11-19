@@ -76,6 +76,36 @@
     W2.detail.taxi = { state: L.ride.state, frames: guard, distToBankDoor: +dd.toFixed(1) };
     if (L.ride.state !== 'idle') fail(`taksi tidak sampai (state ${L.ride.state})`); else if (dd > 25) fail(`turun terlalu jauh dari pintu Bank (${dd.toFixed(1)} m)`);
   }
+  // ---- D2. halte taksi dipanggil dengan tombol E sungguhan dari tiap tiang; mobil pribadi bisa dinaiki, dikendarai, dan ditinggalkan ----
+  W2.step = 'D2: halte dan mobil pribadi';
+  const keyE = () => window.dispatchEvent(new KeyboardEvent('keydown', { code: 'KeyE', key: 'e' }));
+  const standRes = {};
+  for (const st of L.TAXI_STOPS.filter((q) => q.stand)) {
+    if (L.ride.state !== 'idle') { L.ride.state = 'idle'; L.taxi.hidden = true; }
+    L.ui.mode = 'play'; L.P.inside = null; L.P.pos.set(st.sign[0] + 1.2, 0, st.sign[1] + 0.2); L.P.vel.set(0, 0, 0); L.P.face = Math.atan2(-1.2, -0.2);
+    frames(6); keyE(); await sleep(150); frames(2);
+    standRes[st.key] = L.ride.state; if (L.ride.state !== 'coming') fail(`halte ${st.key}: E dari tiang tidak memanggil taksi (state ${L.ride.state})`);
+    const bd = L.interiorBoards.find((q) => q.kind === 'taxi' && q.stopKey === st.key); if (!bd || Math.hypot(bd.x - st.sign[0], bd.z - st.sign[1]) > 0.1) fail(`halte ${st.key}: papan E tidak di tiang`);
+  }
+  L.ride.state = 'idle'; L.taxi.hidden = true; L.ui.mode = 'play';
+  W2.detail.stands = standRes;
+  if (L.TAXI_STOPS.filter((q) => q.stand).length < 7) fail('halte taksi kurang dari 7 (stasiun, terminal, Skyline, Bank, Apartemen, gerbang kampus, Harbor Market)');
+  const carRes = [];
+  if (L.parked.length < 2) fail(`mobil pribadi hanya ${L.parked.length}`);
+  for (const c of L.parked) {
+    const x0 = c.pos.x, z0 = c.pos.z; L.ui.mode = 'play'; L.P.inside = null; L.P.pos.set(x0 + 0.1, 0, z0 + 2.2); L.P.vel.set(0, 0, 0); L.P.face = Math.PI; frames(6);
+    keyE(); await sleep(150); frames(2);
+    if (L.ui.mode !== 'drive') { fail(`mobil di (${x0.toFixed(0)}, ${z0.toFixed(0)}): E tidak menaikkan pemain (mode ${L.ui.mode})`); continue; }
+    L.keys.add('KeyW'); for (let i = 0; i < 60; i++) { t += 1 / 30; L.step(1 / 30, t, false); } L.keys.delete('KeyW');
+    const moved = Math.hypot(c.pos.x - x0, c.pos.z - z0); carRes.push(+moved.toFixed(1));
+    if (moved < 3) fail(`mobil di (${x0.toFixed(0)}, ${z0.toFixed(0)}): hanya bergerak ${moved.toFixed(1)} m dalam 2 dtk (terhalang)`);
+    for (let i = 0; i < 60; i++) { t += 1 / 30; L.step(1 / 30, t, false); }
+    keyE(); await sleep(150); frames(2);
+    if (L.ui.mode !== 'play') fail('turun dari mobil gagal (mode ' + L.ui.mode + ')');
+    c.pos.x = x0; c.pos.z = z0; c.v = 0;                       // kembalikan ke tempat parkir
+  }
+  W2.detail.cars = carRes;
+  L.ui.mode = 'play'; L.P.pos.set(L.START.x, 0, L.START.z);
   // ---- E. lalu lintas ----
   W2.step = 'E: lalu lintas';
   const s0 = { ...L.TRAFFIC.stats }, p0 = L.TRAFFIC.cars.map((c) => c.tr.moved); L.P.pos.set(L.START.x, 0, L.START.z); L.P.inside = null;

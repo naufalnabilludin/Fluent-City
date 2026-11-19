@@ -493,6 +493,8 @@ Aturan validator (`check-city.js`): tiap blok, plaza, zona, rel, dan promenade p
 
 **Jalan-jalan penduduk (tinjauan pemilik, 19 Nov 2026):** di dunia 2.0 Naufal, Ruby, dan Ai tidak berdiri di tengah jalan; mereka berjalan bolak-balik dari samping Apartemen ke Pocket Park (jalur `road_network_2_0.npc_strolls`, dihitung `tools/gen-world2-data.js`, 55-67 m, 1,1 m/dtk), berhenti dan menoleh bila pemain dalam 5 m atau sedang berbicara. Jodi tetap di lobi. Jalur tidak boleh menyentuh jalan kendaraan, simpul, rel, jejak gedung, atau kampus (`check-city`); lampu, pohon, dan gedung pengisi menyingkir dari jalurnya.
 
+**Taksi dan mobil pribadi (perbaikan 19 Nov 2026, tinjauan pemilik):** tujuh halte taksi di dunia 2.0 (stasiun, terminal, Skyline Tower, Bank, **Apartemen, gerbang kampus, Harbor Market**), dipanggil dengan E di tiang. Dua mobil pribadi (E untuk naik, W S A D, E untuk turun): satu di kantong parkir di samping Apartemen (`road_network_2_0.player_cars`), satu di Parkir mobil kampus; jalan masuk gerbang kampus disambung ke Jalan Gerbang Kampus supaya mobil bisa keluar masuk kampus.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

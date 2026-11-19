@@ -180,6 +180,12 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
   console.log('jalan-jalan NPC:', NET.npc_strolls.routes.map((r) => r.npc + ' ' + r.length_m + ' m').join(', '));
 }
 
+// ---------- 9. mobil pribadi pemain (dunia 2.0): satu di kantong parkir samping Apartemen, satu di parkiran kampus (dihitung saat game dimuat) ----------
+{
+  const ap = byId.apartment.target, edge = NET.blocks.find((b) => b.id === 'blk_west_res_b').world.z0, cx = ap.door.x - 12.5;
+  NET.player_cars = { note: 'Mobil pribadi pemain (E untuk naik). apartment: kantong parkir di strip antara jalan dan Apartemen; campus: di Parkir mobil kampus (posisi dari campus_layout).', apartment: { x: r2(cx), z: r2(edge + 1.45), h: -Math.PI / 2, pocket: { x0: r2(cx - 9.8), x1: r2(cx + 3.3), z0: r2(edge), z1: r2(ap.extent.z0 - 0.2) } } };
+}
+
 // ---------- 7. status lahan (Tahap 8, PLAN.md 7.4e): data saja, field land_status (status = status konten tempat, K12) ----------
 const LAND_OF_KIND = { developed: 'developed', reserved: 'reserved', green: 'green_space', campus: 'public_facility' };
 for (const b of NET.blocks) {

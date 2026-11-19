@@ -3315,6 +3315,20 @@
      "length_m": 67
     }
    ]
+  },
+  "player_cars": {
+   "note": "Mobil pribadi pemain (E untuk naik). apartment: kantong parkir di strip antara jalan dan Apartemen; campus: di Parkir mobil kampus (posisi dari campus_layout).",
+   "apartment": {
+    "x": -109.72,
+    "z": -24.46,
+    "h": -1.5707963267948966,
+    "pocket": {
+     "x0": -119.52,
+     "x1": -106.42,
+     "z0": -25.91,
+     "z1": -23.11
+    }
+   }
   }
  }
 }
