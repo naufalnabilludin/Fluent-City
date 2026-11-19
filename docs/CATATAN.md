@@ -1029,3 +1029,8 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 
 ## Rancangan kereta (19 Nov 2026, belum dibangun)
 - Rancangan ditulis di PLAN.md 7.4f (4 stasiun kecil, lift = layar memudar ke mode peron, tujuan dipilih seperti taksi, kamera mengikuti kereta, bolak-balik di rel yang ada). Menunggu persetujuan default sebelum dibangun.
+
+## Fluent City 2.1.0: kereta yang bisa dinaiki (19 Nov 2026)
+- Dibangun sesuai PLAN.md 7.4f (K56): data stasiun (`gen-world2-data.js`, validator `check-city`), kios dan lift (`buildWorld2Extras`), jadwal kereta (`updateTrain2`, `trainGo`), perjalanan (`RAIL`: lift, peron, pilih tujuan, kamera jendela, tiba), tes D3 di `test-world2`. Terverifikasi di game dengan tombol sungguhan: Fluent Central → Harbor (14 dtk menunggu, 26 dtk di kereta, pemain tiba di lift Harbor, mode play).
+- Catatan uji: panel pratinjau kadang sangat lambat (kereta bergerak pelan karena jarang ada frame); tes memakai `L.step` agar deterministik.
+- Belum: bus, lantai Skyline Tower, rute lingkaran, suara kereta.

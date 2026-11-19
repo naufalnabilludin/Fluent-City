@@ -513,6 +513,29 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
   }
 }
 
+// ---- stasiun kecil kereta (PLAN.md 7.4f) ----
+{
+  const N10 = L.road_network_2_0, R10 = N10.rail_line, U10 = L.masterplan_meters_per_unit, S10 = R10.stations;
+  if (!S10 || S10.length !== 4) err('2.0 rail_line.stations harus 4 stasiun: jalankan node tools/gen-world2-data.js');
+  else {
+    const z1 = R10.z + R10.half_width_units * U10, inb10 = (r, q, m = 0) => r.x1 + m > q.x0 && r.x0 - m < q.x1 && r.z1 + m > q.z0 && r.z0 - m < q.z1;
+    const CLS10 = L.road_network.classes, w10 = (e) => e.width_m || CLS10[e.class].width_m;
+    const roads10 = N10.edges.map((e) => { const A = N10.nodes[e.a], B = N10.nodes[e.b], hw = w10(e) / 2, h = Math.abs(A.z - B.z) < 1e-6; return h ? { x0: Math.min(A.x, B.x), x1: Math.max(A.x, B.x), z0: A.z - hw, z1: A.z + hw } : { x0: A.x - hw, x1: A.x + hw, z0: Math.min(A.z, B.z), z1: Math.max(A.z, B.z) }; });
+    const bl10 = L.buildings.filter((b) => b.target && b.target.extent).map((b) => b.target.extent), sp10 = N10.pedestrian_spine.points, tun10 = R10.tunnels;
+    S10.forEach((q, i) => {
+      const k = q.kiosk, tag = 'stasiun ' + q.id;
+      if (i && q.x - S10[i - 1].x < 40) err(`${tag}: kurang dari 40 m dari stasiun sebelumnya`);
+      if (k.z0 < z1 || k.z1 > z1 + 12) err(`${tag}: kios tidak menempel sisi selatan tanggul`);
+      for (const r of roads10) if (inb10(k, r, 1)) err(`${tag}: kios menimpa jalan`);
+      for (const e of bl10) if (inb10(k, e, 1)) err(`${tag}: kios menimpa gedung`);
+      for (const t of tun10) if (k.x1 + 1 > t.x - t.width_m / 2 && k.x0 - 1 < t.x + t.width_m / 2) err(`${tag}: kios menutup terowongan ${t.id}`);
+      for (let j = 0; j < sp10.length - 1; j++) { const a0 = sp10[j], b0 = sp10[j + 1]; if (inb10(k, { x0: Math.min(a0[0], b0[0]) - 2.5, x1: Math.max(a0[0], b0[0]) + 2.5, z0: Math.min(a0[1], b0[1]) - 2.5, z1: Math.max(a0[1], b0[1]) + 2.5 })) err(`${tag}: kios menutup spine`); }
+      if (q.lift.z < k.z1 + 1 || Math.abs(q.lift.x - q.x) > 0.01) err(`${tag}: titik lift salah`);
+    });
+    infos.push(`kereta: ${S10.length} stasiun kecil (${S10.map((q) => q.id + ' x' + q.x).join(', ')}), kios bebas jalan/gedung/spine/terowongan`);
+  }
+}
+
 // ---- salinan tertanam di index.html ----
 const m = read('index.html').match(/<script type="application\/json" id="cityLayoutFallback">([\s\S]*?)<\/script>/);
 if (!m) err('index.html: blok cityLayoutFallback tidak ada');

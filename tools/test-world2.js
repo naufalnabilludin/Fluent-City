@@ -106,6 +106,26 @@
   }
   W2.detail.cars = carRes;
   L.ui.mode = 'play'; L.P.pos.set(L.START.x, 0, L.START.z);
+  // ---- D3. kereta: E di lift tiap stasiun, perjalanan antar semua pasangan stasiun, tiba di lift tujuan dan bisa berjalan ----
+  W2.step = 'D3: kereta';
+  { const sts = lay.road_network_2_0.rail_line.stations, trips = {}, hitC = (x, z) => L.colliders.some((c) => !c.off && c.type === 'box' && x > c.minX - 0.3 && x < c.maxX + 0.3 && z > c.minZ - 0.3 && z < c.maxZ + 0.3);
+    if (sts.length !== 4) fail('stasiun kereta bukan 4');
+    for (let a = 0; a < sts.length; a++) for (let b = 0; b < sts.length; b++) {
+      if (a === b) continue; const A = sts[a], B = sts[b];
+      L.ui.mode = 'play'; L.P.inside = null; L.P.pos.set(A.board.x + 0.3, 0, A.board.z + 0.8); L.P.vel.set(0, 0, 0); L.P.face = Math.PI; frames(10);
+      keyE(); await sleep(1500); frames(5);
+      if (L.RAIL.state !== 'platform' && L.RAIL.state !== 'choose') { fail(`kereta ${A.id}: E di lift tidak membawa ke peron (state ${L.RAIL.state})`); L.RAIL.state = 'idle'; continue; }
+      let n = 0; while (L.RAIL.state === 'platform' && n++ < 30 * 90) frames(1);
+      if (L.RAIL.state !== 'choose') { fail(`kereta ${A.id}: kereta tidak tiba (state ${L.RAIL.state})`); L.closeBoard && 0; L.RAIL.state = 'idle'; L.ui.mode = 'play'; continue; }
+      const k = L.RAIL.opts.findIndex((o) => o.q.id === B.id); if (k < 0) { fail(`kereta ${A.id}: tujuan ${B.id} tidak ada di daftar`); L.RAIL.state = 'idle'; L.ui.mode = 'play'; continue; }
+      window.dispatchEvent(new KeyboardEvent('keydown', { code: 'Digit' + (k + 1), key: String(k + 1) }));
+      if (L.RAIL.state !== 'moving') { fail(`kereta ${A.id}→${B.id}: pilihan tujuan tidak memberangkatkan (state ${L.RAIL.state})`); L.RAIL.state = 'idle'; L.ui.mode = 'play'; continue; }
+      n = 0; while (L.RAIL.state === 'moving' && n++ < 30 * 120) frames(1);
+      frames(5); await sleep(2500); frames(5);
+      const ok = L.RAIL.state === 'idle' && L.ui.mode === 'play' && Math.abs(L.P.pos.x - B.lift.x) < 0.5 && Math.abs(L.P.pos.z - B.lift.z) < 0.5 && !hitC(L.P.pos.x, L.P.pos.z);
+      trips[A.id + '>' + B.id] = +(n / 30).toFixed(0); if (!ok) fail(`kereta ${A.id}→${B.id}: tidak tiba di lift tujuan (state ${L.RAIL.state}, mode ${L.ui.mode}, pos ${L.P.pos.x.toFixed(1)}, ${L.P.pos.z.toFixed(1)})`);
+    }
+    W2.detail.trips = trips; L.ui.mode = 'play'; L.P.pos.set(L.START.x, 0, L.START.z); }
   // ---- E. lalu lintas ----
   W2.step = 'E: lalu lintas';
   const s0 = { ...L.TRAFFIC.stats }, p0 = L.TRAFFIC.cars.map((c) => c.tr.moved); L.P.pos.set(L.START.x, 0, L.START.z); L.P.inside = null;

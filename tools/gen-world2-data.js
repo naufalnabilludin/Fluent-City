@@ -186,6 +186,13 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
   NET.player_cars = { note: 'Mobil pribadi pemain (E untuk naik). apartment: kantong parkir di strip antara jalan dan Apartemen; campus: di Parkir mobil kampus (posisi dari campus_layout).', apartment: { x: r2(cx), z: r2(edge + 1.45), h: -Math.PI / 2, pocket: { x0: r2(cx - 9.8), x1: r2(cx + 3.3), z0: r2(edge), z1: r2(ap.extent.z0 - 0.2) } } };
 }
 
+// ---------- 10. stasiun kecil kereta (PLAN.md 7.4f): kios dengan lift di sisi selatan tanggul; kereta bolak-balik berhenti di keempatnya ----
+{
+  const st = [['barat', 'Stasiun Barat', 'West Station', -130], ['central', 'Fluent Central', 'Fluent Central', -9], ['pasar', 'Pasar Timur', 'East Market', 134], ['harbor', 'Harbor', 'Harbor Station', 185]];
+  rail.stations = st.map(([id, name, en, x]) => ({ id, name, en, x, kiosk: { x0: x - 2.5, x1: x + 2.5, z0: r2(railZ1 + 1.5), z1: r2(railZ1 + 5.5) }, lift: { x, z: r2(railZ1 + 7.5) }, board: { x, z: r2(railZ1 + 6.9) } }));
+  rail.train = { speed_m_s: 17, dwell_s: 12, length_m: 50.4 };
+}
+
 // ---------- 7. status lahan (Tahap 8, PLAN.md 7.4e): data saja, field land_status (status = status konten tempat, K12) ----------
 const LAND_OF_KIND = { developed: 'developed', reserved: 'reserved', green: 'green_space', campus: 'public_facility' };
 for (const b of NET.blocks) {

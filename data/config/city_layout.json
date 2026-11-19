@@ -2503,7 +2503,94 @@
      "clearance_m": 3.2
     }
    ],
-   "land_status": "road_reserve"
+   "land_status": "road_reserve",
+   "stations": [
+    {
+     "id": "barat",
+     "name": "Stasiun Barat",
+     "en": "West Station",
+     "x": -130,
+     "kiosk": {
+      "x0": -132.5,
+      "x1": -127.5,
+      "z0": 148.5,
+      "z1": 152.5
+     },
+     "lift": {
+      "x": -130,
+      "z": 154.5
+     },
+     "board": {
+      "x": -130,
+      "z": 153.9
+     }
+    },
+    {
+     "id": "central",
+     "name": "Fluent Central",
+     "en": "Fluent Central",
+     "x": -9,
+     "kiosk": {
+      "x0": -11.5,
+      "x1": -6.5,
+      "z0": 148.5,
+      "z1": 152.5
+     },
+     "lift": {
+      "x": -9,
+      "z": 154.5
+     },
+     "board": {
+      "x": -9,
+      "z": 153.9
+     }
+    },
+    {
+     "id": "pasar",
+     "name": "Pasar Timur",
+     "en": "East Market",
+     "x": 134,
+     "kiosk": {
+      "x0": 131.5,
+      "x1": 136.5,
+      "z0": 148.5,
+      "z1": 152.5
+     },
+     "lift": {
+      "x": 134,
+      "z": 154.5
+     },
+     "board": {
+      "x": 134,
+      "z": 153.9
+     }
+    },
+    {
+     "id": "harbor",
+     "name": "Harbor",
+     "en": "Harbor Station",
+     "x": 185,
+     "kiosk": {
+      "x0": 182.5,
+      "x1": 187.5,
+      "z0": 148.5,
+      "z1": 152.5
+     },
+     "lift": {
+      "x": 185,
+      "z": 154.5
+     },
+     "board": {
+      "x": 185,
+      "z": 153.9
+     }
+    }
+   ],
+   "train": {
+    "speed_m_s": 17,
+    "dwell_s": 12,
+    "length_m": 50.4
+   }
   },
   "shoreline": {
    "gz": 99,
