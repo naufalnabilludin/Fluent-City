@@ -16,6 +16,7 @@ Ringkasan keputusan, default, dan pertanyaan terbuka untuk 2.0. Dokumen acuan te
 | D8 | Bram pindah dari Harbor Market ke Blue Heron Café | Tahap 7: NPC, pojok "Bram's Money Corner", field `lokasi` dialog |
 | D9 | Blue Heron Café pindah ke Pasar District, dekat taman dan jalur pejalan kaki | Penempatan Tahap 5 |
 | D10 | **Kota diperluas ke 420 m** (jawaban pemilik, 19 Nov 2026, atas pertanyaan T1) | Grid mengisi seluruh tanah dasar; 4,2 m/unit berlaku. Hampir semua bangunan, jalan, dan lalu lintas berpindah dan tersebar lebih jauh. Kota 1.0 (± 132 × 116 m) hanya menempati bagian tengah |
+| D12 | **Kampus boleh bergeser** (jawaban pemilik, 19 Nov 2026, atas pertanyaan T4) | Menggantikan default B5. Kampus dapat dipindah ke Campus District hasil K10. Dikerjakan di Tahap 5; menyentuh `campus_layout.json` (titik asal denah SVG ke dunia) dan simpul taksi `UG` |
 | D11 | **Ruko dijadikan gedung bernama di Tahap 3** (jawaban pemilik, 19 Nov 2026, atas pertanyaan T2: "kerjakan dengan baik") | Sembilan ruko dilepas dari `filler.bodies`. Syarat: tampilan dan collider tetap sama dengan 1.0 sebelum ada yang dipindah |
 
 ## 2. Default yang dipakai
@@ -28,7 +29,7 @@ Default dari brief (sudah ada di brief, dipakai apa adanya):
 | B2 | "Fase build" di PLAN.md tetap urutan konten, bukan tahap kota | Brief bagian 3 |
 | B3 | Sumber utama dialog Bram: `data/stories/bram_dialogue_game.json`. `dialog bram/` dan `bram_dialogues.json` dibiarkan, ditandai di CATATAN | Hanya `bram_dialogue_game.json` yang dipakai game |
 | B4 | Language Academy (#4) tetap ada; Junior High adalah tempat tambahan | D6 |
-| B5 | Posisi kampus dipertahankan dan hanya dicek kesesuaiannya | Brief bagian 5 |
+| B5 | ~~Posisi kampus dipertahankan dan hanya dicek kesesuaiannya~~ **Digantikan D12: kampus boleh bergeser** | Brief bagian 5 |
 
 Default yang saya pilih sendiri di Tahap 1. **Perlu konfirmasi pemilik;** semuanya mudah diubah selama Tahap 2 belum jalan:
 
@@ -38,13 +39,17 @@ Default yang saya pilih sendiri di Tahap 1. **Perlu konfirmasi pemilik;** semuan
 | K2 | Harbor Market, Stasiun, Terminal, Taman Riverside masuk South Transit & Waterfront | Tabel masterplan menaruhnya di Waterfront dan Transit | Ubah kolom di PLAN 7.2 |
 | K3 | Bay Clinic, City Inn, Bank, Quick Fix masuk Pasar District | Tabel masterplan menaruh semuanya di Commercial (Pasar) | Ubah kolom di PLAN 7.2 |
 | K4 | Kafe, Apartemen, Iron Gym, Rumah Tetangga: Kafe ke Pasar District (D9), tiga lainnya ke West Residential | Masterplan menaruh kafe di West Residential, D9 memindahkannya | Hanya kafe yang berbeda dari masterplan, sesuai D9 |
-| K5 | Junior High (#21): slug `junior_high`, level A1, distrik lama Pinggiran, kerangka tanpa interior/NPC/kosakata/dialog | Brief tidak menyebut isi; kerangka adalah bentuk paling aman, mengikuti pola ruko | Beri tahu bila harus bisa dimasuki, punya NPC (Ms. Nita? guru baru?), atau kosakata |
+| K5 | **Dikonfirmasi pemilik 19 Nov 2026** ("dibuat dulu aja"; detail menyusul). Junior High (#21): slug `junior_high`, level A1, distrik lama Pinggiran, kerangka tanpa interior/NPC/kosakata/dialog | Brief tidak menyebut isi; kerangka adalah bentuk paling aman, mengikuti pola ruko | Beri tahu bila harus bisa dimasuki, punya NPC (Ms. Nita? guru baru?), atau kosakata |
 | K6 | Pocket Park: satu buah, di West Residential | Hanya satu kawasan hunian; brief: "satu per kawasan hunian" | Beri tahu jumlah lain |
 | K7 | Ruang publik dan infrastruktur (taman tengah, spine, plaza, pocket park, promenade, bike lane, rel) tidak bernomor | Tidak punya interior, kosakata, atau level | Beri tahu bila ingin dinomori |
 | K8 | `pedestrian_spine` dicatat sebagai entri tersendiri | Tahap 6 mengacunya, masterplan bagian 4 menjabarkannya, tetapi tabel Bagian 5 brief tidak mencantumkannya | — |
 | K9 | PLAN.md disinkronkan dengan kondisi game: Ruby, Bu Ratna, enam dosen pengajar ditambahkan | PLAN adalah acuan tunggal, tetapi game sudah lebih maju. Tidak ada perubahan perilaku | Hapus entri bila ingin dicabut dari game (butuh keputusan terpisah) |
 | K10 | Pemetaan grid ke dunia: `x_dunia = -210 + X × 4,2`, `z_dunia = -210 + Z × 4,2` (sudut barat laut grid = dunia (-210, -210); titik tengah grid (50,50) = dunia (0,0)) | Tanah dasar 420 × 420 m berpusat di (0,0) (`buildGround`), jadi grid pas mengisinya. Field di `city_layout.json`: `masterplan_meters_per_unit: 4.2`, `world_origin_nw: [-210, -210]`. Konsekuensi: Campus District (X 4-34, Z 4-41) jatuh di dunia x -193...-67, z -193...-38, sedikit lebih ke utara dari kampus sekarang (z -56...26) | Beri tahu bila ingin offset lain; ubah sebelum Tahap 2 selesai |
 | K11 | Untuk Pasar District, bangunan 1.0 yang sudah ada dipindah dan, bila perlu, bangunan pengisi baru ditambah supaya blok tidak kosong; jangan mengisi semua lahan (masterplan) | Masterplan menyisakan ruang antar bangunan. Jumlah pengisi akan dipilih di Tahap 5 | Beri tahu bila ingin kota lebih padat atau lebih lengang |
+| K12 | Di `city_layout.json`, `status` berarti status konten tempat (`ada`, `kerangka`, `belum`), bukan status lahan. Status lahan (`developed`, `reserved`, `green_space`, `road_reserve`, `public_facility`) masuk sebagai field terpisah `land_status` di Tahap 8 | Brief Tahap 2 dan Tahap 8 sama-sama memakai kata "status"; dipisah agar tidak bentrok | Beri tahu bila `status` dimaksudkan lain |
+| K13 | `x`, `z`, `rotation`, `footprint` di `city_layout.json` adalah posisi yang dipakai game saat ini. Sampai Tahap 5 nilainya posisi 1.0 (`placement: "baseline_1_0"`); Tahap 5 menimpanya. Rotasi: yaw sisi pintu, 0 = menghadap selatan | Tahap 3 harus merender dengan posisi sama dengan 1.0, jadi berkas ini harus lebih dulu berisi posisi 1.0 | — |
+| K14 | Gedung latar (14 `addBuilding` tak bernama dan 32 gedung pengisi di luar ruko) belum masuk `city_layout.json`; hanya tempat bernomor. Diputuskan di Tahap 3 saat akar gedung dibuat, karena di kota 420 m pengisi akan dibuat ulang | Brief Tahap 2: "setiap tempat di PLAN.md punya tepat satu entri" | — |
+| K15 | `tools/check-city.js` ditambahkan sebagai tes ke-6 (bersama lima tes di brief bagian 2 nomor 4) | Memvalidasi city_layout terhadap PLAN.md dan baseline | — |
 
 ## 3. Pertanyaan terbuka (belum diputuskan, tidak saya tebak)
 
@@ -54,7 +59,7 @@ Default yang saya pilih sendiri di Tahap 1. **Perlu konfirmasi pemilik;** semuan
 | T2 | ~~Ruko jadi gedung bernama?~~ **TERJAWAB 19 Nov 2026: ya, dikerjakan dengan baik (D11).** | Tahap 3 |
 | T7 | **Kinerja di kota 420 m.** Kamera far 150 m, kabut 50-150 m, bayangan matahari hanya ± 90 m dari pusat, lampu jalan dan lalu lintas (12 mobil, jaringan jalan) dirancang untuk kota ± 130 m. Pada 420 m, gedung di tepi akan tak berbayang, kabut mungkin terlihat aneh, jumlah draw call (± 970 di lapangan) naik. Perlu ditinjau, mungkin pemangkasan jarak pandang atau bayangan mengikuti pemain | Tahap 4-5, ukur sebelum dan sesudah |
 | T3 | Tinggi Skyline Tower: sekarang 13 m (± 4 lantai), masterplan 8-12 lantai (± 24-36 m). Bayangan dan jarak pandang kamera (far 150, fog 50-150) mungkin perlu disesuaikan | Tahap 5 |
-| T4 | Posisi kampus (x -146...-72, z -56...26) versus Campus District menurut K10 (x -193...-67, z -193...-38). Brief B5 meminta posisi kampus dipertahankan, sedangkan masterplan menaruhnya di barat laut. Apakah kampus tetap di tempatnya (dan batas Campus District disesuaikan) atau bergeser ± 100 m ke utara dan ± 20 m ke barat (selisih titik tengah)? Menggeser kampus menyentuh `campus_layout.json` dan data taksi | Tahap 5 |
+| T4 | **TERJAWAB 19 Nov 2026: kampus boleh bergeser (D12).** Pertanyaan semula: posisi kampus (x -146...-72, z -56...26) versus Campus District menurut K10 (x -193...-67, z -193...-38). Brief B5 meminta posisi kampus dipertahankan, sedangkan masterplan menaruhnya di barat laut. Apakah kampus tetap di tempatnya (dan batas Campus District disesuaikan) atau bergeser ± 100 m ke utara dan ± 20 m ke barat (selisih titik tengah)? Menggeser kampus menyentuh `campus_layout.json` dan data taksi | Tahap 5 |
 | T5 | Nasib Ruby, Daniel, Ms. Reyes, Mr. Okafor yang berdiri di luar ruangan, bukan di interior tempatnya. Dibiarkan (kondisi 1.0) kecuali ada keputusan | Tahap 7 |
 | T6 | Apakah lantai 2 Language Academy dan gedung jurusan ikut berpindah bersama gedungnya (secara teknis ya, karena interior di koordinat jauh), dan apakah Junior High perlu lantai 2 | Tahap 3 |
 
@@ -72,3 +77,4 @@ Dicatat di `docs/CATATAN.md` (entri Tahap 0). Singkatnya:
 |---|---|
 | 2026-11-19 | Dibuat di Tahap 1. D1-D9 dari brief v4. Default B1-B5 dari brief, K1-K9 dari Claude. Pertanyaan T1-T6 terbuka |
 | 2026-11-19 | Pemilik menjawab T1 (kota diperluas ke 420 m, D10) dan T2 (ruko jadi gedung bernama, D11). Ditambah default K10-K11 dan pertanyaan T7 (kinerja 420 m); T4 diperjelas |
+| 2026-11-19 | Tahap 2: pemilik menjawab T4 (kampus boleh bergeser, D12) dan mengonfirmasi K5 (Junior High dibuat dulu sebagai kerangka). Ditambah K12-K15 (arti `status`, arti x/z, gedung latar ditunda, check-city) |

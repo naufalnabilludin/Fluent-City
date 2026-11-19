@@ -1,0 +1,914 @@
+{
+ "_meta": {
+  "title": "Tata ruang Fluent City 2.0",
+  "version": 1,
+  "created": "2026-11-19",
+  "plan_ref": "docs/PLAN.md bagian 7. Edit PLAN.md dulu, baru berkas ini.",
+  "note": "Setelah mengubah berkas ini: node tools/sync-dialog.js, lalu node tools/check-city.js.",
+  "coordinate_system": "Dunia: meter, x = timur, z = selatan, utara = z negatif, pusat tanah dasar = (0,0). Grid masterplan: 100 x 100 unit, X barat-timur, Z utara-selatan, (0,0) = sudut barat laut.",
+  "rotation_convention": "rotation = yaw sisi muka (sisi pintu) dalam radian, arah putar three.js rotation.y. Normal muka = (sin r, cos r): 0 = menghadap selatan (+Z), PI = utara, PI/2 = timur, -PI/2 = barat.",
+  "footprint_convention": "w = lebar muka (sejajar dinding pintu), d = kedalaman (tegak lurus dinding pintu), h = tinggi; meter dunia. x,z = titik tengah kotak.",
+  "x_z_meaning": "x,z di sini adalah posisi yang sedang dipakai game. Sampai Tahap 5 nilainya = posisi 1.0 (placement \"baseline_1_0\"); Tahap 5 menimpanya dengan posisi masterplan.",
+  "scales_do_not_mix": "masterplan_meters_per_unit (4,2) hanya untuk grid masterplan. Skala denah kampus (0,12 dunia per unit SVG) milik data/config/campus_layout.json dan tidak berhubungan."
+ },
+ "masterplan_meters_per_unit": 4.2,
+ "grid_size_units": 100,
+ "world_size_m": 420,
+ "world_origin_nw": [
+  -210,
+  -210
+ ],
+ "grid_to_world": "x_dunia = world_origin_nw[0] + X * masterplan_meters_per_unit ; z_dunia = world_origin_nw[1] + Z * masterplan_meters_per_unit (default K10, DECISIONS.md)",
+ "districts": [
+  {
+   "id": "campus",
+   "name": "Campus District",
+   "kind": "district",
+   "note": "Barat laut. Pusat pendidikan utama",
+   "grid": {
+    "x0": 4,
+    "x1": 34,
+    "z0": 4,
+    "z1": 41
+   },
+   "world": {
+    "x0": -193.2,
+    "x1": -67.2,
+    "z0": -193.2,
+    "z1": -37.8
+   }
+  },
+  {
+   "id": "north_academic",
+   "name": "North Academic District",
+   "kind": "district",
+   "note": "Utara tengah. Pendidikan dan literasi",
+   "grid": {
+    "x0": 38,
+    "x1": 64,
+    "z0": 4,
+    "z1": 28
+   },
+   "world": {
+    "x0": -50.4,
+    "x1": 58.8,
+    "z0": -193.2,
+    "z1": -92.4
+   }
+  },
+  {
+   "id": "west_residential",
+   "name": "West Residential District",
+   "kind": "district",
+   "note": "Barat tengah. Hunian, kebugaran, interaksi warga",
+   "grid": {
+    "x0": 4,
+    "x1": 34,
+    "z0": 45,
+    "z1": 70
+   },
+   "world": {
+    "x0": -193.2,
+    "x1": -67.2,
+    "z0": -21,
+    "z1": 84
+   }
+  },
+  {
+   "id": "pasar",
+   "name": "Pasar District",
+   "kind": "district",
+   "note": "Timur tengah. Dulu \"Central & East Commercial\" (D2). Pusat ekonomi",
+   "grid": {
+    "x0": 66,
+    "x1": 97,
+    "z0": 24,
+    "z1": 70
+   },
+   "world": {
+    "x0": 67.2,
+    "x1": 197.4,
+    "z0": -109.2,
+    "z1": 84
+   }
+  },
+  {
+   "id": "transit_waterfront",
+   "name": "South Transit & Waterfront District",
+   "kind": "district",
+   "note": "Selatan. Transportasi dan rekreasi tepi air",
+   "grid": {
+    "x0": 34,
+    "x1": 97,
+    "z0": 74,
+    "z1": 93
+   },
+   "world": {
+    "x0": -67.2,
+    "x1": 197.4,
+    "z0": 100.8,
+    "z1": 180.6
+   }
+  },
+  {
+   "id": "central_park",
+   "name": "Taman tengah kota",
+   "kind": "green",
+   "note": "Blok tengah (D3). Tanpa bangunan",
+   "grid": {
+    "x0": 38,
+    "x1": 64,
+    "z0": 28,
+    "z1": 72
+   },
+   "world": {
+    "x0": -50.4,
+    "x1": 58.8,
+    "z0": -92.4,
+    "z1": 92.4
+   }
+  }
+ ],
+ "campus": {
+  "id": "fluent_university",
+  "kind": "campus_ref",
+  "ref": "data/config/campus_layout.json",
+  "distrik_masterplan": "campus",
+  "place_no": null,
+  "may_move": true,
+  "note": "Koordinat kampus TIDAK diduplikasi di sini. Satu-satunya sumber: campus_layout.json (denah SVG 680 x 740, skala 0,12, titik asal ke dunia di dalamnya). Kampus boleh bergeser ke Campus District (D12); dikerjakan di Tahap 5."
+ },
+ "buildings": [
+  {
+   "id": "apartment",
+   "name": "Apartemen",
+   "place_no": 1,
+   "place_key": "apartment",
+   "district": "Pinggiran",
+   "distrik_masterplan": "west_residential",
+   "status": "ada",
+   "level": "A0",
+   "x": -27,
+   "z": 4.5,
+   "rotation": 1.5707963267948966,
+   "footprint": {
+    "w": 11,
+    "d": 10,
+    "h": 12
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "addBuilding",
+    "exterior_idx": 12,
+    "source_line": 975,
+    "bbox": {
+     "x0": -32,
+     "x1": -22,
+     "z0": -1,
+     "z1": 10
+    }
+   },
+   "door": {
+    "id": "apartment_in",
+    "x": -22,
+    "z": 4.5
+   },
+   "arrive": [
+    -16.4,
+    4.5,
+    1.57
+   ]
+  },
+  {
+   "id": "cafe",
+   "name": "Blue Heron Café",
+   "place_no": 2,
+   "place_key": "cafe",
+   "district": "Pusat",
+   "distrik_masterplan": "pasar",
+   "status": "ada",
+   "level": "A1",
+   "x": 0,
+   "z": -16,
+   "rotation": 0,
+   "footprint": {
+    "w": 12,
+    "d": 8,
+    "h": 4.4
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "addBuilding",
+    "exterior_idx": 11,
+    "source_line": 918,
+    "bbox": {
+     "x0": -6,
+     "x1": 6,
+     "z0": -20,
+     "z1": -12
+    }
+   },
+   "door": {
+    "id": "cafe_in",
+    "x": 2.6,
+    "z": -12
+   },
+   "arrive": [
+    -0.5,
+    -6.5,
+    3.14
+   ]
+  },
+  {
+   "id": "market",
+   "name": "Harbor Market",
+   "place_no": 3,
+   "place_key": "market",
+   "district": "Pusat",
+   "distrik_masterplan": "transit_waterfront",
+   "status": "ada",
+   "level": "A1",
+   "x": 28,
+   "z": 17,
+   "rotation": -1.5707963267948966,
+   "footprint": {
+    "w": 10,
+    "d": 12,
+    "h": 12
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "addBuilding",
+    "exterior_idx": 10,
+    "source_line": 820,
+    "bbox": {
+     "x0": 22,
+     "x1": 34,
+     "z0": 12,
+     "z1": 22
+    }
+   },
+   "door": {
+    "id": "market_in",
+    "x": 22,
+    "z": 15.3
+   },
+   "arrive": [
+    13,
+    9,
+    1.57
+   ]
+  },
+  {
+   "id": "school",
+   "name": "Language Academy",
+   "place_no": 4,
+   "place_key": "school",
+   "district": "Pinggiran",
+   "distrik_masterplan": "north_academic",
+   "status": "ada",
+   "level": "A1",
+   "x": -41.25,
+   "z": 42,
+   "rotation": 1.5707963267948966,
+   "footprint": {
+    "w": 16,
+    "d": 13.5,
+    "h": 10
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "addBuilding",
+    "exterior_idx": 19,
+    "source_line": 1409,
+    "bbox": {
+     "x0": -48,
+     "x1": -34.5,
+     "z0": 34,
+     "z1": 50
+    }
+   },
+   "door": {
+    "id": "school_in",
+    "x": -34.5,
+    "z": 40
+   },
+   "arrive": [
+    -32.6,
+    40,
+    -1.57
+   ]
+  },
+  {
+   "id": "station",
+   "name": "Stasiun Fluent Central",
+   "place_no": 5,
+   "place_key": "station",
+   "district": "Pusat",
+   "distrik_masterplan": "transit_waterfront",
+   "status": "ada",
+   "level": "A2",
+   "x": 0,
+   "z": 58,
+   "rotation": 3.141592653589793,
+   "footprint": {
+    "w": 22,
+    "d": 12,
+    "h": 9
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "addBuilding",
+    "exterior_idx": 18,
+    "source_line": 1281,
+    "bbox": {
+     "x0": -11,
+     "x1": 11,
+     "z0": 52,
+     "z1": 64
+    }
+   },
+   "door": {
+    "id": "station_in",
+    "x": 0,
+    "z": 52
+   },
+   "arrive": [
+    0,
+    43.5,
+    0
+   ]
+  },
+  {
+   "id": "terminal",
+   "name": "Terminal Bus",
+   "place_no": 6,
+   "place_key": "terminal",
+   "district": "Pinggiran",
+   "distrik_masterplan": "transit_waterfront",
+   "status": "ada",
+   "level": "A2",
+   "x": 29.5,
+   "z": 70.25,
+   "rotation": 3.141592653589793,
+   "footprint": {
+    "w": 37,
+    "d": 11.5,
+    "h": 8
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "addBuilding",
+    "exterior_idx": 15,
+    "source_line": 1276,
+    "bbox": {
+     "x0": 11,
+     "x1": 48,
+     "z0": 64.5,
+     "z1": 76
+    }
+   },
+   "door": {
+    "id": "terminal_in",
+    "x": 17.17,
+    "z": 64.5
+   },
+   "arrive": [
+    19.5,
+    44.4,
+    0
+   ]
+  },
+  {
+   "id": "park",
+   "name": "Taman Riverside",
+   "place_no": 7,
+   "place_key": "park",
+   "district": "Pinggiran",
+   "distrik_masterplan": "transit_waterfront",
+   "status": "ada",
+   "level": "A2",
+   "x": -24,
+   "z": 47.5,
+   "rotation": 0,
+   "footprint": null,
+   "kind": "open_air",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "open_air",
+    "note": "Taman Riverside: titik tiba (arrive) dipakai sebagai jangkar; area taman belum punya kotak sendiri di data"
+   },
+   "door": null,
+   "arrive": [
+    -24,
+    47.5,
+    0
+   ]
+  },
+  {
+   "id": "clinic",
+   "name": "Bay Clinic",
+   "place_no": 8,
+   "place_key": "clinic",
+   "district": "Pinggiran",
+   "distrik_masterplan": "pasar",
+   "status": "ada",
+   "level": "B1",
+   "x": 41.25,
+   "z": 41.5,
+   "rotation": -1.5707963267948966,
+   "footprint": {
+    "w": 15,
+    "d": 13.5,
+    "h": 9
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "addBuilding",
+    "exterior_idx": 20,
+    "source_line": 1425,
+    "bbox": {
+     "x0": 34.5,
+     "x1": 48,
+     "z0": 34,
+     "z1": 49
+    }
+   },
+   "door": {
+    "id": "clinic_in",
+    "x": 34.5,
+    "z": 40
+   },
+   "arrive": [
+    32.6,
+    40,
+    1.57
+   ]
+  },
+  {
+   "id": "bank",
+   "name": "Bank",
+   "place_no": 9,
+   "place_key": "bank",
+   "district": "Pusat",
+   "distrik_masterplan": "pasar",
+   "status": "ada",
+   "level": "B1",
+   "x": 18.5,
+   "z": 28,
+   "rotation": 0,
+   "footprint": {
+    "w": 15,
+    "d": 12,
+    "h": 10.5
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "addBuilding",
+    "exterior_idx": 21,
+    "source_line": 2168,
+    "bbox": {
+     "x0": 11,
+     "x1": 26,
+     "z0": 22,
+     "z1": 34
+    }
+   },
+   "door": {
+    "id": "bank_in",
+    "x": 18.5,
+    "z": 34
+   },
+   "arrive": [
+    18.5,
+    35.25,
+    3.14
+   ]
+  },
+  {
+   "id": "library",
+   "name": "Perpustakaan",
+   "place_no": 10,
+   "place_key": "library",
+   "district": "Pusat",
+   "distrik_masterplan": "north_academic",
+   "status": "ada",
+   "level": "B2",
+   "x": -23.5,
+   "z": -18,
+   "rotation": 0,
+   "footprint": {
+    "w": 17,
+    "d": 12,
+    "h": 11
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "addBuilding",
+    "exterior_idx": 0,
+    "source_line": 805,
+    "bbox": {
+     "x0": -32,
+     "x1": -15,
+     "z0": -24,
+     "z1": -12
+    }
+   },
+   "door": {
+    "id": "library_in",
+    "x": -18.4,
+    "z": -12
+   },
+   "arrive": [
+    -18.4,
+    -9.6,
+    3.14
+   ]
+  },
+  {
+   "id": "office",
+   "name": "Skyline Tower",
+   "place_no": 11,
+   "place_key": "office",
+   "district": "Pusat",
+   "distrik_masterplan": "pasar",
+   "status": "ada",
+   "level": "C1",
+   "x": 23,
+   "z": -18,
+   "rotation": 0,
+   "footprint": {
+    "w": 18,
+    "d": 12,
+    "h": 13
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "addBuilding",
+    "exterior_idx": 3,
+    "source_line": 808,
+    "bbox": {
+     "x0": 14,
+     "x1": 32,
+     "z0": -24,
+     "z1": -12
+    }
+   },
+   "door": {
+    "id": "office_in",
+    "x": 17.6,
+    "z": -12
+   },
+   "arrive": [
+    17.6,
+    -9.6,
+    3.14
+   ]
+  },
+  {
+   "id": "minimart",
+   "name": "FreshMart",
+   "place_no": 12,
+   "place_key": "minimart",
+   "district": "Pusat",
+   "distrik_masterplan": "pasar",
+   "status": "kerangka",
+   "level": "A1",
+   "x": -15.08,
+   "z": -38.5,
+   "rotation": 0,
+   "footprint": {
+    "w": 11.66,
+    "d": 5.8,
+    "h": 10
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 3,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   },
+   "door": {
+    "id": "minimart_in",
+    "x": -15.08,
+    "z": -35.6
+   },
+   "arrive": [
+    -15.08,
+    -34.3,
+    0
+   ]
+  },
+  {
+   "id": "neighbor_house",
+   "name": "Rumah Tetangga",
+   "place_no": 13,
+   "place_key": "neighbor_house",
+   "district": "Pinggiran",
+   "distrik_masterplan": "west_residential",
+   "status": "kerangka",
+   "level": "A1",
+   "x": -45.5,
+   "z": 6.21,
+   "rotation": -1.5707963267948966,
+   "footprint": {
+    "w": 7.52,
+    "d": 12,
+    "h": 10
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 8,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   },
+   "door": {
+    "id": "neighbor_house_in",
+    "x": -51.5,
+    "z": 6.21
+   },
+   "arrive": [
+    -52.8,
+    6.21,
+    -1.57
+   ]
+  },
+  {
+   "id": "restaurant",
+   "name": "Noodle House",
+   "place_no": 14,
+   "place_key": "restaurant",
+   "district": "Pusat",
+   "distrik_masterplan": "pasar",
+   "status": "kerangka",
+   "level": "A1",
+   "x": 22.8,
+   "z": -38.5,
+   "rotation": 0,
+   "footprint": {
+    "w": 7.3,
+    "d": 5.8,
+    "h": 10
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 4,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   },
+   "door": {
+    "id": "restaurant_in",
+    "x": 22.8,
+    "z": -35.6
+   },
+   "arrive": [
+    22.8,
+    -34.3,
+    0
+   ]
+  },
+  {
+   "id": "post_office",
+   "name": "Kantor Pos",
+   "place_no": 15,
+   "place_key": "post_office",
+   "district": "Pusat",
+   "distrik_masterplan": "pasar",
+   "status": "kerangka",
+   "level": "A1",
+   "x": -29,
+   "z": -38.5,
+   "rotation": 0,
+   "footprint": {
+    "w": 12.98,
+    "d": 5.8,
+    "h": 10
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 2,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   },
+   "door": {
+    "id": "post_office_in",
+    "x": -29,
+    "z": -35.6
+   },
+   "arrive": [
+    -29,
+    -34.3,
+    0
+   ]
+  },
+  {
+   "id": "salon",
+   "name": "Fresh Cut",
+   "place_no": 16,
+   "place_key": "salon",
+   "district": "Pinggiran",
+   "distrik_masterplan": "pasar",
+   "status": "kerangka",
+   "level": "A1",
+   "x": -45.5,
+   "z": 17.46,
+   "rotation": -1.5707963267948966,
+   "footprint": {
+    "w": 11.77,
+    "d": 12,
+    "h": 10
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 9,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   },
+   "door": {
+    "id": "salon_in",
+    "x": -51.5,
+    "z": 17.46
+   },
+   "arrive": [
+    -52.8,
+    17.46,
+    -1.57
+   ]
+  },
+  {
+   "id": "hotel",
+   "name": "City Inn",
+   "place_no": 17,
+   "place_key": "hotel",
+   "district": "Pusat",
+   "distrik_masterplan": "pasar",
+   "status": "kerangka",
+   "level": "A1",
+   "x": 45.5,
+   "z": 17.69,
+   "rotation": 0,
+   "footprint": {
+    "w": 12,
+    "d": 11.41,
+    "h": 10
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 13,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   },
+   "door": {
+    "id": "hotel_in",
+    "x": 45.5,
+    "z": 23.4
+   },
+   "arrive": [
+    45.5,
+    24.7,
+    0
+   ]
+  },
+  {
+   "id": "garage",
+   "name": "Quick Fix",
+   "place_no": 18,
+   "place_key": "garage",
+   "district": "Pinggiran",
+   "distrik_masterplan": "pasar",
+   "status": "kerangka",
+   "level": "A1",
+   "x": -51.08,
+   "z": -38.5,
+   "rotation": -1.5707963267948966,
+   "footprint": {
+    "w": 5.8,
+    "d": 8.64,
+    "h": 5
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 0,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   },
+   "door": {
+    "id": "garage_in",
+    "x": -55.4,
+    "z": -38.5
+   },
+   "arrive": [
+    -56.7,
+    -38.5,
+    -1.57
+   ]
+  },
+  {
+   "id": "cinema",
+   "name": "Star Cinema",
+   "place_no": 19,
+   "place_key": "cinema",
+   "district": "Pusat",
+   "distrik_masterplan": "pasar",
+   "status": "kerangka",
+   "level": "A1",
+   "x": 38.66,
+   "z": -19,
+   "rotation": 3.141592653589793,
+   "footprint": {
+    "w": 10.12,
+    "d": 12,
+    "h": 12.5
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 10,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   },
+   "door": {
+    "id": "cinema_in",
+    "x": 38.66,
+    "z": -25
+   },
+   "arrive": [
+    38.66,
+    -26.3,
+    3.14
+   ]
+  },
+  {
+   "id": "gym",
+   "name": "Iron Gym",
+   "place_no": 20,
+   "place_key": "gym",
+   "district": "Pinggiran",
+   "distrik_masterplan": "west_residential",
+   "status": "kerangka",
+   "level": "A1",
+   "x": -45.5,
+   "z": -18.97,
+   "rotation": -1.5707963267948966,
+   "footprint": {
+    "w": 12.86,
+    "d": 12,
+    "h": 10
+   },
+   "kind": "building",
+   "placement": "baseline_1_0",
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 7,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   },
+   "door": {
+    "id": "gym_in",
+    "x": -51.5,
+    "z": -18.97
+   },
+   "arrive": [
+    -52.8,
+    -18.97,
+    -1.57
+   ]
+  },
+  {
+   "id": "junior_high",
+   "name": "Fluent Junior High School",
+   "place_no": 21,
+   "place_key": "junior_high",
+   "district": "Pinggiran",
+   "distrik_masterplan": "north_academic",
+   "status": "belum",
+   "level": "A1",
+   "kind": "building",
+   "placement": "pending",
+   "x": null,
+   "z": null,
+   "rotation": null,
+   "footprint": null,
+   "door": null,
+   "arrive": null,
+   "baseline_ref": null,
+   "note": "Tempat baru 2.0 (D6, D7). Kerangka dulu (K5). Posisi ditetapkan di Tahap 5: North Academic, sisi timur, sebelah Language Academy, akses Local Street"
+  }
+ ]
+}

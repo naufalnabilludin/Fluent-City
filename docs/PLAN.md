@@ -23,14 +23,14 @@ Dokumen acuan tunggal. Jika sebuah tempat, NPC, atau objek tidak tercantum di si
 | 1 | Apartemen | Pinggiran | A0 | Ada (Fase 1) | — |
 | 2 | Kafe Blue Heron | Pusat | A1 | Ada (Fase 1) | — |
 | 3 | Pasar Harbor Market | Pusat | A1 | Ada (Fase 1) | — |
-| 4 | Sekolah Language Academy | Pinggiran | A1 | Belum | 2b |
-| 5 | Stasiun Fluent Central | Pusat | A2 | Belum | 2a |
-| 6 | Terminal Bus | Pinggiran | A2 | Belum | 2a |
-| 7 | Taman Riverside | Pinggiran | A2 | Belum | 2a |
-| 8 | Klinik Bay Clinic | Pinggiran | B1 | Belum | 2b |
-| 9 | Perpustakaan | Pusat | B2 | Belum | 3a |
-| 10 | Kantor Skyline Tower | Pusat | C1 | Belum | 3a |
-| 11 | Bank | Pusat | B1 | Belum | 2d |
+| 4 | Sekolah Language Academy | Pinggiran | A1 | Ada | 2b |
+| 5 | Stasiun Fluent Central | Pusat | A2 | Ada | 2a |
+| 6 | Terminal Bus | Pinggiran | A2 | Ada | 2a |
+| 7 | Taman Riverside | Pinggiran | A2 | Ada | 2a |
+| 8 | Klinik Bay Clinic | Pinggiran | B1 | Ada | 2b |
+| 9 | Perpustakaan | Pusat | B2 | Ada | 3a |
+| 10 | Kantor Skyline Tower | Pusat | C1 | Ada | 3a |
+| 11 | Bank | Pusat | B1 | Ada | 2d |
 | 12 | Minimarket "FreshMart" | Pusat | A1 | Kerangka | 3f |
 | 13 | Rumah Tetangga (Pak Budi) | Pinggiran | A1 | Kerangka | 3f |
 | 14 | Restoran "Noodle House" | Pusat | A1 | Kerangka | 3f |
@@ -355,6 +355,7 @@ Menyusun ulang tata ruang kota menurut masterplan Compact University City (`mast
 | D8 | Lokasi Bram | Bram pindah dari Harbor Market ke **Blue Heron Café**. Harbor Market tetap ada sebagai tempat. |
 | D9 | Blue Heron Café | Pindah ke Pasar District, dekat taman dan jalur pejalan kaki. |
 | D10 | Ukuran kota (19 Nov 2026) | **Kota diperluas ke 420 m.** Grid 100 × 100 unit mengisi seluruh tanah dasar 420 × 420 m; 4,2 m/unit berlaku. Kota 1.0 (± 132 × 116 m) bukan lagi batas kota. Default pemetaan: `x_dunia = -210 + X × 4,2`, `z_dunia = -210 + Z × 4,2` (lihat `DECISIONS.md` K10). |
+| D12 | Posisi kampus (19 Nov 2026) | **Kampus boleh bergeser** ke Campus District menurut pemetaan D10/K10. Menggantikan default "posisi kampus dipertahankan". Keputusan posisi final dan pengerjaannya di Tahap 5; menyentuh `campus_layout.json` dan data taksi. |
 | D11 | Ruko menjadi gedung bernama (19 Nov 2026) | Sembilan ruko (#12-#20) dipisahkan dari gedung pengisi generator dan dijadikan gedung bernama di Tahap 3, supaya bisa punya akar gedung sendiri. Dikerjakan dengan hati-hati: posisi dan tampilan di Tahap 3 harus sama dengan 1.0 (tanda tangan collider `b361edf1`). |
 
 ### 7.2 Distrik masterplan dan tempat
@@ -395,7 +396,7 @@ Pemetaan tempat bernomor ke distrik masterplan. Field baru `distrik_masterplan` 
 | 19 | Bioskop Star Cinema | Pasar District | Dekat plaza hiburan |
 | 20 | Gym Iron Gym | West Residential | Tepi kawasan hunian |
 | 21 | Fluent Junior High School | North Academic | Sisi timur, sebelah Language Academy, akses Local Street (D7) |
-| — | Fluent University (kampus, bukan tempat bernomor) | Campus | Posisi dipertahankan; cek kesesuaian di Tahap 5 |
+| — | Fluent University (kampus, bukan tempat bernomor) | Campus | Boleh bergeser ke Campus District (D12); posisi final di Tahap 5 |
 
 Tinggi bangunan yang direkomendasikan masterplan (acuan Tahap 5): fakultas kampus 2 lantai; perpustakaan dan akademi 3-4; rumah warga 1-2; apartemen 4-6; toko dan restoran 2-3; gedung komersial 3-5; Skyline Tower 8-12; bangunan waterfront 1-3. Masterplan juga meminta menyisakan ruang di antara bangunan; jangan mengisi semua lahan sekaligus.
 
@@ -403,7 +404,7 @@ Tinggi bangunan yang direkomendasikan masterplan (acuan Tahap 5): fakultas kampu
 
 - **Letak:** North Academic, sisi timur, bersebelahan Language Academy, akses dari Local Street (D7). Penempatan konkret di Tahap 5.
 - **Status:** Belum. Fase build: 2.0 Tahap 5.
-- **Default (perlu konfirmasi pemilik, lihat `DECISIONS.md` K5):** slug `junior_high`; level buka A1 (sama dengan Language Academy); distrik lama Pinggiran; bentuk kerangka seperti ruko (bangunan luar, papan nama, pintu; tanpa interior, tanpa NPC, tanpa kosakata, tanpa dialog) sampai ada keputusan isi. Belum dibuat di game.
+- **Default (dikonfirmasi pemilik 19 Nov 2026: "dibuat dulu aja", detail isi menyusul; lihat `DECISIONS.md` K5):** slug `junior_high`; level buka A1 (sama dengan Language Academy); distrik lama Pinggiran; bentuk kerangka seperti ruko (bangunan luar, papan nama, pintu; tanpa interior, tanpa NPC, tanpa kosakata, tanpa dialog) sampai ada keputusan isi. Belum dibuat di game.
 - Tidak menambah kata ke `vocab.json` dan tidak mengubah total 550 kata aktif.
 
 ### 7.4 Ruang publik dan infrastruktur baru (tidak bernomor)
@@ -428,3 +429,8 @@ Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.jso
 - Ditambahkan ke daftar NPC: Ruby (Apartemen), Bu Ratna / `tutor_jejak` (Language Academy lantai 2), enam dosen pengajar kampus (bagian 2c).
 - Bram ditandai pindah ke Kafe (D8); belum dipindah di game.
 - Tidak diubah karena belum diputuskan: Ruby, Daniel, Ms. Reyes, dan Mr. Okafor berdiri di luar ruangan, bukan di interior tempatnya (itu kondisi 1.0 dan tidak diubah 2.0 kecuali ada keputusan).
+- Status tabel bagian 2 untuk #4-#11 diperbarui dari "Belum" menjadi "Ada" (semuanya sudah dibangun, lihat CATATAN).
+
+### 7.6 Data tata ruang
+
+`data/config/city_layout.json` (dibuat di Tahap 2) menyimpan grid masterplan, enam zona (lima distrik + taman tengah), dan satu entri per tempat bernomor (`place_no` mengacu ke tabel bagian 2). Kampus hanya dirujuk ke `campus_layout.json`, koordinatnya tidak diduplikasi. Setiap perubahan tempat diedit di PLAN.md dulu, lalu di berkas itu, lalu `node tools/sync-dialog.js` dan `node tools/check-city.js` (yang menolak bila ada tempat PLAN tanpa entri atau sebaliknya).

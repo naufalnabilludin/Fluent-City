@@ -52,6 +52,7 @@ const npcKPD = embed('data/campus/npc_kampus_pengajar_dialog.json', 'npcKampusPe
 const bram = embed('data/stories/bram_dialogues.json', 'bramDialoguesFallback', false);   // Bram's Money Corner
 const bramGame = embed('data/stories/bram_dialogue_game.json', 'bramGameFallback', false);   // dialog interaktif Bram (3 giliran × 3 pilihan)
 const campus = embed('data/config/campus_layout.json', 'campusLayoutFallback', false);   // Kampus Tahap 1
+const cityLayout = embed('data/config/city_layout.json', 'cityLayoutFallback', false);   // Tata ruang 2.0 (Tahap 2)
 const reading = embed(path.join('content', 'reading.json'), 'readingFallback', false);   // Fase 3a
 fs.writeFileSync(htmlPath, html);
 
@@ -78,4 +79,5 @@ if (npcKPD) console.log(`OK: npc_kampus_pengajar_dialog.json ${npcKPD.length} di
 if (bram) console.log(`OK: bram_dialogues.json ${bram.length} baris dialog`);
 if (bramGame) console.log(`OK: bram_dialogue_game.json ${bramGame.length} dialog interaktif`);
 if (campus) console.log(`OK: campus_layout.json ${campus.faculty_slots.length} gedung jurusan`);
+if (cityLayout) console.log(`OK: city_layout.json ${cityLayout.buildings.length} bangunan, ${cityLayout.districts.length} zona`);
 if (reading) console.log(`OK: reading.json ${reading.stories.length} cerita`);
