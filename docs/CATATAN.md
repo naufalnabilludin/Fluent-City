@@ -1026,3 +1026,6 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 ## Fluent City 2.0.2: taksi dan mobil pribadi (19 Nov 2026)
 - Laporan pemilik: taksi tak bisa dipanggil, tak ada mobil pribadi. **Taksi:** diproduksi ulang di game dengan E sungguhan: tak ada respons. Penyebab: papan E halte ber-`place` id gedung dan ikut berpindah bersama gedung (K55). Perbaikan satu baris + tiga halte baru. **Mobil:** dua mobil pribadi diparkir (samping Apartemen dan parkiran kampus) + jalan sambungan gerbang kampus.
 - **Tes:** `test-world2` bagian D2 (baru): E dari tujuh tiang memanggil taksi, dua mobil dinaiki, dikendarai (8,2 m dan 5,1 m dalam 2 dtk), dan ditinggalkan; seluruh `test-world2` lolos (juga spine, pintu, taksi penuh, lalu lintas), `test-buildings` 21 gedung lolos, Node lolos. Tertunda sesuai pemilik: kereta/stasiun, bus, rancangan lantai Skyline Tower.
+
+## Rancangan kereta (19 Nov 2026, belum dibangun)
+- Rancangan ditulis di PLAN.md 7.4f (4 stasiun kecil, lift = layar memudar ke mode peron, tujuan dipilih seperti taksi, kamera mengikuti kereta, bolak-balik di rel yang ada). Menunggu persetujuan default sebelum dibangun.

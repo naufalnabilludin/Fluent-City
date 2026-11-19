@@ -495,6 +495,22 @@ Aturan validator (`check-city.js`): tiap blok, plaza, zona, rel, dan promenade p
 
 **Taksi dan mobil pribadi (perbaikan 19 Nov 2026, tinjauan pemilik):** tujuh halte taksi di dunia 2.0 (stasiun, terminal, Skyline Tower, Bank, **Apartemen, gerbang kampus, Harbor Market**), dipanggil dengan E di tiang. Dua mobil pribadi (E untuk naik, W S A D, E untuk turun): satu di kantong parkir di samping Apartemen (`road_network_2_0.player_cars`), satu di Parkir mobil kampus; jalan masuk gerbang kampus disambung ke Jalan Gerbang Kampus supaya mobil bisa keluar masuk kampus.
 
+### 7.4f Kereta yang bisa dinaiki (RANCANGAN, belum dibangun; permintaan pemilik 19 Nov 2026)
+
+Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KRL, lift dan naik kereta ke atas". Kereta tetap di rel yang ada (tanggul 5,6 m, Z 143); gerbong bolak-balik, bukan lingkaran, karena jalur muter butuh tanggul dan terowongan baru di tiap persilangan (ditunda; bisa menjadi tahap lanjutan).
+
+| # | Stasiun | Posisi (x, z) | Catatan |
+|---|---|---|---|
+| 1 | Barat (Kampus / West Residential) | -130, 151 | di blok `reserved` barat daya: sebagian diubah `public_facility` |
+| 2 | Fluent Central | 0, 151 | stasiun yang ada; lift di samping terowongan pejalan kaki |
+| 3 | Pasar Timur | 134, 151 | strip antara rel dan Jalan Pelabuhan |
+| 4 | Harbor | 185, 151 | dekat Harbor Market |
+
+**Stasiun kecil:** kios 5 x 4 m di sisi selatan tanggul (papan nama, loket kecil, pintu lift berlabel). **Lift dan peron:** game tidak punya ketinggian, jadi naik lift = layar memudar (seperti pintu gedung) lalu pemain berada di mode "peron": kamera di atas tanggul menghadap rel, hitung mundur kedatangan kereta. **Naik:** E → daftar tujuan (tiga stasiun lain, jarak, ongkos tampilan seperti taksi: gratis, `fareFor`) → kereta berangkat dan kamera mengikuti dari samping tanggul (kecepatan 17 m/dtk, ± 10-20 dtk) → tiba → layar memudar → pemain turun di lift stasiun tujuan.
+**Kereta:** satu kereta bolak-balik dengan jadwal tetap (berhenti 12 dtk di tiap stasiun, balik di ujung); kini hiasan tanpa henti.
+**Data:** `road_network_2_0.rail_line.stations` (id, x, z, nama, lift) dihasilkan `tools/gen-world2-data.js`; validator: stasiun di strip bebas gedung/jalan/jalur, urut dari barat, jarak ≥ 40 m. **Uji:** E di lift tiap stasiun, perjalanan antar semua pasangan, pemain tiba di lift tujuan tanpa collider, mode kembali `play`.
+**Default yang saya pilih (ubah bila tidak sesuai):** gratis (tanpa ongkos dan tanpa kunci level, seperti taksi); kamera mengikuti dari samping; bolak-balik; dibangun setelah pemain meninjau tiga stasiun pertama. Bus dan lantai Skyline Tower mengikuti sebagai tahap terpisah.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:
