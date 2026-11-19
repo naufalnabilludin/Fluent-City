@@ -526,6 +526,12 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - **Tower 2 dan 3:** dua bangunan kosong berukuran dan bermaterial sama dengan tower 1 (5 lantai), papan besar "Akan Dibuka" di sisi utara dan selatan, tanpa interior, tanpa pintu, bukan tempat di peta, tanpa interaksi E. Tower 2 di timur tower 1, tower 3 di belakang (selatan) tower 1, di blok West Residential (blok B) yang sama; jalan, trotoar, pintu tower 1, kantong parkir, halte, dan jalur jalan-jalan dijaga bebas (`road_network_2_0.apartment_complex`, dihitung `gen-world2-data.js`, divalidasi `check-city`). Pengisi blok dan lampu/pohon menyingkir.
 - Dunia 1.0: hanya tinggi Apartemen menjadi 15 m dan pintu tetap ke interior lama (kompleks hanya di dunia 2.0).
 
+### 7.4i Kereta layang lingkar (tahap 1: lintasan, tiang, satu kereta; permintaan pemilik 19 Nov 2026; dunia 2.0)
+
+- **Lintasan:** lingkaran tertutup berbentuk persegi bersudut potong (9 m), di dalam jalan terluar: 2,5 m di dalam tepi dalam Jalan Utara (z -202), Jalan Barat (x -202), dan Jalan Timur (x 202) → garis di x ±196 dan z -196; sisi selatan tidak punya jalan terluar, jadi di tengah promenade (z 202,65). Searah jarum jam (peta, utara di atas). Dek setinggi 7 m (bagian bawah 6,6 m) supaya mobil dan pejalan kaki lewat di bawahnya; warna beton abu seperti tanggul rel (tidak mencolok). **Cabang** pendek dari sisi selatan (x 44) ke Stasiun Fluent Central (berakhir z 150, tanpa stasiun baru).
+- **Tiang:** satu per ± 13,5 m; hanya di lahan bebas: tidak di jalan kendaraan, simpul, kantong parkir, parkiran kampus, depan pintu atau gerbang (jarak ≥ 4,5 m), jejak gedung, plaza, jalur spine dan jalan-jalan penduduk, dan tidak menimpa collider yang ada (pohon, lampu, bangku, pengisi). Bila tabrakan, tiang digeser ke posisi bebas terdekat (maks ± 6 m) dan dilaporkan. Di persimpangan lintasan melayang tanpa tiang di jalan.
+- **Kereta:** 3 gerbong, 5,5 m/dtk konstan, searah jarum jam. Berhenti hanya saat kamera dikunci (V di dekatnya; V atau Esc melepas). Bukan tempat (place), tidak ada di peta, tanpa interaksi E. Stasiun menyusul di tahap berikutnya.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

@@ -1048,3 +1048,6 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 
 ## Revisi kompleks apartemen (19 Nov 2026)
 - K59. Dicek di game dengan tombol sungguhan untuk ketiga tower: pintu jalan -> lobi -> lift (daftar Lantai 1-5) -> lantai 5 -> kamar 502 (interior lama) -> keluar kembali ke lantai 5 -> lift ke lobi -> jalan. Tes browser penuh tidak diulang.
+
+## Kereta layang lingkar, tahap 1 (19 Nov 2026)
+- PLAN 7.4i, K60. Cadangan: backups/index-2026-11-19-sebelum-kereta-layang.html. Diperiksa di game: dimuat tanpa galat, tiang dan dek terlihat, kereta berputar, V mengunci kamera dan menghentikan kereta, Esc melepas. Tes browser penuh tidak dijalankan.

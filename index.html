@@ -2496,8 +2496,97 @@ function buildWorld2Extras(ctx) {
     }
   }
   drawFillers();
+  buildElevatedLoop(NET, N, wOf);                          // kereta layang lingkar (PLAN.md 7.4i)
   console.log(`[Lingo District] Dunia 2.0 Tahap 6: rel ${solids.length} segmen + ${tun.length} terowongan, spine ${SP.length_m} m (${SP.crossings.length} zebra), ${nFill} gedung pengisi, ${pTrees.length + pt.length} pohon taman, ${lamps.length} lampu, ${benches.length} bangku`);
 }
+// ---------- Kereta layang lingkar (PLAN.md 7.4i): lintasan melayang di tepi kota, tiang di lahan bebas, satu kereta berputar ----------
+const ELOOP = { ready: false, train: null, lock: false, report: null };
+function buildElevatedLoop(NET, N, wOf) {
+  const DECK_Y = 7.0, CLEAR_Y = 6.6, SP = NET.pedestrian_spine, SH = NET.shoreline, U = CITY_LAYOUT.masterplan_meters_per_unit;
+  const CONC = 0xb8b2a8, CONC_D = 0x9a948a, STEEL = 0x5b6370;
+  // 1. batas dari jalan terluar: simpul paling utara/barat/timur, 2,5 m di dalam tepi dalam jalan; selatan: tengah promenade
+  const nodes = Object.values(N), outer = { n: Math.min(...nodes.map((q) => q.z)), w: Math.min(...nodes.map((q) => q.x)), e: Math.max(...nodes.map((q) => q.x)) };
+  const outerHW = Math.max(...NET.edges.filter((e) => Math.abs(N[e.a].z - outer.n) < 1e-6 && Math.abs(N[e.b].z - outer.n) < 1e-6).map((e) => wOf(e) / 2)), IN = outerHW + 2.5;
+  const x0 = outer.w + IN, x1 = outer.e - IN, z0 = outer.n + IN, z1 = SH.z - SH.promenade_units * U / 2, C = 9;
+  const loop = [[x0 + C, z0], [x1 - C, z0], [x1, z0 + C], [x1, z1 - C], [x1 - C, z1], [x0 + C, z1], [x0, z1 - C], [x0, z0 + C]];
+  const stn = CITY_LAYOUT.buildings.find((q) => q.id === 'station').target, bx = Math.round(stn.x + 6);
+  const branch = [[bx, z1], [bx, NET.rail_line.z + NET.rail_line.half_width_units * U + 3]];
+  // 2. tiang: sampel tiap 13,5 m; bebas dari jalan, jejak gedung, pintu, parkir, spine, jalan-jalan penduduk, dan collider yang ada
+  const inR = (x, z, r, m = 0) => x > r.x0 - m && x < r.x1 + m && z > r.z0 - m && z < r.z1 + m;
+  const exts = CITY_LAYOUT.buildings.filter((b) => b.target).map((b) => b.target.extent).concat((NET.apartment_complex ? NET.apartment_complex.towers.map((t) => t.extent) : []));
+  const plz = []; for (const b of NET.blocks) for (const p of b.plazas || []) plz.push(p.world);
+  const doors = interiorDoors.filter((d) => Math.abs(d.x) < 250 && Math.abs(d.z) < 250).map((d) => [d.x, d.z]); if (CAMPUS_W) doors.push([CAMPUS_W.gate.cx, CAMPUS_W.gate.z1 + 1]);
+  const parkR = (NET.bays || []).map((b) => ({ x0: b.near[0] - 16, x1: b.near[0] + 16, z0: b.near[1] - 16, z1: b.near[1] + 16 })); if (NET.player_cars) parkR.push(NET.player_cars.apartment.pocket);
+  const segDist = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - (a[0] + dx * t), z - (a[1] + dz * t)); };
+  const corr = []; for (let i = 0; i < SP.points.length - 1; i++) corr.push([SP.points[i], SP.points[i + 1]]); for (const r of (NET.npc_strolls || { routes: [] }).routes) for (let i = 0; i < r.points.length - 1; i++) corr.push([r.points[i], r.points[i + 1]]);
+  const R = 0.6;
+  const why = (x, z) => {
+    if (z > SH.z - 0.9) return 'di laut/pagar';
+    for (const r of ROADS) if (r.name && inR(x, z, r, R + 0.5)) return 'jalan kendaraan atau parkir (' + r.name + ')';
+    for (const r of parkR) if (inR(x, z, r, 1)) return 'area parkir';
+    for (const e of exts) if (inR(x, z, e, R + 1.2)) return 'jejak gedung';
+    for (const p of plz) if (inR(x, z, p, 1)) return 'plaza';
+    for (const d of doors) if (Math.hypot(d[0] - x, d[1] - z) < 4.5) return 'depan pintu/gerbang';
+    for (const [a, b] of corr) if (segDist(x, z, a, b) < 2.4) return 'jalur pejalan kaki';
+    for (const c of colliders) {
+      if (c.off || c.wall || Math.abs(c.x || c.minX) > 300 || Math.abs((c.z !== undefined ? c.z : c.minZ)) > 300) continue;
+      if (c.type === 'box') { if (c.maxX - c.minX > 150 || c.maxZ - c.minZ > 150) continue; if (x > c.minX - R - 0.3 && x < c.maxX + R + 0.3 && z > c.minZ - R - 0.3 && z < c.maxZ + R + 0.3) return 'collider (bangunan/pengisi/tanggul)'; }
+      else if (Math.hypot(c.x - x, c.z - z) < c.r + R + 0.3) return 'pohon/lampu/benda lain';
+    }
+    return null;
+  };
+  const rep = { start: [loop[0][0], loop[0][1]], end: [loop[loop.length - 1][0], loop[loop.length - 1][1]], bounds: { x0, x1, z0, z1 }, pillars: 0, shifted: [], failed: [], maxSpan: 0, branch };
+  const pillars = [], lines = [loop.concat([loop[0]]), branch];
+  for (const pl of lines) {
+    const cum = [0]; for (let i = 1; i < pl.length; i++) cum.push(cum[i - 1] + Math.hypot(pl[i][0] - pl[i - 1][0], pl[i][1] - pl[i - 1][1]));
+    const at = (s) => { let i = 1; while (i < cum.length - 1 && cum[i] < s) i++; const u = (s - cum[i - 1]) / Math.max(1e-6, cum[i] - cum[i - 1]); return [pl[i - 1][0] + (pl[i][0] - pl[i - 1][0]) * u, pl[i - 1][1] + (pl[i][1] - pl[i - 1][1]) * u]; };
+    let last = null;
+    for (let s0 = 6; s0 < cum[cum.length - 1] - 3; s0 += 13.5) {
+      let placed = null, reason = null;
+      for (const off of [0, 0.5, -0.5, 1, -1, 1.5, -1.5, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6]) {
+        const s = s0 + off; if (s < 1 || s > cum[cum.length - 1] - 1) continue; const p = at(s), w = why(p[0], p[1]);
+        if (off === 0) reason = w; if (!w) { placed = { p, off }; break; }
+      }
+      if (!placed) { rep.failed.push({ s: Math.round(s0), at: at(s0).map((v) => +v.toFixed(1)), reason }); continue; }
+      if (placed.off !== 0) rep.shifted.push({ at: at(s0).map((v) => +v.toFixed(1)), to: placed.p.map((v) => +v.toFixed(1)), shift_m: placed.off, reason });
+      if (last) rep.maxSpan = Math.max(rep.maxSpan, Math.hypot(placed.p[0] - last[0], placed.p[1] - last[1])); last = placed.p; pillars.push(placed.p);
+    }
+  }
+  rep.pillars = pillars.length;
+  for (const p of pillars) addCircleCol(p[0], p[1], 0.6);
+  instanced(new THREE.CylinderGeometry(0.5, 0.62, CLEAR_Y - 0.6, 10), mat(CONC_D), pillars, (it, p, q, sc) => { p.set(it[0], (CLEAR_Y - 0.6) / 2, it[1]); sc.setScalar(1); });
+  instanced(new THREE.BoxGeometry(2.2, 0.6, 2.2), mat(CONC), pillars, (it, p, q, sc) => { p.set(it[0], CLEAR_Y - 0.3, it[1]); sc.setScalar(1); });
+  // 3. dek, rel, dan pagar rendah per ruas
+  const deckPieces = (pl) => { for (let i = 0; i < pl.length - 1; i++) {
+    const a = pl[i], b = pl[i + 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]), g = new THREE.Group(); g.position.set((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2); g.rotation.y = Math.atan2(b[0] - a[0], b[1] - a[1]); scene.add(g);
+    box(3.4, 0.8, len + 0.2, CONC, 0, DECK_Y - 0.4 + 0.0, 0, g); box(2.4, 0.12, len, 0x6f6a63, 0, DECK_Y + 0.06, 0, g).castShadow = false;
+    for (const sx of [-0.72, 0.72]) box(0.12, 0.14, len, STEEL, sx, DECK_Y + 0.19, 0, g).castShadow = false;
+    for (const sx of [-1.6, 1.6]) box(0.2, 0.55, len, CONC, sx, DECK_Y + 0.27, 0, g); } };
+  deckPieces(loop.concat([loop[0]])); deckPieces(branch);
+  // 4. satu kereta (3 gerbong), konstan 5,5 m/dtk searah jarum jam; berhenti hanya saat kamera dikunci (V)
+  const path = makePath(loop, true), cars = [];
+  for (let i = 0; i < 3; i++) {
+    const g = new THREE.Group(); scene.add(g);
+    box(2.7, 2.5, 9, i === 0 ? PAL.coral : PAL.cream, 0, 1.9, 0, g); box(2.72, 0.4, 9.02, PAL.teal, 0, 1.0, 0, g); box(2.74, 0.9, 7.6, PAL.navy, 0, 2.4, 0, g, GLASS); box(2.9, 0.18, 9.2, PAL.navy, 0, 3.2, 0, g); box(2.2, 0.5, 8, PAL.navy, 0, 0.45, 0, g);
+    cars.push(g);
+  }
+  ELOOP.train = { path, cars, s: path.len * 0.15, speed: 5.5, gap: 9.8, y: DECK_Y + 0.25 }; ELOOP.ready = true; ELOOP.report = rep;
+  console.log(`[Lingo District] Kereta layang: lintasan ${Math.round(path.len)} m + cabang ${Math.round(Math.hypot(branch[1][0] - branch[0][0], branch[1][1] - branch[0][1]))} m, ${rep.pillars} tiang (${rep.shifted.length} digeser, ${rep.failed.length} gagal), bentang maks ${rep.maxSpan.toFixed(1)} m`);
+}
+const _lp = { x: 0, z: 0, h: 0 };
+function updateElevatedLoop(dt) {
+  const T = ELOOP.train; if (!T) return;
+  if (!ELOOP.lock) T.s = (T.s + T.speed * dt) % T.path.len;
+  T.cars.forEach((g, i) => { pathAt(T.path, T.s - i * T.gap + T.path.len * 2, _lp); g.position.set(_lp.x, T.y, _lp.z); g.rotation.y = _lp.h; });
+}
+function toggleElevatedLoopCam() {
+  if (!ELOOP.train || !WORLD2) return false;
+  if (ELOOP.lock) { ELOOP.lock = false; $('vehHud').textContent = ''; setMode('play'); return true; }
+  if (ui.mode !== 'play' || P.inside || RAIL.state !== 'idle' || BUS.state !== 'idle' || ride.state !== 'idle') return false;
+  const c = ELOOP.train.cars[0].position; if (Math.hypot(c.x - P.pos.x, c.z - P.pos.z) > 70) { toast('Kereta layang terlalu jauh untuk dikunci kameranya.', 2600); return false; }
+  ELOOP.lock = true; setMode('ride'); $('vehHud').textContent = 'Kamera dikunci ke kereta layang · kereta berhenti · V atau Esc untuk melepas'; return true;
+}
+function elevatedLoopKey(code) { if (code === 'KeyV' || code === 'Escape') toggleElevatedLoopCam(); }
 // Pejalan kaki dunia 2.0: ruas lurus di spine (jauh dari zebra dan terowongan), promenade, dan taman.
 function walkerSegments2() {
   const NET = CITY_LAYOUT.road_network_2_0, SP = NET.pedestrian_spine, fr = rng(20261122), out = [], R = NET.rail_line;
@@ -5888,6 +5977,7 @@ function leaveTaxi(arrived) {
   console.log(`[Lingo District] Turun dari taksi: ${arrived ? 'tiba di ' + t.key : 'sebelum sampai'} · ongkos $${fare}`);
 }
 function rideKey(code) {
+  if (ELOOP.lock) return elevatedLoopKey(code);
   if (LIFTP.state === 'choose') return liftKey(code);
   if (RAIL.state !== 'idle') return railKey(code);
   if (BUS.state === 'choose' || BUS.state === 'riding') return busKey(code);
@@ -6552,6 +6642,7 @@ function updateWalkers(dt, t) {
 function updateVehicles(dt, t) {
   if (TRAIN2) updateTrain2(dt);
   updateRail(dt);
+  updateElevatedLoop(dt);
   updateBuses(dt);
   updateSignals(dt);
   const onFoot = ui.mode === 'play' && !P.inside;
@@ -6564,6 +6655,11 @@ function updateVehicles(dt, t) {
 }
 const _bcd = new THREE.Vector3(), _bcp = new THREE.Vector3(), _bcl = new THREE.Vector3();
 function vehicleCamera() {         // dipanggil setelah kamera biasa: sembunyikan pemain, dan pandangan dari dalam taksi
+  if (ELOOP.lock && ELOOP.train) {                                           // kamera dikunci di atas kereta layang: dari belakang-atas rangkaian
+    const T = ELOOP.train, g = T.cars[1], fx = Math.sin(g.rotation.y), fz = Math.cos(g.rotation.y), rx = -fz, rz = fx;
+    camera.position.set(g.position.x - fx * 16 + rx * 7, g.position.y + 7, g.position.z - fz * 16 + rz * 7); _look.set(g.position.x, g.position.y + 1.5, g.position.z);
+    camera.lookAt(_look); camera.updateMatrixWorld(); return;
+  }
   if (BUS.camK > 0.001 && BUS.camBus) {                                       // bus: kursi penumpang kanan depan, dengan transisi halus dari/ke kamera biasa
     const b = BUS.camBus, fx = Math.sin(b.h), fz = Math.cos(b.h), rx = -fz, rz = fx, k = BUS.camK * BUS.camK * (3 - 2 * BUS.camK);
     if (BUS.state === 'choose' || BUS.state === 'riding') player.root.visible = false;
@@ -6622,6 +6718,7 @@ window.addEventListener('keydown', (e) => {
   if (ui.mode === 'map') return mapKey(e.code);
   keys.add(e.code);
   if (e.code === 'KeyM') { if (e.shiftKey) toggleMinimap(); else openMap(); }
+  if (e.code === 'KeyV') toggleElevatedLoopCam();
   if (e.code === 'KeyE') interact();
   if (e.code === 'KeyU') openReview();
   if (e.code === 'KeyJ') openMissions();
@@ -7048,7 +7145,7 @@ window.LINGO = {
   PLACES, DOORS, extras, INTERIOR, fader, trv, LEVELS, syncUnlocks, rollDaily, gameEvent, missionText, levelGoal, isUnlocked,
   openMissions, closeMissions, openTravel, chooseTravel, closeTravel, travelOptions, useDoor, findDoor, fadeTeleport, normalizeSave, pickConversation,
   get activeDoor() { return activeDoor; }, get activeBoard() { return activeBoard; }, get vocabNear() { return vocabNear; },
-  STROLL, RAIL, BUS, LIFTP, APARTMENT_FLOORS, get TRAIN2() { return TRAIN2; }, VEH, ROADS, TAXI_STOPS, SIG, STOP_LINES, taxi, ride, npcCars, parked, drive, walkers, trafficLights, HADI, LOOP, LOOPS, NEW_ROADS, CITY, filler, RUKO, greetNpc, SEED, PILOT, npcState, pilotGreetLine, pilotPick, pilotEligible, pilotGreet, pilotLocked, pilotReplay, pilotMeet, migrateV4, voice, voiceHeard, voiceMatch, voiceSim, voiceNorm, voiceToggle, TRAFFIC, CITY_PLACES, RE, RN, cityRoute, taxiDest, nearestRoad, openMap, closeMap, mapState, toggleMinimap, markVisited, drawFullMap, zoomMap, mapKey, migrateV3, SAVE_VERSION,
+  STROLL, RAIL, BUS, ELOOP, LIFTP, APARTMENT_FLOORS, get TRAIN2() { return TRAIN2; }, VEH, ROADS, TAXI_STOPS, SIG, STOP_LINES, taxi, ride, npcCars, parked, drive, walkers, trafficLights, HADI, LOOP, LOOPS, NEW_ROADS, CITY, filler, RUKO, greetNpc, SEED, PILOT, npcState, pilotGreetLine, pilotPick, pilotEligible, pilotGreet, pilotLocked, pilotReplay, pilotMeet, migrateV4, voice, voiceHeard, voiceMatch, voiceSim, voiceNorm, voiceToggle, TRAFFIC, CITY_PLACES, RE, RN, cityRoute, taxiDest, nearestRoad, openMap, closeMap, mapState, toggleMinimap, markVisited, drawFullMap, zoomMap, mapKey, migrateV3, SAVE_VERSION,
   callTaxi, chooseTaxiDest, leaveTaxi, enterCar, exitCar, onRoad, carFits, buildRoute, fareFor, updateVehicles,
   audio, sfx, audioInit, applyAudioSettings, surfaceAt, voiceFor, openSettings, closeSettings, changeSetting, VOICE_GENDER,
   READ, rd, openReading, closeReading, openStory, answerStory, advanceReading, vocabMatcher, linkWords, speak,
