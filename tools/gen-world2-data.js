@@ -191,8 +191,8 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
 
 // ---------- 9. mobil pribadi pemain (dunia 2.0): satu di kantong parkir samping Apartemen, satu di parkiran kampus (dihitung saat game dimuat) ----------
 {
-  const ap = byId.apartment.target, edge = NET.blocks.find((b) => b.id === 'blk_west_res_b').world.z0, cx = ap.door.x - 12.5;
-  NET.player_cars = { note: 'Mobil pribadi pemain (E untuk naik). apartment: kantong parkir di strip antara jalan dan Apartemen; campus: di Parkir mobil kampus (posisi dari campus_layout).', apartment: { x: r2(cx), z: r2(edge + 1.45), h: -Math.PI / 2, pocket: { x0: r2(cx - 9.8), x1: r2(cx + 3.3), z0: r2(edge), z1: r2(ap.extent.z0 - 0.2) } } };
+  const ap = byId.apartment.target, edge = NET.blocks.find((b) => b.id === 'blk_west_res_b').world.z0, cx = ap.door.x - 12.8;
+  NET.player_cars = { note: 'Mobil pribadi pemain (E untuk naik). apartment: kantong parkir di strip antara jalan dan Apartemen; campus: di Parkir mobil kampus (posisi dari campus_layout).', apartment: { x: r2(cx), z: r2(edge + 1.45), h: -Math.PI / 2, pocket: { x0: r2(ap.door.x - 18.3), x1: r2(ap.door.x - 7.3), z0: r2(edge), z1: r2(ap.extent.z0 - 0.2) } } };
 }
 
 // ---------- 10. stasiun kecil kereta (PLAN.md 7.4f): kios dengan lift di sisi selatan tanggul; kereta bolak-balik berhenti di keempatnya ----
@@ -207,7 +207,7 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
   const R = (id, name, color, seq, stops) => ({ id, name, color, nodes: seq.split(' '), buses: 2, stops: stops.map(([wp, after, nm]) => { const seqN = seq.split(' '), e = NET.edges.find((q) => (q.a === seqN[wp] && q.b === seqN[(wp + 1) % seqN.length]) || (q.b === seqN[wp] && q.a === seqN[(wp + 1) % seqN.length])), L = Math.hypot(NET.nodes[e.a].x - NET.nodes[e.b].x, NET.nodes[e.a].z - NET.nodes[e.b].z); return { wp, after: Math.round(Math.max(12, Math.min(after, L - 16))), name: nm }; }).sort((p, q) => p.wp - q.wp || p.after - q.after) });
   NET.bus_routes = { note: 'Dihasilkan tools/gen-world2-data.js. Bus berjalan di lajur kanan lingkar tertutup (simpul terakhir tersambung ke simpul pertama), berhenti di tiap halte, dan bisa dinaiki (E di halte).', speed_note: 'kecepatan mengikuti VEH.speed (7 m/dtk) dan lampu lalu lintas', dwell_s: 8, routes: [
     R('r1', 'Garis Biru · Lingkar Boulevard', 0x2f80ed, 'NV AV GV BV BE BL BO PO KO NO NE', [[0, 60, 'North Academic'], [1, 60, 'Central Park Utara'], [3, 60, 'Stasiun Fluent Central'], [4, 60, 'Terminal Bus'], [6, 110, 'Pasar Timur'], [9, 60, 'Jalan Utara Timur'], [10, 40, 'Education Plaza']]),
-    R('r2', 'Garis Hijau · Kampus dan Hunian', 0x27ae60, 'GW GM GV BV BM BW', [[0, 70, 'Gerbang Kampus'], [1, 35, 'Apartemen'], [2, 60, 'Taman Tengah Barat'], [3, 40, 'Pocket Park'], [5, 50, 'Hunian Barat']]),
+    R('r2', 'Garis Hijau · Kampus dan Hunian', 0x27ae60, 'GW GM GV BV BM BW', [[0, 70, 'Gerbang Kampus'], [1, 12, 'Apartemen'], [2, 60, 'Taman Tengah Barat'], [3, 40, 'Pocket Park'], [5, 50, 'Hunian Barat']]),
     R('r3', 'Garis Kuning · Pasar', 0xf2c94c, 'KE KL KO PO BO BL BE PE AE', [[0, 45, 'Bay Clinic'], [2, 80, 'Star Cinema'], [5, 32, 'City Inn'], [6, 80, 'Skyline Tower'], [7, 49, 'Blue Heron Café']]),
     R('r4', 'Garis Merah · Stasiun dan Harbor', 0xeb5757, 'BV BE RE SE SO RO BO BL BE', [[0, 70, 'Taman Tengah Selatan'], [2, 14, 'Jalan Pelabuhan Barat'], [3, 80, 'Harbor Market'], [4, 14, 'Stasiun Harbor'], [6, 70, 'Pasar Selatan'], [8, 40, 'Stasiun Fluent Central Barat']]),
     R('r5', 'Garis Ungu · Avenue Tengah', 0x9b51e0, 'NV AV GV BV RV SV SE RE BE PE AE KE NE', [[1, 40, 'Education Plaza Barat'], [2, 45, 'Gerbang Kampus Timur'], [3, 40, 'Boulevard Barat'], [5, 45, 'Taman Riverside'], [7, 12, 'Terminal Bus Barat'], [9, 40, 'Pasar Barat'], [11, 40, 'Jalan Niaga']])
