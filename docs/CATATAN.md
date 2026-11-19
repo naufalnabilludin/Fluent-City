@@ -1039,3 +1039,6 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 - Dibangun sesuai PLAN.md 7.4g (K57): data rute dan halte, validator (`check-city`: simpul bersambung, bukan jalan lokal, halte di dalam ruas), bus berjalan (`BUS`, `busStep`), halte dan antrean, naik/turun (`openBusStop`, `openBusChoices`), tes D4 di `test-world2`. Diverifikasi di game: semua bus bergerak 850-1.050 m dalam 4 menit; E di halte Apartemen → menunggu 61 dtk → pilih halte → tiba dan turun (tes D4: kelima rute).
 - Cacat saat membangun: halte "Pocket Park" semula diberi indeks ruas keliru (x -170 bukan -99); ditangkap saat uji dan diperbaiki di data.
 - Belum: lantai Skyline Tower, rute lingkaran kereta, suara kendaraan, rute bus di peta penuh.
+
+## Perbaikan bus (19 Nov 2026, permintaan pemilik; tidak diuji oleh Claude atas permintaan pemilik)
+- Peta penuh menampilkan rute bus berwarna (garis per rute, titik halte, legenda "Rute bus"; minimap menampilkan garis tipis). Kamera di dalam bus kini bertransisi halus dari/ke kamera biasa (0,9 dtk masuk, 0,7 dtk keluar), bukan langsung berpindah. Perubahan hanya tampilan; pemilik yang menguji.

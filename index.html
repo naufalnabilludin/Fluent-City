@@ -5942,7 +5942,10 @@ function busKey(code) {
   }
 }
 function updateBuses(dt) {
-  if (!BUS.ready) initBus(); if (!BUS.buses.length) return;
+  if (!BUS.ready) initBus();
+  BUS.camK = clamp((BUS.camK || 0) + ((BUS.state === 'choose' || BUS.state === 'riding') ? dt / 0.9 : -dt / 0.7), 0, 1);   // transisi kamera masuk 0,9 dtk, keluar 0,7 dtk
+  if (BUS.state === 'choose' || BUS.state === 'riding') BUS.camBus = BUS.bus;
+  if (!BUS.buses.length) return;
   for (const b of BUS.buses) busStep(b, dt);
   if (BUS.crowd) for (const st of BUS.stops) { st.t += dt; if (st.t > 14) { st.t = 0; if (st.crowd < 6) { st.crowd++; BUS.crowd.refresh(); } } }
   if (BUS.state === 'waiting') {
@@ -6290,6 +6293,21 @@ function drawMapView(g, W, H, cx, cz, scale, opts) {
   g.imageSmoothingEnabled = true;
   g.drawImage(base, W / 2 + (MAPB.x0 - cx) * scale, H / 2 + (MAPB.z0 - cz) * scale, base.width / R * scale, base.height / R * scale);
   const toS = (x, z) => [W / 2 + (x - cx) * scale, H / 2 + (z - cz) * scale];
+  if (WORLD2 && BUS.routes.length) {                      // rute bus: garis berwarna (digeser sedikit per rute supaya tidak menumpuk), halte, dan legenda di peta penuh
+    g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = Math.max(2, opts.names ? 3.4 : 2);
+    BUS.routes.forEach((R, ri) => {
+      const sh = (ri - 2) * (opts.names ? 1.1 : 0.7), col = '#' + R.color.toString(16).padStart(6, '0'); g.strokeStyle = col; g.beginPath();
+      R.path.seg.forEach((q, k) => { const [ax, ay] = toS(q.a[0], q.a[1]), [bx, by] = toS(q.b[0], q.b[1]); if (k === 0) g.moveTo(ax + sh, ay + sh); g.lineTo(bx + sh, by + sh); }); g.closePath(); g.stroke();
+      for (const st of R.stops) { const [x, y] = toS(st.x, st.z); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue; g.fillStyle = '#FFF8EE'; g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.arc(x, y, opts.names ? 4.2 : 2.6, 0, Math.PI * 2); g.fill(); g.stroke(); g.lineWidth = Math.max(2, opts.names ? 3.4 : 2); }
+    });
+    if (opts.names) {                                      // legenda
+      const fsz = Math.max(12, Math.round(opts.icon * 0.9)), pad = fsz * 0.6; g.font = `700 ${fsz}px "Segoe UI",system-ui,sans-serif`; g.textAlign = 'left'; g.textBaseline = 'middle';
+      const w = Math.max(...BUS.routes.map((R) => g.measureText(R.name).width)) + fsz * 2.4 + pad, h = BUS.routes.length * fsz * 1.5 + pad * 1.6;
+      g.fillStyle = 'rgba(31,42,68,.86)'; g.fillRect(pad, pad, w, h); g.fillStyle = '#FFF8EE'; g.fillText('Rute bus', pad * 2, pad + fsz * 0.9);
+      BUS.routes.forEach((R, ri) => { const y = pad + fsz * 2.3 + ri * fsz * 1.5 - fsz * 0.5; g.fillStyle = '#' + R.color.toString(16).padStart(6, '0'); g.fillRect(pad * 2, y - fsz * 0.2, fsz * 1.4, fsz * 0.4); g.fillStyle = '#FFF8EE'; g.fillText(R.name, pad * 2 + fsz * 1.9, y); });
+    }
+    g.restore();
+  }
   for (const p of CITY_PLACES) {
     const [sx, sy] = toS(p.x, p.z);
     if (sx < -40 || sy < -40 || sx > W + 40 || sy > H + 40) continue;
@@ -6433,11 +6451,16 @@ function updateVehicles(dt, t) {
   updateTaxi(dt, obstacles);
   updateWalkers(dt, t);
 }
+const _bcd = new THREE.Vector3(), _bcp = new THREE.Vector3(), _bcl = new THREE.Vector3();
 function vehicleCamera() {         // dipanggil setelah kamera biasa: sembunyikan pemain, dan pandangan dari dalam taksi
-  if (BUS.state === 'choose' || BUS.state === 'riding') {                    // bus: kursi penumpang kanan depan
-    player.root.visible = false; const b = BUS.bus, fx = Math.sin(b.h), fz = Math.cos(b.h), rx = -fz, rz = fx;
-    camera.position.set(b.pos.x + fx * 2.6 + rx * 0.6, 1.9, b.pos.z + fz * 2.6 + rz * 0.6); _look.set(b.pos.x + fx * 16 + rx * 0.8, 1.5, b.pos.z + fz * 16 + rz * 0.8);
-    camera.lookAt(_look); camera.updateMatrixWorld(); return;
+  if (BUS.camK > 0.001 && BUS.camBus) {                                       // bus: kursi penumpang kanan depan, dengan transisi halus dari/ke kamera biasa
+    const b = BUS.camBus, fx = Math.sin(b.h), fz = Math.cos(b.h), rx = -fz, rz = fx, k = BUS.camK * BUS.camK * (3 - 2 * BUS.camK);
+    if (BUS.state === 'choose' || BUS.state === 'riding') player.root.visible = false;
+    _bcd.set(0, 0, -1).applyQuaternion(camera.quaternion);                      // arah pandang kamera biasa
+    _bcl.copy(camera.position).addScaledVector(_bcd, 12);
+    _bcp.set(b.pos.x + fx * 2.6 + rx * 0.6, 1.9, b.pos.z + fz * 2.6 + rz * 0.6); camera.position.lerp(_bcp, k);
+    _look.set(b.pos.x + fx * 16 + rx * 0.8, 1.5, b.pos.z + fz * 16 + rz * 0.8); _bcl.lerp(_look, k);
+    camera.lookAt(_bcl); camera.updateMatrixWorld(); return;
   }
   if (RAIL.state === 'platform' || RAIL.state === 'choose' || RAIL.state === 'moving') {            // kereta: peron (menghadap rel) atau jendela kereta
     player.root.visible = false; const Rl = CITY_LAYOUT.road_network_2_0.rail_line, y = Rl.embankment_height_m, T = TRAIN2;
