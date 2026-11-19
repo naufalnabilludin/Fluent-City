@@ -56,3 +56,7 @@ Sampel save tidak disimpan di sini karena save dari tes sudah tercemar progres u
 ## Catatan ukuran
 
 Kota 1.0 hanya mencakup x -66 ... 66, z -52 ... 64,5 (± 132 x 116 m). Kampus di luar kotak itu (x -146 ... -72). Tanah dasar 420 m. Keputusan D1 (grid 100 x 100 unit = 420 m) berarti kota 2.0 jauh lebih lapang dari 1.0; lihat laporan Tahap 0.
+
+## Pembanding Tahap 3 (refactor akar gedung)
+
+Hasil refactor dibandingkan dengan baseline dengan memuat `baseline-1.0` di iframe pada origin yang sama: 4.866 baris geometri statis (jenis, parameter, matriks dunia, warna efektif, bahan) identik, begitu pula collider, pintu, titik tiba, penduduk, ikon peta, objek dan papan label. Uji pindah/putar gedung: `tools/test-buildings.js` (tes browser, cara menjalankan di kepala berkasnya).

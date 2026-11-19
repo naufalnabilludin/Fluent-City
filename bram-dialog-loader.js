@@ -46,7 +46,7 @@
   }
 
   async function load(url) {
-    url = url || 'bram_dialogues.json';
+    url = url || 'data/stories/bram_dialogues.json';
     try {
       const r = await fetch(url, { cache: 'no-store' });
       if (!r.ok) throw new Error('HTTP ' + r.status);

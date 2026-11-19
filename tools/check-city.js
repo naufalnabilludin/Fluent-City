@@ -1,7 +1,8 @@
 // Validasi data tata ruang 2.0 (Tahap 2). Jalankan dari folder proyek:  node tools/check-city.js
 // Memeriksa data/config/city_layout.json terhadap docs/PLAN.md (tiap tempat bernomor punya tepat satu entri), grid masterplan,
 // konsistensi geometri (kotak, arah muka, pintu di tepi), baseline 1.0 (docs/baseline/buildings.json), salinan tertanam di
-// index.html, dan aturan "dua skala tidak dicampur". Tahap 8 akan menambah aturan status lahan.
+// index.html, dan aturan "dua skala tidak dicampur".
+// Tahap 3 menambah: baseline_pose (bingkai lokal geometri), penduduk luar ruangan milik gedung. Tahap 8 akan menambah aturan status lahan.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
@@ -69,6 +70,20 @@ for (const b of L.buildings) {
   if (!L.districts.some((d) => d.id === b.distrik_masterplan && d.kind === 'district')) err(`${tag}: distrik_masterplan "${b.distrik_masterplan}" bukan distrik`);
   if (!['Pusat', 'Pinggiran'].includes(b.district)) err(`${tag}: district lama harus Pusat/Pinggiran`);
   if (!['ada', 'kerangka', 'belum'].includes(b.status)) err(`${tag}: status tidak dikenal "${b.status}"`);
+  // baseline_pose = bingkai lokal geometri eksterior (koordinat dunia 1.0): harus persis sama dengan baseline dan tidak boleh diubah
+  if (b.placement !== 'pending') {
+    const bp = b.baseline_pose, bpl = basePlaces.get(b.place_key);
+    if (!bp) err(`${tag}: baseline_pose wajib ada`);
+    else if (b.baseline_ref) {
+      const ref = b.baseline_ref;
+      const exp = ref.kind === 'filler_body' ? base.filler_bodies[ref.filler_index] && { x: base.filler_bodies[ref.filler_index].x, z: base.filler_bodies[ref.filler_index].z }
+        : ref.kind === 'addBuilding' ? (() => { const e = base.exterior_buildings[ref.exterior_idx]; return e && { x: (e.x0 + e.x1) / 2, z: (e.z0 + e.z1) / 2 }; })()
+        : bpl && { x: bpl.arrive[0], z: bpl.arrive[1] };
+      if (!exp || !close(bp.x, exp.x) || !close(bp.z, exp.z)) err(`${tag}: baseline_pose.x,z berbeda dengan pusat gedung di baseline`);
+    }
+    // sampai gedung dipindahkan (Tahap 5) posisi sekarang harus sama dengan pose dasar
+    if (b.placement === 'baseline_1_0' && bp && (b.x !== bp.x || b.z !== bp.z || b.rotation !== bp.rotation)) err(`${tag}: placement baseline_1_0 tetapi x,z,rotation berbeda dengan baseline_pose (ubah placement saat memindahkan)`);
+  } else if (b.baseline_pose) err(`${tag}: tempat pending tidak punya baseline_pose`);
   if (b.placement === 'pending') {
     if (b.x !== null || b.z !== null) err(`${tag}: placement pending harus x,z null`);
     continue;
@@ -116,6 +131,13 @@ for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++
   if (ox > 0.01 && oz > 0.01) err(`footprint ${boxes[i].tag} dan ${boxes[j].tag} bertabrakan (${ox.toFixed(2)} × ${oz.toFixed(2)} m)`);
 }
 
+// ---- penduduk luar ruangan: tiap penduduk di luar (baseline) dimiliki tepat satu gedung ----
+const npcBase = J('docs/baseline/npc.json').npcs;
+const outdoor = npcBase.filter((n) => n.space === 'outdoor' && n.id !== 'hadi').map((n) => n.id);   // Pak Hadi: sopir taksi, bukan milik gedung
+const owned = {};
+for (const b of L.buildings) for (const id of b.npcs || []) { (owned[id] = owned[id] || []).push(b.id); if (!npcBase.some((n) => n.id === id && n.space === 'outdoor')) err(`#${b.place_no} ${b.id}: npcs "${id}" bukan penduduk luar ruangan di baseline`); }
+for (const id of outdoor) { const o = owned[id] || []; if (o.length !== 1) err(`penduduk luar "${id}": dimiliki ${o.length} gedung (harus tepat 1)`); }
+
 // ---- kampus: hanya rujukan ----
 const c = L.campus;
 if (!c || !fs.existsSync(path.join(root, c.ref || 'x'))) err('campus.ref tidak menunjuk ke berkas yang ada');
@@ -132,6 +154,7 @@ const inGreen = boxes.filter(({ bb }) => Math.min(bb.x1, green.x1) > Math.max(bb
 infos.push(`${inGreen.length} bangunan posisi 1.0 berada di zona central_park (akan dipindah di Tahap 5; Tahap 8 menjadikannya galat)`);
 infos.push(`${L.buildings.filter((b) => b.placement === 'pending').length} tempat belum punya posisi (placement pending)`);
 
+infos.push(`${outdoor.length} penduduk luar ruangan terikat ke akar gedung`);
 console.log(`city_layout.json: ${L.buildings.length} tempat bernomor, ${L.districts.length} zona, kampus sebagai rujukan, PLAN.md ${planNos.length} nomor`);
 for (const i of infos) console.log('  info: ' + i);
 if (errors.length) { console.log('\nGALAT:'); for (const e of errors) console.log('  - ' + e); process.exit(1); }

@@ -1,7 +1,7 @@
 {
  "_meta": {
   "title": "Tata ruang Fluent City 2.0",
-  "version": 1,
+  "version": 2,
   "created": "2026-11-19",
   "plan_ref": "docs/PLAN.md bagian 7. Edit PLAN.md dulu, baru berkas ini.",
   "note": "Setelah mengubah berkas ini: node tools/sync-dialog.js, lalu node tools/check-city.js.",
@@ -9,7 +9,9 @@
   "rotation_convention": "rotation = yaw sisi muka (sisi pintu) dalam radian, arah putar three.js rotation.y. Normal muka = (sin r, cos r): 0 = menghadap selatan (+Z), PI = utara, PI/2 = timur, -PI/2 = barat.",
   "footprint_convention": "w = lebar muka (sejajar dinding pintu), d = kedalaman (tegak lurus dinding pintu), h = tinggi; meter dunia. x,z = titik tengah kotak.",
   "x_z_meaning": "x,z di sini adalah posisi yang sedang dipakai game. Sampai Tahap 5 nilainya = posisi 1.0 (placement \"baseline_1_0\"); Tahap 5 menimpanya dengan posisi masterplan.",
-  "scales_do_not_mix": "masterplan_meters_per_unit (4,2) hanya untuk grid masterplan. Skala denah kampus (0,12 dunia per unit SVG) milik data/config/campus_layout.json dan tidak berhubungan."
+  "scales_do_not_mix": "masterplan_meters_per_unit (4,2) hanya untuk grid masterplan. Skala denah kampus (0,12 dunia per unit SVG) milik data/config/campus_layout.json dan tidak berhubungan.",
+  "baseline_pose_meaning": "baseline_pose = bingkai lokal geometri eksterior: koordinat dunia 1.0 yang dipakai kode pembangun. Akar gedung di index.html memetakan bingkai ini ke pose (x, z, rotation). Jangan diubah setelah Tahap 3; ubah x, z, rotation untuk memindahkan gedung.",
+  "npcs_meaning": "npcs = id penduduk yang berdiri di LUAR ruangan milik gedung ini (ikut bergerak bila gedung dipindah). Penduduk di interior tidak termasuk: interior adalah ruang teleport di koordinat jauh."
  },
  "masterplan_meters_per_unit": 4.2,
  "grid_size_units": 100,
@@ -158,6 +160,27 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
+   "door": {
+    "id": "apartment_in",
+    "x": -22,
+    "z": 4.5
+   },
+   "arrive": [
+    -16.4,
+    4.5,
+    1.57
+   ],
+   "baseline_pose": {
+    "x": -27,
+    "z": 4.5,
+    "rotation": 1.5707963267948966
+   },
+   "npcs": [
+    "ruby",
+    "naufal",
+    "ai",
+    "jodi"
+   ],
    "baseline_ref": {
     "kind": "addBuilding",
     "exterior_idx": 12,
@@ -168,17 +191,7 @@
      "z0": -1,
      "z1": 10
     }
-   },
-   "door": {
-    "id": "apartment_in",
-    "x": -22,
-    "z": 4.5
-   },
-   "arrive": [
-    -16.4,
-    4.5,
-    1.57
-   ]
+   }
   },
   {
    "id": "cafe",
@@ -199,6 +212,22 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
+   "door": {
+    "id": "cafe_in",
+    "x": 2.6,
+    "z": -12
+   },
+   "arrive": [
+    -0.5,
+    -6.5,
+    3.14
+   ],
+   "baseline_pose": {
+    "x": 0,
+    "z": -16,
+    "rotation": 0
+   },
+   "npcs": [],
    "baseline_ref": {
     "kind": "addBuilding",
     "exterior_idx": 11,
@@ -209,17 +238,7 @@
      "z0": -20,
      "z1": -12
     }
-   },
-   "door": {
-    "id": "cafe_in",
-    "x": 2.6,
-    "z": -12
-   },
-   "arrive": [
-    -0.5,
-    -6.5,
-    3.14
-   ]
+   }
   },
   {
    "id": "market",
@@ -240,6 +259,24 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
+   "door": {
+    "id": "market_in",
+    "x": 22,
+    "z": 15.3
+   },
+   "arrive": [
+    13,
+    9,
+    1.57
+   ],
+   "baseline_pose": {
+    "x": 28,
+    "z": 17,
+    "rotation": -1.5707963267948966
+   },
+   "npcs": [
+    "okafor"
+   ],
    "baseline_ref": {
     "kind": "addBuilding",
     "exterior_idx": 10,
@@ -250,17 +287,7 @@
      "z0": 12,
      "z1": 22
     }
-   },
-   "door": {
-    "id": "market_in",
-    "x": 22,
-    "z": 15.3
-   },
-   "arrive": [
-    13,
-    9,
-    1.57
-   ]
+   }
   },
   {
    "id": "school",
@@ -281,6 +308,22 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
+   "door": {
+    "id": "school_in",
+    "x": -34.5,
+    "z": 40
+   },
+   "arrive": [
+    -32.6,
+    40,
+    -1.57
+   ],
+   "baseline_pose": {
+    "x": -41.25,
+    "z": 42,
+    "rotation": 1.5707963267948966
+   },
+   "npcs": [],
    "baseline_ref": {
     "kind": "addBuilding",
     "exterior_idx": 19,
@@ -291,17 +334,7 @@
      "z0": 34,
      "z1": 50
     }
-   },
-   "door": {
-    "id": "school_in",
-    "x": -34.5,
-    "z": 40
-   },
-   "arrive": [
-    -32.6,
-    40,
-    -1.57
-   ]
+   }
   },
   {
    "id": "station",
@@ -322,6 +355,24 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
+   "door": {
+    "id": "station_in",
+    "x": 0,
+    "z": 52
+   },
+   "arrive": [
+    0,
+    43.5,
+    0
+   ],
+   "baseline_pose": {
+    "x": 0,
+    "z": 58,
+    "rotation": 3.141592653589793
+   },
+   "npcs": [
+    "daniel"
+   ],
    "baseline_ref": {
     "kind": "addBuilding",
     "exterior_idx": 18,
@@ -332,17 +383,7 @@
      "z0": 52,
      "z1": 64
     }
-   },
-   "door": {
-    "id": "station_in",
-    "x": 0,
-    "z": 52
-   },
-   "arrive": [
-    0,
-    43.5,
-    0
-   ]
+   }
   },
   {
    "id": "terminal",
@@ -363,6 +404,24 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
+   "door": {
+    "id": "terminal_in",
+    "x": 17.17,
+    "z": 64.5
+   },
+   "arrive": [
+    19.5,
+    44.4,
+    0
+   ],
+   "baseline_pose": {
+    "x": 29.5,
+    "z": 70.25,
+    "rotation": 3.141592653589793
+   },
+   "npcs": [
+    "reyes"
+   ],
    "baseline_ref": {
     "kind": "addBuilding",
     "exterior_idx": 15,
@@ -373,17 +432,7 @@
      "z0": 64.5,
      "z1": 76
     }
-   },
-   "door": {
-    "id": "terminal_in",
-    "x": 17.17,
-    "z": 64.5
-   },
-   "arrive": [
-    19.5,
-    44.4,
-    0
-   ]
+   }
   },
   {
    "id": "park",
@@ -400,16 +449,26 @@
    "footprint": null,
    "kind": "open_air",
    "placement": "baseline_1_0",
-   "baseline_ref": {
-    "kind": "open_air",
-    "note": "Taman Riverside: titik tiba (arrive) dipakai sebagai jangkar; area taman belum punya kotak sendiri di data"
-   },
    "door": null,
    "arrive": [
     -24,
     47.5,
     0
-   ]
+   ],
+   "baseline_pose": {
+    "x": -24,
+    "z": 47.5,
+    "rotation": 0
+   },
+   "npcs": [
+    "afwa",
+    "azwa",
+    "sam"
+   ],
+   "baseline_ref": {
+    "kind": "open_air",
+    "note": "Taman Riverside: titik tiba (arrive) dipakai sebagai jangkar; area taman belum punya kotak sendiri di data"
+   }
   },
   {
    "id": "clinic",
@@ -430,6 +489,22 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
+   "door": {
+    "id": "clinic_in",
+    "x": 34.5,
+    "z": 40
+   },
+   "arrive": [
+    32.6,
+    40,
+    1.57
+   ],
+   "baseline_pose": {
+    "x": 41.25,
+    "z": 41.5,
+    "rotation": -1.5707963267948966
+   },
+   "npcs": [],
    "baseline_ref": {
     "kind": "addBuilding",
     "exterior_idx": 20,
@@ -440,17 +515,7 @@
      "z0": 34,
      "z1": 49
     }
-   },
-   "door": {
-    "id": "clinic_in",
-    "x": 34.5,
-    "z": 40
-   },
-   "arrive": [
-    32.6,
-    40,
-    1.57
-   ]
+   }
   },
   {
    "id": "bank",
@@ -471,6 +536,22 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
+   "door": {
+    "id": "bank_in",
+    "x": 18.5,
+    "z": 34
+   },
+   "arrive": [
+    18.5,
+    35.25,
+    3.14
+   ],
+   "baseline_pose": {
+    "x": 18.5,
+    "z": 28,
+    "rotation": 0
+   },
+   "npcs": [],
    "baseline_ref": {
     "kind": "addBuilding",
     "exterior_idx": 21,
@@ -481,17 +562,7 @@
      "z0": 22,
      "z1": 34
     }
-   },
-   "door": {
-    "id": "bank_in",
-    "x": 18.5,
-    "z": 34
-   },
-   "arrive": [
-    18.5,
-    35.25,
-    3.14
-   ]
+   }
   },
   {
    "id": "library",
@@ -512,6 +583,22 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
+   "door": {
+    "id": "library_in",
+    "x": -18.4,
+    "z": -12
+   },
+   "arrive": [
+    -18.4,
+    -9.6,
+    3.14
+   ],
+   "baseline_pose": {
+    "x": -23.5,
+    "z": -18,
+    "rotation": 0
+   },
+   "npcs": [],
    "baseline_ref": {
     "kind": "addBuilding",
     "exterior_idx": 0,
@@ -522,17 +609,7 @@
      "z0": -24,
      "z1": -12
     }
-   },
-   "door": {
-    "id": "library_in",
-    "x": -18.4,
-    "z": -12
-   },
-   "arrive": [
-    -18.4,
-    -9.6,
-    3.14
-   ]
+   }
   },
   {
    "id": "office",
@@ -553,6 +630,22 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
+   "door": {
+    "id": "office_in",
+    "x": 17.6,
+    "z": -12
+   },
+   "arrive": [
+    17.6,
+    -9.6,
+    3.14
+   ],
+   "baseline_pose": {
+    "x": 23,
+    "z": -18,
+    "rotation": 0
+   },
+   "npcs": [],
    "baseline_ref": {
     "kind": "addBuilding",
     "exterior_idx": 3,
@@ -563,17 +656,7 @@
      "z0": -24,
      "z1": -12
     }
-   },
-   "door": {
-    "id": "office_in",
-    "x": 17.6,
-    "z": -12
-   },
-   "arrive": [
-    17.6,
-    -9.6,
-    3.14
-   ]
+   }
   },
   {
    "id": "minimart",
@@ -594,11 +677,6 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
-   "baseline_ref": {
-    "kind": "filler_body",
-    "filler_index": 3,
-    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
-   },
    "door": {
     "id": "minimart_in",
     "x": -15.08,
@@ -608,7 +686,18 @@
     -15.08,
     -34.3,
     0
-   ]
+   ],
+   "baseline_pose": {
+    "x": -15.08,
+    "z": -38.5,
+    "rotation": 0
+   },
+   "npcs": [],
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 3,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   }
   },
   {
    "id": "neighbor_house",
@@ -629,11 +718,6 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
-   "baseline_ref": {
-    "kind": "filler_body",
-    "filler_index": 8,
-    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
-   },
    "door": {
     "id": "neighbor_house_in",
     "x": -51.5,
@@ -643,7 +727,18 @@
     -52.8,
     6.21,
     -1.57
-   ]
+   ],
+   "baseline_pose": {
+    "x": -45.5,
+    "z": 6.21,
+    "rotation": -1.5707963267948966
+   },
+   "npcs": [],
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 8,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   }
   },
   {
    "id": "restaurant",
@@ -664,11 +759,6 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
-   "baseline_ref": {
-    "kind": "filler_body",
-    "filler_index": 4,
-    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
-   },
    "door": {
     "id": "restaurant_in",
     "x": 22.8,
@@ -678,7 +768,18 @@
     22.8,
     -34.3,
     0
-   ]
+   ],
+   "baseline_pose": {
+    "x": 22.8,
+    "z": -38.5,
+    "rotation": 0
+   },
+   "npcs": [],
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 4,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   }
   },
   {
    "id": "post_office",
@@ -699,11 +800,6 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
-   "baseline_ref": {
-    "kind": "filler_body",
-    "filler_index": 2,
-    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
-   },
    "door": {
     "id": "post_office_in",
     "x": -29,
@@ -713,7 +809,18 @@
     -29,
     -34.3,
     0
-   ]
+   ],
+   "baseline_pose": {
+    "x": -29,
+    "z": -38.5,
+    "rotation": 0
+   },
+   "npcs": [],
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 2,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   }
   },
   {
    "id": "salon",
@@ -734,11 +841,6 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
-   "baseline_ref": {
-    "kind": "filler_body",
-    "filler_index": 9,
-    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
-   },
    "door": {
     "id": "salon_in",
     "x": -51.5,
@@ -748,7 +850,18 @@
     -52.8,
     17.46,
     -1.57
-   ]
+   ],
+   "baseline_pose": {
+    "x": -45.5,
+    "z": 17.46,
+    "rotation": -1.5707963267948966
+   },
+   "npcs": [],
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 9,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   }
   },
   {
    "id": "hotel",
@@ -769,11 +882,6 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
-   "baseline_ref": {
-    "kind": "filler_body",
-    "filler_index": 13,
-    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
-   },
    "door": {
     "id": "hotel_in",
     "x": 45.5,
@@ -783,7 +891,18 @@
     45.5,
     24.7,
     0
-   ]
+   ],
+   "baseline_pose": {
+    "x": 45.5,
+    "z": 17.69,
+    "rotation": 0
+   },
+   "npcs": [],
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 13,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   }
   },
   {
    "id": "garage",
@@ -804,11 +923,6 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
-   "baseline_ref": {
-    "kind": "filler_body",
-    "filler_index": 0,
-    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
-   },
    "door": {
     "id": "garage_in",
     "x": -55.4,
@@ -818,7 +932,18 @@
     -56.7,
     -38.5,
     -1.57
-   ]
+   ],
+   "baseline_pose": {
+    "x": -51.08,
+    "z": -38.5,
+    "rotation": -1.5707963267948966
+   },
+   "npcs": [],
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 0,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   }
   },
   {
    "id": "cinema",
@@ -839,11 +964,6 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
-   "baseline_ref": {
-    "kind": "filler_body",
-    "filler_index": 10,
-    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
-   },
    "door": {
     "id": "cinema_in",
     "x": 38.66,
@@ -853,7 +973,18 @@
     38.66,
     -26.3,
     3.14
-   ]
+   ],
+   "baseline_pose": {
+    "x": 38.66,
+    "z": -19,
+    "rotation": 3.141592653589793
+   },
+   "npcs": [],
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 10,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   }
   },
   {
    "id": "gym",
@@ -874,11 +1005,6 @@
    },
    "kind": "building",
    "placement": "baseline_1_0",
-   "baseline_ref": {
-    "kind": "filler_body",
-    "filler_index": 7,
-    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
-   },
    "door": {
     "id": "gym_in",
     "x": -51.5,
@@ -888,7 +1014,18 @@
     -52.8,
     -18.97,
     -1.57
-   ]
+   ],
+   "baseline_pose": {
+    "x": -45.5,
+    "z": -18.97,
+    "rotation": -1.5707963267948966
+   },
+   "npcs": [],
+   "baseline_ref": {
+    "kind": "filler_body",
+    "filler_index": 7,
+    "note": "Dilepas dari filler.bodies di Tahap 3 (D11)"
+   }
   },
   {
    "id": "junior_high",
@@ -907,6 +1044,8 @@
    "footprint": null,
    "door": null,
    "arrive": null,
+   "baseline_pose": null,
+   "npcs": [],
    "baseline_ref": null,
    "note": "Tempat baru 2.0 (D6, D7). Kerangka dulu (K5). Posisi ditetapkan di Tahap 5: North Academic, sisi timur, sebelah Language Academy, akses Local Street"
   }
