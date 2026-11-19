@@ -1,0 +1,74 @@
+# DECISIONS.md: Fluent City 2.0
+
+Ringkasan keputusan, default, dan pertanyaan terbuka untuk 2.0. Dokumen acuan tempat tetap `PLAN.md` (bagian 7). Bila berbeda, PLAN.md yang berlaku. Dibuat di Tahap 1, 19 Nov 2026. Baseline: commit `fc0890b` (tag `baseline-1.0`).
+
+## 1. Keputusan final (dari pemilik, brief v4)
+
+| No | Keputusan | Dampak utama |
+|---|---|---|
+| D1 | Skala masterplan 1 unit = 4,2 m; grid 100 × 100 unit = 420 m | Field `masterplan_meters_per_unit: 4.2` di `city_layout.json` (Tahap 2). Tidak dicampur dengan skala denah kampus 0,12 |
+| D2 | "Central & East Commercial" menjadi **Pasar District** | Nama distrik di data dan PLAN |
+| D3 | Blok tengah X 38-64, Z 28-72 menjadi taman tengah kota, tanpa bangunan | Tahap 6; status lahan `green_space` (Tahap 8) |
+| D4 | Rel kereta dibangun baru bersama Stasiun | Tahap 6: rel, collider, penyeberangan |
+| D5 | Peta penuh sejak awal, tanpa fase visibilitas kota | Tidak ada tahap pertumbuhan kota. Kunci level tempat tidak ikut dihapus (lihat K1) |
+| D6 | **Fluent Junior High School**, tempat baru | PLAN #21; bukan pengganti Language Academy |
+| D7 | Letak: North Academic, sisi timur, sebelah Language Academy, akses Local Street | Penempatan Tahap 5 |
+| D8 | Bram pindah dari Harbor Market ke Blue Heron Café | Tahap 7: NPC, pojok "Bram's Money Corner", field `lokasi` dialog |
+| D9 | Blue Heron Café pindah ke Pasar District, dekat taman dan jalur pejalan kaki | Penempatan Tahap 5 |
+| D10 | **Kota diperluas ke 420 m** (jawaban pemilik, 19 Nov 2026, atas pertanyaan T1) | Grid mengisi seluruh tanah dasar; 4,2 m/unit berlaku. Hampir semua bangunan, jalan, dan lalu lintas berpindah dan tersebar lebih jauh. Kota 1.0 (± 132 × 116 m) hanya menempati bagian tengah |
+| D11 | **Ruko dijadikan gedung bernama di Tahap 3** (jawaban pemilik, 19 Nov 2026, atas pertanyaan T2: "kerjakan dengan baik") | Sembilan ruko dilepas dari `filler.bodies`. Syarat: tampilan dan collider tetap sama dengan 1.0 sebelum ada yang dipindah |
+
+## 2. Default yang dipakai
+
+Default dari brief (sudah ada di brief, dipakai apa adanya):
+
+| No | Default | Alasan |
+|---|---|---|
+| B1 | Field `distrik_masterplan` ditambahkan tanpa mengganti field `district` lama (Pusat/Pinggiran) | Logika game lama (peta, taksi, kode warna) membaca field lama |
+| B2 | "Fase build" di PLAN.md tetap urutan konten, bukan tahap kota | Brief bagian 3 |
+| B3 | Sumber utama dialog Bram: `data/stories/bram_dialogue_game.json`. `dialog bram/` dan `bram_dialogues.json` dibiarkan, ditandai di CATATAN | Hanya `bram_dialogue_game.json` yang dipakai game |
+| B4 | Language Academy (#4) tetap ada; Junior High adalah tempat tambahan | D6 |
+| B5 | Posisi kampus dipertahankan dan hanya dicek kesesuaiannya | Brief bagian 5 |
+
+Default yang saya pilih sendiri di Tahap 1. **Perlu konfirmasi pemilik;** semuanya mudah diubah selama Tahap 2 belum jalan:
+
+| No | Default | Alasan | Bila salah |
+|---|---|---|---|
+| K1 | Kunci level tempat (A0 sampai C1) tidak berubah oleh D5 | D5 bicara soal visibilitas kota; kunci level adalah sistem progres pemain yang berbeda dan menyentuh save | Beri tahu; berdampak ke `LEVELS` dan save |
+| K2 | Harbor Market, Stasiun, Terminal, Taman Riverside masuk South Transit & Waterfront | Tabel masterplan menaruhnya di Waterfront dan Transit | Ubah kolom di PLAN 7.2 |
+| K3 | Bay Clinic, City Inn, Bank, Quick Fix masuk Pasar District | Tabel masterplan menaruh semuanya di Commercial (Pasar) | Ubah kolom di PLAN 7.2 |
+| K4 | Kafe, Apartemen, Iron Gym, Rumah Tetangga: Kafe ke Pasar District (D9), tiga lainnya ke West Residential | Masterplan menaruh kafe di West Residential, D9 memindahkannya | Hanya kafe yang berbeda dari masterplan, sesuai D9 |
+| K5 | Junior High (#21): slug `junior_high`, level A1, distrik lama Pinggiran, kerangka tanpa interior/NPC/kosakata/dialog | Brief tidak menyebut isi; kerangka adalah bentuk paling aman, mengikuti pola ruko | Beri tahu bila harus bisa dimasuki, punya NPC (Ms. Nita? guru baru?), atau kosakata |
+| K6 | Pocket Park: satu buah, di West Residential | Hanya satu kawasan hunian; brief: "satu per kawasan hunian" | Beri tahu jumlah lain |
+| K7 | Ruang publik dan infrastruktur (taman tengah, spine, plaza, pocket park, promenade, bike lane, rel) tidak bernomor | Tidak punya interior, kosakata, atau level | Beri tahu bila ingin dinomori |
+| K8 | `pedestrian_spine` dicatat sebagai entri tersendiri | Tahap 6 mengacunya, masterplan bagian 4 menjabarkannya, tetapi tabel Bagian 5 brief tidak mencantumkannya | — |
+| K9 | PLAN.md disinkronkan dengan kondisi game: Ruby, Bu Ratna, enam dosen pengajar ditambahkan | PLAN adalah acuan tunggal, tetapi game sudah lebih maju. Tidak ada perubahan perilaku | Hapus entri bila ingin dicabut dari game (butuh keputusan terpisah) |
+| K10 | Pemetaan grid ke dunia: `x_dunia = -210 + X × 4,2`, `z_dunia = -210 + Z × 4,2` (sudut barat laut grid = dunia (-210, -210); titik tengah grid (50,50) = dunia (0,0)) | Tanah dasar 420 × 420 m berpusat di (0,0) (`buildGround`), jadi grid pas mengisinya. Field di `city_layout.json`: `masterplan_meters_per_unit: 4.2`, `world_origin_nw: [-210, -210]`. Konsekuensi: Campus District (X 4-34, Z 4-41) jatuh di dunia x -193...-67, z -193...-38, sedikit lebih ke utara dari kampus sekarang (z -56...26) | Beri tahu bila ingin offset lain; ubah sebelum Tahap 2 selesai |
+| K11 | Untuk Pasar District, bangunan 1.0 yang sudah ada dipindah dan, bila perlu, bangunan pengisi baru ditambah supaya blok tidak kosong; jangan mengisi semua lahan (masterplan) | Masterplan menyisakan ruang antar bangunan. Jumlah pengisi akan dipilih di Tahap 5 | Beri tahu bila ingin kota lebih padat atau lebih lengang |
+
+## 3. Pertanyaan terbuka (belum diputuskan, tidak saya tebak)
+
+| No | Pertanyaan | Kapan dibutuhkan |
+|---|---|---|
+| T1 | ~~Pemetaan grid ke dunia~~ **TERJAWAB 19 Nov 2026: kota diperluas ke 420 m (D10).** Sisa: titik asal dan offset memakai default K10, belum dikonfirmasi | Tahap 2 |
+| T2 | ~~Ruko jadi gedung bernama?~~ **TERJAWAB 19 Nov 2026: ya, dikerjakan dengan baik (D11).** | Tahap 3 |
+| T7 | **Kinerja di kota 420 m.** Kamera far 150 m, kabut 50-150 m, bayangan matahari hanya ± 90 m dari pusat, lampu jalan dan lalu lintas (12 mobil, jaringan jalan) dirancang untuk kota ± 130 m. Pada 420 m, gedung di tepi akan tak berbayang, kabut mungkin terlihat aneh, jumlah draw call (± 970 di lapangan) naik. Perlu ditinjau, mungkin pemangkasan jarak pandang atau bayangan mengikuti pemain | Tahap 4-5, ukur sebelum dan sesudah |
+| T3 | Tinggi Skyline Tower: sekarang 13 m (± 4 lantai), masterplan 8-12 lantai (± 24-36 m). Bayangan dan jarak pandang kamera (far 150, fog 50-150) mungkin perlu disesuaikan | Tahap 5 |
+| T4 | Posisi kampus (x -146...-72, z -56...26) versus Campus District menurut K10 (x -193...-67, z -193...-38). Brief B5 meminta posisi kampus dipertahankan, sedangkan masterplan menaruhnya di barat laut. Apakah kampus tetap di tempatnya (dan batas Campus District disesuaikan) atau bergeser ± 100 m ke utara dan ± 20 m ke barat (selisih titik tengah)? Menggeser kampus menyentuh `campus_layout.json` dan data taksi | Tahap 5 |
+| T5 | Nasib Ruby, Daniel, Ms. Reyes, Mr. Okafor yang berdiri di luar ruangan, bukan di interior tempatnya. Dibiarkan (kondisi 1.0) kecuali ada keputusan | Tahap 7 |
+| T6 | Apakah lantai 2 Language Academy dan gedung jurusan ikut berpindah bersama gedungnya (secara teknis ya, karena interior di koordinat jauh), dan apakah Junior High perlu lantai 2 | Tahap 3 |
+
+## 4. Selisih brief v4 dengan repo yang ditemukan
+
+Dicatat di `docs/CATATAN.md` (entri Tahap 0). Singkatnya:
+- Brief bagian 2 aturan 4 mengasumsikan lima tes siap jalan. Tiga sudah rusak oleh reorganisasi folder dan sudah diperbaiki (commit `13506c8`); `test-kampus.js` adalah tes browser, bukan Node.
+- Brief bagian 4 menyebut save lewat `SAVE_KEY` dan "tidak ada format terpisah". Benar, tetapi versi save sebenarnya **v5**.
+- Brief bagian 7 Tahap 3 mengasumsikan pintu, papan, dan NPC memakai koordinat dunia. Interior berada di koordinat jauh, jadi hanya kotak gedung, pintu luar, titik tiba, halte, dan 11 NPC luar ruangan yang terikat posisi kota.
+- `index.html` masih memuat 15 URL data basi (404, jatuh ke salinan tertanam). Diusulkan diperbaiki di awal Tahap 3.
+
+## 5. Riwayat
+
+| Tanggal | Perubahan |
+|---|---|
+| 2026-11-19 | Dibuat di Tahap 1. D1-D9 dari brief v4. Default B1-B5 dari brief, K1-K9 dari Claude. Pertanyaan T1-T6 terbuka |
+| 2026-11-19 | Pemilik menjawab T1 (kota diperluas ke 420 m, D10) dan T2 (ruko jadi gedung bernama, D11). Ditambah default K10-K11 dan pertanyaan T7 (kinerja 420 m); T4 diperjelas |

@@ -7,7 +7,7 @@ Dokumen acuan tunggal. Jika sebuah tempat, NPC, atau objek tidak tercantum di si
 
 ## 1. Ringkasan
 
-- Total tempat: **20** (11 awal + 9 ruko baru, ditambahkan Nov 2026)
+- Total tempat bernomor: **21** (11 awal + 9 ruko baru, ditambahkan Nov 2026, + Fluent Junior High School untuk 2.0, lihat bagian 7). Kampus, ruang publik, dan infrastruktur 2.0 tidak bernomor.
 - Total kosakata: **550 kata** aktif (11 tempat × 50); 9 ruko baru **kerangka dulu**, kosakata menyusul
 - Ruko baru: interior + objek anchor sudah ada di game, vocab.json diisi bertahap per 3 tempat
 - Setiap tempat punya **interior** yang bisa dimasuki (mekanik dari bagian 04 PDF: E di pintu → fade 0,4 detik → muncul di dalam)
@@ -16,7 +16,7 @@ Dokumen acuan tunggal. Jika sebuah tempat, NPC, atau objek tidak tercantum di si
 
 ---
 
-## 2. Daftar 10 tempat
+## 2. Daftar tempat (21)
 
 | # | Tempat | Distrik | Level buka | Status | Fase build |
 |---|---|---|---|---|---|
@@ -40,6 +40,9 @@ Dokumen acuan tunggal. Jika sebuah tempat, NPC, atau objek tidak tercantum di si
 | 18 | Bengkel & SPBU "Quick Fix" | Pinggiran | A2 | Kerangka | 3h |
 | 19 | Bioskop "Star Cinema" | Pusat | B1 | Kerangka | 3h |
 | 20 | Gym "Iron Gym" | Pinggiran | A2 | Kerangka | 3h |
+| 21 | Fluent Junior High School | Pinggiran | A1 | Belum (2.0) | 2.0 Tahap 5 |
+
+Catatan #21: tempat baru untuk 2.0 (D6), bukan pengganti nama Language Academy (#4). Letak, status, dan default di bagian 7. Kolom "Status" dan "Fase build" di atas adalah status konten game; kolom "Distrik" memakai dua distrik lama (Pusat/Pinggiran). Distrik masterplan 2.0 per tempat ada di bagian 7.2.
 
 Catatan ruko baru (12–20): "Kerangka" artinya bangunan bisa dimasuki, ada objek di dalam, papan kata menampilkan "Coming soon — kosakata akan segera hadir", NPC ada tapi belum punya dialog (hanya sapaan). Kosakata dan dialog diisi bertahap: 3f (12–14), 3g (15–17), 3h (18–20).
 
@@ -57,10 +60,11 @@ NPC ruko baru (sementara, bisa diubah):
 Catatan: "Ada" berarti bangunan luar dan NPC sudah ada di `index.html`; interior dengan objek berlabel kosakata (bagian 3 di bawah) **belum dibuat untuk tempat manapun** — ini pekerjaan baru (lihat Fase 3c pada bagian 5).
 
 NPC per tempat (nama final):
-- Apartemen: Naufal, Ai, Jodi (tetangga/penjaga lobi)
-- Kafe: Maya (barista)
-- Pasar: Mr. Okafor, Kiki (menggantikan Azwa), Ojak, Adam, Hayat, Bram (financial coach, pojok "Bram's Money Corner"; ditambahkan lewat chat 16 Nov 2026, lihat karakter-bram-financial-coach.md)
-- Sekolah: Ms. Nita (guru)
+- Apartemen: Naufal, Ai, Jodi (tetangga/penjaga lobi), Ruby (tetangga; ada di game sejak Fase 1, salah satu dari tiga penduduk awal; ditambahkan ke PLAN 19 Nov 2026 agar sinkron)
+- Kafe: Maya (barista), Bram (financial coach). **Bram pindah dari Harbor Market ke Blue Heron Café (D8, 2.0).** Perpindahan dikerjakan di Tahap 7; sampai saat itu Bram masih berdiri di interior Harbor Market.
+- Pasar: Mr. Okafor, Kiki (menggantikan Azwa), Ojak, Adam, Hayat. (Bram, financial coach, ditambahkan di sini lewat chat 16 Nov 2026, lihat karakter-bram-financial-coach.md; per D8 dipindah ke Kafe, lihat baris Kafe.)
+- Sekolah: Ms. Nita (guru), Bu Ratna (tutor Jejak English, lantai 2; ada di game, ditambahkan ke PLAN 19 Nov 2026 agar sinkron)
+- Fluent Junior High School (#21): belum ada NPC (kerangka, bagian 7.3)
 - Stasiun: Daniel (loket)
 - Terminal: Ms. Reyes (informasi)
 - Taman: Sam (musisi), Afwa (pengunjung), Azwa (pengunjung) — Afwa dan Azwa pindah ke taman (keputusan final)
@@ -74,7 +78,7 @@ NPC per tempat (nama final):
 
 ## 2b. Kawasan kampus (baru, Nov 2026)
 
-Kawasan kampus di sisi barat peta Fluent City. Bukan tempat ke-21 di daftar 20 tempat. Nama kerja: **Fluent University** (fiksi, bisa diganti). Spec lengkap: `fase-kampus-tahap1.md`.
+Kawasan kampus di sisi barat peta Fluent City. Bukan tempat bernomor (tidak masuk daftar 21 tempat). Nama kerja: **Fluent University** (fiksi, bisa diganti). Spec lengkap: `fase-kampus-tahap1.md`.
 
 | Elemen | Status (Tahap 2 selesai, 17 Nov 2026) |
 |---|---|
@@ -100,7 +104,7 @@ Kawasan kampus di sisi barat peta Fluent City. Bukan tempat ke-21 di daftar 20 t
 
 **Pilihan untuk hal yang tidak tercantum di prompt:**
 - **Kunci tempat:** sama dengan `place` di vocab.json: `faculty_communication`, `faculty_psychology`, `faculty_anthropology`, `faculty_economics`, `faculty_cultural_studies`, `faculty_philosophy`, `rectorate`. Papan kata, label benda, dan misi dialog membaca tempat yang sama.
-- **Bukan tempat ke-21:** kampus tetap di luar daftar 20 tempat, jadi pintunya tanpa kunci level. Kampus tidak dihitung "sudah dikunjungi" dan tidak dipakai misi harian. Gedung kampus dipanggil "Gedung Komunikasi", "Rektorat", dan seterusnya di buku catatan.
+- **Bukan tempat bernomor:** kampus tetap di luar daftar tempat bernomor (dulu 20, kini 21 dengan Fluent Junior High School), jadi pintunya tanpa kunci level. Kampus tidak dihitung "sudah dikunjungi" dan tidak dipakai misi harian. Gedung kampus dipanggil "Gedung Komunikasi", "Rektorat", dan seterusnya di buku catatan.
 - **Anchor ganda:** `whiteboard_01`, `bookshelf_01`, `certificate_frame_01`, dan `water_dispenser_01` juga dipakai sekolah dan kantor.
   - Label dicari per tempat dulu (`tempat|anchor`).
   - Di sekolah dan kantor, kata lama tetap dipakai. Di kampus, kata kampus yang dipakai.
@@ -143,7 +147,7 @@ Objek (9, sesuai `type: object` di vocab.json; anchor: menu_01, counter_01, mug_
 Lorong pasar terbuka dengan beberapa kios: buah, sayur, ikan/daging, pakaian.
 Objek: basket, scale, price tag, stall, fruit crate, vegetable crate, fish counter, clothing rack, cash box, plastic bag
 
-**Bram's Money Corner** (ditambahkan lewat chat 16 Nov 2026): meja kecil di sudut pasar, NPC Bram (financial coach). Isi percakapan bukan kosakata vocab.json, melainkan 50 dialog cerita dari `karakter-bram-financial-coach.md` → `bram_dialogues.json`, ditampilkan sebagai panel baca dua bahasa (lihat `bram-dialog-loader.js`), bukan mesin dialog pilihan/rating seperti NPC lain. Tidak menambah kata baru ke vocab.json.
+**Bram's Money Corner** (ditambahkan lewat chat 16 Nov 2026; **per D8 pindah ke interior Blue Heron Café di Tahap 7 brief 2.0**, posisi pojok di kafe ditentukan saat itu; uraian di bawah menggambarkan kondisi 1.0): meja kecil di sudut pasar, NPC Bram (financial coach). Isi percakapan bukan kosakata vocab.json, melainkan 50 dialog cerita dari `karakter-bram-financial-coach.md` → `bram_dialogues.json`, ditampilkan sebagai panel baca dua bahasa (lihat `bram-dialog-loader.js`), bukan mesin dialog pilihan/rating seperti NPC lain. Tidak menambah kata baru ke vocab.json.
 
 ### 3.4 Sekolah Language Academy (A1)
 Satu ruang kelas dengan papan tulis di depan, meja murid berjajar, rak buku kecil di pojok.
@@ -244,7 +248,7 @@ Objek: reception desk, meeting room door, business card tray, visitor badge, ele
   "object_anchor": "counter_01"
 }
 ```
-`type` adalah `"object"` (ada benda fisik untuk diklik di interior) atau `"phrase"` (kata/ungkapan konteks, tanpa objek fisik). `place` memakai slug: apartment, cafe, market, school, station, terminal, park, clinic, library, office, bank, minimart, neighbor_house, restaurant, post_office, salon, hotel, garage, cinema, gym.
+`type` adalah `"object"` (ada benda fisik untuk diklik di interior) atau `"phrase"` (kata/ungkapan konteks, tanpa objek fisik). `place` memakai slug: apartment, cafe, market, school, station, terminal, park, clinic, library, office, bank, minimart, neighbor_house, restaurant, post_office, salon, hotel, garage, cinema, gym, junior_high (2.0, kerangka, belum ada kosakata).
 
 ### 4.2 `dialog_seed.json`
 Satu contoh percakapan lengkap per tempat, dengan struktur sama seperti bagian 06 PDF (node, choices, rating ok/best/rude, feedback, new_words merujuk ke id di vocab.json). Dipakai sebagai acuan gaya saat menulis percakapan lain di setiap fase build — bukan pengganti seluruh dialog.json.
@@ -295,7 +299,7 @@ Kampus, diputuskan 17 Nov 2026 (lihat 2b):
 
 Masih terbuka (kampus):
 - Nama universitas: "Fluent University" masih nama kerja.
-- Dosen kedua per jurusan serta dialog topik dan deep: sengaja belum dibuat. Hanya intro yang ada.
+- Dialog topik dan deep kampus: sengaja belum dibuat. Hanya intro yang ada. (Dosen kedua per jurusan sudah ada di game, lihat 2c.)
 - Fakta papan penghormatan perlu dicek ulang ke sumber resmi sebelum rilis, sesuai catatan di `kampus_dosen_dan_papan_penghormatan.md` bagian 5.
 
 ## 2c. NPC kampus dan papan penghormatan (17 Nov 2026)
@@ -306,7 +310,8 @@ Masih terbuka (kampus):
   - Kedelapan NPC berdiri di gedungnya.
   - Intro dimuat lewat mesin NPC pilot (sumber ke-7 di `NPC_SOURCES`).
   - Papan penghormatan berupa objek yang bisa dibaca dengan E, di luar dan di dalam tiap gedung.
-- Belum dibuat (sengaja, sesuai prompt): dosen kedua per jurusan, serta dialog topik dan deep.
+- Belum dibuat (sengaja, sesuai prompt): dialog topik dan deep.
+- **Sinkronisasi 19 Nov 2026 (sudah ada di game, belum tercatat di sini):** enam dosen pengajar, satu per jurusan (`pengajar_komunikasi_dimas`, `pengajar_psikologi_rina`, `pengajar_antropologi_galih`, `pengajar_ekonomi_citra`, `pengajar_budaya_bayu`, `pengajar_filsafat_laras`), berdiri di lantai 2 gedung jurusan. Data: `data/campus/npc_kampus_pengajar_profiles.json` dan `npc_kampus_pengajar_dialog.json` (6 profil, 6 dialog). Lantai 2 juga ada di Language Academy (tutor Bu Ratna). Interior lantai 2 berada di koordinat x 6200 ke atas. Isi lantai 2 belum diaudit untuk PLAN ini.
 
 **Berkas baru dan berubah (kampus Tahap 2):**
 - **Baru:**
@@ -327,3 +332,99 @@ Masih terbuka (kampus):
     - Rektorat `enterable: true`.
   - `tools/sync-dialog.js`: ikut menanam data NPC kampus.
   - `tools/check-npc.js`: ikut membaca file NPC kampus.
+
+---
+
+## 7. Fluent City 2.0: tata ruang masterplan (brief `handoff-claude-code-v4.md`, 19 Nov 2026)
+
+Menyusun ulang tata ruang kota menurut masterplan Compact University City (`masterplan-2.0.txt`). Fungsi bangunan, NPC, kosakata, dialog, dan progres save tidak boleh hilang; aset tidak dibuat ulang. Ringkasan dan alasan: `DECISIONS.md`. Kondisi 1.0 sebagai pembanding: `docs/baseline/`.
+
+"Fase build" (bagian 5) tetap urutan pengerjaan konten game, bukan tahap pertumbuhan kota. Bagian ini tidak mengubahnya.
+
+### 7.1 Keputusan final (D1 sampai D9)
+
+| No | Keputusan | Isi |
+|---|---|---|
+| D1 | Skala masterplan | 1 unit = 4,2 m. Grid 100 × 100 unit = 420 m, sama dengan tanah dasar sekarang. Blok 70-100 m setara 17-24 unit. Skala denah kampus (`campus_layout.json`, 0,12 dunia per unit SVG) adalah skala lain dan tidak dicampur. |
+| D2 | Nama distrik komersial | "Central & East Commercial" menjadi **Pasar District**. |
+| D3 | Blok tengah (X 38-64, Z 28-72) | Taman tengah kota dengan jalur dan air mancur. Tidak ada bangunan. |
+| D4 | Rel kereta | **Dibangun baru** di 2.0 bersama Stasiun Fluent Central, termasuk collider dan penyeberangan. Rel belum ada di game (hanya kosakata "kereta"). |
+| D5 | Peta penuh | Semua bangunan aktif sejak awal. Tidak ada fase visibilitas kota. Kunci level tempat (kolom "Level buka") tidak berubah; itu sistem lain. |
+| D6 | Nama sekolah | **Fluent Junior High School**, tempat baru (#21). Bukan ganti nama Language Academy. |
+| D7 | Lokasi sekolah | North Academic, sisi timur, bersebelahan Language Academy, akses dari Local Street. |
+| D8 | Lokasi Bram | Bram pindah dari Harbor Market ke **Blue Heron Café**. Harbor Market tetap ada sebagai tempat. |
+| D9 | Blue Heron Café | Pindah ke Pasar District, dekat taman dan jalur pejalan kaki. |
+| D10 | Ukuran kota (19 Nov 2026) | **Kota diperluas ke 420 m.** Grid 100 × 100 unit mengisi seluruh tanah dasar 420 × 420 m; 4,2 m/unit berlaku. Kota 1.0 (± 132 × 116 m) bukan lagi batas kota. Default pemetaan: `x_dunia = -210 + X × 4,2`, `z_dunia = -210 + Z × 4,2` (lihat `DECISIONS.md` K10). |
+| D11 | Ruko menjadi gedung bernama (19 Nov 2026) | Sembilan ruko (#12-#20) dipisahkan dari gedung pengisi generator dan dijadikan gedung bernama di Tahap 3, supaya bisa punya akar gedung sendiri. Dikerjakan dengan hati-hati: posisi dan tampilan di Tahap 3 harus sama dengan 1.0 (tanda tangan collider `b361edf1`). |
+
+### 7.2 Distrik masterplan dan tempat
+
+Lima distrik. Koordinat relatif konseptual: peta 100 × 100, X barat ke timur, Z utara ke selatan, titik (0,0) sudut barat laut. Ini batas kawasan konseptual, **bukan koordinat engine**; pemetaan ke koordinat dunia: kota diperluas ke 420 m (D10), default `x_dunia = -210 + X × 4,2` dan `z_dunia = -210 + Z × 4,2` (`DECISIONS.md` K10). Mengacu ke tanah dasar 420 × 420 m yang berpusat di (0,0).
+
+| Distrik masterplan | Nama kode | Zona (X · Z) | Karakter |
+|---|---|---|---|
+| Campus District (barat laut) | `campus` | 4-34 · 4-41 | Pendidikan utama, tenang |
+| North Academic District (utara tengah) | `north_academic` | 38-64 · 4-28 | Perluasan pendidikan dan literasi |
+| West Residential District (barat tengah) | `west_residential` | 4-34 · 45-70 | Hunian, kebugaran, interaksi warga |
+| **Pasar District** (timur tengah; dulu "Central & East Commercial", D2) | `pasar` | 66-97 · 24-70 | Pusat ekonomi, bangunan rapat, menara |
+| South Transit & Waterfront District (selatan) | `transit_waterfront` | 34-97 · 74-93 | Transportasi dan rekreasi tepi air |
+| Taman tengah kota (D3) | `central_park` | 38-64 · 28-72 | Ruang terbuka, tanpa bangunan |
+
+Pemetaan tempat bernomor ke distrik masterplan. Field baru `distrik_masterplan` ditambahkan di data; field distrik lama (Pusat/Pinggiran) **tidak diganti**.
+
+| # | Tempat | Distrik masterplan | Catatan penempatan (masterplan) |
+|---|---|---|---|
+| 1 | Apartemen | West Residential | Dekat jalan kolektor |
+| 2 | Kafe Blue Heron | Pasar District | Dekat taman dan jalur pejalan kaki (D9) |
+| 3 | Pasar Harbor Market | South Transit & Waterfront | Tepi laut dan area publik |
+| 4 | Sekolah Language Academy | North Academic | Menghadap plaza pendidikan |
+| 5 | Stasiun Fluent Central | South Transit & Waterfront | Pusat transit selatan, penyeberangan rel |
+| 6 | Terminal Bus | South Transit & Waterfront | Tenggara, terhubung stasiun |
+| 7 | Taman Riverside | South Transit & Waterfront | Sepanjang tepian air |
+| 8 | Klinik Bay Clinic | Pasar District | Dekat jalan kolektor utama |
+| 9 | Perpustakaan | North Academic | Berdekatan Language Academy |
+| 10 | Kantor Skyline Tower | Pasar District | Landmark pusat kota, 8-12 lantai |
+| 11 | Bank | Pasar District | Dekat Commercial Plaza |
+| 12 | Minimarket FreshMart | Pasar District | Jalan utama perdagangan |
+| 13 | Rumah Tetangga | West Residential | Pusat lingkungan permukiman |
+| 14 | Restoran Noodle House | Pasar District | Jalan komersial aktif |
+| 15 | Kantor Pos | Pasar District | Koridor komersial |
+| 16 | Salon Fresh Cut | Pasar District | Koridor pertokoan |
+| 17 | Hotel City Inn | Pasar District | Dekat kawasan stasiun |
+| 18 | Bengkel & SPBU Quick Fix | Pasar District | Dekat FreshMart |
+| 19 | Bioskop Star Cinema | Pasar District | Dekat plaza hiburan |
+| 20 | Gym Iron Gym | West Residential | Tepi kawasan hunian |
+| 21 | Fluent Junior High School | North Academic | Sisi timur, sebelah Language Academy, akses Local Street (D7) |
+| — | Fluent University (kampus, bukan tempat bernomor) | Campus | Posisi dipertahankan; cek kesesuaian di Tahap 5 |
+
+Tinggi bangunan yang direkomendasikan masterplan (acuan Tahap 5): fakultas kampus 2 lantai; perpustakaan dan akademi 3-4; rumah warga 1-2; apartemen 4-6; toko dan restoran 2-3; gedung komersial 3-5; Skyline Tower 8-12; bangunan waterfront 1-3. Masterplan juga meminta menyisakan ruang di antara bangunan; jangan mengisi semua lahan sekaligus.
+
+### 7.3 Tempat baru: #21 Fluent Junior High School (kerangka)
+
+- **Letak:** North Academic, sisi timur, bersebelahan Language Academy, akses dari Local Street (D7). Penempatan konkret di Tahap 5.
+- **Status:** Belum. Fase build: 2.0 Tahap 5.
+- **Default (perlu konfirmasi pemilik, lihat `DECISIONS.md` K5):** slug `junior_high`; level buka A1 (sama dengan Language Academy); distrik lama Pinggiran; bentuk kerangka seperti ruko (bangunan luar, papan nama, pintu; tanpa interior, tanpa NPC, tanpa kosakata, tanpa dialog) sampai ada keputusan isi. Belum dibuat di game.
+- Tidak menambah kata ke `vocab.json` dan tidak mengubah total 550 kata aktif.
+
+### 7.4 Ruang publik dan infrastruktur baru (tidak bernomor)
+
+Tidak punya interior, kosakata, atau kunci level. Kolom "Kode" dipakai sebagai id di `city_layout.json` (Tahap 2).
+
+| Kode | Nama | Distrik | Isi | Tahap |
+|---|---|---|---|---|
+| `central_park` | Taman tengah kota (D3) | tengah | Jalur pejalan kaki dan air mancur, tanpa bangunan, bisa dilewati pejalan kaki | 6 |
+| `pedestrian_spine` | Pedestrian spine | lintas distrik | Jalur khusus pejalan kaki dengan enam node berurutan: (1) gerbang kampus dan plaza depan; (2) North Academic (Perpustakaan, Language Academy); (3) Commercial Plaza (Skyline Tower, Bank, Noodle House); (4) Stasiun Fluent Central dan City Inn; (5) Taman Riverside; (6) Harbor Market. Pohon, lampu, bangku, zebra cross, papan petunjuk, plaza kecil. Tidak boleh jadi jalur potong kendaraan | 6 |
+| `commercial_plaza` | Commercial Plaza | Pasar District | Node ke-3 spine; pusat aktivitas komersial | 5-6 |
+| `pocket_park` | Pocket Park | West Residential | Taman kecil di kawasan hunian. Default: satu buah (satu-satunya kawasan hunian), lihat `DECISIONS.md` K6 | 6 |
+| `waterfront_promenade` | Waterfront Promenade | South Transit & Waterfront | Jalur rekreasi sepanjang tepi air | 6 |
+| `bike_lane` | Bike Lane | lintas distrik | Jalur sepeda yang menghubungkan semua distrik | 6 |
+| `rail_line` | Rel kereta (D4) | South Transit & Waterfront | Rel baru bersama Stasiun Fluent Central, collider sepanjang rel, penyeberangan. Jalan yang memotong rel hanya di titik perlintasan atau underpass | 6 |
+
+Hierarki jalan (Tahap 4): `boulevard` (dua lajur tiap arah, median hijau, trotoar), `collector` (dua lajur, akses ke bangunan dan antardistrik), `local` (jalan lingkungan, kecepatan rendah), dan jalur pedestrian. Pola: satu boulevard barat-timur, satu avenue utara-selatan melewati pusat kota, kolektor menghubungkan hunian dan komersial, hindari jalan buntu, tiap distrik lebih dari satu akses.
+
+### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
+
+Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:
+- Ditambahkan ke daftar NPC: Ruby (Apartemen), Bu Ratna / `tutor_jejak` (Language Academy lantai 2), enam dosen pengajar kampus (bagian 2c).
+- Bram ditandai pindah ke Kafe (D8); belum dipindah di game.
+- Tidak diubah karena belum diputuskan: Ruby, Daniel, Ms. Reyes, dan Mr. Okafor berdiri di luar ruangan, bukan di interior tempatnya (itu kondisi 1.0 dan tidak diubah 2.0 kecuali ada keputusan).
