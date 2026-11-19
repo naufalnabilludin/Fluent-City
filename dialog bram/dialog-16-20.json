@@ -1,0 +1,122 @@
+{
+  "npc": "Bram",
+  "lokasi": "Blue Heron Cafe, Pasar District",
+  "format": "Bram bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Bram membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "D16", "bab": "Freedom", "judul": "The Power to Say No",
+      "giliran": [
+        {"bram": {"en": "Your boss wants you to work every weekend. What do you do?", "id": "Atasanmu ingin kamu bekerja setiap akhir pekan. Apa yang kamu lakukan?"},
+         "pilihan": [
+           {"en": "I'll talk to him calmly about my limits.", "kualitas": "best", "balasan": {"en": "Good. Clear boundaries protect your time and your health.", "id": "Bagus. Batasan yang jelas melindungi waktu dan kesehatanmu."}},
+           {"en": "I'll just say yes, even though I'm scared.", "kualitas": "ok", "balasan": {"en": "Fear is real, but saying yes every time can wear you out.", "id": "Rasa takut itu nyata, tapi selalu mengiyakan bisa menguras tenagamu."}},
+           {"en": "I'll quit immediately without a plan.", "kualitas": "poor", "balasan": {"en": "Quitting without a buffer can be risky. Plan first.", "id": "Berhenti tanpa penyangga bisa berisiko. Rencanakan dulu."}}
+         ]},
+        {"bram": {"en": "Savings give you the power to say no. Do you have any savings right now?", "id": "Tabungan memberimu kekuatan untuk menolak. Apakah kamu punya tabungan sekarang?"},
+         "pilihan": [
+           {"en": "A small amount, and I want to grow it.", "kualitas": "best", "balasan": {"en": "Good. Every month you save buys a little freedom.", "id": "Bagus. Setiap bulan kamu menabung, kamu membeli sedikit kebebasan."}},
+           {"en": "No, I spend everything.", "kualitas": "ok", "balasan": {"en": "Start with one small habit this month.", "id": "Mulailah dengan satu kebiasaan kecil bulan ini."}},
+           {"en": "Savings are for old people.", "kualitas": "poor", "balasan": {"en": "Young people benefit most from time. Start now.", "id": "Anak muda justru paling diuntungkan oleh waktu. Mulai sekarang."}}
+         ]},
+        {"bram": {"en": "Does even a small amount really matter?", "id": "Apakah jumlah kecil benar-benar berarti?"},
+         "pilihan": [
+           {"en": "Yes. Freedom starts small and grows.", "kualitas": "best", "balasan": {"en": "Exactly. Small amounts build big options.", "id": "Tepat sekali. Jumlah kecil membangun banyak pilihan besar."}},
+           {"en": "Not really.", "kualitas": "ok", "balasan": {"en": "Small savings still give you options in emergencies.", "id": "Tabungan kecil tetap memberimu pilihan saat darurat."}},
+           {"en": "Only big amounts count.", "kualitas": "poor", "balasan": {"en": "Small amounts build habits, and habits build big results.", "id": "Jumlah kecil membangun kebiasaan, dan kebiasaan membangun hasil besar."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D17", "bab": "The Man in the Car Paradox", "judul": "Luxury for Respect",
+      "giliran": [
+        {"bram": {"en": "You want a luxury car so people respect you. Who do you think notices?", "id": "Kamu ingin mobil mewah supaya orang menghormatimu. Menurutmu siapa yang memperhatikan?"},
+         "pilihan": [
+           {"en": "Probably fewer people than I think.", "kualitas": "best", "balasan": {"en": "Yes. Most people are busy thinking about themselves.", "id": "Ya. Kebanyakan orang sibuk memikirkan dirinya sendiri."}},
+           {"en": "Everyone notices my car.", "kualitas": "ok", "balasan": {"en": "People notice for a moment, then they forget.", "id": "Orang memperhatikan sebentar, lalu mereka lupa."}},
+           {"en": "My boss will respect me more.", "kualitas": "poor", "balasan": {"en": "Respect built on a car often fades. Skills earn lasting respect.", "id": "Rasa hormat yang dibangun dari mobil sering memudar. Kemampuan yang membuat rasa hormat bertahan lama."}}
+         ]},
+        {"bram": {"en": "How long does a car stay in your budget?", "id": "Berapa lama mobil itu tetap ada di anggaranmu?"},
+         "pilihan": [
+           {"en": "For years, through payments and maintenance.", "kualitas": "best", "balasan": {"en": "Right. The car stays in your budget long after the excitement fades.", "id": "Benar. Mobil itu tetap ada di anggaranmu jauh setelah kegembiraannya hilang."}},
+           {"en": "Only a few months.", "kualitas": "ok", "balasan": {"en": "Maybe, but the costs keep coming for years.", "id": "Mungkin, tapi biayanya terus datang selama bertahun-tahun."}},
+           {"en": "Forever, it's a smart investment.", "kualitas": "poor", "balasan": {"en": "Cars usually lose value. Compare that to what the money could do.", "id": "Mobil biasanya kehilangan nilai. Bandingkan dengan apa yang bisa dilakukan uang itu."}}
+         ]},
+        {"bram": {"en": "What should you value instead?", "id": "Lalu apa yang sebaiknya kamu hargai?"},
+         "pilihan": [
+           {"en": "Quiet wealth, like savings and freedom.", "kualitas": "best", "balasan": {"en": "Yes. Real wealth is often invisible.", "id": "Ya. Kekayaan yang sebenarnya sering tidak terlihat."}},
+           {"en": "A nicer house.", "kualitas": "ok", "balasan": {"en": "A house can be wonderful, but check that it fits your plan.", "id": "Rumah bisa menyenangkan, tapi pastikan cocok dengan rencanamu."}},
+           {"en": "A bigger logo on my shirt.", "kualitas": "poor", "balasan": {"en": "Branding yourself won't build your savings.", "id": "Memamerkan merek tidak akan membangun tabunganmu."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D18", "bab": "The Man in the Car Paradox", "judul": "Quiet Wealth",
+      "giliran": [
+        {"bram": {"en": "Some rich people look ordinary, even poor. Why do you think that is?", "id": "Ada orang kaya yang terlihat biasa saja, bahkan miskin. Menurutmu kenapa?"},
+         "pilihan": [
+           {"en": "They aren't showing off, and wealth is often quiet.", "kualitas": "best", "balasan": {"en": "Exactly. Quiet wealth rarely shows in appearances.", "id": "Tepat sekali. Kekayaan yang tenang jarang terlihat dari penampilan."}},
+           {"en": "They're hiding money from the tax office.", "kualitas": "ok", "balasan": {"en": "Not necessarily. Many simply choose not to show off.", "id": "Belum tentu. Banyak yang memang memilih untuk tidak pamer."}},
+           {"en": "They're pretending to be poor.", "kualitas": "poor", "balasan": {"en": "Not always. Often they simply don't need to show off.", "id": "Tidak selalu. Sering kali mereka memang tidak perlu pamer."}}
+         ]},
+        {"bram": {"en": "So how do you judge someone's wealth?", "id": "Lalu bagaimana kamu menilai kekayaan seseorang?"},
+         "pilihan": [
+           {"en": "I shouldn't judge by what they show.", "kualitas": "best", "balasan": {"en": "Right. Appearances can mislead us.", "id": "Benar. Penampilan bisa menyesatkan kita."}},
+           {"en": "By their car and clothes.", "kualitas": "ok", "balasan": {"en": "That's the trap. Those things can be rented or borrowed.", "id": "Itulah jebakannya. Barang-barang itu bisa disewa atau dipinjam."}},
+           {"en": "By how loudly they talk.", "kualitas": "poor", "balasan": {"en": "Loudness isn't wealth. Look for stability.", "id": "Keras suara bukan kekayaan. Lihat stabilitasnya."}}
+         ]},
+        {"bram": {"en": "What's the paradox here?", "id": "Apa paradoksnya di sini?"},
+         "pilihan": [
+           {"en": "Showing off often works against real wealth.", "kualitas": "best", "balasan": {"en": "Yes. Spending for show can drain the money that builds wealth.", "id": "Ya. Belanja demi pamer bisa menguras uang yang seharusnya membangun kekayaan."}},
+           {"en": "Rich people should always show it.", "kualitas": "ok", "balasan": {"en": "Not always. Many keep it quiet on purpose.", "id": "Tidak selalu. Banyak yang sengaja menjaganya tetap tenang."}},
+           {"en": "Being poor is cool.", "kualitas": "poor", "balasan": {"en": "Being poor isn't the goal. Being stable and free is.", "id": "Miskin bukan tujuannya. Yang penting adalah stabil dan bebas."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D19", "bab": "Wealth Is What You Don't See", "judul": "The Uncle with the Old Car",
+      "giliran": [
+        {"bram": {"en": "Your uncle drives an old car and lives simply. Do you think he has money?", "id": "Pamanmu naik mobil tua dan hidup sederhana. Menurutmu dia punya uang?"},
+         "pilihan": [
+           {"en": "Maybe. Wealth is what you don't see.", "kualitas": "best", "balasan": {"en": "Right. Savings and unspent money are often invisible.", "id": "Benar. Tabungan dan uang yang tidak dibelanjakan sering tidak terlihat."}},
+           {"en": "Probably not, if he drives an old car.", "kualitas": "ok", "balasan": {"en": "Don't judge by the car. The money might be in savings.", "id": "Jangan menilai dari mobilnya. Uangnya mungkin ada di tabungan."}},
+           {"en": "No, he's clearly broke.", "kualitas": "poor", "balasan": {"en": "That's a quick judgment. Look at habits, not only appearances.", "id": "Itu penilaian yang terburu-buru. Lihat kebiasaannya, bukan hanya penampilannya."}}
+         ]},
+        {"bram": {"en": "Do you know the story of Ronald Read?", "id": "Apakah kamu tahu kisah Ronald Read?"},
+         "pilihan": [
+           {"en": "Yes, he quietly saved about 8 million dollars while working modest jobs.", "kualitas": "best", "balasan": {"en": "Exactly. Quiet savings can become remarkable wealth.", "id": "Tepat sekali. Tabungan yang diam-diam dikumpulkan bisa menjadi kekayaan yang luar biasa."}},
+           {"en": "No, who is he?", "kualitas": "ok", "balasan": {"en": "He was a modest worker who built large savings quietly over many years.", "id": "Dia pekerja sederhana yang diam-diam membangun tabungan besar selama bertahun-tahun."}},
+           {"en": "No, and I don't care.", "kualitas": "poor", "balasan": {"en": "Fair. But his story shows how quiet habits can grow.", "id": "Wajar. Tapi kisahnya menunjukkan bagaimana kebiasaan yang tenang bisa tumbuh besar."}}
+         ]},
+        {"bram": {"en": "What lesson does this teach you?", "id": "Pelajaran apa yang bisa kamu ambil dari sini?"},
+         "pilihan": [
+           {"en": "Saving quietly over time can build real wealth.", "kualitas": "best", "balasan": {"en": "Yes. Consistency beats showing off.", "id": "Ya. Konsistensi lebih kuat daripada pamer."}},
+           {"en": "Modest people are just lucky.", "kualitas": "ok", "balasan": {"en": "Luck plays a role, but habits made the real difference.", "id": "Keberuntungan berperan, tapi kebiasaanlah yang membuat perbedaan nyata."}},
+           {"en": "Save only if people can see it.", "kualitas": "poor", "balasan": {"en": "Saving is for you, not for others to see.", "id": "Menabung itu untuk dirimu, bukan untuk dilihat orang lain."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D20", "bab": "Wealth Is What You Don't See", "judul": "Success Is Not Showing",
+      "giliran": [
+        {"bram": {"en": "People say you should buy nice things to look successful. What do you think?", "id": "Orang bilang kamu harus membeli barang bagus supaya terlihat sukses. Menurutmu bagaimana?"},
+         "pilihan": [
+           {"en": "Looking successful and being wealthy are different things.", "kualitas": "best", "balasan": {"en": "Right. Appearance and reality often differ.", "id": "Benar. Penampilan dan kenyataan sering berbeda."}},
+           {"en": "They're right, I should look the part.", "kualitas": "ok", "balasan": {"en": "Looking the part can cost a lot. Check what it does to your savings.", "id": "Tampil sesuai citra bisa sangat mahal. Cek dampaknya pada tabunganmu."}},
+           {"en": "Yes, buy everything on credit.", "kualitas": "poor", "balasan": {"en": "Credit for appearances can ruin real wealth.", "id": "Kredit demi penampilan bisa merusak kekayaan yang sebenarnya."}}
+         ]},
+        {"bram": {"en": "So what's your real measure of success?", "id": "Jadi, apa ukuran kesuksesan yang sebenarnya menurutmu?"},
+         "pilihan": [
+           {"en": "How much I save and how free I become.", "kualitas": "best", "balasan": {"en": "Excellent. Savings and freedom are real signs.", "id": "Bagus sekali. Tabungan dan kebebasan adalah tanda yang nyata."}},
+           {"en": "How many followers I have.", "kualitas": "ok", "balasan": {"en": "Followers don't pay bills. Savings do.", "id": "Pengikut tidak membayar tagihan. Tabungan yang melakukannya."}},
+           {"en": "How new my phone is.", "kualitas": "poor", "balasan": {"en": "A new phone is nice, but it doesn't measure wealth.", "id": "Ponsel baru memang menyenangkan, tapi tidak mengukur kekayaan."}}
+         ]},
+        {"bram": {"en": "What does savings really prove?", "id": "Sebenarnya apa yang dibuktikan oleh tabungan?"},
+         "pilihan": [
+           {"en": "That I don't depend on anyone.", "kualitas": "best", "balasan": {"en": "Exactly. Savings give you independence.", "id": "Tepat sekali. Tabungan memberimu kemandirian."}},
+           {"en": "That I earn well.", "kualitas": "ok", "balasan": {"en": "Earning helps, but savings show how well you keep money.", "id": "Penghasilan membantu, tapi tabungan menunjukkan seberapa baik kamu menjaga uang."}},
+           {"en": "That I can spend freely.", "kualitas": "poor", "balasan": {"en": "Spending is easy. Keeping is the real skill.", "id": "Berbelanja itu mudah. Menjaga uang itulah keterampilan yang sebenarnya."}}
+         ]}
+      ]
+    }
+  ]
+}

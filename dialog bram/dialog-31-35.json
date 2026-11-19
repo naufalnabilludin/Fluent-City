@@ -1,0 +1,122 @@
+{
+  "npc": "Bram",
+  "lokasi": "Blue Heron Cafe, Pasar District",
+  "format": "Bram bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Bram membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "D31", "bab": "Nothing's Free", "judul": "The Price of Returns",
+      "giliran": [
+        {"bram": {"en": "Stocks give good returns, but people call them risky. Why do you think that is?", "id": "Saham memberi imbal hasil yang bagus, tapi orang menyebutnya berisiko. Menurutmu kenapa?"},
+         "pilihan": [
+           {"en": "Good returns come with volatility and bad years.", "kualitas": "best", "balasan": {"en": "Right. Nothing is free. The ups and downs are part of the price.", "id": "Benar. Tidak ada yang gratis. Naik-turunnya adalah bagian dari harga."}},
+           {"en": "Because the market is unpredictable.", "kualitas": "ok", "balasan": {"en": "True, but the deeper point is that returns come with a price.", "id": "Benar, tapi intinya adalah imbal hasil selalu datang dengan harga."}},
+           {"en": "Because stocks are a scam.", "kualitas": "poor", "balasan": {"en": "Stocks aren't a scam, but they do carry real risks.", "id": "Saham bukan penipuan, tapi memang punya risiko yang nyata."}}
+         ]},
+        {"bram": {"en": "So what if you can't handle the ups and downs?", "id": "Lalu bagaimana jika kamu tidak sanggup menghadapi naik-turunnya?"},
+         "pilihan": [
+           {"en": "I won't collect the return, because I'll sell too early.", "kualitas": "best", "balasan": {"en": "Exactly. Being able to hold is part of the return.", "id": "Tepat sekali. Kemampuan untuk bertahan adalah bagian dari imbal hasil."}},
+           {"en": "I'll find a safer way.", "kualitas": "ok", "balasan": {"en": "Safer usually means lower returns, and that's a trade-off.", "id": "Lebih aman biasanya berarti imbal hasil lebih rendah, dan itu sebuah pertukaran."}},
+           {"en": "Then I'll just gamble on luck.", "kualitas": "poor", "balasan": {"en": "Luck isn't a plan. Know your tolerance first.", "id": "Keberuntungan bukan rencana. Ketahui dulu seberapa besar yang sanggup kamu tanggung."}}
+         ]},
+        {"bram": {"en": "How do you know if you can handle the price?", "id": "Bagaimana kamu tahu apakah kamu sanggup membayar harganya?"},
+         "pilihan": [
+           {"en": "I imagine a big drop and test myself before I invest.", "kualitas": "best", "balasan": {"en": "Smart. Know your limits before the storm.", "id": "Cerdas. Ketahui batasmu sebelum badai datang."}},
+           {"en": "I'll find out when it happens.", "kualitas": "ok", "balasan": {"en": "Finding out during a crash is expensive. Test yourself first.", "id": "Mengetahuinya saat pasar anjlok itu mahal. Uji dirimu dulu."}},
+           {"en": "I'm sure I can handle anything.", "kualitas": "poor", "balasan": {"en": "Overconfidence is often the first step to panic.", "id": "Terlalu percaya diri sering menjadi langkah pertama menuju panik."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D32", "bab": "Nothing's Free", "judul": "Why Savings Earn Less",
+      "giliran": [
+        {"bram": {"en": "Your savings account pays very little. Why do you think that is?", "id": "Rekening tabunganmu membayar sangat sedikit. Menurutmu kenapa?"},
+         "pilihan": [
+           {"en": "Safety and easy access have a price.", "kualitas": "best", "balasan": {"en": "Yes. Stable money that's always available earns less.", "id": "Ya. Uang yang stabil dan selalu bisa diambil memang menghasilkan lebih sedikit."}},
+           {"en": "The bank is greedy.", "kualitas": "ok", "balasan": {"en": "Banks have costs, but low returns often reflect safety.", "id": "Bank memang punya biaya, tapi imbal hasil yang rendah sering mencerminkan keamanan."}},
+           {"en": "Savings are useless.", "kualitas": "poor", "balasan": {"en": "Savings are useful for safety, even if returns are small.", "id": "Tabungan berguna untuk keamanan, meski imbalannya kecil."}}
+         ]},
+        {"bram": {"en": "So what's the trade-off with savings?", "id": "Jadi apa pertukaran yang terjadi pada tabungan?"},
+         "pilihan": [
+           {"en": "I pay for peace of mind with lower returns.", "kualitas": "best", "balasan": {"en": "Right. Peace of mind is worth something real.", "id": "Benar. Ketenangan pikiran punya nilai yang nyata."}},
+           {"en": "I get less money, always.", "kualitas": "ok", "balasan": {"en": "Less return, but also less volatility. It's a balance.", "id": "Imbal hasilnya lebih kecil, tapi fluktuasinya juga lebih kecil. Ini soal keseimbangan."}},
+           {"en": "I should avoid savings completely.", "kualitas": "poor", "balasan": {"en": "Avoiding safe money completely can leave you exposed.", "id": "Menghindari uang yang aman sepenuhnya bisa membuatmu rentan."}}
+         ]},
+        {"bram": {"en": "How should you split money between safety and growth?", "id": "Bagaimana sebaiknya kamu membagi uang antara keamanan dan pertumbuhan?"},
+         "pilihan": [
+           {"en": "Keep a safe part for emergencies and invest the rest.", "kualitas": "best", "balasan": {"en": "Good balance. Each part does a different job.", "id": "Keseimbangan yang bagus. Masing-masing bagian punya tugas yang berbeda."}},
+           {"en": "Put everything in savings.", "kualitas": "ok", "balasan": {"en": "Safe, but it may not keep up with inflation over time.", "id": "Aman, tapi mungkin tidak mampu mengimbangi inflasi dalam jangka panjang."}},
+           {"en": "Put everything in the riskiest asset.", "kualitas": "poor", "balasan": {"en": "All-in risk can wipe you out. Balance is key.", "id": "Risiko total bisa menghabiskanmu. Keseimbangan itu kunci."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D33", "bab": "You & Me", "judul": "The Friend's Gains",
+      "giliran": [
+        {"bram": {"en": "Your best friend always talks about his investment gains. How do you feel?", "id": "Sahabatmu selalu bercerita tentang untung investasinya. Bagaimana perasaanmu?"},
+         "pilihan": [
+           {"en": "A bit left out, but his stories show only highlights.", "kualitas": "best", "balasan": {"en": "Right. You see only the highlights, not the losses.", "id": "Benar. Kamu hanya melihat sorotannya, bukan kerugiannya."}},
+           {"en": "I want what he has.", "kualitas": "ok", "balasan": {"en": "Wanting is natural. Make sure it's your goal, not his.", "id": "Keinginan itu wajar. Pastikan itu tujuanmu, bukan tujuannya."}},
+           {"en": "I'll copy whatever he does.", "kualitas": "poor", "balasan": {"en": "Copying someone else's path can be risky.", "id": "Meniru jalan orang lain bisa berisiko."}}
+         ]},
+        {"bram": {"en": "What does comparing do to your money choices?", "id": "Apa yang dilakukan membandingkan diri terhadap pilihan uangmu?"},
+         "pilihan": [
+           {"en": "It makes me spend or invest for the wrong reasons.", "kualitas": "best", "balasan": {"en": "Exactly. Comparison can push us into bad decisions.", "id": "Tepat sekali. Membandingkan diri bisa mendorong kita ke keputusan yang buruk."}},
+           {"en": "It makes me motivated.", "kualitas": "ok", "balasan": {"en": "Motivation can help, but make sure it's healthy.", "id": "Motivasi bisa membantu, tapi pastikan motivasinya sehat."}},
+           {"en": "Nothing, I'm fully independent.", "kualitas": "poor", "balasan": {"en": "Most of us feel comparison. Noticing it is the first step.", "id": "Kebanyakan orang merasakan perbandingan. Menyadarinya adalah langkah pertama."}}
+         ]},
+        {"bram": {"en": "What's a healthy way to think about your path?", "id": "Bagaimana cara yang sehat untuk memandang jalanmu sendiri?"},
+         "pilihan": [
+           {"en": "My money path is my own, not a copy of someone else's.", "kualitas": "best", "balasan": {"en": "Yes. Your path should fit your life.", "id": "Ya. Jalanmu harus cocok dengan hidupmu."}},
+           {"en": "I'll follow the best performer.", "kualitas": "ok", "balasan": {"en": "Best performers may have taken risks you can't afford.", "id": "Yang berkinerja terbaik mungkin telah mengambil risiko yang tidak bisa kamu tanggung."}},
+           {"en": "My path doesn't matter.", "kualitas": "poor", "balasan": {"en": "Your path matters a lot, because it's your life.", "id": "Jalanmu sangat penting, karena itu adalah hidupmu."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D34", "bab": "You & Me", "judul": "Helping Family",
+      "giliran": [
+        {"bram": {"en": "Your parents want you to pay for your younger brother's school. What do you say?", "id": "Orang tuamu ingin kamu membiayai sekolah adikmu. Apa jawabanmu?"},
+         "pilihan": [
+           {"en": "I want to help, but I need to know what I can give.", "kualitas": "best", "balasan": {"en": "Good. Clear limits protect both you and the relationship.", "id": "Bagus. Batasan yang jelas melindungi kamu dan hubungan kalian."}},
+           {"en": "Yes, whatever they ask.", "kualitas": "ok", "balasan": {"en": "Saying yes to everything can strain your own stability.", "id": "Mengiyakan semuanya bisa membebani kestabilanmu sendiri."}},
+           {"en": "No, it's not my problem.", "kualitas": "poor", "balasan": {"en": "Family matters. Let's find a kind way to talk about it.", "id": "Keluarga itu penting. Mari cari cara yang baik untuk membicarakannya."}}
+         ]},
+        {"bram": {"en": "How do you say your limit kindly?", "id": "Bagaimana caranya menyampaikan batasanmu dengan baik?"},
+         "pilihan": [
+           {"en": "I want to help, and I can give this much each month.", "kualitas": "best", "balasan": {"en": "Honest and warm. That's a strong way to say it.", "id": "Jujur sekaligus hangat. Itu cara yang kuat untuk menyampaikannya."}},
+           {"en": "I can't, sorry.", "kualitas": "ok", "balasan": {"en": "Honest, but add warmth so they know you care.", "id": "Jujur, tapi tambahkan kehangatan agar mereka tahu kamu peduli."}},
+           {"en": "Don't ask me again.", "kualitas": "poor", "balasan": {"en": "That may hurt. Try explaining your limit gently.", "id": "Itu mungkin melukai. Coba jelaskan batasanmu dengan lembut."}}
+         ]},
+        {"bram": {"en": "What's the goal of setting limits?", "id": "Apa tujuan dari menetapkan batasan?"},
+         "pilihan": [
+           {"en": "Protecting my stability so I can keep supporting family over time.", "kualitas": "best", "balasan": {"en": "Yes. Sustainable help lasts longer.", "id": "Ya. Bantuan yang berkelanjutan bertahan lebih lama."}},
+           {"en": "Avoiding conflict.", "kualitas": "ok", "balasan": {"en": "Conflict matters, but the deeper goal is sustainable support.", "id": "Konflik memang penting, tapi tujuan yang lebih dalam adalah dukungan yang berkelanjutan."}},
+           {"en": "Getting out of responsibility.", "kualitas": "poor", "balasan": {"en": "Limits are about sustainable help, not escaping family.", "id": "Batasan berarti bantuan yang berkelanjutan, bukan melarikan diri dari keluarga."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D35", "bab": "The Seduction of Pessimism", "judul": "Bad News Sells",
+      "giliran": [
+        {"bram": {"en": "The news always sounds terrible. Is the economy falling apart?", "id": "Berita selalu terdengar mengerikan. Apakah ekonomi sedang runtuh?"},
+         "pilihan": [
+           {"en": "Not necessarily. Bad news gets more attention than slow progress.", "kualitas": "best", "balasan": {"en": "Exactly. Progress is slow and quiet.", "id": "Tepat sekali. Kemajuan itu lambat dan senyap."}},
+           {"en": "Yes, everything is getting worse.", "kualitas": "ok", "balasan": {"en": "Bad headlines can feel that way, but look at longer periods.", "id": "Judul berita buruk memang bisa terasa begitu, tapi lihatlah periode yang lebih panjang."}},
+           {"en": "Yes, so I'll stop everything.", "kualitas": "poor", "balasan": {"en": "Stopping everything can cost you progress.", "id": "Berhenti total bisa membuatmu kehilangan kemajuan."}}
+         ]},
+        {"bram": {"en": "Over long periods, what usually happens?", "id": "Dalam periode yang panjang, biasanya apa yang terjadi?"},
+         "pilihan": [
+           {"en": "Many things improve over time, even with setbacks.", "kualitas": "best", "balasan": {"en": "Right. Long-term progress often hides behind short-term noise.", "id": "Benar. Kemajuan jangka panjang sering tersembunyi di balik kebisingan jangka pendek."}},
+           {"en": "Things get worse for a while.", "kualitas": "ok", "balasan": {"en": "Setbacks happen, but the long picture often looks different.", "id": "Kemunduran memang terjadi, tapi gambaran jangka panjangnya sering berbeda."}},
+           {"en": "Nothing ever changes.", "kualitas": "poor", "balasan": {"en": "History shows that many things do improve.", "id": "Sejarah menunjukkan banyak hal memang membaik."}}
+         ]},
+        {"bram": {"en": "How should you read the news about money?", "id": "Bagaimana sebaiknya kamu membaca berita tentang uang?"},
+         "pilihan": [
+           {"en": "Stay informed, but don't let headlines decide my plan.", "kualitas": "best", "balasan": {"en": "Good balance. Information helps, panic doesn't.", "id": "Keseimbangan yang bagus. Informasi membantu, panik tidak."}},
+           {"en": "Ignore the news completely.", "kualitas": "ok", "balasan": {"en": "Ignoring everything can leave gaps. Balance is better.", "id": "Mengabaikan semuanya bisa meninggalkan celah. Keseimbangan lebih baik."}},
+           {"en": "Believe every headline.", "kualitas": "poor", "balasan": {"en": "Headlines are often written to grab attention.", "id": "Judul berita sering ditulis untuk menarik perhatian."}}
+         ]}
+      ]
+    }
+  ]
+}

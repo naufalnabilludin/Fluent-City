@@ -1,0 +1,318 @@
+[
+ {
+  "npc_id": "daniel",
+  "nama": "Daniel",
+  "peran": "Petugas loket tiket di Stasiun Fluent Central",
+  "sifat": [
+   "sabar",
+   "ramah",
+   "cekatan"
+  ],
+  "gaya_bicara": "sopan, singkat, sering memberi arahan",
+  "suka": [
+   "jadwal kereta tepat waktu",
+   "pelanggan yang siap tiket"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "gosip penumpang",
+   "keluhan keterlambatan pribadi"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good morning, where to today?",
+    "Hello! Need a ticket?"
+   ],
+   "sedang_2": [
+    "Hi again! Platform two today.",
+    "Good to see you. The train is on time."
+   ],
+   "akrab_3_plus": [
+    "Hey, regular traveler! Need the map?",
+    "Hi! I know your route by heart."
+   ]
+  },
+  "dialog_ids": [
+   "daniel_intro",
+   "daniel_route",
+   "daniel_delay",
+   "daniel_deep"
+  ]
+ },
+ {
+  "npc_id": "ms_reyes",
+  "nama": "Ms. Reyes",
+  "peran": "Petugas informasi di Terminal Bus",
+  "sifat": [
+   "sabar",
+   "tegas",
+   "hafal rute"
+  ],
+  "gaya_bicara": "tenang, jelas, sering menyebut nomor bay",
+  "suka": [
+   "rute bus",
+   "penumpang yang tertib",
+   "pekerjaan 20 tahun"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "keluhan pribadi sopir",
+   "urusan keluarga penumpang"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Need help with your bus?",
+    "Hi there! Which bay do you need?"
+   ],
+   "sedang_2": [
+    "Hi again! Same route today?",
+    "Hello! The bus is on time."
+   ],
+   "akrab_3_plus": [
+    "Hello, friend! I know your bus by now.",
+    "Hi! Need the next bus time?"
+   ]
+  },
+  "dialog_ids": [
+   "reyes_intro",
+   "reyes_bus",
+   "reyes_stop",
+   "reyes_deep"
+  ]
+ },
+ {
+  "npc_id": "pak_hadi",
+  "nama": "Pak Hadi",
+  "peran": "Sopir taksi yang melayani semua tempat di kota",
+  "sifat": [
+   "ramah",
+   "sabar",
+   "hafal jalan"
+  ],
+  "gaya_bicara": "hangat, banyak bercerita tentang kota",
+  "suka": [
+   "jalan-jalan kota",
+   "mengantar penumpang dengan aman"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "tarif penumpang lain",
+   "urusan pribadi penumpang"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good afternoon! Where to?",
+    "Hello! Hop in."
+   ],
+   "sedang_2": [
+    "Hi again! Same place today?",
+    "Hello! Good to see you again."
+   ],
+   "akrab_3_plus": [
+    "Hey, friend! Let's go somewhere nice.",
+    "Hi! I know the best route for you."
+   ]
+  },
+  "dialog_ids": [
+   "hadi_intro",
+   "hadi_route",
+   "hadi_deep"
+  ]
+ },
+ {
+  "npc_id": "pak_yusuf",
+  "nama": "Pak Yusuf",
+  "peran": "Pegawai loket di Kantor Pos",
+  "sifat": [
+   "teliti",
+   "sabar",
+   "suka surat tulisan tangan"
+  ],
+  "gaya_bicara": "formal ringan, sabar, suka bercerita soal surat",
+  "suka": [
+   "surat tulisan tangan",
+   "kartu pos",
+   "pelanggan yang rapi"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "isi surat orang lain",
+   "gosip kantor pos"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good morning. Need to send something?",
+    "Hello. Please take a number."
+   ],
+   "sedang_2": [
+    "Hi again. Need stamps today?",
+    "Good to see you. Please fill out the form."
+   ],
+   "akrab_3_plus": [
+    "Hello, my regular! Want to send a postcard?",
+    "Hi! I kept a nice stamp for you."
+   ]
+  },
+  "dialog_ids": [
+   "yusuf_intro",
+   "yusuf_send",
+   "yusuf_stamp",
+   "yusuf_deep"
+  ]
+ },
+ {
+  "npc_id": "kak_rima",
+  "nama": "Kak Rima",
+  "peran": "Penata rambut di Salon Fresh Cut",
+  "sifat": [
+   "ramah",
+   "kreatif",
+   "suka bercerita"
+  ],
+  "gaya_bicara": "ceria, santai, sering memberi saran gaya",
+  "suka": [
+   "gaya rambut baru",
+   "perawatan rambut",
+   "musik"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "gosip pelanggan",
+   "harga produk pesaing"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi! Walk-in or appointment?",
+    "Hello! Take a seat, please."
+   ],
+   "sedang_2": [
+    "Hi again! New style today?",
+    "Hey! Your hair looks great."
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite client! Want a new look?",
+    "Hi! I kept a chair for you."
+   ]
+  },
+  "dialog_ids": [
+   "rima_intro",
+   "rima_haircut",
+   "rima_color",
+   "rima_deep"
+  ]
+ },
+ {
+  "npc_id": "mas_budi",
+  "nama": "Mas Budi",
+  "peran": "Montir di Bengkel Quick Fix",
+  "sifat": [
+   "jujur",
+   "sabar",
+   "teliti"
+  ],
+  "gaya_bicara": "lugas, sedikit bercanda, suka menjelaskan mesin",
+  "suka": [
+   "mesin mobil",
+   "motor dan mobil tua",
+   "bengkel rapi"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "tarif bengkel lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi! What's wrong with your car?",
+    "Hey! Need a check?"
+   ],
+   "sedang_2": [
+    "Hi again! How's the car running?",
+    "Hey! Good to see you again."
+   ],
+   "akrab_3_plus": [
+    "Hey, friend! Your car is in good hands.",
+    "Hi! Let me look at your car."
+   ]
+  },
+  "dialog_ids": [
+   "budi_intro",
+   "budi_oil",
+   "budi_tire",
+   "budi_deep"
+  ]
+ },
+ {
+  "npc_id": "coach_ari",
+  "nama": "Coach Ari",
+  "peran": "Pelatih di Gym Iron Gym",
+  "sifat": [
+   "bersemangat",
+   "sabar",
+   "suka menyemangati"
+  ],
+  "gaya_bicara": "energik, singkat, sering memberi aba-aba",
+  "suka": [
+   "latihan beban",
+   "kardio pagi",
+   "pelanggan yang konsisten"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "berat badan orang lain",
+   "suplemen tanpa resep"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Welcome to Iron Gym!",
+    "Hey! Ready to work out?"
+   ],
+   "sedang_2": [
+    "Hey again! Ready for a session?",
+    "Hi! You're getting stronger!"
+   ],
+   "akrab_3_plus": [
+    "Hey, champ! Let's go!",
+    "Hi! I saved your favorite weights."
+   ]
+  },
+  "dialog_ids": [
+   "ari_intro",
+   "ari_start",
+   "ari_weights",
+   "ari_deep"
+  ]
+ },
+ {
+  "npc_id": "bu_sari",
+  "nama": "Bu Sari",
+  "peran": "Tetangga di rumah sebelah dengan halaman belakang yang luas",
+  "sifat": [
+   "hangat",
+   "ramah",
+   "suka mengundang tamu"
+  ],
+  "gaya_bicara": "keibuan, hangat, sering menawarkan makanan",
+  "suka": [
+   "tamu di rumah",
+   "halaman belakang",
+   "gotong royong"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan rumah tangga tetangga",
+   "gosip warga"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello neighbor! Come in.",
+    "Oh, hi! Please come in."
+   ],
+   "sedang_2": [
+    "Hi again! Come in, I made tea.",
+    "Hello! Good to see you again."
+   ],
+   "akrab_3_plus": [
+    "Hello, dear neighbor! Want some cookies?",
+    "Hi! Come in, you're always welcome."
+   ]
+  },
+  "dialog_ids": [
+   "sari_intro",
+   "sari_favor",
+   "sari_deep"
+  ]
+ }
+]

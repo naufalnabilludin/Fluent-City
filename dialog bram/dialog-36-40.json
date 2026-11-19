@@ -1,0 +1,122 @@
+{
+  "npc": "Bram",
+  "lokasi": "Blue Heron Cafe, Pasar District",
+  "format": "Bram bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Bram membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "D36", "bab": "The Seduction of Pessimism", "judul": "Feeling Wise",
+      "giliran": [
+        {"bram": {"en": "You're afraid to invest because everything seems dangerous. What do you think?", "id": "Kamu takut berinvestasi karena semuanya terasa berbahaya. Menurutmu bagaimana?"},
+         "pilihan": [
+           {"en": "Fear feels smart, but I should check the long-term picture.", "kualitas": "best", "balasan": {"en": "Good thinking. Ask what happened over long periods.", "id": "Pemikiran yang bagus. Tanyakan apa yang terjadi dalam periode yang panjang."}},
+           {"en": "You're right, it's too dangerous.", "kualitas": "ok", "balasan": {"en": "Danger exists, but avoiding everything has costs too.", "id": "Bahaya memang ada, tapi menghindari semuanya juga punya biaya."}},
+           {"en": "I'll never invest, it's a scam.", "kualitas": "poor", "balasan": {"en": "Scams exist, but refusing all investing can cost you.", "id": "Penipuan memang ada, tapi menolak semua investasi juga bisa merugikanmu."}}
+         ]},
+        {"bram": {"en": "Over twenty years, what usually happened to good investments?", "id": "Selama dua puluh tahun, apa yang biasanya terjadi pada investasi yang baik?"},
+         "pilihan": [
+           {"en": "Mostly, they grew, even with bad years.", "kualitas": "best", "balasan": {"en": "Yes. The long view often tells a different story.", "id": "Ya. Pandangan jangka panjang sering bercerita hal yang berbeda."}},
+           {"en": "I don't know.", "kualitas": "ok", "balasan": {"en": "Look at long-term data. Many broad markets have grown.", "id": "Lihat data jangka panjang. Banyak pasar yang luas telah bertumbuh."}},
+           {"en": "They always crashed.", "kualitas": "poor", "balasan": {"en": "Crashes happen, but over decades many have recovered.", "id": "Krisis memang terjadi, tapi dalam hitungan dekade banyak yang pulih."}}
+         ]},
+        {"bram": {"en": "Why is permanent pessimism a trap?", "id": "Kenapa pesimisme yang permanen adalah jebakan?"},
+         "pilihan": [
+           {"en": "It makes me feel wise, but I miss the growth.", "kualitas": "best", "balasan": {"en": "Exactly. Pessimism can feel smart and still cost you.", "id": "Tepat sekali. Pesimisme bisa terasa pintar tapi tetap merugikanmu."}},
+           {"en": "It's just negative.", "kualitas": "ok", "balasan": {"en": "It's more than negative. It can cost you real growth.", "id": "Lebih dari sekadar negatif. Ia bisa merugikan pertumbuhan yang nyata."}},
+           {"en": "It's always the best option.", "kualitas": "poor", "balasan": {"en": "Pessimism is comfortable, but comfort can be expensive.", "id": "Pesimisme memang nyaman, tapi kenyamanan bisa mahal harganya."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D37", "bab": "When You'll Believe Anything", "judul": "The Confident Analyst",
+      "giliran": [
+        {"bram": {"en": "A famous analyst says the market will crash next month. Should you sell everything?", "id": "Seorang analis terkenal bilang pasar akan jatuh bulan depan. Apakah kamu harus menjual semuanya?"},
+         "pilihan": [
+           {"en": "I'd want to know what happens if the analyst is wrong.", "kualitas": "best", "balasan": {"en": "Excellent. Always ask what happens if predictions fail.", "id": "Bagus sekali. Selalu tanyakan apa yang terjadi jika prediksi meleset."}},
+           {"en": "Yes, he's famous, so he must be right.", "kualitas": "ok", "balasan": {"en": "Fame doesn't guarantee accuracy. Ask more questions.", "id": "Ketenaran tidak menjamin ketepatan. Ajukan lebih banyak pertanyaan."}},
+           {"en": "Yes, sell now and buy back later.", "kualitas": "poor", "balasan": {"en": "Timing the market is very hard, even for experts.", "id": "Menebak waktu pasar sangat sulit, bahkan untuk para ahli."}}
+         ]},
+        {"bram": {"en": "How do you know whom to trust?", "id": "Bagaimana kamu tahu siapa yang bisa dipercaya?"},
+         "pilihan": [
+           {"en": "I trust clear plans more than confident predictions.", "kualitas": "best", "balasan": {"en": "Right. Plans show how to handle many outcomes.", "id": "Benar. Rencana menunjukkan bagaimana menghadapi banyak kemungkinan."}},
+           {"en": "The one who sounds the most sure.", "kualitas": "ok", "balasan": {"en": "Confidence can be misleading. Check their track record.", "id": "Keyakinan bisa menyesatkan. Periksa rekam jejaknya."}},
+           {"en": "The one with the most followers.", "kualitas": "poor", "balasan": {"en": "Followers are a poor measure of accuracy.", "id": "Jumlah pengikut bukan ukuran ketepatan yang baik."}}
+         ]},
+        {"bram": {"en": "So what do you do with a prediction?", "id": "Lalu apa yang kamu lakukan dengan sebuah prediksi?"},
+         "pilihan": [
+           {"en": "I make my plan strong enough, whatever happens.", "kualitas": "best", "balasan": {"en": "Yes. A strong plan doesn't need perfect forecasts.", "id": "Ya. Rencana yang kuat tidak butuh perkiraan yang sempurna."}},
+           {"en": "I follow the prediction carefully.", "kualitas": "ok", "balasan": {"en": "Careful is fine, but never bet your whole life on one forecast.", "id": "Berhati-hati itu baik, tapi jangan pertaruhkan seluruh hidupmu pada satu perkiraan."}},
+           {"en": "I bet everything on the prediction.", "kualitas": "poor", "balasan": {"en": "That's the trap. Predictions can be wrong.", "id": "Itulah jebakannya. Prediksi bisa salah."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D38", "bab": "When You'll Believe Anything", "judul": "30% Every Month",
+      "giliran": [
+        {"bram": {"en": "You saw a video promising 30% returns every month. What's your reaction?", "id": "Kamu melihat video yang menjanjikan imbal hasil 30% setiap bulan. Reaksimu apa?"},
+         "pilihan": [
+           {"en": "Too good to be true. I should check it carefully.", "kualitas": "best", "balasan": {"en": "Good instinct. Easy claims usually hide big risks.", "id": "Naluri yang bagus. Klaim yang mudah biasanya menyembunyikan risiko besar."}},
+           {"en": "Wow, sign me up!", "kualitas": "ok", "balasan": {"en": "Stop for a moment. Let's check whether it's legitimate first.", "id": "Berhenti sebentar. Mari cek dulu apakah ini sah."}},
+           {"en": "I'll send them my savings right now.", "kualitas": "poor", "balasan": {"en": "Please stop. That's exactly how scams work.", "id": "Tolong berhenti. Begitulah cara kerja penipuan."}}
+         ]},
+        {"bram": {"en": "What would you check first?", "id": "Apa yang akan kamu periksa pertama kali?"},
+         "pilihan": [
+           {"en": "Whether it's registered with OJK.", "kualitas": "best", "balasan": {"en": "Excellent. Registration is an important first check.", "id": "Bagus sekali. Pendaftaran resmi adalah pemeriksaan pertama yang penting."}},
+           {"en": "How many people liked the video.", "kualitas": "ok", "balasan": {"en": "Likes don't prove legitimacy. Check the registration.", "id": "Jumlah like tidak membuktikan keabsahan. Periksa pendaftarannya."}},
+           {"en": "The promise, since it's so clear.", "kualitas": "poor", "balasan": {"en": "A clear promise isn't proof. Look at the facts.", "id": "Janji yang jelas bukan bukti. Lihat faktanya."}}
+         ]},
+        {"bram": {"en": "What's the lesson about easy money?", "id": "Apa pelajaran tentang uang yang mudah?"},
+         "pilihan": [
+           {"en": "Easy money usually has hidden costs or risks.", "kualitas": "best", "balasan": {"en": "Yes. Check, then decide, every time.", "id": "Ya. Periksa dulu, baru putuskan, setiap kali."}},
+           {"en": "Easy money is always a scam.", "kualitas": "ok", "balasan": {"en": "Not always, but unusual promises need careful checks.", "id": "Tidak selalu, tapi janji yang tidak biasa perlu diperiksa dengan teliti."}},
+           {"en": "If it's easy, I should hurry.", "kualitas": "poor", "balasan": {"en": "Hurry is what scammers want. Slow down.", "id": "Terburu-buru justru yang diinginkan penipu. Melambatlah."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D39", "bab": "All Together Now", "judul": "Group Chat Coins",
+      "giliran": [
+        {"bram": {"en": "Everyone in your group chat is buying the same coin. What do you do?", "id": "Semua orang di grup chat-mu membeli koin yang sama. Apa yang kamu lakukan?"},
+         "pilihan": [
+           {"en": "I check my own reasons before following anyone.", "kualitas": "best", "balasan": {"en": "Good. Your reasons should be your own.", "id": "Bagus. Alasanmu seharusnya milikmu sendiri."}},
+           {"en": "I buy it too, everyone is doing it.", "kualitas": "ok", "balasan": {"en": "Following the crowd can push prices beyond real value.", "id": "Mengikuti keramaian bisa mendorong harga melampaui nilai sebenarnya."}},
+           {"en": "I'll borrow money to join.", "kualitas": "poor", "balasan": {"en": "Borrowing to follow a crowd is dangerous.", "id": "Meminjam untuk ikut-ikutan itu berbahaya."}}
+         ]},
+        {"bram": {"en": "Why do crowds push prices too high?", "id": "Kenapa keramaian bisa mendorong harga terlalu tinggi?"},
+         "pilihan": [
+           {"en": "Excitement spreads fast, and people fear missing out.", "kualitas": "best", "balasan": {"en": "Yes. Fear of missing out can drive bad decisions.", "id": "Ya. Takut ketinggalan bisa mendorong keputusan yang buruk."}},
+           {"en": "Because people are foolish.", "kualitas": "ok", "balasan": {"en": "People aren't foolish, but group emotions are powerful.", "id": "Orang tidak bodoh, tapi emosi kelompok itu sangat kuat."}},
+           {"en": "Because the coin is good.", "kualitas": "poor", "balasan": {"en": "A good story can still come with a price far above its value.", "id": "Cerita yang bagus tetap bisa punya harga jauh di atas nilainya."}}
+         ]},
+        {"bram": {"en": "How can you protect yourself from group excitement?", "id": "Bagaimana kamu bisa melindungi diri dari kegembiraan kelompok?"},
+         "pilihan": [
+           {"en": "Wait, write my plan, and decide calmly.", "kualitas": "best", "balasan": {"en": "Excellent. A written plan keeps you steady in a crowd.", "id": "Bagus sekali. Rencana tertulis membuatmu tetap stabil di tengah keramaian."}},
+           {"en": "Just be careful.", "kualitas": "ok", "balasan": {"en": "Careful helps, but a clear rule works better.", "id": "Berhati-hati memang membantu, tapi aturan yang jelas lebih efektif."}},
+           {"en": "Let the group decide for me.", "kualitas": "poor", "balasan": {"en": "The group isn't responsible for your money. You are.", "id": "Kelompok tidak bertanggung jawab atas uangmu. Kamu yang bertanggung jawab."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D40", "bab": "All Together Now", "judul": "Panic Spreads Fast",
+      "giliran": [
+        {"bram": {"en": "Markets can crash fast when everyone panics. Why does fear spread so quickly?", "id": "Pasar bisa anjlok cepat saat semua orang panik. Kenapa ketakutan menyebar begitu cepat?"},
+         "pilihan": [
+           {"en": "People sell together, and it looks like the end.", "kualitas": "best", "balasan": {"en": "Yes. Collective fear can make a moment look permanent.", "id": "Ya. Ketakutan bersama bisa membuat satu momen terlihat permanen."}},
+           {"en": "Because people are weak.", "kualitas": "ok", "balasan": {"en": "Fear is human. Systems amplify it, but it's understandable.", "id": "Takut itu manusiawi. Sistem memperkuatnya, tapi itu bisa dipahami."}},
+           {"en": "Because the market is evil.", "kualitas": "poor", "balasan": {"en": "Markets reflect human choices, both fear and hope.", "id": "Pasar mencerminkan pilihan manusia, baik rasa takut maupun harapan."}}
+         ]},
+        {"bram": {"en": "So what should you do during a panic?", "id": "Jadi apa yang sebaiknya kamu lakukan saat panik?"},
+         "pilihan": [
+           {"en": "Keep my plan and avoid big decisions.", "kualitas": "best", "balasan": {"en": "Exactly. Panic is the worst time for big moves.", "id": "Tepat sekali. Panik adalah waktu terburuk untuk langkah besar."}},
+           {"en": "Sell fast to avoid losing more.", "kualitas": "ok", "balasan": {"en": "Fast selling in panic often turns temporary losses into permanent ones.", "id": "Menjual cepat saat panik sering mengubah kerugian sementara menjadi permanen."}},
+           {"en": "Buy everything at the bottom.", "kualitas": "poor", "balasan": {"en": "Buying in panic can be risky too, without a plan.", "id": "Membeli saat panik juga berisiko tanpa rencana."}}
+         ]},
+        {"bram": {"en": "What helps you stay calm in the next crash?", "id": "Apa yang membantumu tetap tenang di krisis berikutnya?"},
+         "pilihan": [
+           {"en": "Knowing my plan and my limits in advance.", "kualitas": "best", "balasan": {"en": "Yes. Preparation makes calm easier.", "id": "Ya. Persiapan membuat ketenangan lebih mudah diraih."}},
+           {"en": "Ignoring the news.", "kualitas": "ok", "balasan": {"en": "Ignoring can help a bit, but preparation helps more.", "id": "Mengabaikan sedikit membantu, tapi persiapan jauh lebih membantu."}},
+           {"en": "Checking prices every minute.", "kualitas": "poor", "balasan": {"en": "Constant checking often makes panic worse.", "id": "Mengecek terus sering membuat panik semakin parah."}}
+         ]}
+      ]
+    }
+  ]
+}

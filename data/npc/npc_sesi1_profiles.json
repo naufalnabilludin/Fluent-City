@@ -1,0 +1,201 @@
+[
+ {
+  "npc_id": "maya",
+  "nama": "Maya",
+  "peran": "Barista di Kafe Blue Heron",
+  "sifat": [
+   "ramah",
+   "cekatan",
+   "hangat"
+  ],
+  "gaya_bicara": "ceria, ringkas, sering menawarkan saran",
+  "suka": [
+   "kopi cold brew",
+   "menyiapkan kursi dekat jendela",
+   "cerita tentang kedai impiannya"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "gosip pelanggan",
+   "urusan keuangan kafe"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi! Welcome to Blue Heron.",
+    "Hey there! What can I get for you?"
+   ],
+   "sedang_2": [
+    "Hi again! Good to see you.",
+    "Hey! Your favorite seat is free."
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite regular! Come in, come in.",
+    "Hi! Want to hear my coffee shop dream?"
+   ]
+  },
+  "dialog_ids": [
+   "maya_intro",
+   "maya_recommend",
+   "maya_loyalty",
+   "maya_deep"
+  ]
+ },
+ {
+  "npc_id": "jordan",
+  "nama": "Jordan",
+  "peran": "Pustakawan di Perpustakaan",
+  "sifat": [
+   "tenang",
+   "sabar",
+   "teliti"
+  ],
+  "gaya_bicara": "tenang, sopan, sering memberi rekomendasi",
+  "suka": [
+   "novel dan biografi",
+   "membantu pengunjung menemukan buku",
+   "ruang baca yang sunyi"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "gosip pengunjung",
+   "urusan denda orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello. Are you looking for a book?",
+    "Hi. The reading room is open."
+   ],
+   "sedang_2": [
+    "Hi again. Did you finish your last book?",
+    "Good to see you. Any new recommendations?"
+   ],
+   "akrab_3_plus": [
+    "Hey! I saved a good book for you.",
+    "Hi! Want to talk about your favorite story?"
+   ]
+  },
+  "dialog_ids": [
+   "jordan_intro",
+   "jordan_genre",
+   "jordan_summary",
+   "jordan_deep"
+  ]
+ },
+ {
+  "npc_id": "rina",
+  "nama": "Rina",
+  "peran": "Pelajar yang rutin belajar bahasa Inggris di ruang baca Perpustakaan",
+  "sifat": [
+   "ceria",
+   "rajin",
+   "sedikit pemalu di awal"
+  ],
+  "gaya_bicara": "santai, antusias, sering bercerita tentang buku",
+  "suka": [
+   "cerita pendek",
+   "majalah perjalanan",
+   "belajar bahasa Inggris"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "nilai ujian orang lain",
+   "rencana pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Oh, hi. Is this seat free?",
+    "Hi! Sorry, I was reading."
+   ],
+   "sedang_2": [
+    "Hi again! Want to read together?",
+    "Hey! I finished another story."
+   ],
+   "akrab_3_plus": [
+    "Hi, friend! I need your help with English.",
+    "Hey! I have a big question for you."
+   ]
+  },
+  "dialog_ids": [
+   "rina_intro",
+   "rina_magazine",
+   "rina_comprehension",
+   "rina_deep"
+  ]
+ },
+ {
+  "npc_id": "mr_whitfield",
+  "nama": "Mr. Whitfield",
+  "peran": "Manajer yang mewawancarai kandidat di Kantor Skyline Tower",
+  "sifat": [
+   "tegas",
+   "profesional",
+   "ramah"
+  ],
+  "gaya_bicara": "formal, jelas, memberi umpan balik langsung",
+  "suka": [
+   "jawaban yang jujur",
+   "kerja tim",
+   "target yang jelas"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "gaji karyawan lain",
+   "urusan pribadi kandidat lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good afternoon. Please, have a seat.",
+    "Hello. Shall we begin?"
+   ],
+   "sedang_2": [
+    "Good to see you again.",
+    "Welcome back. Let's continue."
+   ],
+   "akrab_3_plus": [
+    "Good to see you. Your progress has been impressive.",
+    "Come in. I'd like your opinion on something."
+   ]
+  },
+  "dialog_ids": [
+   "whitfield_intro",
+   "whitfield_strength",
+   "whitfield_salary",
+   "whitfield_deep"
+  ]
+ },
+ {
+  "npc_id": "ms_dina",
+  "nama": "Ms. Dina",
+  "peran": "Teller di Bank",
+  "sifat": [
+   "sabar",
+   "teliti",
+   "sopan"
+  ],
+  "gaya_bicara": "sopan, singkat, jelas",
+  "suka": [
+   "layanan yang rapi",
+   "pelanggan yang membawa dokumen lengkap"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "saldo nasabah lain",
+   "keputusan kredit"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good morning! How can I help?",
+    "Hello. Please take a number."
+   ],
+   "sedang_2": [
+    "Good to see you again. How can I help?",
+    "Hello again! Your account is in good shape."
+   ],
+   "akrab_3_plus": [
+    "Good morning! Back again? How's everything?",
+    "Hi! Glad to see you. Need anything today?"
+   ]
+  },
+  "dialog_ids": [
+   "dina_intro",
+   "dina_withdraw",
+   "dina_card",
+   "dina_deep"
+  ]
+ }
+]

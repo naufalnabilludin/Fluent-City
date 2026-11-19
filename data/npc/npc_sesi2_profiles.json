@@ -1,0 +1,199 @@
+[
+ {
+  "npc_id": "chef_lina",
+  "nama": "Chef Lina",
+  "peran": "Koki kepala di Restoran Noodle House",
+  "sifat": [
+   "ramah",
+   "bersemangat",
+   "jujur"
+  ],
+  "gaya_bicara": "hangat, tegas soal rasa, sering menawarkan menu spesial",
+  "suka": [
+   "masakan pedas",
+   "bumbu segar",
+   "pelanggan yang suka makan"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "resep rahasia dapur lain",
+   "gaji karyawan"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi! Welcome to Noodle House.",
+    "Oh, hi! Want the specials again?"
+   ],
+   "sedang_2": [
+    "Hey! Good to see you again.",
+    "Hi! Your usual table is ready."
+   ],
+   "akrab_3_plus": [
+    "Hey, favorite guest! Want to see my new sauce?",
+    "Hi! Come in, I made something special."
+   ]
+  },
+  "dialog_ids": [
+   "lina_intro",
+   "lina_specials",
+   "lina_vegetarian",
+   "lina_deep"
+  ]
+ },
+ {
+  "npc_id": "bagas",
+  "nama": "Bagas",
+  "peran": "Pelayan di Restoran Noodle House",
+  "sifat": [
+   "sigap",
+   "ramah",
+   "sedikit gugup di awal"
+  ],
+  "gaya_bicara": "sopan, ringkas, sering memastikan pesanan",
+  "suka": [
+   "pelanggan yang jelas memesan",
+   "kopi dan teh hangat"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan dapur",
+   "keluhan pelanggan lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi, welcome! Table for how many?",
+    "Hello! Please take a seat."
+   ],
+   "sedang_2": [
+    "Hi again! Ready to order?",
+    "Good to see you. The menu is the same."
+   ],
+   "akrab_3_plus": [
+    "Hey! Back again? Want the usual?",
+    "Hi! Your table by the wall is free."
+   ]
+  },
+  "dialog_ids": [
+   "bagas_intro",
+   "bagas_order",
+   "bagas_spicy",
+   "bagas_bill"
+  ]
+ },
+ {
+  "npc_id": "pak_roni",
+  "nama": "Pak Roni",
+  "peran": "Pemilik minimart FreshMart",
+  "sifat": [
+   "baik hati",
+   "telaten",
+   "suka bercerita"
+  ],
+  "gaya_bicara": "santai, hangat, sering memberi tips belanja",
+  "suka": [
+   "promo",
+   "pelanggan setia",
+   "harga yang jujur"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "gosip toko lain",
+   "utang pelanggan"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Looking for anything special?",
+    "Hi there, the aisles are on your left."
+   ],
+   "sedang_2": [
+    "Hey! Did you find everything?",
+    "Hi again! New promo this week."
+   ],
+   "akrab_3_plus": [
+    "Hey, my regular! Want a tip?",
+    "Hi! I saved a discount for you."
+   ]
+  },
+  "dialog_ids": [
+   "roni_intro",
+   "roni_promo",
+   "roni_cash",
+   "roni_deep"
+  ]
+ },
+ {
+  "npc_id": "dina_cinema",
+  "nama": "Dina",
+  "peran": "Kasir tiket di Star Cinema",
+  "sifat": [
+   "ceria",
+   "cekatan",
+   "suka film"
+  ],
+  "gaya_bicara": "ceria, cepat, sering merekomendasikan film",
+  "suka": [
+   "film aksi dan komedi",
+   "popcorn hangat"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "spoiler film",
+   "harga tiket di bioskop lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi! Which movie do you want to see?",
+    "Hello! Tickets are at the counter."
+   ],
+   "sedang_2": [
+    "Hi again! Want the combo?",
+    "Hey! The early show is starting soon."
+   ],
+   "akrab_3_plus": [
+    "Hey, movie buddy! Got a new film for you?",
+    "Hi! I saved the best seats."
+   ]
+  },
+  "dialog_ids": [
+   "dina_cinema_intro",
+   "dina_ticket",
+   "dina_snack",
+   "dina_movie"
+  ]
+ },
+ {
+  "npc_id": "mr_james",
+  "nama": "Mr. James",
+  "peran": "Resepsionis Hotel City Inn",
+  "sifat": [
+   "formal",
+   "sabar",
+   "teliti"
+  ],
+  "gaya_bicara": "sopan, rapi, suka memastikan tamu nyaman",
+  "suka": [
+   "tamu yang rapi",
+   "kamar yang bersih"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data tamu lain",
+   "tarif khusus tamu lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good evening. Welcome to City Inn.",
+    "Hello. Please come to the front desk."
+   ],
+   "sedang_2": [
+    "Good to see you again. Your room is ready.",
+    "Welcome back. How was your stay?"
+   ],
+   "akrab_3_plus": [
+    "Welcome back, sir! Anything you need?",
+    "Good evening! Your favorite room is available."
+   ]
+  },
+  "dialog_ids": [
+   "james_intro",
+   "james_room",
+   "james_checkout",
+   "james_deep"
+  ]
+ }
+]

@@ -1,0 +1,122 @@
+{
+  "npc": "Bram",
+  "lokasi": "Blue Heron Cafe, Pasar District",
+  "format": "Bram bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Bram membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "D26", "bab": "Surprise!", "judul": "Forecasts Fail",
+      "giliran": [
+        {"bram": {"en": "Everyone thought the pandemic would last forever. What did we learn from that?", "id": "Semua orang mengira pandemi akan berlangsung selamanya. Apa yang kita pelajari?"},
+         "pilihan": [
+           {"en": "Forecasts often miss big events, so I should plan for surprises.", "kualitas": "best", "balasan": {"en": "Exactly. Plan for the unexpected, not only the expected.", "id": "Tepat sekali. Rencanakan untuk yang tak terduga, bukan hanya yang sudah diperkirakan."}},
+           {"en": "Experts are never right.", "kualitas": "ok", "balasan": {"en": "Experts can help, but plans should handle wrong forecasts too.", "id": "Para ahli bisa membantu, tapi rencana juga harus siap jika perkiraannya meleset."}},
+           {"en": "Only conspiracy theories are ever right.", "kualitas": "poor", "balasan": {"en": "Be careful. Many forecasts fail for ordinary reasons.", "id": "Hati-hati. Banyak perkiraan meleset karena alasan yang biasa saja."}}
+         ]},
+        {"bram": {"en": "So what should we plan for?", "id": "Jadi, apa yang sebaiknya kita rencanakan?"},
+         "pilihan": [
+           {"en": "Several possible futures, not just one.", "kualitas": "best", "balasan": {"en": "Right. Flexible plans handle many outcomes.", "id": "Benar. Rencana yang fleksibel bisa menghadapi banyak kemungkinan."}},
+           {"en": "The best-case scenario.", "kualitas": "ok", "balasan": {"en": "Best cases are nice, but planning for them alone is risky.", "id": "Skenario terbaik memang menyenangkan, tapi hanya merencanakan itu berisiko."}},
+           {"en": "The worst case only.", "kualitas": "poor", "balasan": {"en": "Extreme planning can be paralyzing. Balance is key.", "id": "Perencanaan yang ekstrem bisa melumpuhkan. Keseimbangan itu kunci."}}
+         ]},
+        {"bram": {"en": "How can you stay calm when the future is unclear?", "id": "Bagaimana caranya tetap tenang saat masa depan tidak jelas?"},
+         "pilihan": [
+           {"en": "Keep a buffer and review my plan regularly.", "kualitas": "best", "balasan": {"en": "Good habit. Steady routines beat panic.", "id": "Kebiasaan yang bagus. Rutinitas yang stabil lebih baik daripada panik."}},
+           {"en": "Stop thinking about money.", "kualitas": "ok", "balasan": {"en": "Ignoring money makes surprises harder to handle.", "id": "Mengabaikan uang membuat kejutan lebih sulit dihadapi."}},
+           {"en": "Buy gold and forget everything else.", "kualitas": "poor", "balasan": {"en": "Gold can be part of a plan, but it isn't a shortcut for everything.", "id": "Emas bisa menjadi bagian dari rencana, tapi bukan jalan pintas untuk segalanya."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D27", "bab": "Room for Error", "judul": "All In",
+      "giliran": [
+        {"bram": {"en": "You want to put all your savings into one project. Are you sure about that?", "id": "Kamu ingin memasukkan semua tabunganmu ke satu proyek. Yakin?"},
+         "pilihan": [
+           {"en": "No, I'd like to keep part of it safe.", "kualitas": "best", "balasan": {"en": "Good. Leaving room for error is the smart move.", "id": "Bagus. Menyisakan ruang untuk kesalahan adalah langkah yang cerdas."}},
+           {"en": "Yes, I'm very sure.", "kualitas": "ok", "balasan": {"en": "Being sure is the most dangerous feeling in money.", "id": "Merasa yakin adalah perasaan paling berbahaya dalam urusan uang."}},
+           {"en": "Yes, and I'll borrow more too.", "kualitas": "poor", "balasan": {"en": "That adds even more risk. Let's slow down.", "id": "Itu menambah risiko. Mari melambat."}}
+         ]},
+        {"bram": {"en": "What does 'room for error' mean?", "id": "Apa artinya 'ruang untuk kesalahan'?"},
+         "pilihan": [
+           {"en": "Keeping a safe part of my money and not betting everything.", "kualitas": "best", "balasan": {"en": "Exactly. Protect part of your base.", "id": "Tepat sekali. Lindungi sebagian fondasimu."}},
+           {"en": "Being careful with money.", "kualitas": "ok", "balasan": {"en": "Right, but make it specific, like a buffer and diversification.", "id": "Benar, tapi buat lebih spesifik, misalnya dengan penyangga dan diversifikasi."}},
+           {"en": "Making mistakes on purpose.", "kualitas": "poor", "balasan": {"en": "No, it means planning so mistakes don't destroy you.", "id": "Bukan. Artinya merencanakan supaya kesalahan tidak menghancurkanmu."}}
+         ]},
+        {"bram": {"en": "How big should the safe part be?", "id": "Seberapa besar sebaiknya bagian yang aman itu?"},
+         "pilihan": [
+           {"en": "Enough that one failure won't wipe me out.", "kualitas": "best", "balasan": {"en": "Yes. The goal is to survive mistakes.", "id": "Ya. Tujuannya adalah bertahan dari kesalahan."}},
+           {"en": "Just a little bit, like 5%.", "kualitas": "ok", "balasan": {"en": "Maybe too small. Think about what protects your life.", "id": "Mungkin terlalu kecil. Pikirkan apa yang benar-benar melindungi hidupmu."}},
+           {"en": "None, I'll never fail.", "kualitas": "poor", "balasan": {"en": "Everyone fails sometimes. Plan for it.", "id": "Semua orang pernah gagal. Rencanakan untuk itu."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D28", "bab": "Room for Error", "judul": "Distance on the Road",
+      "giliran": [
+        {"bram": {"en": "Why do people drive too fast on rainy roads?", "id": "Kenapa orang mengebut di jalan saat hujan?"},
+         "pilihan": [
+           {"en": "They think nothing will go wrong.", "kualitas": "best", "balasan": {"en": "Right. Overconfidence shows up on the road and in money.", "id": "Benar. Terlalu percaya diri muncul di jalan raya dan juga dalam urusan uang."}},
+           {"en": "They're in a hurry.", "kualitas": "ok", "balasan": {"en": "Hurry is common, and the same thing happens with money decisions.", "id": "Terburu-buru itu biasa, dan hal yang sama terjadi pada keputusan uang."}},
+           {"en": "Rain is fun.", "kualitas": "poor", "balasan": {"en": "Maybe, but rain makes roads slippery, just like markets.", "id": "Mungkin, tapi hujan membuat jalan licin, seperti pasar."}}
+         ]},
+        {"bram": {"en": "What's the money version of keeping distance?", "id": "Apa versi uang dari menjaga jarak?"},
+         "pilihan": [
+           {"en": "A buffer between my plan and the cliff.", "kualitas": "best", "balasan": {"en": "Exactly. Extra distance protects you from sudden stops.", "id": "Tepat sekali. Jarak ekstra melindungimu dari pengereman mendadak."}},
+           {"en": "Saving more.", "kualitas": "ok", "balasan": {"en": "Saving is part of it, but keep the distance in your plan too.", "id": "Menabung memang bagian dari itu, tapi jaga jarak itu di dalam rencanamu juga."}},
+           {"en": "Driving slower only.", "kualitas": "poor", "balasan": {"en": "Slowing down helps, but money needs a real buffer.", "id": "Melambat membantu, tapi uang butuh penyangga yang nyata."}}
+         ]},
+        {"bram": {"en": "What does a good buffer protect you from?", "id": "Dari apa penyangga yang baik melindungimu?"},
+         "pilihan": [
+           {"en": "Sudden surprises that could ruin my plan.", "kualitas": "best", "balasan": {"en": "Yes. A buffer helps you survive surprises.", "id": "Ya. Penyangga membantumu bertahan dari kejutan."}},
+           {"en": "Boredom.", "kualitas": "ok", "balasan": {"en": "Ha, maybe. But its real job is protecting you from surprises.", "id": "Ha, mungkin. Tapi tugas utamanya melindungimu dari kejutan."}},
+           {"en": "Missing out on everything.", "kualitas": "poor", "balasan": {"en": "A buffer protects you from disaster, not from fun.", "id": "Penyangga melindungimu dari bencana, bukan dari kesenangan."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D29", "bab": "You'll Change", "judul": "Retire at 35?",
+      "giliran": [
+        {"bram": {"en": "You want to retire at 35 and live by the beach. Will you always want this?", "id": "Kamu ingin pensiun di usia 35 dan tinggal di pantai. Apakah kamu akan selalu menginginkannya?"},
+         "pilihan": [
+           {"en": "Maybe not. My goals may change.", "kualitas": "best", "balasan": {"en": "Yes. Many people change their minds over time.", "id": "Ya. Banyak orang berubah pikiran seiring waktu."}},
+           {"en": "Yes, I'll always want this.", "kualitas": "ok", "balasan": {"en": "Dreams can last, but life changes. Stay open.", "id": "Impian bisa bertahan, tapi hidup berubah. Tetaplah terbuka."}},
+           {"en": "I don't care what I want later.", "kualitas": "poor", "balasan": {"en": "Your future self deserves a say too.", "id": "Dirimu di masa depan juga berhak punya suara."}}
+         ]},
+        {"bram": {"en": "So should you plan or not?", "id": "Jadi, sebaiknya kamu merencanakan atau tidak?"},
+         "pilihan": [
+           {"en": "Plan, but keep flexibility.", "kualitas": "best", "balasan": {"en": "Exactly. Flexible plans survive changing dreams.", "id": "Tepat sekali. Rencana yang fleksibel bisa bertahan dari impian yang berubah."}},
+           {"en": "No plan, I'll see what happens.", "kualitas": "ok", "balasan": {"en": "Without any plan, flexibility can turn into drifting.", "id": "Tanpa rencana, fleksibilitas bisa berubah menjadi hanyut."}},
+           {"en": "Plan rigidly for one dream only.", "kualitas": "poor", "balasan": {"en": "One rigid dream can trap you if you change.", "id": "Satu impian yang kaku bisa menjebakmu jika kamu berubah."}}
+         ]},
+        {"bram": {"en": "What's a smart way to plan for changing goals?", "id": "Apa cara cerdas untuk merencanakan tujuan yang bisa berubah?"},
+         "pilihan": [
+           {"en": "Build savings and skills that many paths can use.", "kualitas": "best", "balasan": {"en": "Great. Useful assets keep your options open.", "id": "Bagus. Aset yang berguna membuat pilihanmu tetap terbuka."}},
+           {"en": "Pick one dream and never change it.", "kualitas": "ok", "balasan": {"en": "Locking in one dream can limit you later.", "id": "Mengunci satu impian bisa membatasimu nanti."}},
+           {"en": "Ignore planning entirely.", "kualitas": "poor", "balasan": {"en": "Ignoring planning limits your choices the most.", "id": "Mengabaikan perencanaan paling membatasi pilihanmu."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D30", "bab": "You'll Change", "judul": "The Job I Hated",
+      "giliran": [
+        {"bram": {"en": "You used to hate your job, and now you love it. How do you feel about that?", "id": "Dulu kamu membenci pekerjaanmu, sekarang kamu menyukainya. Bagaimana perasaanmu?"},
+         "pilihan": [
+           {"en": "Confused, but I see that my preferences change.", "kualitas": "best", "balasan": {"en": "That's normal. Our future self keeps changing.", "id": "Itu wajar. Diri kita di masa depan terus berubah."}},
+           {"en": "I'm just lucky.", "kualitas": "ok", "balasan": {"en": "Luck helps, but change is often part of growing.", "id": "Keberuntungan membantu, tapi perubahan sering menjadi bagian dari bertumbuh."}},
+           {"en": "I was never sincere before.", "kualitas": "poor", "balasan": {"en": "Feelings often change. Both versions of you were real.", "id": "Perasaan sering berubah. Kedua versi dirimu sama-sama nyata."}}
+         ]},
+        {"bram": {"en": "How should you plan for future versions of yourself?", "id": "Bagaimana sebaiknya kamu merencanakan untuk versi dirimu di masa depan?"},
+         "pilihan": [
+           {"en": "Build a plan that works for many versions of me.", "kualitas": "best", "balasan": {"en": "Yes. Flexible plans respect changing needs.", "id": "Ya. Rencana yang fleksibel menghargai kebutuhan yang berubah."}},
+           {"en": "Plan only for my current self.", "kualitas": "ok", "balasan": {"en": "Your current self won't always be the one deciding.", "id": "Dirimu yang sekarang tidak selalu menjadi orang yang memutuskan."}},
+           {"en": "Plan for what my parents want.", "kualitas": "poor", "balasan": {"en": "Family matters, but your life also needs your own goals.", "id": "Keluarga memang penting, tapi hidupmu juga butuh tujuanmu sendiri."}}
+         ]},
+        {"bram": {"en": "What's one practical step you can take?", "id": "Apa satu langkah praktis yang bisa kamu ambil?"},
+         "pilihan": [
+           {"en": "Review my plan once a year, as my goals change.", "kualitas": "best", "balasan": {"en": "Good habit. Yearly reviews keep plans fresh.", "id": "Kebiasaan yang bagus. Tinjauan tahunan membuat rencana tetap relevan."}},
+           {"en": "Change my plan whenever I feel like it.", "kualitas": "ok", "balasan": {"en": "Frequent changes can be confusing. Review on a schedule.", "id": "Perubahan yang sering bisa membingungkan. Tinjau sesuai jadwal."}},
+           {"en": "Never review, it's a waste of time.", "kualitas": "poor", "balasan": {"en": "A simple yearly check can save you big trouble.", "id": "Pengecekan tahunan yang sederhana bisa menyelamatkanmu dari masalah besar."}}
+         ]}
+      ]
+    }
+  ]
+}

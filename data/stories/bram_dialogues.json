@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "D01-1",
+    "dialog_id": "D01",
+    "judul": "Meeting Bram",
+    "bab": "Bab 1 — No One's Crazy",
+    "speaker": "You",
+    "text_en": "Hi, are you the financial coach? I'm a little nervous about money.",
+    "text_id": "Hai, Anda financial coach ya? Saya agak gugup soal uang."
+  },
+  {
+    "id": "D01-2",
+    "dialog_id": "D01",
+    "judul": "Meeting Bram",
+    "bab": "Bab 1 — No One's Crazy",
+    "speaker": "Bram",
+    "text_en": "Hello, I'm Bram. Feeling nervous is normal. What makes you nervous?",
+    "text_id": "Halo, saya Bram. Merasa gugup itu wajar. Apa yang membuat Anda gugup?"
+  },
+  {
+    "id": "D01-3",
+    "dialog_id": "D01",
+    "judul": "Meeting Bram",
+    "bab": "Bab 1 — No One's Crazy",
+    "speaker": "You",
+    "text_en": "My friend bought a car, and I'm still renting. I feel behind.",
+    "text_id": "Teman saya sudah beli mobil, sedangkan saya masih ngontrak. Rasanya saya tertinggal."
+  },
+  {
+    "id": "D01-4",
+    "dialog_id": "D01",
+    "judul": "Meeting Bram",
+    "bab": "Bab 1 — No One's Crazy",
+    "speaker": "Bram",
+    "text_en": "You and your friend started from different places. Let's not compare starting lines.",
+    "text_id": "Anda dan teman Anda mulai dari tempat yang berbeda. Mari kita tidak membandingkan titik awal."
+  },
+  {
+    "id": "D02-1",
+    "dialog_id": "D02",
+    "judul": "Judging Dad",
+    "bab": "Bab 1 — No One's Crazy",
+    "speaker": "You",
+    "text_en": "My dad never invests. He keeps everything in cash. I think he's crazy.",
+    "text_id": "Ayah saya tidak pernah investasi. Semua disimpan dalam bentuk tunai. Menurut saya dia aneh."
+  },
+  {
+    "id": "D02-2",
+    "dialog_id": "D02",
+    "judul": "Judging Dad",
+    "bab": "Bab 1 — No One's Crazy",
+    "speaker": "Bram",
+    "text_en": "Your dad probably saw money disappear once. Cash feels safe to him. That's not crazy. It's experience.",
+    "text_id": "Ayah Anda mungkin pernah melihat uang hilang sekali. Uang tunai terasa aman baginya. Itu bukan aneh, itu pengalaman."
+  },
+  {
+    "id": "D02-3",
+    "dialog_id": "D02",
+    "judul": "Judging Dad",
+    "bab": "Bab 1 — No One's Crazy",
+    "speaker": "You",
+    "text_en": "So I shouldn't judge him?",
+    "text_id": "Jadi saya tidak boleh menilainya?"
+  },
+  {
+    "id": "D02-4",
+    "dialog_id": "D02",
+    "judul": "Judging Dad",
+    "bab": "Bab 1 — No One's Crazy",
+    "speaker": "Bram",
+    "text_en": "Judge the result, not the person. Then ask: what experience shaped this choice?",
+    "text_id": "Nilai hasilnya, bukan orangnya. Lalu tanya: pengalaman apa yang membentuk pilihan ini?"
+  },
+  {
+    "id": "D03-1",
+    "dialog_id": "D03",
+    "judul": "Three Generations",
+    "bab": "Bab 1 — No One's Crazy",
+    "speaker": "You",
+    "text_en": "My grandmother saves in gold, my parents use credit cards, and I use an app. Who's right?",
+    "text_id": "Nenek saya menabung emas, orang tua saya pakai kartu kredit, dan saya pakai aplikasi. Siapa yang benar?"
+  },
+  {
+    "id": "D03-2",
+    "dialog_id": "D03",
+    "judul": "Three Generations",
+    "bab": "Bab 1 — No One's Crazy",
+    "speaker": "Bram",
+    "text_en": "Each generation lived through different prices, jobs, and crises. Nobody is simply wrong.",
+    "text_id": "Setiap generasi hidup di tengah harga, pekerjaan, dan krisis yang berbeda. Tidak ada yang sepenuhnya salah."
+  },
+  {
+    "id": "D03-3",
+    "dialog_id": "D03",
+    "judul": "Three Generations",
+    "bab": "Bab 1 — No One's Crazy",
+    "speaker": "You",
+    "text_en": "But someone must have the better method!",
+    "text_id": "Tapi pasti ada cara yang lebih baik!"
+  },
+  {
+    "id": "D03-4",
+    "dialog_id": "D03",
+    "judul": "Three Generations",
+    "bab": "Bab 1 — No One's Crazy",
+    "speaker": "Bram",
+    "text_en": "Maybe. But the better method is the one you can keep doing, in your own world.",
+    "text_id": "Mungkin. Tapi cara yang lebih baik adalah cara yang bisa Anda jalani terus, di dunia Anda sendiri."
+  },
+  {
+    "id": "D04-1",
+    "dialog_id": "D04",
+    "judul": "The Crypto Hero",
+    "bab": "Bab 2 — Luck & Risk",
+    "speaker": "You",
+    "text_en": "I read about a young man who made a fortune in crypto. He must be very smart.",
+    "text_id": "Saya baca tentang anak muda yang kaya dari kripto. Pasti dia sangat pintar."
+  },
+  {
+    "id": "D04-2",
+    "dialog_id": "D04",
+    "judul": "The Crypto Hero",
+    "bab": "Bab 2 — Luck & Risk",
+    "speaker": "Bram",
+    "text_en": "Maybe he's smart. But luck played a big role. Thousands made the same bet and lost.",
+    "text_id": "Mungkin dia pintar. Tapi keberuntungan juga berperan besar. Ribuan orang membuat taruhan yang sama dan kalah."
+  },
+  {
+    "id": "D04-3",
+    "dialog_id": "D04",
+    "judul": "The Crypto Hero",
+    "bab": "Bab 2 — Luck & Risk",
+    "speaker": "You",
+    "text_en": "So success isn't always skill?",
+    "text_id": "Jadi kesuksesan tidak selalu karena kemampuan?"
+  },
+  {
+    "id": "D04-4",
+    "dialog_id": "D04",
+    "judul": "The Crypto Hero",
+    "bab": "Bab 2 — Luck & Risk",
+    "speaker": "Bram",
+    "text_en": "Not always. Skill and luck mix together. Be humble when you win, and kind to yourself when you lose.",
+    "text_id": "Tidak selalu. Kemampuan dan keberuntungan bercampur. Rendah hatilah saat menang, dan baik pada diri sendiri saat kalah."
+  },
+  {
+    "id": "D05-1",
+    "dialog_id": "D05",
+    "judul": "The Bonus Investment",
+    "bab": "Bab 2 — Luck & Risk",
+    "speaker": "You",
+    "text_en": "My coworker got a bonus and bought stocks. It doubled! I want to do the same.",
+    "text_id": "Rekan kerja saya dapat bonus lalu beli saham. Naik dua kali lipat! Saya ingin begitu juga."
+  },
+  {
+    "id": "D05-2",
+    "dialog_id": "D05",
+    "judul": "The Bonus Investment",
+    "bab": "Bab 2 — Luck & Risk",
+    "speaker": "Bram",
+    "text_en": "Good for him. But one lucky result can teach the wrong lesson.",
+    "text_id": "Syukurlah untuknya. Tapi satu hasil yang beruntung bisa mengajarkan pelajaran yang salah."
+  },
+  {
+    "id": "D05-3",
+    "dialog_id": "D05",
+    "judul": "The Bonus Investment",
+    "bab": "Bab 2 — Luck & Risk",
+    "speaker": "You",
+    "text_en": "What should I check first?",
+    "text_id": "Apa yang harus saya cek dulu?"
+  },
+  {
+    "id": "D05-4",
+    "dialog_id": "D05",
+    "judul": "The Bonus Investment",
+    "bab": "Bab 2 — Luck & Risk",
+    "speaker": "Bram",
+    "text_en": "Ask: would I still hold this if it dropped by half? If not, the plan doesn't fit you yet.",
+    "text_id": "Tanya: apakah saya masih bertahan jika harganya turun separuh? Kalau tidak, rencana ini belum cocok untuk Anda."
+  },
+  {
+    "id": "D06-1",
+    "dialog_id": "D06",
+    "judul": "Earning More, Feeling Less",
+    "bab": "Bab 3 — Never Enough",
+    "speaker": "You",
+    "text_en": "Coach, I earn more this year, but I still feel broke.",
+    "text_id": "Coach, tahun ini penghasilan saya naik, tapi saya tetap merasa kekurangan."
+  },
+  {
+    "id": "D06-2",
+    "dialog_id": "D06",
+    "judul": "Earning More, Feeling Less",
+    "bab": "Bab 3 — Never Enough",
+    "speaker": "Bram",
+    "text_en": "That happens often. When income rises, wants rise too. The goalpost keeps moving.",
+    "text_id": "Itu sering terjadi. Saat penghasilan naik, keinginan ikut naik. Target terus bergeser."
+  },
+  {
+    "id": "D06-3",
+    "dialog_id": "D06",
+    "judul": "Earning More, Feeling Less",
+    "bab": "Bab 3 — Never Enough",
+    "speaker": "You",
+    "text_en": "How do I stop that?",
+    "text_id": "Bagaimana cara menghentikannya?"
+  },
+  {
+    "id": "D06-4",
+    "dialog_id": "D06",
+    "judul": "Earning More, Feeling Less",
+    "bab": "Bab 3 — Never Enough",
+    "speaker": "Bram",
+    "text_en": "Decide what \"enough\" looks like before you earn more. Write it down.",
+    "text_id": "Tentukan dulu seperti apa \"cukup\" itu sebelum penghasilan naik. Tuliskan."
+  },
+  {
+    "id": "D07-1",
+    "dialog_id": "D07",
+    "judul": "The Neighbor's SUV",
+    "bab": "Bab 3 — Never Enough",
+    "speaker": "You",
+    "text_en": "My neighbor has a bigger house and a new SUV. I feel left behind.",
+    "text_id": "Tetangga saya punya rumah lebih besar dan SUV baru. Saya merasa tertinggal."
+  },
+  {
+    "id": "D07-2",
+    "dialog_id": "D07",
+    "judul": "The Neighbor's SUV",
+    "bab": "Bab 3 — Never Enough",
+    "speaker": "Bram",
+    "text_en": "Comparing is the fastest way to feel poor, even with a good income. Who are you trying to impress?",
+    "text_id": "Membandingkan adalah cara tercepat untuk merasa miskin, meski penghasilan Anda baik. Anda ingin mengesankan siapa?"
+  },
+  {
+    "id": "D07-3",
+    "dialog_id": "D07",
+    "judul": "The Neighbor's SUV",
+    "bab": "Bab 3 — Never Enough",
+    "speaker": "You",
+    "text_en": "Honestly... I don't know anymore.",
+    "text_id": "Jujur saja... saya sudah tidak tahu lagi."
+  },
+  {
+    "id": "D07-4",
+    "dialog_id": "D07",
+    "judul": "The Neighbor's SUV",
+    "bab": "Bab 3 — Never Enough",
+    "speaker": "Bram",
+    "text_en": "Start there. Knowing that is worth more than any new car.",
+    "text_id": "Mulai dari situ. Mengetahui hal itu lebih berharga daripada mobil baru mana pun."
+  },
+  {
+    "id": "D08-1",
+    "dialog_id": "D08",
+    "judul": "Boring Compounding?",
+    "bab": "Bab 4 — Confounding Compounding",
+    "speaker": "You",
+    "text_en": "Compounding sounds boring. Why does everyone talk about it?",
+    "text_id": "Bunga majemuk kedengarannya membosankan. Kenapa semua orang membicarakannya?"
+  },
+  {
+    "id": "D08-2",
+    "dialog_id": "D08",
+    "judul": "Boring Compounding?",
+    "bab": "Bab 4 — Confounding Compounding",
+    "speaker": "Bram",
+    "text_en": "Because time does the heavy lifting. Growth earns its own growth.",
+    "text_id": "Karena waktu yang bekerja keras. Pertumbuhan menghasilkan pertumbuhan lagi."
+  },
+  {
+    "id": "D08-3",
+    "dialog_id": "D08",
+    "judul": "Boring Compounding?",
+    "bab": "Bab 4 — Confounding Compounding",
+    "speaker": "You",
+    "text_en": "Give me an example.",
+    "text_id": "Berikan saya contoh."
+  },
+  {
+    "id": "D08-4",
+    "dialog_id": "D08",
+    "judul": "Boring Compounding?",
+    "bab": "Bab 4 — Confounding Compounding",
+    "speaker": "Bram",
+    "text_en": "Invest Rp1 million a month at 8% a year for 30 years. You put in Rp360 million, but you end with about Rp1.49 billion. Time does most of that work.",
+    "text_id": "Investasikan Rp1 juta per bulan dengan imbal hasil 8% per tahun selama 30 tahun. Anda menyetor Rp360 juta, tapi akhirnya sekitar Rp1,49 miliar. Waktu yang mengerjakan sebagian besar itu."
+  },
+  {
+    "id": "D09-1",
+    "dialog_id": "D09",
+    "judul": "Buffett's Secret",
+    "bab": "Bab 4 — Confounding Compounding",
+    "speaker": "You",
+    "text_en": "Warren Buffett is the richest investor, right? How did he do it?",
+    "text_id": "Warren Buffett investor terkaya, kan? Bagaimana dia bisa begitu?"
+  },
+  {
+    "id": "D09-2",
+    "dialog_id": "D09",
+    "judul": "Buffett's Secret",
+    "bab": "Bab 4 — Confounding Compounding",
+    "speaker": "Bram",
+    "text_en": "Much of his wealth came late in life, after decades of compounding.",
+    "text_id": "Sebagian besar kekayaannya datang di usia lanjut, setelah puluhan tahun berbunga majemuk."
+  },
+  {
+    "id": "D09-3",
+    "dialog_id": "D09",
+    "judul": "Buffett's Secret",
+    "bab": "Bab 4 — Confounding Compounding",
+    "speaker": "You",
+    "text_en": "So I should focus on time, not returns?",
+    "text_id": "Jadi saya harus fokus pada waktu, bukan imbal hasil?"
+  },
+  {
+    "id": "D09-4",
+    "dialog_id": "D09",
+    "judul": "Buffett's Secret",
+    "bab": "Bab 4 — Confounding Compounding",
+    "speaker": "Bram",
+    "text_en": "Both matter. But don't break the chain. A bad year is fine. Quitting is the real mistake.",
+    "text_id": "Keduanya penting. Tapi jangan putus rantainya. Satu tahun buruk itu wajar. Berhenti adalah kesalahan yang sebenarnya."
+  },
+  {
+    "id": "D10-1",
+    "dialog_id": "D10",
+    "judul": "Down 20%",
+    "bab": "Bab 4 — Confounding Compounding",
+    "speaker": "You",
+    "text_en": "I invested for two years and I'm down 20%. I want to quit.",
+    "text_id": "Saya sudah investasi dua tahun dan rugi 20%. Saya ingin berhenti."
+  },
+  {
+    "id": "D10-2",
+    "dialog_id": "D10",
+    "judul": "Down 20%",
+    "bab": "Bab 4 — Confounding Compounding",
+    "speaker": "Bram",
+    "text_en": "Did you need that money in two years?",
+    "text_id": "Apakah Anda butuh uang itu dalam dua tahun?"
+  },
+  {
+    "id": "D10-3",
+    "dialog_id": "D10",
+    "judul": "Down 20%",
+    "bab": "Bab 4 — Confounding Compounding",
+    "speaker": "You",
+    "text_en": "No, it's for retirement.",
+    "text_id": "Tidak, ini untuk pensiun."
+  },
+  {
+    "id": "D10-4",
+    "dialog_id": "D10",
+    "judul": "Down 20%",
+    "bab": "Bab 4 — Confounding Compounding",
+    "speaker": "Bram",
+    "text_en": "Then a 20% dip on a long road is noise. Stay on the road.",
+    "text_id": "Kalau begitu, penurunan 20% di jalan panjang hanyalah kebisingan. Tetaplah di jalurnya."
+  },
+  {
+    "id": "D11-1",
+    "dialog_id": "D11",
+    "judul": "Offense and Defense",
+    "bab": "Bab 5 — Getting Wealthy vs. Staying Wealthy",
+    "speaker": "You",
+    "text_en": "How do rich people get rich?",
+    "text_id": "Bagaimana orang kaya bisa menjadi kaya?"
+  },
+  {
+    "id": "D11-2",
+    "dialog_id": "D11",
+    "judul": "Offense and Defense",
+    "bab": "Bab 5 — Getting Wealthy vs. Staying Wealthy",
+    "speaker": "Bram",
+    "text_en": "They take risks, work hard, and say yes to chances.",
+    "text_id": "Mereka mengambil risiko, bekerja keras, dan berani mengambil peluang."
+  },
+  {
+    "id": "D11-3",
+    "dialog_id": "D11",
+    "judul": "Offense and Defense",
+    "bab": "Bab 5 — Getting Wealthy vs. Staying Wealthy",
+    "speaker": "You",
+    "text_en": "And staying rich?",
+    "text_id": "Lalu bagaimana agar tetap kaya?"
+  },
+  {
+    "id": "D11-4",
+    "dialog_id": "D11",
+    "judul": "Offense and Defense",
+    "bab": "Bab 5 — Getting Wealthy vs. Staying Wealthy",
+    "speaker": "Bram",
+    "text_en": "That requires the opposite: humility, caution, and avoiding big mistakes. Getting is offense. Keeping is defense.",
+    "text_id": "Itu membutuhkan kebalikannya: rendah hati, hati-hati, dan menghindari kesalahan besar. Mendapatkan itu menyerang. Menjaga itu bertahan."
+  },
+  {
+    "id": "D12-1",
+    "dialog_id": "D12",
+    "judul": "Only Bet What You Can Lose",
+    "bab": "Bab 5 — Getting Wealthy vs. Staying Wealthy",
+    "speaker": "You",
+    "text_en": "My friend says a business opportunity is a sure thing. I want to invest everything.",
+    "text_id": "Teman saya bilang peluang bisnis ini pasti untung. Saya ingin investasikan semuanya."
+  },
+  {
+    "id": "D12-2",
+    "dialog_id": "D12",
+    "judul": "Only Bet What You Can Lose",
+    "bab": "Bab 5 — Getting Wealthy vs. Staying Wealthy",
+    "speaker": "Bram",
+    "text_en": "Be careful. Few gains are worth losing everything over. Survival comes first.",
+    "text_id": "Hati-hati. Sedikit sekali keuntungan yang sepadan dengan kehilangan segalanya. Bertahan hidup nomor satu."
+  },
+  {
+    "id": "D12-3",
+    "dialog_id": "D12",
+    "judul": "Only Bet What You Can Lose",
+    "bab": "Bab 5 — Getting Wealthy vs. Staying Wealthy",
+    "speaker": "You",
+    "text_en": "What if it works?",
+    "text_id": "Bagaimana jika berhasil?"
+  },
+  {
+    "id": "D12-4",
+    "dialog_id": "D12",
+    "judul": "Only Bet What You Can Lose",
+    "bab": "Bab 5 — Getting Wealthy vs. Staying Wealthy",
+    "speaker": "Bram",
+    "text_en": "Then you'll still be around to enjoy it. Only bet what you can afford to lose.",
+    "text_id": "Maka Anda masih ada untuk menikmatinya. Pertaruhkan hanya yang sanggup Anda kehilangan."
+  },
+  {
+    "id": "D13-1",
+    "dialog_id": "D13",
+    "judul": "Why Is My Portfolio Boring?",
+    "bab": "Bab 6 — Tails, You Win",
+    "speaker": "You",
+    "text_en": "My investments give small gains. My friend's portfolio looks much bigger. Why?",
+    "text_id": "Investasi saya memberi untung kecil. Portofolio teman saya terlihat jauh lebih besar. Kenapa?"
+  },
+  {
+    "id": "D13-2",
+    "dialog_id": "D13",
+    "judul": "Why Is My Portfolio Boring?",
+    "bab": "Bab 6 — Tails, You Win",
+    "speaker": "Bram",
+    "text_en": "Some investments have a few huge winners that pay for many losers. Missing them can hurt you.",
+    "text_id": "Ada investasi yang punya sedikit pemenang besar yang menutupi banyak kerugian. Melewatkannya bisa merugikan Anda."
+  },
+  {
+    "id": "D13-3",
+    "dialog_id": "D13",
+    "judul": "Why Is My Portfolio Boring?",
+    "bab": "Bab 6 — Tails, You Win",
+    "speaker": "You",
+    "text_en": "So I should buy risky stocks?",
+    "text_id": "Jadi saya harus beli saham berisiko?"
+  },
+  {
+    "id": "D13-4",
+    "dialog_id": "D13",
+    "judul": "Why Is My Portfolio Boring?",
+    "bab": "Bab 6 — Tails, You Win",
+    "speaker": "Bram",
+    "text_en": "Not everything. Spread your risk and stay in the game long enough for a big winner to arrive.",
+    "text_id": "Jangan semuanya. Sebar risikonya dan tetap bermain cukup lama agar pemenang besar itu datang."
+  },
+  {
+    "id": "D14-1",
+    "dialog_id": "D14",
+    "judul": "I Sold Too Early",
+    "bab": "Bab 6 — Tails, You Win",
+    "speaker": "You",
+    "text_en": "I sold a stock too early. It doubled after I sold.",
+    "text_id": "Saya menjual saham terlalu cepat. Setelah saya jual, harganya naik dua kali lipat."
+  },
+  {
+    "id": "D14-2",
+    "dialog_id": "D14",
+    "judul": "I Sold Too Early",
+    "bab": "Bab 6 — Tails, You Win",
+    "speaker": "Bram",
+    "text_en": "That happens to almost everyone. Great long-term winners often look boring for years.",
+    "text_id": "Itu terjadi pada hampir semua orang. Pemenang jangka panjang yang hebat sering terlihat membosankan selama bertahun-tahun."
+  },
+  {
+    "id": "D14-3",
+    "dialog_id": "D14",
+    "judul": "I Sold Too Early",
+    "bab": "Bab 6 — Tails, You Win",
+    "speaker": "You",
+    "text_en": "I still feel regret.",
+    "text_id": "Saya masih menyesal."
+  },
+  {
+    "id": "D14-4",
+    "dialog_id": "D14",
+    "judul": "I Sold Too Early",
+    "bab": "Bab 6 — Tails, You Win",
+    "speaker": "Bram",
+    "text_en": "Regret means you care. Let it teach you to hold good plans longer.",
+    "text_id": "Penyesalan artinya Anda peduli. Biarkan itu mengajari Anda untuk memegang rencana yang baik lebih lama."
+  },
+  {
+    "id": "D15-1",
+    "dialog_id": "D15",
+    "judul": "What Money Really Buys",
+    "bab": "Bab 7 — Freedom",
+    "speaker": "You",
+    "text_en": "Why do you say money is about freedom?",
+    "text_id": "Kenapa Anda bilang uang itu soal kebebasan?"
+  },
+  {
+    "id": "D15-2",
+    "dialog_id": "D15",
+    "judul": "What Money Really Buys",
+    "bab": "Bab 7 — Freedom",
+    "speaker": "Bram",
+    "text_en": "Money buys control over your time. That's what keeps people happy, more than the car or the watch.",
+    "text_id": "Uang membeli kendali atas waktu Anda. Itu yang membuat orang bahagia, lebih dari mobil atau jam tangan."
+  },
+  {
+    "id": "D15-3",
+    "dialog_id": "D15",
+    "judul": "What Money Really Buys",
+    "bab": "Bab 7 — Freedom",
+    "speaker": "You",
+    "text_en": "I never thought of it that way.",
+    "text_id": "Saya belum pernah berpikir begitu."
+  },
+  {
+    "id": "D15-4",
+    "dialog_id": "D15",
+    "judul": "What Money Really Buys",
+    "bab": "Bab 7 — Freedom",
+    "speaker": "Bram",
+    "text_en": "Ask yourself: what would you do with a free Tuesday?",
+    "text_id": "Tanyakan pada diri Anda: apa yang akan Anda lakukan dengan hari Selasa yang bebas?"
+  },
+  {
+    "id": "D16-1",
+    "dialog_id": "D16",
+    "judul": "The Power to Say No",
+    "bab": "Bab 7 — Freedom",
+    "speaker": "You",
+    "text_en": "My boss wants me to work every weekend. I'm afraid to say no.",
+    "text_id": "Atasan saya ingin saya bekerja setiap akhir pekan. Saya takut menolak."
+  },
+  {
+    "id": "D16-2",
+    "dialog_id": "D16",
+    "judul": "The Power to Say No",
+    "bab": "Bab 7 — Freedom",
+    "speaker": "Bram",
+    "text_en": "Savings give you the power to say no. Every month you save buys a little freedom.",
+    "text_id": "Tabungan memberi Anda kekuatan untuk menolak. Setiap bulan Anda menabung, Anda membeli sedikit kebebasan."
+  },
+  {
+    "id": "D16-3",
+    "dialog_id": "D16",
+    "judul": "The Power to Say No",
+    "bab": "Bab 7 — Freedom",
+    "speaker": "You",
+    "text_en": "Even a small amount?",
+    "text_id": "Walaupun jumlahnya kecil?"
+  },
+  {
+    "id": "D16-4",
+    "dialog_id": "D16",
+    "judul": "The Power to Say No",
+    "bab": "Bab 7 — Freedom",
+    "speaker": "Bram",
+    "text_en": "Especially a small amount. Freedom starts small.",
+    "text_id": "Terutama jumlah kecil. Kebebasan dimulai dari yang kecil."
+  },
+  {
+    "id": "D17-1",
+    "dialog_id": "D17",
+    "judul": "Luxury for Respect",
+    "bab": "Bab 8 — The Man in the Car Paradox",
+    "speaker": "You",
+    "text_en": "I want a luxury car so people respect me.",
+    "text_id": "Saya ingin mobil mewah supaya orang menghormati saya."
+  },
+  {
+    "id": "D17-2",
+    "dialog_id": "D17",
+    "judul": "Luxury for Respect",
+    "bab": "Bab 8 — The Man in the Car Paradox",
+    "speaker": "Bram",
+    "text_en": "Think about who notices. Most people are busy thinking about themselves.",
+    "text_id": "Pikirkan siapa yang memperhatikan. Kebanyakan orang sibuk memikirkan dirinya sendiri."
+  },
+  {
+    "id": "D17-3",
+    "dialog_id": "D17",
+    "judul": "Luxury for Respect",
+    "bab": "Bab 8 — The Man in the Car Paradox",
+    "speaker": "You",
+    "text_en": "But they do notice it!",
+    "text_id": "Tapi mereka pasti memperhatikannya!"
+  },
+  {
+    "id": "D17-4",
+    "dialog_id": "D17",
+    "judul": "Luxury for Respect",
+    "bab": "Bab 8 — The Man in the Car Paradox",
+    "speaker": "Bram",
+    "text_en": "For a day, maybe. Then they forget. The car stays in your monthly budget for years.",
+    "text_id": "Mungkin sehari. Setelah itu mereka lupa. Mobil itu tetap ada di anggaran bulanan Anda selama bertahun-tahun."
+  },
+  {
+    "id": "D18-1",
+    "dialog_id": "D18",
+    "judul": "Quiet Wealth",
+    "bab": "Bab 8 — The Man in the Car Paradox",
+    "speaker": "You",
+    "text_en": "Why do some rich people look poor?",
+    "text_id": "Kenapa ada orang kaya yang terlihat miskin?"
+  },
+  {
+    "id": "D18-2",
+    "dialog_id": "D18",
+    "judul": "Quiet Wealth",
+    "bab": "Bab 8 — The Man in the Car Paradox",
+    "speaker": "Bram",
+    "text_en": "Because they aren't showing off. Wealth is often quiet.",
+    "text_id": "Karena mereka tidak pamer. Kekayaan sering kali diam-diam."
+  },
+  {
+    "id": "D18-3",
+    "dialog_id": "D18",
+    "judul": "Quiet Wealth",
+    "bab": "Bab 8 — The Man in the Car Paradox",
+    "speaker": "You",
+    "text_en": "So the man in the old car might have the money?",
+    "text_id": "Jadi orang dengan mobil tua itu mungkin punya uang?"
+  },
+  {
+    "id": "D18-4",
+    "dialog_id": "D18",
+    "judul": "Quiet Wealth",
+    "bab": "Bab 8 — The Man in the Car Paradox",
+    "speaker": "Bram",
+    "text_en": "That's the paradox. Showing off often works against real wealth.",
+    "text_id": "Itulah paradoksnya. Pamer sering justru bertentangan dengan kekayaan yang sebenarnya."
+  },
+  {
+    "id": "D19-1",
+    "dialog_id": "D19",
+    "judul": "The Uncle with the Old Car",
+    "bab": "Bab 9 — Wealth Is What You Don't See",
+    "speaker": "You",
+    "text_en": "My uncle drives an old car and lives simply. Does he really have money?",
+    "text_id": "Paman saya naik mobil tua dan hidup sederhana. Apa dia benar-benar punya uang?"
+  },
+  {
+    "id": "D19-2",
+    "dialog_id": "D19",
+    "judul": "The Uncle with the Old Car",
+    "bab": "Bab 9 — Wealth Is What You Don't See",
+    "speaker": "Bram",
+    "text_en": "Maybe. Wealth is what you don't see: the money you didn't spend, sitting in savings.",
+    "text_id": "Mungkin. Kekayaan adalah yang tidak terlihat: uang yang tidak dibelanjakan, tersimpan di tabungan."
+  },
+  {
+    "id": "D19-3",
+    "dialog_id": "D19",
+    "judul": "The Uncle with the Old Car",
+    "bab": "Bab 9 — Wealth Is What You Don't See",
+    "speaker": "You",
+    "text_en": "Like the man who saved millions while working as a janitor?",
+    "text_id": "Seperti orang yang menabung jutaan dolar sambil bekerja sebagai petugas kebersihan?"
+  },
+  {
+    "id": "D19-4",
+    "dialog_id": "D19",
+    "judul": "The Uncle with the Old Car",
+    "bab": "Bab 9 — Wealth Is What You Don't See",
+    "speaker": "Bram",
+    "text_en": "Yes, Ronald Read. He was a modest worker who quietly built about 8 million dollars.",
+    "text_id": "Ya, Ronald Read. Seorang pekerja sederhana yang diam-diam mengumpulkan sekitar 8 juta dolar."
+  },
+  {
+    "id": "D20-1",
+    "dialog_id": "D20",
+    "judul": "Success Is Not Showing",
+    "bab": "Bab 9 — Wealth Is What You Don't See",
+    "speaker": "You",
+    "text_en": "People say I should buy nice things to look successful.",
+    "text_id": "Orang-orang bilang saya harus membeli barang bagus supaya terlihat sukses."
+  },
+  {
+    "id": "D20-2",
+    "dialog_id": "D20",
+    "judul": "Success Is Not Showing",
+    "bab": "Bab 9 — Wealth Is What You Don't See",
+    "speaker": "Bram",
+    "text_en": "Looking successful and being wealthy are different things.",
+    "text_id": "Terlihat sukses dan menjadi kaya itu dua hal yang berbeda."
+  },
+  {
+    "id": "D20-3",
+    "dialog_id": "D20",
+    "judul": "Success Is Not Showing",
+    "bab": "Bab 9 — Wealth Is What You Don't See",
+    "speaker": "You",
+    "text_en": "So what's my real success?",
+    "text_id": "Lalu apa kesuksesan saya yang sebenarnya?"
+  },
+  {
+    "id": "D20-4",
+    "dialog_id": "D20",
+    "judul": "Success Is Not Showing",
+    "bab": "Bab 9 — Wealth Is What You Don't See",
+    "speaker": "Bram",
+    "text_en": "Savings. It's proof you don't depend on anyone.",
+    "text_id": "Tabungan. Itu bukti bahwa Anda tidak bergantung pada siapa pun."
+  },
+  {
+    "id": "D21-1",
+    "dialog_id": "D21",
+    "judul": "Saving Without a Goal",
+    "bab": "Bab 10 — Save Money",
+    "speaker": "You",
+    "text_en": "I don't have a specific goal for my savings. Is that bad?",
+    "text_id": "Saya tidak punya tujuan khusus untuk tabungan saya. Apakah itu buruk?"
+  },
+  {
+    "id": "D21-2",
+    "dialog_id": "D21",
+    "judul": "Saving Without a Goal",
+    "bab": "Bab 10 — Save Money",
+    "speaker": "Bram",
+    "text_en": "Not necessarily. Savings without a fixed goal gives you flexibility for surprises.",
+    "text_id": "Belum tentu. Tabungan tanpa tujuan pasti memberi Anda fleksibilitas untuk menghadapi kejutan."
+  },
+  {
+    "id": "D21-3",
+    "dialog_id": "D21",
+    "judul": "Saving Without a Goal",
+    "bab": "Bab 10 — Save Money",
+    "speaker": "You",
+    "text_en": "Really?",
+    "text_id": "Benarkah?"
+  },
+  {
+    "id": "D21-4",
+    "dialog_id": "D21",
+    "judul": "Saving Without a Goal",
+    "bab": "Bab 10 — Save Money",
+    "speaker": "Bram",
+    "text_en": "Yes. When life surprises you, cash gives you options. You don't have to borrow.",
+    "text_id": "Benar. Saat hidup memberi kejutan, uang tunai memberi pilihan. Anda tidak perlu berutang."
+  },
+  {
+    "id": "D22-1",
+    "dialog_id": "D22",
+    "judul": "Earn Well, Spend All",
+    "bab": "Bab 10 — Save Money",
+    "speaker": "You",
+    "text_en": "I earn well, but I always spend everything.",
+    "text_id": "Penghasilan saya cukup besar, tapi selalu habis."
+  },
+  {
+    "id": "D22-2",
+    "dialog_id": "D22",
+    "judul": "Earn Well, Spend All",
+    "bab": "Bab 10 — Save Money",
+    "speaker": "Bram",
+    "text_en": "Saving is a behavior, not an income level. Set it up automatically on payday.",
+    "text_id": "Menabung itu perilaku, bukan tingkat penghasilan. Atur otomatis setiap gajian."
+  },
+  {
+    "id": "D22-3",
+    "dialog_id": "D22",
+    "judul": "Earn Well, Spend All",
+    "bab": "Bab 10 — Save Money",
+    "speaker": "You",
+    "text_en": "What percentage should I save?",
+    "text_id": "Berapa persen yang sebaiknya saya tabung?"
+  },
+  {
+    "id": "D22-4",
+    "dialog_id": "D22",
+    "judul": "Earn Well, Spend All",
+    "bab": "Bab 10 — Save Money",
+    "speaker": "Bram",
+    "text_en": "Start with what you can keep without stress. Consistency beats the perfect number.",
+    "text_id": "Mulailah dari jumlah yang bisa Anda simpan tanpa stres. Konsistensi lebih penting daripada angka yang sempurna."
+  },
+  {
+    "id": "D23-1",
+    "dialog_id": "D23",
+    "judul": "The Scary Spreadsheet",
+    "bab": "Bab 11 — Reasonable > Rational",
+    "speaker": "You",
+    "text_en": "My spreadsheet says I should invest everything in index funds. But I'm scared.",
+    "text_id": "Spreadsheet saya bilang sebaiknya semua masuk ke reksa dana indeks. Tapi saya takut."
+  },
+  {
+    "id": "D23-2",
+    "dialog_id": "D23",
+    "judul": "The Scary Spreadsheet",
+    "bab": "Bab 11 — Reasonable > Rational",
+    "speaker": "Bram",
+    "text_en": "The spreadsheet is rational, but you are human.",
+    "text_id": "Spreadsheet itu rasional, tapi Anda manusia."
+  },
+  {
+    "id": "D23-3",
+    "dialog_id": "D23",
+    "judul": "The Scary Spreadsheet",
+    "bab": "Bab 11 — Reasonable > Rational",
+    "speaker": "You",
+    "text_en": "So I should follow my feelings?",
+    "text_id": "Jadi saya harus mengikuti perasaan?"
+  },
+  {
+    "id": "D23-4",
+    "dialog_id": "D23",
+    "judul": "The Scary Spreadsheet",
+    "bab": "Bab 11 — Reasonable > Rational",
+    "speaker": "Bram",
+    "text_en": "Not only feelings. Find a plan that is sensible enough to keep when markets fall.",
+    "text_id": "Bukan hanya perasaan. Carilah rencana yang cukup masuk akal untuk tetap dijalani saat pasar turun."
+  },
+  {
+    "id": "D24-1",
+    "dialog_id": "D24",
+    "judul": "Interest Rates and Sleep",
+    "bab": "Bab 11 — Reasonable > Rational",
+    "speaker": "You",
+    "text_en": "I want to buy a house, but interest rates are high. What should I do?",
+    "text_id": "Saya ingin beli rumah, tapi suku bunga tinggi. Apa yang harus saya lakukan?"
+  },
+  {
+    "id": "D24-2",
+    "dialog_id": "D24",
+    "judul": "Interest Rates and Sleep",
+    "bab": "Bab 11 — Reasonable > Rational",
+    "speaker": "Bram",
+    "text_en": "Think about what you can live with for years. The math may be perfect, but your sleep matters too.",
+    "text_id": "Pikirkan apa yang bisa Anda jalani selama bertahun-tahun. Hitungannya bisa sempurna, tapi tidur Anda juga penting."
+  },
+  {
+    "id": "D24-3",
+    "dialog_id": "D24",
+    "judul": "Interest Rates and Sleep",
+    "bab": "Bab 11 — Reasonable > Rational",
+    "speaker": "You",
+    "text_en": "So peace of mind counts?",
+    "text_id": "Jadi ketenangan pikiran juga dihitung?"
+  },
+  {
+    "id": "D24-4",
+    "dialog_id": "D24",
+    "judul": "Interest Rates and Sleep",
+    "bab": "Bab 11 — Reasonable > Rational",
+    "speaker": "Bram",
+    "text_en": "Yes. A plan that keeps you calm is a financial asset.",
+    "text_id": "Ya. Rencana yang membuat Anda tenang adalah aset keuangan juga."
+  },
+  {
+    "id": "D25-1",
+    "dialog_id": "D25",
+    "judul": "The Layoff",
+    "bab": "Bab 12 — Surprise!",
+    "speaker": "You",
+    "text_en": "I didn't expect my company to lay off people last year. Did I plan wrong?",
+    "text_id": "Saya tidak menyangka perusahaan saya melakukan PHK tahun lalu. Apakah saya salah merencanakan?"
+  },
+  {
+    "id": "D25-2",
+    "dialog_id": "D25",
+    "judul": "The Layoff",
+    "bab": "Bab 12 — Surprise!",
+    "speaker": "Bram",
+    "text_en": "Nobody can predict everything. History is full of surprises.",
+    "text_id": "Tidak ada yang bisa memprediksi semuanya. Sejarah penuh kejutan."
+  },
+  {
+    "id": "D25-3",
+    "dialog_id": "D25",
+    "judul": "The Layoff",
+    "bab": "Bab 12 — Surprise!",
+    "speaker": "You",
+    "text_en": "Was I ready for one?",
+    "text_id": "Apakah saya siap menghadapinya?"
+  },
+  {
+    "id": "D25-4",
+    "dialog_id": "D25",
+    "judul": "The Layoff",
+    "bab": "Bab 12 — Surprise!",
+    "speaker": "Bram",
+    "text_en": "Not really? Then build a buffer now. Surprises always come back.",
+    "text_id": "Belum? Kalau begitu, bangun penyangga sekarang. Kejutan selalu datang lagi."
+  },
+  {
+    "id": "D26-1",
+    "dialog_id": "D26",
+    "judul": "Forecasts Fail",
+    "bab": "Bab 12 — Surprise!",
+    "speaker": "You",
+    "text_en": "Everyone thought the pandemic would last forever. Then it ended.",
+    "text_id": "Semua orang mengira pandemi akan berlangsung selamanya. Lalu berakhir."
+  },
+  {
+    "id": "D26-2",
+    "dialog_id": "D26",
+    "judul": "Forecasts Fail",
+    "bab": "Bab 12 — Surprise!",
+    "speaker": "Bram",
+    "text_en": "Right. Forecasts often miss the big events.",
+    "text_id": "Benar. Ramalan sering meleset dari peristiwa besar."
+  },
+  {
+    "id": "D26-3",
+    "dialog_id": "D26",
+    "judul": "Forecasts Fail",
+    "bab": "Bab 12 — Surprise!",
+    "speaker": "You",
+    "text_en": "So what should we plan for?",
+    "text_id": "Jadi, apa yang harus kita rencanakan?"
+  },
+  {
+    "id": "D26-4",
+    "dialog_id": "D26",
+    "judul": "Forecasts Fail",
+    "bab": "Bab 12 — Surprise!",
+    "speaker": "Bram",
+    "text_en": "Plan for the unexpected, not only the expected.",
+    "text_id": "Rencanakan untuk hal yang tak terduga, bukan hanya yang sudah diperkirakan."
+  },
+  {
+    "id": "D27-1",
+    "dialog_id": "D27",
+    "judul": "All In",
+    "bab": "Bab 13 — Room for Error",
+    "speaker": "You",
+    "text_en": "I'll put all my savings into one project. I'm sure it'll work.",
+    "text_id": "Saya akan masukkan semua tabungan saya ke satu proyek. Saya yakin akan berhasil."
+  },
+  {
+    "id": "D27-2",
+    "dialog_id": "D27",
+    "judul": "All In",
+    "bab": "Bab 13 — Room for Error",
+    "speaker": "Bram",
+    "text_en": "Being sure is the most dangerous feeling in money.",
+    "text_id": "Merasa yakin adalah perasaan paling berbahaya dalam urusan uang."
+  },
+  {
+    "id": "D27-3",
+    "dialog_id": "D27",
+    "judul": "All In",
+    "bab": "Bab 13 — Room for Error",
+    "speaker": "You",
+    "text_en": "What should I do instead?",
+    "text_id": "Lalu apa yang sebaiknya saya lakukan?"
+  },
+  {
+    "id": "D27-4",
+    "dialog_id": "D27",
+    "judul": "All In",
+    "bab": "Bab 13 — Room for Error",
+    "speaker": "Bram",
+    "text_en": "Leave room for error. Keep part of your money safe, and never bet everything on one outcome.",
+    "text_id": "Sisakan ruang untuk kesalahan. Simpan sebagian uang dengan aman, dan jangan pertaruhkan semuanya pada satu hasil."
+  },
+  {
+    "id": "D28-1",
+    "dialog_id": "D28",
+    "judul": "Distance on the Road",
+    "bab": "Bab 13 — Room for Error",
+    "speaker": "You",
+    "text_en": "Why do people drive too fast on rainy roads?",
+    "text_id": "Kenapa orang mengebut di jalan saat hujan?"
+  },
+  {
+    "id": "D28-2",
+    "dialog_id": "D28",
+    "judul": "Distance on the Road",
+    "bab": "Bab 13 — Room for Error",
+    "speaker": "Bram",
+    "text_en": "They believe nothing will go wrong. In money, it's the same.",
+    "text_id": "Mereka percaya tidak akan ada yang salah. Dalam uang juga begitu."
+  },
+  {
+    "id": "D28-3",
+    "dialog_id": "D28",
+    "judul": "Distance on the Road",
+    "bab": "Bab 13 — Room for Error",
+    "speaker": "You",
+    "text_en": "So what's the equivalent of keeping distance?",
+    "text_id": "Jadi apa padanan dari menjaga jarak?"
+  },
+  {
+    "id": "D28-4",
+    "dialog_id": "D28",
+    "judul": "Distance on the Road",
+    "bab": "Bab 13 — Room for Error",
+    "speaker": "Bram",
+    "text_en": "A buffer. Extra distance between your plan and the cliff.",
+    "text_id": "Penyangga. Jarak ekstra antara rencana Anda dan jurang."
+  },
+  {
+    "id": "D29-1",
+    "dialog_id": "D29",
+    "judul": "Retire at 35?",
+    "bab": "Bab 14 — You'll Change",
+    "speaker": "You",
+    "text_en": "I want to retire at 35 and live by the beach. I'll always want this.",
+    "text_id": "Saya ingin pensiun di usia 35 dan tinggal di pantai. Saya pasti akan selalu ingin ini."
+  },
+  {
+    "id": "D29-2",
+    "dialog_id": "D29",
+    "judul": "Retire at 35?",
+    "bab": "Bab 14 — You'll Change",
+    "speaker": "Bram",
+    "text_en": "Your goals will probably change. Many people change their minds about jobs, homes, and cities.",
+    "text_id": "Tujuan Anda mungkin akan berubah. Banyak orang berubah pikiran soal pekerjaan, rumah, dan kota."
+  },
+  {
+    "id": "D29-3",
+    "dialog_id": "D29",
+    "judul": "Retire at 35?",
+    "bab": "Bab 14 — You'll Change",
+    "speaker": "You",
+    "text_en": "So I shouldn't plan?",
+    "text_id": "Jadi saya tidak perlu merencanakan?"
+  },
+  {
+    "id": "D29-4",
+    "dialog_id": "D29",
+    "judul": "Retire at 35?",
+    "bab": "Bab 14 — You'll Change",
+    "speaker": "Bram",
+    "text_en": "Plan, but leave flexibility. Don't lock yourself into dreams you may not have in ten years.",
+    "text_id": "Tetap rencanakan, tapi sisakan fleksibilitas. Jangan mengunci diri pada impian yang mungkin tidak Anda miliki sepuluh tahun lagi."
+  },
+  {
+    "id": "D30-1",
+    "dialog_id": "D30",
+    "judul": "The Job I Hated",
+    "bab": "Bab 14 — You'll Change",
+    "speaker": "You",
+    "text_en": "I used to hate my job. Now I love it. It's confusing.",
+    "text_id": "Dulu saya benci pekerjaan saya. Sekarang saya suka. Membingungkan."
+  },
+  {
+    "id": "D30-2",
+    "dialog_id": "D30",
+    "judul": "The Job I Hated",
+    "bab": "Bab 14 — You'll Change",
+    "speaker": "Bram",
+    "text_en": "That's normal. Your future self will want different things.",
+    "text_id": "Itu wajar. Diri Anda di masa depan akan menginginkan hal yang berbeda."
+  },
+  {
+    "id": "D30-3",
+    "dialog_id": "D30",
+    "judul": "The Job I Hated",
+    "bab": "Bab 14 — You'll Change",
+    "speaker": "You",
+    "text_en": "So how do I plan for that?",
+    "text_id": "Lalu bagaimana merencanakannya?"
+  },
+  {
+    "id": "D30-4",
+    "dialog_id": "D30",
+    "judul": "The Job I Hated",
+    "bab": "Bab 14 — You'll Change",
+    "speaker": "Bram",
+    "text_en": "Build a plan that works for many versions of you, not just one.",
+    "text_id": "Susun rencana yang cocok untuk banyak versi diri Anda, bukan hanya satu versi."
+  },
+  {
+    "id": "D31-1",
+    "dialog_id": "D31",
+    "judul": "The Price of Returns",
+    "bab": "Bab 15 — Nothing's Free",
+    "speaker": "You",
+    "text_en": "Stocks make good returns, but people say they're risky. Why?",
+    "text_id": "Saham memberi imbal hasil bagus, tapi orang bilang berisiko. Kenapa?"
+  },
+  {
+    "id": "D31-2",
+    "dialog_id": "D31",
+    "judul": "The Price of Returns",
+    "bab": "Bab 15 — Nothing's Free",
+    "speaker": "Bram",
+    "text_en": "Good returns come with a price: volatility, uncertainty, and bad years. Nothing's free.",
+    "text_id": "Imbal hasil bagus datang dengan harga: fluktuasi, ketidakpastian, dan tahun-tahun buruk. Tidak ada yang gratis."
+  },
+  {
+    "id": "D31-3",
+    "dialog_id": "D31",
+    "judul": "The Price of Returns",
+    "bab": "Bab 15 — Nothing's Free",
+    "speaker": "You",
+    "text_en": "So the ups and downs are the price?",
+    "text_id": "Jadi naik-turunnya adalah harganya?"
+  },
+  {
+    "id": "D31-4",
+    "dialog_id": "D31",
+    "judul": "The Price of Returns",
+    "bab": "Bab 15 — Nothing's Free",
+    "speaker": "Bram",
+    "text_en": "Yes. If you can't handle the price, you'll never collect the return.",
+    "text_id": "Ya. Kalau Anda tidak sanggup membayar harganya, Anda tidak akan pernah menikmati imbal hasilnya."
+  },
+  {
+    "id": "D32-1",
+    "dialog_id": "D32",
+    "judul": "Why Savings Earn Less",
+    "bab": "Bab 15 — Nothing's Free",
+    "speaker": "You",
+    "text_en": "Why does my bank pay so little on savings?",
+    "text_id": "Kenapa bank membayar bunga tabungan saya sangat kecil?"
+  },
+  {
+    "id": "D32-2",
+    "dialog_id": "D32",
+    "judul": "Why Savings Earn Less",
+    "bab": "Bab 15 — Nothing's Free",
+    "speaker": "Bram",
+    "text_en": "Safety has a price too. Stable money that's always available earns less.",
+    "text_id": "Keamanan juga punya harga. Uang yang stabil dan selalu bisa diambil memang menghasilkan lebih sedikit."
+  },
+  {
+    "id": "D32-3",
+    "dialog_id": "D32",
+    "judul": "Why Savings Earn Less",
+    "bab": "Bab 15 — Nothing's Free",
+    "speaker": "You",
+    "text_en": "So safe money earns less?",
+    "text_id": "Jadi uang yang aman menghasilkan lebih sedikit?"
+  },
+  {
+    "id": "D32-4",
+    "dialog_id": "D32",
+    "judul": "Why Savings Earn Less",
+    "bab": "Bab 15 — Nothing's Free",
+    "speaker": "Bram",
+    "text_en": "Usually. You're paying for peace of mind.",
+    "text_id": "Biasanya. Anda membayar untuk ketenangan pikiran."
+  },
+  {
+    "id": "D33-1",
+    "dialog_id": "D33",
+    "judul": "The Friend's Gains",
+    "bab": "Bab 16 — You & Me",
+    "speaker": "You",
+    "text_en": "My best friend always talks about his investment gains. I feel left out.",
+    "text_id": "Sahabat saya selalu cerita untung investasinya. Saya merasa tertinggal."
+  },
+  {
+    "id": "D33-2",
+    "dialog_id": "D33",
+    "judul": "The Friend's Gains",
+    "bab": "Bab 16 — You & Me",
+    "speaker": "Bram",
+    "text_en": "Other people's stories shape how we feel about money. You see only their highlights.",
+    "text_id": "Cerita orang lain membentuk cara kita merasa soal uang. Anda hanya melihat sorotannya saja."
+  },
+  {
+    "id": "D33-3",
+    "dialog_id": "D33",
+    "judul": "The Friend's Gains",
+    "bab": "Bab 16 — You & Me",
+    "speaker": "You",
+    "text_en": "Good point. I should stop comparing.",
+    "text_id": "Benar juga. Saya harus berhenti membandingkan."
+  },
+  {
+    "id": "D33-4",
+    "dialog_id": "D33",
+    "judul": "The Friend's Gains",
+    "bab": "Bab 16 — You & Me",
+    "speaker": "Bram",
+    "text_en": "Yes. Your money path is your own.",
+    "text_id": "Ya. Jalur uang Anda adalah milik Anda sendiri."
+  },
+  {
+    "id": "D34-1",
+    "dialog_id": "D34",
+    "judul": "Helping Family",
+    "bab": "Bab 16 — You & Me",
+    "speaker": "You",
+    "text_en": "My parents want me to pay for my younger brother's school. I want to help, but I'm struggling.",
+    "text_id": "Orang tua saya ingin saya membiayai sekolah adik. Saya ingin membantu, tapi saya kesulitan."
+  },
+  {
+    "id": "D34-2",
+    "dialog_id": "D34",
+    "judul": "Helping Family",
+    "bab": "Bab 16 — You & Me",
+    "speaker": "Bram",
+    "text_en": "Family matters. Decide what you can give without hurting yourself.",
+    "text_id": "Keluarga itu penting. Tentukan apa yang bisa Anda berikan tanpa melukai diri sendiri."
+  },
+  {
+    "id": "D34-3",
+    "dialog_id": "D34",
+    "judul": "Helping Family",
+    "bab": "Bab 16 — You & Me",
+    "speaker": "You",
+    "text_en": "How do I say that kindly?",
+    "text_id": "Bagaimana mengatakannya dengan baik?"
+  },
+  {
+    "id": "D34-4",
+    "dialog_id": "D34",
+    "judul": "Helping Family",
+    "bab": "Bab 16 — You & Me",
+    "speaker": "Bram",
+    "text_en": "Say, \"I want to help, and I can give this much each month.\" Honest and warm.",
+    "text_id": "Katakan, \"Saya ingin membantu, dan saya bisa memberi sebesar ini setiap bulan.\" Jujur dan hangat."
+  },
+  {
+    "id": "D35-1",
+    "dialog_id": "D35",
+    "judul": "Bad News Sells",
+    "bab": "Bab 17 — The Seduction of Pessimism",
+    "speaker": "You",
+    "text_en": "The news is always terrible. Is the economy falling apart?",
+    "text_id": "Berita selalu buruk. Apakah ekonomi sedang runtuh?"
+  },
+  {
+    "id": "D35-2",
+    "dialog_id": "D35",
+    "judul": "Bad News Sells",
+    "bab": "Bab 17 — The Seduction of Pessimism",
+    "speaker": "Bram",
+    "text_en": "Bad news grabs attention. Progress is slow and quiet, so it rarely makes headlines.",
+    "text_id": "Berita buruk menarik perhatian. Kemajuan itu lambat dan senyap, jadi jarang jadi headline."
+  },
+  {
+    "id": "D35-3",
+    "dialog_id": "D35",
+    "judul": "Bad News Sells",
+    "bab": "Bab 17 — The Seduction of Pessimism",
+    "speaker": "You",
+    "text_en": "So things are actually getting better?",
+    "text_id": "Jadi sebenarnya keadaan membaik?"
+  },
+  {
+    "id": "D35-4",
+    "dialog_id": "D35",
+    "judul": "Bad News Sells",
+    "bab": "Bab 17 — The Seduction of Pessimism",
+    "speaker": "Bram",
+    "text_en": "Over long periods, many things improve. Pessimism sells, but progress keeps happening.",
+    "text_id": "Dalam jangka panjang, banyak hal membaik. Pesimisme laku dijual, tapi kemajuan terus berjalan."
+  },
+  {
+    "id": "D36-1",
+    "dialog_id": "D36",
+    "judul": "Feeling Wise",
+    "bab": "Bab 17 — The Seduction of Pessimism",
+    "speaker": "You",
+    "text_en": "I'm afraid to invest because everything seems dangerous.",
+    "text_id": "Saya takut berinvestasi karena semuanya terasa berbahaya."
+  },
+  {
+    "id": "D36-2",
+    "dialog_id": "D36",
+    "judul": "Feeling Wise",
+    "bab": "Bab 17 — The Seduction of Pessimism",
+    "speaker": "Bram",
+    "text_en": "Fear sounds smart, but permanent pessimism can cost you. Ask: over twenty years, what usually happened?",
+    "text_id": "Rasa takut terdengar pintar, tapi pesimisme yang permanen bisa merugikan Anda. Tanya: selama dua puluh tahun, biasanya apa yang terjadi?"
+  },
+  {
+    "id": "D36-3",
+    "dialog_id": "D36",
+    "judul": "Feeling Wise",
+    "bab": "Bab 17 — The Seduction of Pessimism",
+    "speaker": "You",
+    "text_en": "Mostly, things grew.",
+    "text_id": "Sebagian besar, nilainya tumbuh."
+  },
+  {
+    "id": "D36-4",
+    "dialog_id": "D36",
+    "judul": "Feeling Wise",
+    "bab": "Bab 17 — The Seduction of Pessimism",
+    "speaker": "Bram",
+    "text_en": "That's the seduction. Pessimism makes you feel wise while you miss the long picture.",
+    "text_id": "Itulah godaannya. Pesimisme membuat Anda merasa bijak, sementara Anda kehilangan gambaran besarnya."
+  },
+  {
+    "id": "D37-1",
+    "dialog_id": "D37",
+    "judul": "The Confident Analyst",
+    "bab": "Bab 18 — When You'll Believe Anything",
+    "speaker": "You",
+    "text_en": "A famous analyst says the market will crash next month. Should I sell everything?",
+    "text_id": "Seorang analis terkenal bilang pasar akan jatuh bulan depan. Apakah saya harus jual semuanya?"
+  },
+  {
+    "id": "D37-2",
+    "dialog_id": "D37",
+    "judul": "The Confident Analyst",
+    "bab": "Bab 18 — When You'll Believe Anything",
+    "speaker": "Bram",
+    "text_en": "Be careful. Confident predictions sound convincing, but many are wrong.",
+    "text_id": "Hati-hati. Prediksi yang penuh keyakinan terdengar meyakinkan, tapi banyak yang meleset."
+  },
+  {
+    "id": "D37-3",
+    "dialog_id": "D37",
+    "judul": "The Confident Analyst",
+    "bab": "Bab 18 — When You'll Believe Anything",
+    "speaker": "You",
+    "text_en": "How do I know whom to trust?",
+    "text_id": "Bagaimana saya tahu siapa yang bisa dipercaya?"
+  },
+  {
+    "id": "D37-4",
+    "dialog_id": "D37",
+    "judul": "The Confident Analyst",
+    "bab": "Bab 18 — When You'll Believe Anything",
+    "speaker": "Bram",
+    "text_en": "Trust plans, not predictions. Ask what happens if they're wrong.",
+    "text_id": "Percayai rencana, bukan prediksi. Tanya apa yang terjadi kalau mereka keliru."
+  },
+  {
+    "id": "D38-1",
+    "dialog_id": "D38",
+    "judul": "30% Every Month",
+    "bab": "Bab 18 — When You'll Believe Anything",
+    "speaker": "You",
+    "text_en": "I saw a video promising 30% returns every month. It sounds great.",
+    "text_id": "Saya lihat video yang menjanjikan imbal hasil 30% setiap bulan. Kedengarannya hebat."
+  },
+  {
+    "id": "D38-2",
+    "dialog_id": "D38",
+    "judul": "30% Every Month",
+    "bab": "Bab 18 — When You'll Believe Anything",
+    "speaker": "Bram",
+    "text_en": "Stop. When a story is too exciting and too simple, check it twice.",
+    "text_id": "Berhenti dulu. Kalau sebuah cerita terlalu heboh dan terlalu sederhana, periksa dua kali."
+  },
+  {
+    "id": "D38-3",
+    "dialog_id": "D38",
+    "judul": "30% Every Month",
+    "bab": "Bab 18 — When You'll Believe Anything",
+    "speaker": "You",
+    "text_en": "What should I check?",
+    "text_id": "Apa yang harus saya periksa?"
+  },
+  {
+    "id": "D38-4",
+    "dialog_id": "D38",
+    "judul": "30% Every Month",
+    "bab": "Bab 18 — When You'll Believe Anything",
+    "speaker": "Bram",
+    "text_en": "Check whether it's registered with OJK. Easy money usually has hidden costs.",
+    "text_id": "Cek apakah terdaftar di OJK. Uang yang mudah biasanya punya biaya tersembunyi."
+  },
+  {
+    "id": "D39-1",
+    "dialog_id": "D39",
+    "judul": "Group Chat Coins",
+    "bab": "Bab 19 — All Together Now",
+    "speaker": "You",
+    "text_en": "Everyone in my group chat is buying the same coin. Should I follow?",
+    "text_id": "Semua orang di grup chat saya beli koin yang sama. Apakah saya harus ikut?"
+  },
+  {
+    "id": "D39-2",
+    "dialog_id": "D39",
+    "judul": "Group Chat Coins",
+    "bab": "Bab 19 — All Together Now",
+    "speaker": "Bram",
+    "text_en": "Crowds move together. When everyone is excited, prices can rise far beyond their value.",
+    "text_id": "Kerumunan bergerak bersama. Saat semua orang bersemangat, harga bisa naik jauh melampaui nilainya."
+  },
+  {
+    "id": "D39-3",
+    "dialog_id": "D39",
+    "judul": "Group Chat Coins",
+    "bab": "Bab 19 — All Together Now",
+    "speaker": "You",
+    "text_en": "So being in the group is risky?",
+    "text_id": "Jadi ikut kelompok itu berisiko?"
+  },
+  {
+    "id": "D39-4",
+    "dialog_id": "D39",
+    "judul": "Group Chat Coins",
+    "bab": "Bab 19 — All Together Now",
+    "speaker": "Bram",
+    "text_en": "Not always. But check your own reasons before you follow.",
+    "text_id": "Tidak selalu. Tapi periksa alasan Anda sendiri sebelum ikut."
+  },
+  {
+    "id": "D40-1",
+    "dialog_id": "D40",
+    "judul": "Panic Spreads Fast",
+    "bab": "Bab 19 — All Together Now",
+    "speaker": "You",
+    "text_en": "Why do markets crash so suddenly when everyone panics?",
+    "text_id": "Kenapa pasar bisa jatuh mendadak saat semua orang panik?"
+  },
+  {
+    "id": "D40-2",
+    "dialog_id": "D40",
+    "judul": "Panic Spreads Fast",
+    "bab": "Bab 19 — All Together Now",
+    "speaker": "Bram",
+    "text_en": "Fear spreads faster than facts. When people sell together, it looks like the end.",
+    "text_id": "Ketakutan menyebar lebih cepat daripada fakta. Saat orang menjual bersama-sama, kelihatannya seperti akhir dunia."
+  },
+  {
+    "id": "D40-3",
+    "dialog_id": "D40",
+    "judul": "Panic Spreads Fast",
+    "bab": "Bab 19 — All Together Now",
+    "speaker": "You",
+    "text_en": "So what do I do during a panic?",
+    "text_id": "Lalu apa yang harus saya lakukan saat panik?"
+  },
+  {
+    "id": "D40-4",
+    "dialog_id": "D40",
+    "judul": "Panic Spreads Fast",
+    "bab": "Bab 19 — All Together Now",
+    "speaker": "Bram",
+    "text_en": "Keep your plan. Panic is the worst time to make big decisions.",
+    "text_id": "Pegang rencana Anda. Panik adalah waktu terburuk untuk membuat keputusan besar."
+  },
+  {
+    "id": "D41-1",
+    "dialog_id": "D41",
+    "judul": "The Final Goal",
+    "bab": "Bab 20 — Confessions",
+    "speaker": "You",
+    "text_en": "What is the final goal of money, Coach?",
+    "text_id": "Apa tujuan akhir dari uang, Coach?"
+  },
+  {
+    "id": "D41-2",
+    "dialog_id": "D41",
+    "judul": "The Final Goal",
+    "bab": "Bab 20 — Confessions",
+    "speaker": "Bram",
+    "text_en": "Freedom and happiness. Money is a tool for the life you want, not the goal itself.",
+    "text_id": "Kebebasan dan kebahagiaan. Uang adalah alat untuk hidup yang Anda inginkan, bukan tujuan itu sendiri."
+  },
+  {
+    "id": "D41-3",
+    "dialog_id": "D41",
+    "judul": "The Final Goal",
+    "bab": "Bab 20 — Confessions",
+    "speaker": "You",
+    "text_en": "That's a big idea.",
+    "text_id": "Itu gagasan yang besar."
+  },
+  {
+    "id": "D41-4",
+    "dialog_id": "D41",
+    "judul": "The Final Goal",
+    "bab": "Bab 20 — Confessions",
+    "speaker": "Bram",
+    "text_en": "Yes. Keep asking: does this money buy freedom, or only status?",
+    "text_id": "Ya. Terus tanyakan: uang ini membeli kebebasan, atau hanya status?"
+  },
+  {
+    "id": "D42-1",
+    "dialog_id": "D42",
+    "judul": "Bram's Mistake (2008)",
+    "bab": "Bab 20 — Confessions",
+    "speaker": "You",
+    "text_en": "Have you ever made a big money mistake?",
+    "text_id": "Pernahkah Anda membuat kesalahan besar soal uang?"
+  },
+  {
+    "id": "D42-2",
+    "dialog_id": "D42",
+    "judul": "Bram's Mistake (2008)",
+    "bab": "Bab 20 — Confessions",
+    "speaker": "Bram",
+    "text_en": "Yes. In 2008, I panicked and sold my investments near the bottom. I missed much of the recovery.",
+    "text_id": "Pernah. Tahun 2008, saya panik dan menjual investasi saya dekat titik terendah. Saya melewatkan sebagian besar pemulihannya."
+  },
+  {
+    "id": "D42-3",
+    "dialog_id": "D42",
+    "judul": "Bram's Mistake (2008)",
+    "bab": "Bab 20 — Confessions",
+    "speaker": "You",
+    "text_en": "What did you learn?",
+    "text_id": "Apa yang Anda pelajari?"
+  },
+  {
+    "id": "D42-4",
+    "dialog_id": "D42",
+    "judul": "Bram's Mistake (2008)",
+    "bab": "Bab 20 — Confessions",
+    "speaker": "Bram",
+    "text_en": "Write your plan before the storm. Feelings change fast. A written plan stays steady.",
+    "text_id": "Tulis rencana sebelum badai datang. Perasaan berubah cepat. Rencana tertulis tetap stabil."
+  },
+  {
+    "id": "D43-1",
+    "dialog_id": "D43",
+    "judul": "Welcome to Pasar District",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "Excuse me, are you the money coach everyone talks about?",
+    "text_id": "Permisi, Anda coach keuangan yang sering dibicarakan orang itu?"
+  },
+  {
+    "id": "D43-2",
+    "dialog_id": "D43",
+    "judul": "Welcome to Pasar District",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "That's me. I'm Bram. Pull up a chair. What brings you here?",
+    "text_id": "Benar, saya Bram. Silakan duduk. Apa yang membawa Anda ke sini?"
+  },
+  {
+    "id": "D43-3",
+    "dialog_id": "D43",
+    "judul": "Welcome to Pasar District",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "I want to understand money better, but I don't know where to start.",
+    "text_id": "Saya ingin lebih paham soal uang, tapi tidak tahu harus mulai dari mana."
+  },
+  {
+    "id": "D43-4",
+    "dialog_id": "D43",
+    "judul": "Welcome to Pasar District",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Good. Start with a question, not a spreadsheet. What do you want money to do for you?",
+    "text_id": "Bagus. Mulai dengan pertanyaan, bukan spreadsheet. Anda ingin uang melakukan apa untuk Anda?"
+  },
+  {
+    "id": "D44-1",
+    "dialog_id": "D44",
+    "judul": "Twenty Years",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "How long have you been a financial coach?",
+    "text_id": "Sudah berapa lama Anda menjadi financial coach?"
+  },
+  {
+    "id": "D44-2",
+    "dialog_id": "D44",
+    "judul": "Twenty Years",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Twenty years. I started as a bank teller, and I learned most from clients' stories.",
+    "text_id": "Dua puluh tahun. Saya mulai sebagai teller bank, dan paling banyak belajar dari cerita klien."
+  },
+  {
+    "id": "D44-3",
+    "dialog_id": "D44",
+    "judul": "Twenty Years",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "What's the biggest lesson?",
+    "text_id": "Apa pelajaran terbesarnya?"
+  },
+  {
+    "id": "D44-4",
+    "dialog_id": "D44",
+    "judul": "Twenty Years",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Money is less about knowledge and more about behavior. Most people know what to do. The hard part is doing it.",
+    "text_id": "Uang lebih soal perilaku daripada pengetahuan. Kebanyakan orang tahu apa yang harus dilakukan. Yang sulit adalah melakukannya."
+  },
+  {
+    "id": "D45-1",
+    "dialog_id": "D45",
+    "judul": "Budget for a Trip (Kafe)",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "I want to travel next year, but I never have money left at the end of the month.",
+    "text_id": "Saya ingin traveling tahun depan, tapi tidak pernah ada sisa uang di akhir bulan."
+  },
+  {
+    "id": "D45-2",
+    "dialog_id": "D45",
+    "judul": "Budget for a Trip (Kafe)",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Make travel a line in your budget, not a leftover. Put it first, then spend the rest.",
+    "text_id": "Jadikan traveling sebagai pos di anggaran, bukan sisa. Taruh di depan, baru belanjakan sisanya."
+  },
+  {
+    "id": "D45-3",
+    "dialog_id": "D45",
+    "judul": "Budget for a Trip (Kafe)",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "So I pay my future trip before my coffee?",
+    "text_id": "Jadi saya bayar untuk perjalanan nanti sebelum beli kopi?"
+  },
+  {
+    "id": "D45-4",
+    "dialog_id": "D45",
+    "judul": "Budget for a Trip (Kafe)",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Exactly. Future-you deserves a seat at the table.",
+    "text_id": "Tepat sekali. Diri Anda di masa depan layak punya tempat di meja."
+  },
+  {
+    "id": "D46-1",
+    "dialog_id": "D46",
+    "judul": "Emergency Fund (Klinik)",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "My cousin got sick, and the hospital bill was huge. We had no savings.",
+    "text_id": "Sepupu saya sakit, dan tagihan rumah sakitnya besar. Kami tidak punya tabungan."
+  },
+  {
+    "id": "D46-2",
+    "dialog_id": "D46",
+    "judul": "Emergency Fund (Klinik)",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "I'm sorry. That's why an emergency fund matters. It's room for error in real life.",
+    "text_id": "Maaf mendengarnya. Itulah mengapa dana darurat penting. Ini ruang untuk kesalahan dalam kehidupan nyata."
+  },
+  {
+    "id": "D46-3",
+    "dialog_id": "D46",
+    "judul": "Emergency Fund (Klinik)",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "How much should I save for it?",
+    "text_id": "Berapa yang sebaiknya saya tabung untuk itu?"
+  },
+  {
+    "id": "D46-4",
+    "dialog_id": "D46",
+    "judul": "Emergency Fund (Klinik)",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Start with a few months of basic costs. Even one month is better than zero.",
+    "text_id": "Mulai dari beberapa bulan biaya dasar. Bahkan satu bulan lebih baik daripada nol."
+  },
+  {
+    "id": "D47-1",
+    "dialog_id": "D47",
+    "judul": "Quitting to Start Something (Stasiun)",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "I want to quit my job and start my own business. I'm excited but scared.",
+    "text_id": "Saya ingin berhenti kerja dan memulai usaha sendiri. Saya semangat sekaligus takut."
+  },
+  {
+    "id": "D47-2",
+    "dialog_id": "D47",
+    "judul": "Quitting to Start Something (Stasiun)",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Both feelings are normal. Before you jump, build a buffer so one bad month doesn't break you.",
+    "text_id": "Dua perasaan itu wajar. Sebelum melompat, bangun penyangga agar satu bulan buruk tidak menjatuhkan Anda."
+  },
+  {
+    "id": "D47-3",
+    "dialog_id": "D47",
+    "judul": "Quitting to Start Something (Stasiun)",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "How many months?",
+    "text_id": "Berapa bulan?"
+  },
+  {
+    "id": "D47-4",
+    "dialog_id": "D47",
+    "judul": "Quitting to Start Something (Stasiun)",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Enough that you can sleep. Many people aim for three to six months of living costs.",
+    "text_id": "Cukup sampai Anda bisa tidur nyenyak. Banyak orang menargetkan tiga sampai enam bulan biaya hidup."
+  },
+  {
+    "id": "D48-1",
+    "dialog_id": "D48",
+    "judul": "Arisan and Gold",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "My family asks me to join an arisan and buy gold every month. Is that good?",
+    "text_id": "Keluarga saya minta saya ikut arisan dan beli emas tiap bulan. Itu bagus tidak?"
+  },
+  {
+    "id": "D48-2",
+    "dialog_id": "D48",
+    "judul": "Arisan and Gold",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Arisan builds community and discipline. Gold can protect value over time.",
+    "text_id": "Arisan membangun kebersamaan dan disiplin. Emas bisa menjaga nilai dalam jangka panjang."
+  },
+  {
+    "id": "D48-3",
+    "dialog_id": "D48",
+    "judul": "Arisan and Gold",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "So even a good habit can be risky?",
+    "text_id": "Jadi kebiasaan yang bagus pun bisa berisiko?"
+  },
+  {
+    "id": "D48-4",
+    "dialog_id": "D48",
+    "judul": "Arisan and Gold",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Anything can be risky if you do it without thinking. Check the cost, the timing, and your reason.",
+    "text_id": "Apa pun bisa berisiko kalau dilakukan tanpa berpikir. Cek biayanya, waktunya, dan alasan Anda."
+  },
+  {
+    "id": "D49-1",
+    "dialog_id": "D49",
+    "judul": "Teaching Kids",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "How do you teach your kids about money?",
+    "text_id": "Bagaimana Anda mengajari anak-anak soal uang?"
+  },
+  {
+    "id": "D49-2",
+    "dialog_id": "D49",
+    "judul": "Teaching Kids",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "I give them a small allowance and let them make small mistakes.",
+    "text_id": "Saya memberi uang saku kecil dan membiarkan mereka membuat kesalahan kecil."
+  },
+  {
+    "id": "D49-3",
+    "dialog_id": "D49",
+    "judul": "Teaching Kids",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "Do they keep the money they save?",
+    "text_id": "Apakah mereka boleh menyimpan uang yang mereka tabung?"
+  },
+  {
+    "id": "D49-4",
+    "dialog_id": "D49",
+    "judul": "Teaching Kids",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Yes. Saving is a habit. They learn that waiting can bring something bigger.",
+    "text_id": "Ya. Menabung itu kebiasaan. Mereka belajar bahwa menunggu bisa mendatangkan sesuatu yang lebih besar."
+  },
+  {
+    "id": "D50-1",
+    "dialog_id": "D50",
+    "judul": "Closing",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "I think I understand now. Money is more about behavior than numbers.",
+    "text_id": "Saya rasa sekarang saya paham. Uang lebih soal perilaku daripada angka."
+  },
+  {
+    "id": "D50-2",
+    "dialog_id": "D50",
+    "judul": "Closing",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Yes. Keep your plan simple, leave room for error, and remember: money is a tool for a life you love.",
+    "text_id": "Ya. Jaga rencana tetap sederhana, sisakan ruang untuk kesalahan, dan ingat: uang adalah alat untuk hidup yang Anda cintai."
+  },
+  {
+    "id": "D50-3",
+    "dialog_id": "D50",
+    "judul": "Closing",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "You",
+    "text_en": "Thank you, Bram.",
+    "text_id": "Terima kasih, Bram."
+  },
+  {
+    "id": "D50-4",
+    "dialog_id": "D50",
+    "judul": "Closing",
+    "bab": "Pembuka & Konteks Karakter",
+    "speaker": "Bram",
+    "text_en": "Anytime. Come back when you're ready for the next step.",
+    "text_id": "Kapan saja. Kembali lagi saat Anda siap untuk langkah berikutnya."
+  }
+]

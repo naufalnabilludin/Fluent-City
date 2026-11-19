@@ -1,0 +1,1832 @@
+{
+  "v": 1,
+  "note": "Konten Lingo District Fase 1. Setiap percakapan berdiri sendiri di dalam 'dialogs' (struktur bagian 06). 'words' adalah kamus kata untuk buku catatan dan ulangan. Setelah mengubah file ini, jalankan: node tools/sync-dialog.js",
+  "words": {
+    "hello": { "id": "halo", "ex": "Hello, Ruby!" },
+    "nice to meet you": { "id": "senang bertemu denganmu", "ex": "Nice to meet you, Ruby." },
+    "neighbor": { "id": "tetangga", "ex": "Ruby is my neighbor." },
+    "how are you": { "id": "apa kabar", "ex": "How are you today?" },
+    "thank you": { "id": "terima kasih", "ex": "I'm good, thank you." },
+    "goodbye": { "id": "selamat tinggal", "ex": "Goodbye! See you later." },
+
+    "coffee": { "id": "kopi", "ex": "Can I have a coffee, please?" },
+    "please": { "id": "tolong (kata sopan saat meminta)", "ex": "A coffee, please." },
+    "hot": { "id": "panas", "ex": "Hot, please." },
+    "iced": { "id": "dingin, pakai es", "ex": "An iced coffee, please." },
+    "for here": { "id": "minum di sini", "ex": "For here, please." },
+    "to go": { "id": "dibawa pulang", "ex": "One coffee to go, please." },
+
+    "size": { "id": "ukuran", "ex": "What size would you like?" },
+    "small": { "id": "kecil", "ex": "A small coffee, please." },
+    "medium": { "id": "sedang", "ex": "A medium, please." },
+    "large": { "id": "besar", "ex": "A large iced coffee, please." },
+    "anything else": { "id": "ada lagi?", "ex": "Would you like anything else?" },
+    "that's all": { "id": "itu saja", "ex": "No, thank you. That's all." },
+    "milk": { "id": "susu", "ex": "Just a little milk, please." },
+    "sugar": { "id": "gula", "ex": "No sugar, please." },
+
+    "dollar": { "id": "dolar", "ex": "That's four dollars." },
+    "here you are": { "id": "ini, silakan (saat memberi sesuatu)", "ex": "Four dollars? Here you are." },
+    "cash": { "id": "uang tunai", "ex": "Can I pay in cash?" },
+    "card": { "id": "kartu", "ex": "Card, please." },
+    "have a nice day": { "id": "semoga harimu menyenangkan", "ex": "Thank you! Have a nice day!" },
+    "you too": { "id": "kamu juga", "ex": "Thanks, you too!" },
+
+    "how much": { "id": "berapa harganya", "ex": "How much are the apples?" },
+    "apple": { "id": "apel", "ex": "The apples are two dollars a kilo." },
+    "kilo": { "id": "kilo (kilogram)", "ex": "One kilo, please." },
+    "fresh": { "id": "segar", "ex": "The oranges are very fresh." },
+    "orange": { "id": "jeruk", "ex": "How much are the oranges?" },
+    "just": { "id": "hanya, cuma", "ex": "Just the apples, thanks." },
+
+    "mango": { "id": "mangga", "ex": "These mangoes are sweet." },
+    "expensive": { "id": "mahal", "ex": "That's a bit expensive." },
+    "cheap": { "id": "murah", "ex": "The bananas are cheap today." },
+    "discount": { "id": "diskon, potongan harga", "ex": "Can you give me a discount?" },
+    "how about": { "id": "bagaimana kalau", "ex": "How about four dollars?" },
+    "deal": { "id": "setuju, sepakat", "ex": "Four dollars? Deal!" },
+
+    "change": { "id": "uang kembalian", "ex": "Here's your change." },
+    "bag": { "id": "kantong, tas", "ex": "Do you need a bag?" },
+    "need": { "id": "butuh, perlu", "ex": "I need a bag, please." },
+    "here you go": { "id": "ini, silakan (santai)", "ex": "Here you go. Enjoy!" },
+    "see you": { "id": "sampai jumpa", "ex": "Thank you! See you!" },
+
+    "new": { "id": "baru", "ex": "I'm new here." },
+    "next door": { "id": "di sebelah (rumah)", "ex": "I live next door." },
+    "help": { "id": "bantuan; membantu", "ex": "Do you need any help?" },
+
+    "where are you from": { "id": "kamu berasal dari mana", "ex": "Where are you from?" },
+    "student": { "id": "pelajar, mahasiswa", "ex": "I'm a student." },
+    "city": { "id": "kota", "ex": "Do you like the city?" },
+
+    "mail": { "id": "surat, kiriman pos", "ex": "Is there any mail for me?" },
+    "package": { "id": "paket", "ex": "There is a package for you." },
+    "sign": { "id": "menandatangani", "ex": "Please sign here." },
+
+    "tea": { "id": "teh", "ex": "Can I have an iced tea, please?" },
+    "sandwich": { "id": "roti lapis", "ex": "We have sandwiches and cookies." },
+    "cookie": { "id": "kue kering", "ex": "A cookie, please." },
+
+    "weather": { "id": "cuaca", "ex": "Nice weather today, isn't it?" },
+    "beautiful": { "id": "indah", "ex": "It's a beautiful day." },
+    "book": { "id": "buku", "ex": "I'm reading a great book." },
+
+    "banana": { "id": "pisang", "ex": "The bananas are very sweet." },
+    "bunch": { "id": "sesisir, seikat", "ex": "Three dollars a bunch." },
+    "extra": { "id": "tambahan", "ex": "I'll give you one extra banana." },
+
+    "carrot": { "id": "wortel", "ex": "Two carrots, please." },
+    "tomato": { "id": "tomat", "ex": "Half a kilo of tomatoes, please." },
+    "half": { "id": "setengah", "ex": "Half a kilo, please." },
+
+    "looking for": { "id": "sedang mencari", "ex": "I'm looking for a souvenir." },
+    "souvenir": { "id": "oleh-oleh, cendera mata", "ex": "I want a souvenir for my mother." },
+    "gift": { "id": "hadiah", "ex": "Bread is a nice gift." },
+
+    "bread": { "id": "roti", "ex": "All the bread is fresh this morning." },
+    "inside": { "id": "di dalam", "ex": "What's inside this one?" },
+    "cheese": { "id": "keju", "ex": "This one has cheese inside." },
+
+    "platform": { "id": "peron", "ex": "The train leaves from platform two." },
+    "on time": { "id": "tepat waktu", "ex": "Is the train on time?" },
+    "leave": { "id": "berangkat", "ex": "It leaves in ten minutes." },
+
+    "ticket": { "id": "tiket, karcis", "ex": "One ticket to Westbridge, please." },
+    "one-way": { "id": "sekali jalan", "ex": "A one-way ticket, please." },
+    "return": { "id": "pulang-pergi (tiket)", "ex": "One-way or return?" },
+
+    "which bus": { "id": "bus yang mana", "ex": "Which bus goes to Riverside Park?" },
+    "every": { "id": "setiap", "ex": "It leaves every fifteen minutes." },
+    "how long": { "id": "berapa lama", "ex": "How long does it take?" },
+
+    "how do I get to": { "id": "bagaimana cara ke", "ex": "How do I get to the station?" },
+    "go straight": { "id": "jalan lurus", "ex": "Go straight along this road." },
+    "on your left": { "id": "di sebelah kirimu", "ex": "The station is on your left." },
+
+    "music": { "id": "musik", "ex": "Do you like music?" },
+    "guitar": { "id": "gitar", "ex": "I play the guitar every afternoon." },
+    "free time": { "id": "waktu luang", "ex": "What do you do in your free time?" },
+
+    "sunny": { "id": "cerah", "ex": "What a sunny day!" },
+    "rain": { "id": "hujan", "ex": "I hope it doesn't rain later." },
+    "umbrella": { "id": "payung", "ex": "I don't have an umbrella." },
+
+    "delayed": { "id": "terlambat (jadwal)", "ex": "The train is delayed by twenty minutes." },
+    "passenger": { "id": "penumpang", "ex": "Good afternoon, passengers." },
+    "close": { "id": "tutup", "ex": "The ticket office closes at eleven." },
+
+    "whiteboard": { "id": "papan tulis putih", "ex": "The teacher writes on the whiteboard." },
+    "pen": { "id": "pena, pulpen", "ex": "I write with a pen." },
+    "notebook": { "id": "buku catatan", "ex": "Please open your notebook." },
+
+    "grammar": { "id": "tata bahasa", "ex": "Today's grammar is easy." },
+    "sentence": { "id": "kalimat", "ex": "Can you make a sentence?" },
+    "correct": { "id": "benar, tepat", "ex": "That's correct!" },
+
+    "practice": { "id": "berlatih; latihan", "ex": "Let's practice together." },
+    "a little": { "id": "sedikit", "ex": "Yes, I speak a little English." },
+    "you're welcome": { "id": "sama-sama", "ex": "Thank you! — You're welcome." },
+
+    "order": { "id": "pesanan; memesan", "ex": "You are ordering for three people." },
+    "each": { "id": "masing-masing", "ex": "One cookie for each of us." },
+    "all together": { "id": "semuanya jadi satu", "ex": "Is that all together?" },
+
+    "appointment": { "id": "janji temu", "ex": "Do you have an appointment?" },
+    "form": { "id": "formulir", "ex": "Please fill in this form." },
+    "fill in": { "id": "mengisi (formulir)", "ex": "Please fill in your name here." },
+
+    "headache": { "id": "sakit kepala", "ex": "I have a headache." },
+    "sore throat": { "id": "sakit tenggorokan", "ex": "I have a sore throat." },
+    "fever": { "id": "demam", "ex": "Do you have a fever?" },
+
+    "a cold": { "id": "pilek, masuk angin", "ex": "It's just a cold." },
+    "rest": { "id": "istirahat", "ex": "You need to rest." },
+    "feel better": { "id": "merasa lebih baik", "ex": "You'll feel better soon." },
+
+    "medicine": { "id": "obat", "ex": "Take this medicine twice a day." },
+    "twice a day": { "id": "dua kali sehari", "ex": "Take it twice a day." },
+    "after meals": { "id": "sesudah makan", "ex": "Take the medicine after meals." }
+  },
+  "dialogs": [
+    {
+      "id": "apartment_hello_01", "place": "apartment", "level": "A0", "npc": "ruby",
+      "title": "Sapa tetangga",
+      "nodes": {
+        "start": {
+          "say": "Hello! I'm Ruby, your neighbor. Welcome to Fluent City!",
+          "hint_id": "Halo! Aku Ruby, tetanggamu. Selamat datang di Fluent City!",
+          "words": ["hello", "neighbor", "nice to meet you"],
+          "choices": [
+            { "text": "Hi.", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi terlalu singkat untuk perkenalan. Lebih hangat: 'Hello, Ruby! Nice to meet you.'", "next": "howareyou" },
+            { "text": "Hello, Ruby! Nice to meet you.", "rating": "best",
+              "feedback": "Pas. 'Nice to meet you' dipakai saat pertama kali bertemu seseorang.", "next": "howareyou" },
+            { "text": "What do you want?", "rating": "rude",
+              "feedback": "Terdengar kasar, seperti 'Mau apa kamu?'. Balas sapaan dengan 'Hello' atau 'Nice to meet you'.", "next": "howareyou" }
+          ]
+        },
+        "howareyou": {
+          "say": "How are you today?",
+          "hint_id": "Apa kabar hari ini?",
+          "words": ["how are you", "thank you"],
+          "choices": [
+            { "text": "I'm good, thank you. And you?", "rating": "best",
+              "feedback": "Natural dan sopan. Menanyakan balik dengan 'And you?' membuat obrolan terasa ramah.", "next": "bye" },
+            { "text": "Not your business.", "rating": "rude",
+              "feedback": "Artinya 'Bukan urusanmu'. Sangat kasar untuk sapaan biasa. Coba: 'I'm good, thank you.'", "next": "bye" },
+            { "text": "Good.", "rating": "ok",
+              "feedback": "Benar, tapi terasa dingin. Tambahkan 'thank you' dan tanyakan balik: 'And you?'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "I'm great! The café is next to the plaza. Go and say hello to Maya. Goodbye!",
+          "hint_id": "Aku baik sekali! Kafenya di sebelah lapangan. Sana, sapa Maya. Sampai jumpa!",
+          "words": ["goodbye"]
+        }
+      },
+      "new_words": ["hello", "neighbor", "nice to meet you", "how are you", "thank you", "goodbye"]
+    },
+
+    {
+      "id": "cafe_order_01", "place": "cafe", "level": "A1", "npc": "maya",
+      "title": "Pesan kopi",
+      "nodes": {
+        "start": {
+          "say": "Hi! Welcome to Blue Heron. What can I get for you?",
+          "hint_id": "Hai! Selamat datang di Blue Heron. Mau pesan apa?",
+          "words": ["coffee", "please"],
+          "choices": [
+            { "text": "I want a coffee, please.", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih natural: 'Can I have a coffee, please?'", "next": "temp" },
+            { "text": "Can I have a coffee, please?", "rating": "best",
+              "feedback": "Natural. 'Can I have …, please?' adalah cara paling umum untuk memesan.", "next": "temp" },
+            { "text": "Give me coffee.", "rating": "rude",
+              "feedback": "Terdengar kasar. Tambahkan 'please' atau pakai 'Can I have …'.", "next": "temp" }
+          ]
+        },
+        "temp": {
+          "say": "Sure! Hot or iced?",
+          "hint_id": "Tentu! Panas atau dingin?",
+          "words": ["hot", "iced"],
+          "choices": [
+            { "text": "Hot. Now.", "rating": "rude",
+              "feedback": "'Now' terdengar memerintah. Cukup: 'Hot, please.'", "next": "where" },
+            { "text": "I want hot.", "rating": "ok",
+              "feedback": "Artinya sampai, tapi kaku. Penutur asli cukup bilang: 'Hot, please.'", "next": "where" },
+            { "text": "Hot, please.", "rating": "best",
+              "feedback": "Singkat dan sopan. Jawaban pendek + 'please' sudah sangat natural.", "next": "where" }
+          ]
+        },
+        "where": {
+          "say": "For here or to go?",
+          "hint_id": "Minum di sini atau dibawa pulang?",
+          "words": ["for here", "to go"],
+          "choices": [
+            { "text": "To go, please.", "rating": "best",
+              "feedback": "Pas. 'To go' = dibawa pulang, 'for here' = minum di tempat.", "next": "done" },
+            { "text": "I bring it home.", "rating": "ok",
+              "feedback": "Bisa ditebak maksudnya, tapi ungkapan yang dipakai di kafe adalah 'To go, please.'", "next": "done" },
+            { "text": "Whatever.", "rating": "rude",
+              "feedback": "'Whatever' terdengar tidak peduli dan tidak sopan. Pilih salah satu: 'For here' atau 'To go, please.'", "next": "done" }
+          ]
+        },
+        "done": {
+          "say": "Great! One hot coffee to go.",
+          "hint_id": "Baik! Satu kopi panas untuk dibawa pulang."
+        }
+      },
+      "new_words": ["coffee", "please", "hot", "iced", "for here", "to go"]
+    },
+
+    {
+      "id": "cafe_size_01", "place": "cafe", "level": "A1", "npc": "maya",
+      "title": "Pilih ukuran",
+      "nodes": {
+        "start": {
+          "say": "What size would you like? Small, medium, or large?",
+          "hint_id": "Mau ukuran apa? Kecil, sedang, atau besar?",
+          "words": ["size", "small", "medium", "large"],
+          "choices": [
+            { "text": "A medium, please.", "rating": "best",
+              "feedback": "Natural. Untuk ukuran cukup: 'A small / A medium / A large, please.'", "next": "extra" },
+            { "text": "Medium. Hurry up.", "rating": "rude",
+              "feedback": "'Hurry up' = 'cepat sedikit', kasar kepada pelayan. Cukup: 'A medium, please.'", "next": "extra" },
+            { "text": "I want medium.", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih natural dan sopan: 'A medium, please.'", "next": "extra" }
+          ]
+        },
+        "extra": {
+          "say": "Do you want milk or sugar?",
+          "hint_id": "Mau pakai susu atau gula?",
+          "words": ["milk", "sugar"],
+          "choices": [
+            { "text": "Milk. No sugar.", "rating": "ok",
+              "feedback": "Jelas, tapi terdengar datar. Lebih halus: 'Just a little milk, please.'", "next": "else" },
+            { "text": "Just a little milk, please.", "rating": "best",
+              "feedback": "Bagus. 'Just a little …' = 'sedikit saja …'.", "next": "else" },
+            { "text": "I said coffee, not milk.", "rating": "rude",
+              "feedback": "Terdengar ketus. Kalau tidak mau, bilang: 'No, thank you.'", "next": "else" }
+          ]
+        },
+        "else": {
+          "say": "Would you like anything else?",
+          "hint_id": "Ada lagi yang mau dipesan?",
+          "words": ["anything else", "that's all"],
+          "choices": [
+            { "text": "No.", "rating": "ok",
+              "feedback": "Benar, tapi terlalu pendek sehingga terasa dingin. Lebih ramah: 'No, thank you. That's all.'", "next": "done" },
+            { "text": "Stop asking me.", "rating": "rude",
+              "feedback": "Kasar. Maya hanya menawarkan. Jawab: 'No, thank you. That's all.'", "next": "done" },
+            { "text": "No, thank you. That's all.", "rating": "best",
+              "feedback": "Sopan dan natural. 'That's all' = 'itu saja'.", "next": "done" }
+          ]
+        },
+        "done": {
+          "say": "Perfect. One medium coffee with a little milk.",
+          "hint_id": "Sip. Satu kopi ukuran sedang dengan sedikit susu."
+        }
+      },
+      "new_words": ["size", "small", "medium", "large", "milk", "sugar", "anything else", "that's all"]
+    },
+
+    {
+      "id": "cafe_pay_01", "place": "cafe", "level": "A1", "npc": "maya",
+      "title": "Bayar",
+      "nodes": {
+        "start": {
+          "say": "That's four dollars, please.",
+          "hint_id": "Semuanya empat dolar.",
+          "words": ["dollar", "cash", "card"],
+          "choices": [
+            { "text": "I pay with card.", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih natural: 'Can I pay by card?'", "next": "give" },
+            { "text": "Four dollars? Too much.", "rating": "rude",
+              "feedback": "Mengeluh soal harga ke barista terdengar tidak sopan. Tanyakan cara bayar: 'Can I pay by card?'", "next": "give" },
+            { "text": "Can I pay by card?", "rating": "best",
+              "feedback": "Natural. 'pay by card' = bayar dengan kartu, 'pay in cash' = bayar tunai.", "next": "give" }
+          ]
+        },
+        "give": {
+          "say": "Of course! Card is fine.",
+          "hint_id": "Tentu! Kartu boleh.",
+          "words": ["here you are"],
+          "choices": [
+            { "text": "Here you are.", "rating": "best",
+              "feedback": "Pas. 'Here you are' diucapkan saat menyerahkan sesuatu.", "next": "bye" },
+            { "text": "Take it.", "rating": "rude",
+              "feedback": "'Take it' terdengar seperti melempar barang. Pakai: 'Here you are.'", "next": "bye" },
+            { "text": "This is my card.", "rating": "ok",
+              "feedback": "Benar secara tata bahasa, tapi orang biasanya bilang: 'Here you are.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Thank you! Here's your coffee. Have a nice day!",
+          "hint_id": "Terima kasih! Ini kopinya. Semoga harimu menyenangkan!",
+          "words": ["have a nice day", "you too"],
+          "choices": [
+            { "text": "Finally.", "rating": "rude",
+              "feedback": "'Finally' = 'akhirnya', terdengar seperti mengeluh lama. Balas: 'Thanks, you too!'", "next": "done" },
+            { "text": "Thanks, you too!", "rating": "best",
+              "feedback": "Natural. 'You too' membalas ucapan baik orang lain.", "next": "done" },
+            { "text": "Yes.", "rating": "ok",
+              "feedback": "Tidak salah, tapi tidak menjawab ucapannya. Balas dengan: 'Thanks, you too!'", "next": "done" }
+          ]
+        },
+        "done": {
+          "say": "See you tomorrow!",
+          "hint_id": "Sampai besok!"
+        }
+      },
+      "new_words": ["dollar", "cash", "card", "here you are", "have a nice day", "you too"]
+    },
+
+    {
+      "id": "market_price_01", "place": "market", "level": "A1", "npc": "okafor",
+      "title": "Tanya harga",
+      "nodes": {
+        "start": {
+          "say": "Good morning, my friend! Fresh fruit today!",
+          "hint_id": "Selamat pagi, kawan! Buah segar hari ini!",
+          "words": ["fresh", "how much", "apple"],
+          "choices": [
+            { "text": "Good morning! How much are the apples?", "rating": "best",
+              "feedback": "Natural. Untuk benda jamak pakai 'How much are …?', untuk satu benda 'How much is …?'", "next": "kilo" },
+            { "text": "Apple price?", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi bukan kalimat utuh. Lebih baik: 'How much are the apples?'", "next": "kilo" },
+            { "text": "Tell me the price.", "rating": "rude",
+              "feedback": "Terdengar memerintah. Tanyakan dengan: 'How much are the apples?'", "next": "kilo" }
+          ]
+        },
+        "kilo": {
+          "say": "They're two dollars a kilo. How many kilos would you like?",
+          "hint_id": "Dua dolar sekilo. Mau berapa kilo?",
+          "words": ["kilo"],
+          "choices": [
+            { "text": "One kilo. Quick.", "rating": "rude",
+              "feedback": "'Quick' terdengar tidak sabar. Cukup: 'One kilo, please.'", "next": "more" },
+            { "text": "One kilo, please.", "rating": "best",
+              "feedback": "Pas. Jumlah + 'please' sudah cukup.", "next": "more" },
+            { "text": "I want one kilo.", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih sopan: 'One kilo, please.'", "next": "more" }
+          ]
+        },
+        "more": {
+          "say": "Anything else? The oranges are very fresh.",
+          "hint_id": "Ada lagi? Jeruknya segar sekali.",
+          "words": ["orange", "just"],
+          "choices": [
+            { "text": "No.", "rating": "ok",
+              "feedback": "Benar, tapi terlalu pendek. Lebih ramah: 'No, thanks. Just the apples.'", "next": "done" },
+            { "text": "No, thanks. Just the apples.", "rating": "best",
+              "feedback": "Natural. 'Just …' = 'cuma … saja'.", "next": "done" },
+            { "text": "Your oranges look bad.", "rating": "rude",
+              "feedback": "Menghina dagangan orang. Kalau tidak mau, bilang: 'No, thanks.'", "next": "done" }
+          ]
+        },
+        "done": {
+          "say": "One kilo of apples for my friend. Good choice!",
+          "hint_id": "Satu kilo apel untuk kawanku. Pilihan bagus!"
+        }
+      },
+      "new_words": ["fresh", "how much", "apple", "kilo", "orange", "just"]
+    },
+
+    {
+      "id": "market_bargain_01", "place": "market", "level": "A1", "npc": "okafor",
+      "title": "Tawar-menawar",
+      "nodes": {
+        "start": {
+          "say": "These mangoes are five dollars a kilo. Best in town!",
+          "hint_id": "Mangga ini lima dolar sekilo. Terbaik di kota!",
+          "words": ["mango", "expensive", "discount"],
+          "choices": [
+            { "text": "Too expensive. Make it cheap.", "rating": "ok",
+              "feedback": "Maksudnya sampai, tapi terdengar memerintah. Lebih halus: 'That's a bit expensive. Can you give me a discount?'", "next": "offer" },
+            { "text": "That's a crazy price!", "rating": "rude",
+              "feedback": "'Crazy price' bisa menyinggung penjual. Menawar dengan sopan: 'That's a bit expensive.'", "next": "offer" },
+            { "text": "That's a bit expensive. Can you give me a discount?", "rating": "best",
+              "feedback": "Natural. 'a bit' melembutkan keluhan, lalu minta diskon dengan 'Can you …?'", "next": "offer" }
+          ]
+        },
+        "offer": {
+          "say": "Ha! For you, four fifty. Very cheap!",
+          "hint_id": "Ha! Untukmu, empat setengah dolar. Murah sekali!",
+          "words": ["cheap", "how about"],
+          "choices": [
+            { "text": "How about four dollars?", "rating": "best",
+              "feedback": "Pas. 'How about …?' dipakai untuk mengajukan tawaran.", "next": "deal" },
+            { "text": "Four dollars. I want.", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi susunannya kaku. Tawarkan dengan: 'How about four dollars?'", "next": "deal" },
+            { "text": "No. Four, or I leave.", "rating": "rude",
+              "feedback": "Mengancam pergi terdengar kasar. Ajukan tawaran: 'How about four dollars?'", "next": "deal" }
+          ]
+        },
+        "deal": {
+          "say": "Okay, okay. Four dollars, because you smile!",
+          "hint_id": "Baik, baik. Empat dolar, karena kamu tersenyum!",
+          "words": ["deal"],
+          "choices": [
+            { "text": "You should say that first.", "rating": "rude",
+              "feedback": "Terdengar menyalahkan. Tutup tawar-menawar dengan: 'Deal! Thank you.'", "next": "done" },
+            { "text": "Okay, good.", "rating": "ok",
+              "feedback": "Tidak salah. Ungkapan yang biasa dipakai saat sepakat harga: 'Deal! Thank you.'", "next": "done" },
+            { "text": "Deal! Thank you.", "rating": "best",
+              "feedback": "Natural. 'Deal!' = 'Setuju!' saat harga sudah sepakat.", "next": "done" }
+          ]
+        },
+        "done": {
+          "say": "You are a good customer. One kilo of mangoes!",
+          "hint_id": "Kamu pembeli yang baik. Satu kilo mangga!"
+        }
+      },
+      "new_words": ["mango", "expensive", "discount", "cheap", "how about", "deal"]
+    },
+
+    {
+      "id": "market_pay_01", "place": "market", "level": "A1", "npc": "okafor",
+      "title": "Bayar belanjaan",
+      "nodes": {
+        "start": {
+          "say": "One kilo of apples and one kilo of mangoes. That's six dollars.",
+          "hint_id": "Satu kilo apel dan satu kilo mangga. Semuanya enam dolar.",
+          "words": ["change"],
+          "choices": [
+            { "text": "Take the money.", "rating": "rude",
+              "feedback": "Terdengar kasar. Saat menyerahkan uang: 'Here's ten dollars.'", "next": "bag" },
+            { "text": "Here's ten dollars.", "rating": "best",
+              "feedback": "Natural. 'Here's …' dipakai saat menyerahkan uang atau barang.", "next": "bag" },
+            { "text": "I give ten.", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi tidak lazim. Orang bilang: 'Here's ten dollars.'", "next": "bag" }
+          ]
+        },
+        "bag": {
+          "say": "Thank you! Here's your change, four dollars. Do you need a bag?",
+          "hint_id": "Terima kasih! Ini kembaliannya, empat dolar. Butuh kantong?",
+          "words": ["need", "bag"],
+          "choices": [
+            { "text": "Yes, please.", "rating": "best",
+              "feedback": "Pas. 'Yes, please' adalah cara sopan menerima tawaran.", "next": "bye" },
+            { "text": "Of course I need a bag.", "rating": "rude",
+              "feedback": "'Of course' di sini terdengar seperti 'ya jelas lah'. Cukup: 'Yes, please.'", "next": "bye" },
+            { "text": "Yes, I want bag.", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi kurang 'a' dan terdengar kaku. Cukup: 'Yes, please.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Here you go. See you next time!",
+          "hint_id": "Ini, silakan. Sampai jumpa lagi!",
+          "words": ["here you go", "see you"],
+          "choices": [
+            { "text": "Okay, bye.", "rating": "ok",
+              "feedback": "Tidak salah, tapi kurang hangat. Lebih ramah: 'Thank you! See you!'", "next": "done" },
+            { "text": "Thank you! See you!", "rating": "best",
+              "feedback": "Natural. 'See you!' = 'Sampai jumpa!'", "next": "done" },
+            { "text": "Maybe.", "rating": "rude",
+              "feedback": "'Maybe' terdengar dingin setelah dilayani dengan ramah. Balas: 'Thank you! See you!'", "next": "done" }
+          ]
+        },
+        "done": {
+          "say": "Enjoy your fruit, my friend!",
+          "hint_id": "Selamat menikmati buahnya, kawan!"
+        }
+      },
+      "new_words": ["change", "need", "bag", "here you go", "see you"]
+    },
+
+    {
+      "id": "apartment_naufal_01", "place": "apartment", "level": "A1", "npc": "naufal",
+      "title": "Kenalan dengan Naufal", "tutorial": true,
+      "nodes": {
+        "start": {
+          "say": "Hi there! I'm Naufal. I live next door. Are you new here?",
+          "hint_id": "Hai! Aku Naufal. Aku tinggal di sebelah. Kamu baru di sini?",
+          "words": ["new", "next door"],
+          "choices": [
+            { "text": "New.", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi satu kata saja terdengar dingin. Kalimat utuh: 'Yes, I'm new here.'", "next": "help" },
+            { "text": "Yes, I'm new here. Nice to meet you!", "rating": "best",
+              "feedback": "Natural. 'I'm new here' = 'Saya baru di sini'.", "next": "help" },
+            { "text": "Why do you ask?", "rating": "rude",
+              "feedback": "Terdengar curiga dan ketus untuk sapaan ramah. Jawab saja: 'Yes, I'm new here.'", "next": "help" }
+          ]
+        },
+        "help": {
+          "say": "Welcome! Do you need any help?",
+          "hint_id": "Selamat datang! Butuh bantuan?",
+          "words": ["help"],
+          "choices": [
+            { "text": "I don't need you.", "rating": "rude",
+              "feedback": "Kasar. Kalau tidak perlu bantuan: 'No, thank you.' Kalau perlu: 'Yes, please. Where is the café?'", "next": "bye" },
+            { "text": "Where café?", "rating": "ok",
+              "feedback": "Maksudnya sampai, tapi kurang 'is the'. Yang benar: 'Where is the café?'", "next": "bye" },
+            { "text": "Yes, please. Where is the café?", "rating": "best",
+              "feedback": "Pas. 'Where is …?' dipakai untuk menanyakan tempat.", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "It's easy. Walk across the plaza. The café is on your left, and the market is straight ahead.",
+          "hint_id": "Gampang. Seberangi lapangan. Kafe ada di sebelah kirimu, dan pasar lurus di depan."
+        }
+      },
+      "new_words": ["new", "next door", "help"]
+    },
+
+    {
+      "id": "apartment_ai_01", "place": "apartment", "level": "A1", "npc": "ai",
+      "title": "Tetangga yang banyak bertanya",
+      "nodes": {
+        "start": {
+          "say": "Hi! I'm Ai. I have so many questions! Where are you from?",
+          "hint_id": "Hai! Aku Ai. Aku punya banyak pertanyaan! Kamu berasal dari mana?",
+          "words": ["where are you from"],
+          "choices": [
+            { "text": "I'm from Indonesia.", "rating": "best",
+              "feedback": "Natural. Jawaban untuk 'Where are you from?' adalah 'I'm from …'.", "next": "job" },
+            { "text": "Why do you care?", "rating": "rude",
+              "feedback": "Artinya 'Apa pedulimu?'. Sangat ketus. Jawab: 'I'm from Indonesia.'", "next": "job" },
+            { "text": "Indonesia.", "rating": "ok",
+              "feedback": "Benar dan bisa dipahami. Lebih lengkap: 'I'm from Indonesia.'", "next": "job" }
+          ]
+        },
+        "job": {
+          "say": "Oh, nice! And what do you do? Are you a student?",
+          "hint_id": "Wah, keren! Lalu apa kegiatanmu? Kamu pelajar?",
+          "words": ["student"],
+          "choices": [
+            { "text": "Student.", "rating": "ok",
+              "feedback": "Bisa dipahami. Kalimat utuh: 'Yes, I'm a student.'", "next": "city" },
+            { "text": "Yes, I'm a student. I study English.", "rating": "best",
+              "feedback": "Bagus. Ingat 'a' sebelum pekerjaan: 'I'm a student.'", "next": "city" },
+            { "text": "You ask too many questions.", "rating": "rude",
+              "feedback": "Bisa menyinggung, padahal Ai hanya ingin kenal. Jawab singkat: 'Yes, I'm a student.'", "next": "city" }
+          ]
+        },
+        "city": {
+          "say": "One more question! Do you like the city?",
+          "hint_id": "Satu pertanyaan lagi! Kamu suka kota ini?",
+          "words": ["city"],
+          "choices": [
+            { "text": "It's boring.", "rating": "rude",
+              "feedback": "'Boring' = membosankan; terdengar meremehkan kota tempat Ai tinggal. Lebih halus: 'It's okay.'", "next": "bye" },
+            { "text": "Yes, I like it a lot.", "rating": "best",
+              "feedback": "Natural. 'a lot' = 'sekali / banget'.", "next": "bye" },
+            { "text": "Yes, like.", "rating": "ok",
+              "feedback": "Kurang subjek dan objek. Yang benar: 'Yes, I like it.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Me too! Okay, no more questions. See you around!",
+          "hint_id": "Aku juga! Oke, tidak ada pertanyaan lagi. Sampai ketemu!"
+        }
+      },
+      "new_words": ["where are you from", "student", "city"]
+    },
+
+    {
+      "id": "apartment_jodi_01", "place": "apartment", "level": "A2", "npc": "jodi",
+      "title": "Ambil kiriman di lobi",
+      "nodes": {
+        "start": {
+          "say": "Good morning. Can I help you?",
+          "hint_id": "Selamat pagi. Ada yang bisa saya bantu?",
+          "words": ["mail"],
+          "choices": [
+            { "text": "Give me my mail.", "rating": "rude",
+              "feedback": "Kalimat perintah tanpa 'please' terdengar kasar. Tanyakan: 'Is there any mail for me?'", "next": "sign" },
+            { "text": "Good morning. Is there any mail for me?", "rating": "best",
+              "feedback": "Sopan dan natural. 'Is there any … for me?' = 'Apakah ada … untuk saya?'", "next": "sign" },
+            { "text": "Mail for me?", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi bukan kalimat utuh. Lengkapnya: 'Is there any mail for me?'", "next": "sign" }
+          ]
+        },
+        "sign": {
+          "say": "Let me check. Yes, there is a package for you. Please sign here.",
+          "hint_id": "Saya cek dulu. Ya, ada paket untuk Anda. Silakan tanda tangan di sini.",
+          "words": ["package", "sign"],
+          "choices": [
+            { "text": "Sure. Thank you very much.", "rating": "best",
+              "feedback": "Pas. 'Sure' = 'tentu', cara ramah untuk menyetujui permintaan.", "next": "bye" },
+            { "text": "Okay.", "rating": "ok",
+              "feedback": "Tidak salah, tapi tambahkan terima kasih: 'Sure. Thank you.'", "next": "bye" },
+            { "text": "Why are you so slow?", "rating": "rude",
+              "feedback": "Menyalahkan petugas yang sedang membantu. Cukup: 'Sure. Thank you.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "You're welcome. Have a good day.",
+          "hint_id": "Sama-sama. Semoga hari Anda menyenangkan."
+        }
+      },
+      "new_words": ["mail", "package", "sign"]
+    },
+
+    {
+      "id": "cafe_afwa_01", "place": "cafe", "level": "A1", "npc": "afwa",
+      "title": "Pesan cepat di gerobak kopi",
+      "nodes": {
+        "start": {
+          "say": "Hi! Next, please! What would you like?",
+          "hint_id": "Hai! Berikutnya! Mau pesan apa?",
+          "words": ["tea"],
+          "choices": [
+            { "text": "Iced tea.", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih sopan: 'Can I have an iced tea, please?'", "next": "food" },
+            { "text": "Tea. Fast.", "rating": "rude",
+              "feedback": "'Fast' terdengar memerintah. Afwa memang sudah cepat. Cukup: 'An iced tea, please.'", "next": "food" },
+            { "text": "Can I have an iced tea, please?", "rating": "best",
+              "feedback": "Natural. Pakai 'an' sebelum bunyi vokal: 'an iced tea'.", "next": "food" }
+          ]
+        },
+        "food": {
+          "say": "Sure thing! Anything to eat? We have sandwiches and cookies.",
+          "hint_id": "Siap! Mau makan sesuatu? Ada roti lapis dan kue kering.",
+          "words": ["sandwich", "cookie"],
+          "choices": [
+            { "text": "A cookie, please.", "rating": "best",
+              "feedback": "Singkat dan sopan. Untuk satu benda: 'a cookie', 'a sandwich'.", "next": "bye" },
+            { "text": "Your food looks old.", "rating": "rude",
+              "feedback": "Menghina dagangan. Kalau tidak mau: 'No, thank you.'", "next": "bye" },
+            { "text": "I want cookie.", "rating": "ok",
+              "feedback": "Kurang 'a' dan terdengar kaku. Cukup: 'A cookie, please.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "One iced tea and one cookie, coming right up!",
+          "hint_id": "Satu es teh dan satu kue kering, segera datang!"
+        }
+      },
+      "new_words": ["tea", "sandwich", "cookie"]
+    },
+
+    {
+      "id": "cafe_kiki_01", "place": "cafe", "level": "A2", "npc": "kiki",
+      "title": "Obrolan santai di meja kafe",
+      "nodes": {
+        "start": {
+          "say": "Oh, hi! Nice weather today, isn't it?",
+          "hint_id": "Oh, hai! Cuaca hari ini enak, ya?",
+          "words": ["weather", "beautiful"],
+          "choices": [
+            { "text": "Yes, it's a beautiful day.", "rating": "best",
+              "feedback": "Natural. Obrolan ringan soal cuaca adalah pembuka yang umum.", "next": "book" },
+            { "text": "Yes, weather good.", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi kurang 'the' dan 'is'. Yang benar: 'Yes, the weather is good.'", "next": "book" },
+            { "text": "I'm busy.", "rating": "rude",
+              "feedback": "Memotong obrolan dengan dingin. Kalau sedang buru-buru: 'Sorry, I have to go.'", "next": "book" }
+          ]
+        },
+        "book": {
+          "say": "I'm reading a great book. Do you like reading?",
+          "hint_id": "Aku sedang membaca buku yang bagus. Kamu suka membaca?",
+          "words": ["book"],
+          "choices": [
+            { "text": "Books are boring.", "rating": "rude",
+              "feedback": "Meremehkan hobi lawan bicara. Kalau tidak suka: 'Not really, but I like movies.'", "next": "bye" },
+            { "text": "Yes.", "rating": "ok",
+              "feedback": "Benar, tapi obrolan jadi berhenti. Balas dengan pertanyaan: 'Yes, I do. What is it about?'", "next": "bye" },
+            { "text": "Yes, I do. What is it about?", "rating": "best",
+              "feedback": "Bagus. 'Yes, I do' menjawab 'Do you …?', lalu bertanya balik agar obrolan berlanjut.", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "It's about a small city by the sea. A bit like this one!",
+          "hint_id": "Tentang sebuah kota kecil di tepi laut. Agak mirip kota ini!"
+        }
+      },
+      "new_words": ["weather", "beautiful", "book"]
+    },
+
+    {
+      "id": "market_azwa_01", "place": "market", "level": "A2", "npc": "azwa",
+      "title": "Menawar pisang",
+      "nodes": {
+        "start": {
+          "say": "Hello! Sweet bananas, three dollars a bunch!",
+          "hint_id": "Halo! Pisang manis, tiga dolar sesisir!",
+          "words": ["banana", "bunch"],
+          "choices": [
+            { "text": "Three dollars? You're joking.", "rating": "rude",
+              "feedback": "'You're joking' bisa terdengar mengejek. Menawar dengan sopan: 'Can you do two dollars?'", "next": "extra" },
+            { "text": "Can you do two dollars?", "rating": "best",
+              "feedback": "Natural. 'Can you do … ?' adalah cara santai menawar harga.", "next": "extra" },
+            { "text": "Two dollars, okay?", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih halus sebagai pertanyaan: 'Can you do two dollars?'", "next": "extra" }
+          ]
+        },
+        "extra": {
+          "say": "Hmm. Two fifty, and I'll give you one extra banana.",
+          "hint_id": "Hmm. Dua setengah dolar, dan saya kasih satu pisang tambahan.",
+          "words": ["extra"],
+          "choices": [
+            { "text": "Okay, I buy.", "rating": "ok",
+              "feedback": "Bisa dipahami. Ungkapan yang biasa dipakai saat setuju membeli: 'Okay, I'll take it.'", "next": "bye" },
+            { "text": "Okay, I'll take it.", "rating": "best",
+              "feedback": "Pas. 'I'll take it' = 'Saya ambil yang ini'.", "next": "bye" },
+            { "text": "Still too much. Forget it.", "rating": "rude",
+              "feedback": "'Forget it' terdengar kesal. Menolak dengan sopan: 'No, thank you. Maybe next time.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Deal! You are good at this. Come again!",
+          "hint_id": "Sepakat! Kamu pintar menawar. Datang lagi ya!"
+        }
+      },
+      "new_words": ["banana", "bunch", "extra"]
+    },
+
+    {
+      "id": "market_ojak_01", "place": "market", "level": "A1", "npc": "ojak",
+      "title": "Beli sayur",
+      "nodes": {
+        "start": {
+          "say": "Morning. Carrots? Tomatoes?",
+          "hint_id": "Pagi. Wortel? Tomat?",
+          "words": ["carrot", "tomato", "half"],
+          "choices": [
+            { "text": "Half a kilo of tomatoes, please.", "rating": "best",
+              "feedback": "Natural. 'Half a kilo of …' = 'setengah kilo …'.", "next": "bag" },
+            { "text": "Tomato, half.", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi urutannya terbalik. Yang lazim: 'Half a kilo of tomatoes, please.'", "next": "bag" },
+            { "text": "Can't you say more than two words?", "rating": "rude",
+              "feedback": "Mengejek cara bicara orang. Ojak memang irit kata. Langsung saja pesan: 'Half a kilo of tomatoes, please.'", "next": "bag" }
+          ]
+        },
+        "bag": {
+          "say": "One dollar. Bag?",
+          "hint_id": "Satu dolar. Kantong?",
+          "choices": [
+            { "text": "No bag.", "rating": "ok",
+              "feedback": "Jelas, tapi datar. Lebih sopan: 'No, thanks. I have one.'", "next": "bye" },
+            { "text": "Obviously not.", "rating": "rude",
+              "feedback": "'Obviously' = 'ya jelas', terdengar sinis. Cukup: 'No, thanks.'", "next": "bye" },
+            { "text": "No, thanks. I have one.", "rating": "best",
+              "feedback": "Pas. 'I have one' = 'Saya sudah punya (kantong)'.", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Good. Bye.",
+          "hint_id": "Baik. Dah."
+        }
+      },
+      "new_words": ["carrot", "tomato", "half"]
+    },
+
+    {
+      "id": "market_adam_01", "place": "market", "level": "A2", "npc": "adam",
+      "title": "Bantu pembeli mencari oleh-oleh",
+      "nodes": {
+        "start": {
+          "say": "Excuse me. I'm looking for a souvenir. Is there a good stall here?",
+          "hint_id": "Permisi. Saya sedang mencari oleh-oleh. Ada kios yang bagus di sini?",
+          "words": ["looking for", "souvenir"],
+          "choices": [
+            { "text": "There. Bread.", "rating": "ok",
+              "feedback": "Maksudnya sampai, tapi terlalu pendek. Coba: 'Yes, the bakery is nice. It's over there.'", "next": "gift" },
+            { "text": "Yes, the bakery is nice. It's over there.", "rating": "best",
+              "feedback": "Natural. 'It's over there' = 'Ada di sebelah sana'.", "next": "gift" },
+            { "text": "I'm not a guide.", "rating": "rude",
+              "feedback": "Menolak dengan ketus. Kalau tidak tahu: 'Sorry, I don't know.'", "next": "gift" }
+          ]
+        },
+        "gift": {
+          "say": "Thanks! What should I buy for my mother?",
+          "hint_id": "Terima kasih! Sebaiknya saya beli apa untuk ibu saya?",
+          "words": ["gift"],
+          "choices": [
+            { "text": "That's your problem.", "rating": "rude",
+              "feedback": "Artinya 'Itu urusanmu'. Kasar kepada orang yang minta saran. Coba: 'Maybe some bread.'", "next": "bye" },
+            { "text": "Maybe some bread. It's a nice gift.", "rating": "best",
+              "feedback": "Bagus. 'Maybe …' adalah cara halus memberi saran.", "next": "bye" },
+            { "text": "Buy bread.", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi terdengar seperti perintah. Lebih halus: 'Maybe some bread.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Good idea! Thank you for your help.",
+          "hint_id": "Ide bagus! Terima kasih atas bantuannya."
+        }
+      },
+      "new_words": ["looking for", "souvenir", "gift"]
+    },
+
+    {
+      "id": "market_hayat_01", "place": "market", "level": "A2", "npc": "hayat",
+      "title": "Roti isi apa?",
+      "nodes": {
+        "start": {
+          "say": "Welcome! All the bread is fresh this morning. Take your time.",
+          "hint_id": "Selamat datang! Semua roti baru matang pagi ini. Santai saja memilihnya.",
+          "words": ["bread", "inside"],
+          "choices": [
+            { "text": "What's inside this one?", "rating": "best",
+              "feedback": "Natural. 'What's inside …?' = 'Isinya apa?'. 'this one' = 'yang ini'.", "next": "pick" },
+            { "text": "It looks old to me.", "rating": "rude",
+              "feedback": "Meragukan dagangan tanpa alasan. Tanyakan saja: 'What's inside this one?'", "next": "pick" },
+            { "text": "This one, what?", "rating": "ok",
+              "feedback": "Bisa ditebak maksudnya. Kalimat yang benar: 'What's inside this one?'", "next": "pick" }
+          ]
+        },
+        "pick": {
+          "say": "This one has cheese inside. That one has chocolate. Which one would you like?",
+          "hint_id": "Yang ini isinya keju. Yang itu isinya cokelat. Mau yang mana?",
+          "words": ["cheese"],
+          "choices": [
+            { "text": "Cheese.", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih sopan: 'I'd like the cheese one, please.'", "next": "bye" },
+            { "text": "I'd like the cheese one, please.", "rating": "best",
+              "feedback": "Pas. 'I'd like …' lebih sopan daripada 'I want …'. 'the cheese one' = 'yang keju'.", "next": "bye" },
+            { "text": "Just give me anything.", "rating": "rude",
+              "feedback": "Terdengar tidak menghargai penjelasannya. Pilih salah satu: 'The cheese one, please.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Good choice. It's still warm. Enjoy!",
+          "hint_id": "Pilihan bagus. Masih hangat. Selamat menikmati!"
+        }
+      },
+      "new_words": ["bread", "inside", "cheese"]
+    },
+
+    {
+      "id": "station_schedule_01", "place": "station", "level": "A2", "npc": "daniel",
+      "title": "Tanya jadwal kereta",
+      "nodes": {
+        "start": {
+          "say": "Next! How can I help?",
+          "hint_id": "Berikutnya! Ada yang bisa dibantu?",
+          "words": ["leave"],
+          "choices": [
+            { "text": "Westbridge train, when?", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi bukan kalimat utuh. Yang lazim: 'What time does the next train to Westbridge leave?'", "next": "time" },
+            { "text": "What time does the next train to Westbridge leave?", "rating": "best",
+              "feedback": "Natural. 'What time does … leave?' = 'Jam berapa … berangkat?'", "next": "time" },
+            { "text": "Hey, you. Westbridge. When?", "rating": "rude",
+              "feedback": "'Hey, you' kasar untuk memanggil petugas. Mulai dengan pertanyaan langsung: 'What time does the next train to Westbridge leave?'", "next": "time" }
+          ]
+        },
+        "time": {
+          "say": "Ten fifteen, platform two. It leaves in ten minutes.",
+          "hint_id": "Sepuluh lewat lima belas, peron dua. Berangkat sepuluh menit lagi.",
+          "words": ["platform", "on time"],
+          "choices": [
+            { "text": "Thank you. Is it on time?", "rating": "best",
+              "feedback": "Pas dan singkat, cocok untuk Daniel. 'on time' = 'tepat waktu'.", "next": "bye" },
+            { "text": "You talk too fast.", "rating": "rude",
+              "feedback": "Terdengar menyalahkan. Kalau tidak menangkap: 'Sorry, could you say that again?'", "next": "bye" },
+            { "text": "It is on time?", "rating": "ok",
+              "feedback": "Bisa dipahami. Dalam pertanyaan, 'is' pindah ke depan: 'Is it on time?'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Yes, it's on time. Next, please!",
+          "hint_id": "Ya, tepat waktu. Berikutnya!"
+        }
+      },
+      "new_words": ["leave", "platform", "on time"]
+    },
+
+    {
+      "id": "station_ticket_01", "place": "station", "level": "A2", "npc": "daniel",
+      "title": "Beli tiket kereta", "travel": true,
+      "nodes": {
+        "start": {
+          "say": "Where to?",
+          "hint_id": "Tujuan ke mana?",
+          "words": ["ticket"],
+          "choices": [
+            { "text": "One ticket to Westbridge, please.", "rating": "best",
+              "feedback": "Natural. Pola beli tiket: 'One ticket to [tempat], please.'", "next": "type" },
+            { "text": "Westbridge. Hurry, I'm late.", "rating": "rude",
+              "feedback": "Menyuruh petugas buru-buru terdengar kasar. Cukup: 'One ticket to Westbridge, please.'", "next": "type" },
+            { "text": "Westbridge, one.", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih lengkap dan sopan: 'One ticket to Westbridge, please.'", "next": "type" }
+          ]
+        },
+        "type": {
+          "say": "One-way or return?",
+          "hint_id": "Sekali jalan atau pulang-pergi?",
+          "words": ["one-way", "return"],
+          "choices": [
+            { "text": "I go and come back.", "rating": "ok",
+              "feedback": "Maksudnya sampai, tapi ada istilahnya: 'Return, please.'", "next": "pay" },
+            { "text": "Return, please.", "rating": "best",
+              "feedback": "Pas. 'one-way' = sekali jalan, 'return' = pulang-pergi.", "next": "pay" },
+            { "text": "Just give me any ticket.", "rating": "rude",
+              "feedback": "Terdengar tidak sabar, dan Anda bisa salah tiket. Pilih: 'One-way, please.' atau 'Return, please.'", "next": "pay" }
+          ]
+        },
+        "pay": {
+          "say": "That's eight dollars. Here's your ticket. Platform two.",
+          "hint_id": "Delapan dolar. Ini tiketnya. Peron dua.",
+          "choices": [
+            { "text": "Eight dollars? What a joke.", "rating": "rude",
+              "feedback": "Mengejek harga di depan petugas. Kalau terkejut, cukup: 'Okay. Here you are.'", "next": "bye" },
+            { "text": "Okay.", "rating": "ok",
+              "feedback": "Tidak salah. Lebih ramah: 'Here you are. Thank you.'", "next": "bye" },
+            { "text": "Here you are. Thank you.", "rating": "best",
+              "feedback": "Natural. 'Here you are' saat menyerahkan uang, lalu ucapkan terima kasih.", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Have a good trip. Next, please!",
+          "hint_id": "Selamat jalan. Berikutnya!"
+        }
+      },
+      "new_words": ["ticket", "one-way", "return"]
+    },
+
+    {
+      "id": "terminal_route_01", "place": "terminal", "level": "A2", "npc": "reyes",
+      "title": "Tanya rute bus",
+      "nodes": {
+        "start": {
+          "say": "Good afternoon. Where do you want to go?",
+          "hint_id": "Selamat siang. Anda mau ke mana?",
+          "words": ["which bus"],
+          "choices": [
+            { "text": "Just tell me the bus number.", "rating": "rude",
+              "feedback": "Memerintah, dan Ms. Reyes belum tahu tujuan Anda. Tanyakan: 'Which bus goes to Riverside Park?'", "next": "bus" },
+            { "text": "Which bus goes to Riverside Park?", "rating": "best",
+              "feedback": "Natural. 'Which bus goes to …?' = 'Bus mana yang ke …?'", "next": "bus" },
+            { "text": "Bus to Riverside Park, which?", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi 'which' harus di depan: 'Which bus goes to Riverside Park?'", "next": "bus" }
+          ]
+        },
+        "bus": {
+          "say": "Take bus number twelve from stop B. It leaves every fifteen minutes.",
+          "hint_id": "Naik bus nomor dua belas dari halte B. Berangkat setiap lima belas menit.",
+          "words": ["every", "how long"],
+          "choices": [
+            { "text": "Thank you. How long does it take?", "rating": "best",
+              "feedback": "Pas. 'How long does it take?' = 'Berapa lama perjalanannya?'", "next": "bye" },
+            { "text": "How long?", "rating": "ok",
+              "feedback": "Bisa dipahami. Kalimat utuhnya: 'How long does it take?'", "next": "bye" },
+            { "text": "Every fifteen minutes? That's too slow.", "rating": "rude",
+              "feedback": "Mengeluh ke petugas informasi tidak membantu. Tanyakan saja: 'How long does it take?'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "About ten minutes. Bus twelve, stop B. Don't forget.",
+          "hint_id": "Sekitar sepuluh menit. Bus dua belas, halte B. Jangan lupa."
+        }
+      },
+      "new_words": ["which bus", "every", "how long"]
+    },
+
+    {
+      "id": "terminal_direction_01", "place": "terminal", "level": "A2", "npc": "reyes",
+      "title": "Tanya arah ke stasiun",
+      "nodes": {
+        "start": {
+          "say": "Yes? Do you need directions?",
+          "hint_id": "Ya? Anda butuh petunjuk arah?",
+          "words": ["how do I get to"],
+          "choices": [
+            { "text": "Where station?", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi kurang 'is the'. Lebih natural: 'How do I get to the station?'", "next": "way" },
+            { "text": "Obviously. Where's the station?", "rating": "rude",
+              "feedback": "'Obviously' terdengar sinis. Jawab sopan: 'Yes, please. How do I get to the station?'", "next": "way" },
+            { "text": "Yes, please. How do I get to the station?", "rating": "best",
+              "feedback": "Natural. 'How do I get to …?' adalah cara umum menanyakan jalan.", "next": "way" }
+          ]
+        },
+        "way": {
+          "say": "Go straight along this road. The station is on your left. You can't miss it.",
+          "hint_id": "Jalan lurus menyusuri jalan ini. Stasiun ada di sebelah kirimu. Pasti kelihatan.",
+          "words": ["go straight", "on your left"],
+          "choices": [
+            { "text": "Go straight, then it's on my left. Thank you!", "rating": "best",
+              "feedback": "Bagus. Mengulang petunjuk arah adalah cara natural untuk memastikan Anda paham.", "next": "bye" },
+            { "text": "That's far. Can't you take me there?", "rating": "rude",
+              "feedback": "Meminta petugas mengantar terdengar menuntut. Cukup: 'Thank you!'", "next": "bye" },
+            { "text": "Okay, left.", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih jelas: 'Go straight, then it's on my left. Thank you!'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "You're welcome. Watch out for the buses.",
+          "hint_id": "Sama-sama. Hati-hati dengan bus."
+        }
+      },
+      "new_words": ["how do I get to", "go straight", "on your left"]
+    },
+
+    {
+      "id": "park_hobby_01", "place": "park", "level": "A2", "npc": "sam",
+      "title": "Ngobrol soal hobi",
+      "nodes": {
+        "start": {
+          "say": "Hey! Do you like music? I play the guitar here every afternoon.",
+          "hint_id": "Hei! Kamu suka musik? Aku main gitar di sini setiap sore.",
+          "words": ["music", "guitar"],
+          "choices": [
+            { "text": "Yes, I love music. You play really well!", "rating": "best",
+              "feedback": "Natural dan hangat. Pujian singkat seperti 'You play really well!' membuka obrolan.", "next": "free" },
+            { "text": "Yes, music good.", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi kurang kata kerja. Coba: 'Yes, I like music.'", "next": "free" },
+            { "text": "Your guitar is too loud.", "rating": "rude",
+              "feedback": "Mengeluh ke orang yang baru menyapa. Kalau tidak tertarik: 'Sorry, I have to go.'", "next": "free" }
+          ]
+        },
+        "free": {
+          "say": "Thanks! What do you do in your free time?",
+          "hint_id": "Makasih! Kamu ngapain di waktu luang?",
+          "words": ["free time"],
+          "choices": [
+            { "text": "None of your business.", "rating": "rude",
+              "feedback": "Artinya 'Bukan urusanmu'. Sangat ketus untuk obrolan santai. Coba: 'I like reading.'", "next": "bye" },
+            { "text": "I like reading and playing games.", "rating": "best",
+              "feedback": "Pas. Setelah 'like', kata kerja memakai -ing: 'reading', 'playing'.", "next": "bye" },
+            { "text": "I reading.", "rating": "ok",
+              "feedback": "Kurang 'like'. Yang benar: 'I like reading.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Cool! Come and listen anytime.",
+          "hint_id": "Keren! Mampir dan dengarkan kapan saja."
+        }
+      },
+      "new_words": ["music", "guitar", "free time"]
+    },
+
+    {
+      "id": "park_weather_01", "place": "park", "level": "A2", "npc": "sam",
+      "title": "Ngobrol soal cuaca",
+      "nodes": {
+        "start": {
+          "say": "Hey again! It was so sunny today, huh?",
+          "hint_id": "Hei, ketemu lagi! Hari ini cerah banget, ya?",
+          "words": ["sunny"],
+          "choices": [
+            { "text": "Yes, sun.", "rating": "ok",
+              "feedback": "Bisa dipahami. Kalimat utuh: 'Yes, it was really sunny.'", "next": "rain" },
+            { "text": "I don't care about the weather.", "rating": "rude",
+              "feedback": "Memotong basa-basi dengan dingin. Cukup setujui: 'Yeah, it was really warm.'", "next": "rain" },
+            { "text": "Yeah, it was really warm.", "rating": "best",
+              "feedback": "Natural. 'Yeah' adalah 'yes' versi santai, cocok dengan gaya Sam.", "next": "rain" }
+          ]
+        },
+        "rain": {
+          "say": "I hope it doesn't rain tomorrow. I don't have an umbrella!",
+          "hint_id": "Semoga besok tidak hujan. Aku tidak punya payung!",
+          "words": ["rain", "umbrella"],
+          "choices": [
+            { "text": "Don't worry. I think it will be sunny.", "rating": "best",
+              "feedback": "Pas. 'I think it will …' dipakai untuk menebak apa yang akan terjadi.", "next": "bye" },
+            { "text": "That's your problem.", "rating": "rude",
+              "feedback": "Artinya 'Itu urusanmu'. Kasar. Tanggapi dengan ramah: 'Don't worry.'", "next": "bye" },
+            { "text": "No rain, I think.", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih natural: 'I don't think it will rain.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "I hope you're right. Enjoy the park!",
+          "hint_id": "Semoga kamu benar. Selamat menikmati taman!"
+        }
+      },
+      "new_words": ["sunny", "rain", "umbrella"]
+    },
+
+    {
+      "id": "school_vocab_01", "place": "school", "level": "A1", "npc": "nita",
+      "title": "Kelas harian: kosakata kelas",
+      "nodes": {
+        "start": {
+          "say": "Good morning! Today we learn classroom words. Look at the wall behind me. What is that?",
+          "hint_id": "Selamat pagi! Hari ini kita belajar kata-kata di kelas. Lihat dinding di belakang saya. Apa itu?",
+          "words": ["whiteboard"],
+          "choices": [
+            { "text": "Whiteboard.", "rating": "ok",
+              "feedback": "Benar katanya. Di kelas, biasakan kalimat utuh: 'It's a whiteboard.'", "next": "pen" },
+            { "text": "It's a whiteboard.", "rating": "best",
+              "feedback": "Tepat. Pola 'It's a …' dipakai untuk menyebut nama benda.", "next": "pen" },
+            { "text": "That's a silly question.", "rating": "rude",
+              "feedback": "Tidak sopan kepada guru. Jawab saja pertanyaannya: 'It's a whiteboard.'", "next": "pen" }
+          ]
+        },
+        "pen": {
+          "say": "Very good! And what do you write with?",
+          "hint_id": "Bagus sekali! Lalu kamu menulis dengan apa?",
+          "words": ["pen"],
+          "choices": [
+            { "text": "I write with a pen.", "rating": "best",
+              "feedback": "Natural. 'write with …' = 'menulis dengan …'.", "next": "book" },
+            { "text": "I don't write.", "rating": "rude",
+              "feedback": "Terdengar menolak belajar. Jawab: 'I write with a pen.'", "next": "book" },
+            { "text": "Pen.", "rating": "ok",
+              "feedback": "Benar. Coba kalimat utuh: 'I write with a pen.'", "next": "book" }
+          ]
+        },
+        "book": {
+          "say": "Excellent. Now please open your notebook and write three new words.",
+          "hint_id": "Bagus. Sekarang tolong buka buku catatanmu dan tulis tiga kata baru.",
+          "words": ["notebook"],
+          "choices": [
+            { "text": "That's boring.", "rating": "rude",
+              "feedback": "Mengeluh di depan guru terdengar kasar. Cukup: 'Okay, Ms. Nita.'", "next": "bye" },
+            { "text": "Okay.", "rating": "ok",
+              "feedback": "Tidak salah. Lebih sopan dengan menyebut nama guru: 'Okay, Ms. Nita. I'm ready.'", "next": "bye" },
+            { "text": "Okay, Ms. Nita. I'm ready.", "rating": "best",
+              "feedback": "Sopan dan natural. 'I'm ready' = 'Saya siap'.", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Well done! You learn fast. See you in the next class.",
+          "hint_id": "Kerja bagus! Kamu cepat belajar. Sampai jumpa di kelas berikutnya."
+        }
+      },
+      "new_words": ["whiteboard", "pen", "notebook"]
+    },
+
+    {
+      "id": "school_grammar_01", "place": "school", "level": "A1", "npc": "nita",
+      "title": "Kelas harian: tata bahasa ringan",
+      "nodes": {
+        "start": {
+          "say": "Today's grammar is easy. I say: 'I like tea.' Now make a sentence about Maya.",
+          "hint_id": "Tata bahasa hari ini mudah. Saya bilang: 'I like tea.' Sekarang buat kalimat tentang Maya.",
+          "words": ["grammar", "sentence"],
+          "choices": [
+            { "text": "Maya likes tea.", "rating": "best",
+              "feedback": "Tepat. Untuk he / she / nama orang, kata kerja diberi -s: 'likes'.", "next": "neg" },
+            { "text": "Maya like tea.", "rating": "ok",
+              "feedback": "Hampir. Untuk satu orang (he / she / Maya), tambahkan -s: 'Maya likes tea.'", "next": "neg" },
+            { "text": "Who cares about Maya?", "rating": "rude",
+              "feedback": "Kasar, dan tidak menjawab latihan. Jawabannya: 'Maya likes tea.'", "next": "neg" }
+          ]
+        },
+        "neg": {
+          "say": "Correct! Now listen: 'I don't like coffee.' What do we say for Sam?",
+          "hint_id": "Benar! Sekarang dengarkan: 'I don't like coffee.' Kalau untuk Sam, bagaimana?",
+          "words": ["correct"],
+          "choices": [
+            { "text": "Sam don't like coffee.", "rating": "ok",
+              "feedback": "Hampir. Untuk he / she / nama orang pakai 'doesn't': 'Sam doesn't like coffee.'", "next": "bye" },
+            { "text": "This is too easy for me.", "rating": "rude",
+              "feedback": "Terdengar sombong di kelas. Tunjukkan lewat jawaban: 'Sam doesn't like coffee.'", "next": "bye" },
+            { "text": "Sam doesn't like coffee.", "rating": "best",
+              "feedback": "Tepat. I / you / we / they → don't. He / she / nama → doesn't.", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Perfect! Remember: he likes, she likes, Sam doesn't like.",
+          "hint_id": "Sempurna! Ingat: he likes, she likes, Sam doesn't like."
+        }
+      },
+      "new_words": ["grammar", "sentence", "correct"]
+    },
+
+    {
+      "id": "school_pair_01", "place": "school", "level": "A2", "npc": "nita",
+      "title": "Latihan berpasangan dengan Ms. Nita",
+      "nodes": {
+        "start": {
+          "say": "Let's practice together. I am a tourist, and you live here. Excuse me, do you speak English?",
+          "hint_id": "Ayo berlatih bersama. Saya turis, dan kamu tinggal di sini. Permisi, kamu bisa bahasa Inggris?",
+          "words": ["practice", "a little"],
+          "choices": [
+            { "text": "No. Go away.", "rating": "rude",
+              "feedback": "Sangat kasar kepada orang yang bertanya baik-baik. Coba: 'Yes, a little. How can I help you?'", "next": "where" },
+            { "text": "Yes, a little. How can I help you?", "rating": "best",
+              "feedback": "Natural dan ramah. 'a little' = 'sedikit'.", "next": "where" },
+            { "text": "Yes, little.", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi kurang 'a': 'Yes, a little.'", "next": "where" }
+          ]
+        },
+        "where": {
+          "say": "Great! Where is the train station?",
+          "hint_id": "Bagus! Di mana stasiun kereta?",
+          "choices": [
+            { "text": "It's near the park. Go straight along this road.", "rating": "best",
+              "feedback": "Jelas dan natural. Anda memakai lagi 'go straight' dari terminal.", "next": "thanks" },
+            { "text": "There. Near park.", "rating": "ok",
+              "feedback": "Bisa dipahami. Kalimat utuh: 'It's near the park.'", "next": "thanks" },
+            { "text": "Find it yourself.", "rating": "rude",
+              "feedback": "Artinya 'Cari saja sendiri'. Kasar. Coba: 'It's near the park.'", "next": "thanks" }
+          ]
+        },
+        "thanks": {
+          "say": "Thank you so much! You are very kind.",
+          "hint_id": "Terima kasih banyak! Kamu baik sekali.",
+          "words": ["you're welcome"],
+          "choices": [
+            { "text": "Yes.", "rating": "ok",
+              "feedback": "Tidak salah, tapi janggal sebagai balasan terima kasih. Yang lazim: 'You're welcome.'", "next": "bye" },
+            { "text": "You're welcome. Have a nice trip!", "rating": "best",
+              "feedback": "Pas. 'You're welcome' adalah balasan umum untuk 'Thank you'.", "next": "bye" },
+            { "text": "I know.", "rating": "rude",
+              "feedback": "Terdengar sombong. Balas terima kasih dengan: 'You're welcome.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Wonderful! That was a real conversation. I'm proud of you.",
+          "hint_id": "Hebat! Itu tadi percakapan sungguhan. Saya bangga padamu."
+        }
+      },
+      "new_words": ["practice", "a little", "you're welcome"]
+    },
+
+    {
+      "id": "school_boss_01", "place": "school", "level": "A2", "npc": "nita",
+      "title": "Tantangan mingguan: pesanan untuk tiga orang", "boss": true,
+      "nodes": {
+        "start": {
+          "say": "This is the weekly challenge! I am the barista, and you are ordering for three people. Ready? Hi, what can I get for you?",
+          "hint_id": "Ini tantangan mingguan! Saya barista, dan kamu memesan untuk tiga orang. Siap? Hai, mau pesan apa?",
+          "words": ["order"],
+          "choices": [
+            { "text": "Two coffee, one tea.", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi jamak perlu -s dan lebih sopan dengan 'please': 'Two coffees and one tea, please.'", "next": "temp" },
+            { "text": "Three drinks. Quick.", "rating": "rude",
+              "feedback": "'Quick' terdengar memerintah, dan pesanannya tidak jelas. Coba: 'Can I have two coffees and one tea, please?'", "next": "temp" },
+            { "text": "Hi! Can I have two coffees and one tea, please?", "rating": "best",
+              "feedback": "Natural. Jumlah lebih dari satu diberi -s: 'two coffees'.", "next": "temp" }
+          ]
+        },
+        "temp": {
+          "say": "Sure. Hot or iced?",
+          "hint_id": "Tentu. Panas atau dingin?",
+          "choices": [
+            { "text": "Two hot coffees and one iced tea, please.", "rating": "best",
+              "feedback": "Jelas untuk tiga minuman sekaligus. Kata sifat (hot, iced) ditaruh sebelum bendanya.", "next": "food" },
+            { "text": "I already told you.", "rating": "rude",
+              "feedback": "Anda belum menyebut panas atau dingin. Jawab lengkap: 'Two hot coffees and one iced tea, please.'", "next": "food" },
+            { "text": "Coffee hot, tea iced.", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi urutannya terbalik: 'hot coffees', 'iced tea'.", "next": "food" }
+          ]
+        },
+        "food": {
+          "say": "Anything to eat?",
+          "hint_id": "Mau makan sesuatu?",
+          "words": ["each"],
+          "choices": [
+            { "text": "Three cookie.", "rating": "ok",
+              "feedback": "Kurang -s dan 'please': 'Three cookies, please.'", "next": "pay" },
+            { "text": "Yes, three cookies, please. One for each of us.", "rating": "best",
+              "feedback": "Bagus. 'One for each of us' = 'satu untuk masing-masing dari kami'.", "next": "pay" },
+            { "text": "No. Just hurry.", "rating": "rude",
+              "feedback": "'Just hurry' = 'cepat saja', kasar. Kalau tidak mau: 'No, thank you.'", "next": "pay" }
+          ]
+        },
+        "pay": {
+          "say": "For here or to go? And is that all together?",
+          "hint_id": "Minum di sini atau dibawa pulang? Dan dibayar jadi satu?",
+          "words": ["all together"],
+          "choices": [
+            { "text": "Whatever is faster.", "rating": "rude",
+              "feedback": "Tidak menjawab kedua pertanyaannya. Coba: 'To go, please. Yes, all together.'", "next": "bye" },
+            { "text": "To go, please. Yes, all together.", "rating": "best",
+              "feedback": "Dua pertanyaan dijawab dengan jelas. 'all together' = dibayar jadi satu.", "next": "bye" },
+            { "text": "To go. Together.", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih sopan dan utuh: 'To go, please. Yes, all together.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "That's fourteen dollars. Excellent work! You passed the weekly challenge!",
+          "hint_id": "Semuanya empat belas dolar. Kerja yang sangat bagus! Kamu lulus tantangan mingguan!"
+        }
+      },
+      "new_words": ["order", "each", "all together"]
+    },
+
+    {
+      "id": "clinic_register_01", "place": "clinic", "level": "B1", "npc": "tria",
+      "title": "Mendaftar di resepsionis",
+      "nodes": {
+        "start": {
+          "say": "Good morning. Welcome to Bay Clinic. Do you have an appointment?",
+          "hint_id": "Selamat pagi. Selamat datang di Bay Clinic. Anda sudah punya janji temu?",
+          "words": ["appointment"],
+          "choices": [
+            { "text": "No, I don't. Can I see a doctor today?", "rating": "best",
+              "feedback": "Natural. 'Can I see a doctor?' = 'Bisakah saya bertemu dokter?'", "next": "form" },
+            { "text": "No. I need a doctor now.", "rating": "rude",
+              "feedback": "'now' terdengar menuntut. Lebih sopan: 'Can I see a doctor today?'", "next": "form" },
+            { "text": "No appointment. Doctor today?", "rating": "ok",
+              "feedback": "Bisa dipahami, tapi bukan kalimat utuh: 'No, I don't. Can I see a doctor today?'", "next": "form" }
+          ]
+        },
+        "form": {
+          "say": "Of course. Please fill in this form with your name and date of birth.",
+          "hint_id": "Tentu. Silakan isi formulir ini dengan nama dan tanggal lahir Anda.",
+          "words": ["form", "fill in"],
+          "choices": [
+            { "text": "Pen?", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih sopan: 'Sure. Can I borrow a pen, please?'", "next": "bye" },
+            { "text": "Sure. Can I borrow a pen, please?", "rating": "best",
+              "feedback": "Pas. 'Can I borrow …?' = 'Boleh saya pinjam …?'", "next": "bye" },
+            { "text": "I hate forms.", "rating": "rude",
+              "feedback": "Mengeluh ke resepsionis tidak membantu. Cukup: 'Sure.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Here you are. Please take a seat. The doctor will see you soon.",
+          "hint_id": "Silakan. Silakan duduk. Dokter akan segera memeriksa Anda."
+        }
+      },
+      "new_words": ["appointment", "form", "fill in"]
+    },
+
+    {
+      "id": "clinic_symptom_01", "place": "clinic", "level": "B1", "npc": "brian", "requires": "clinic_register_01",
+      "title": "Menjelaskan keluhan",
+      "nodes": {
+        "start": {
+          "say": "Hello, I'm Dr. Brian. What seems to be the problem?",
+          "hint_id": "Halo, saya dr. Brian. Apa keluhannya?",
+          "words": ["headache", "sore throat"],
+          "choices": [
+            { "text": "My head hurt.", "rating": "ok",
+              "feedback": "Bisa dipahami. Yang benar 'My head hurts', atau lebih lazim: 'I have a headache.'", "next": "long" },
+            { "text": "I have a headache and a sore throat.", "rating": "best",
+              "feedback": "Natural. Keluhan disebut dengan 'I have a …': a headache, a sore throat.", "next": "long" },
+            { "text": "You're the doctor. You tell me.", "rating": "rude",
+              "feedback": "Dokter perlu tahu keluhan Anda dulu. Jelaskan: 'I have a headache.'", "next": "long" }
+          ]
+        },
+        "long": {
+          "say": "I see. How long have you had it?",
+          "hint_id": "Begitu. Sudah berapa lama?",
+          "choices": [
+            { "text": "For two days.", "rating": "best",
+              "feedback": "Pas. Lama waktu memakai 'for': 'for two days'.", "next": "fever" },
+            { "text": "Does it matter?", "rating": "rude",
+              "feedback": "Pertanyaan dokter penting untuk diagnosis. Jawab: 'For two days.'", "next": "fever" },
+            { "text": "Two day.", "rating": "ok",
+              "feedback": "Bisa dipahami. Yang benar: 'For two days.' (ada 'for' dan -s).", "next": "fever" }
+          ]
+        },
+        "fever": {
+          "say": "Do you have a fever?",
+          "hint_id": "Apakah Anda demam?",
+          "words": ["fever"],
+          "choices": [
+            { "text": "Just give me medicine.", "rating": "rude",
+              "feedback": "Tidak menjawab, dan terdengar memerintah. Jawab: 'Yes, I think so.'", "next": "bye" },
+            { "text": "Yes, fever.", "rating": "ok",
+              "feedback": "Bisa dipahami. Kalimat utuh: 'Yes, I have a fever.'", "next": "bye" },
+            { "text": "Yes, I think so. I feel hot.", "rating": "best",
+              "feedback": "Natural. 'I think so' = 'Sepertinya iya'.", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "All right. Let me check your temperature.",
+          "hint_id": "Baik. Saya periksa suhu badan Anda dulu."
+        }
+      },
+      "new_words": ["headache", "sore throat", "fever"]
+    },
+
+    {
+      "id": "clinic_explain_01", "place": "clinic", "level": "B1", "npc": "brian", "requires": "clinic_register_01",
+      "title": "Mendengar penjelasan dokter",
+      "nodes": {
+        "start": {
+          "say": "Don't worry. It's just a cold. You need to rest and drink a lot of water.",
+          "hint_id": "Jangan khawatir. Ini hanya pilek. Anda perlu istirahat dan banyak minum air.",
+          "words": ["a cold", "rest"],
+          "choices": [
+            { "text": "I see. Should I stay at home?", "rating": "best",
+              "feedback": "Bagus. 'Should I …?' dipakai untuk meminta saran.", "next": "home" },
+            { "text": "Stay home?", "rating": "ok",
+              "feedback": "Bisa dipahami. Kalimat utuh: 'Should I stay at home?'", "next": "home" },
+            { "text": "A cold? Are you sure you're a doctor?", "rating": "rude",
+              "feedback": "Meragukan dokter dengan kasar. Kalau ragu: 'Are you sure it's just a cold?'", "next": "home" }
+          ]
+        },
+        "home": {
+          "say": "Yes, stay at home for two days. No cold drinks, please.",
+          "hint_id": "Ya, tinggal di rumah selama dua hari. Jangan minum yang dingin.",
+          "words": ["feel better"],
+          "choices": [
+            { "text": "Two days? No way.", "rating": "rude",
+              "feedback": "'No way' = 'tidak mungkin', terdengar menolak saran dokter. Coba: 'Okay, I understand.'", "next": "bye" },
+            { "text": "Okay, I understand. Thank you, doctor.", "rating": "best",
+              "feedback": "Pas. 'I understand' menunjukkan Anda menangkap penjelasannya.", "next": "bye" },
+            { "text": "Okay.", "rating": "ok",
+              "feedback": "Tidak salah. Lebih baik tunjukkan Anda paham: 'Okay, I understand.'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Good. You'll feel better soon.",
+          "hint_id": "Bagus. Anda akan segera merasa lebih baik."
+        }
+      },
+      "new_words": ["a cold", "rest", "feel better"]
+    },
+
+    {
+      "id": "clinic_medicine_01", "place": "clinic", "level": "B1", "npc": "brian", "requires": "clinic_register_01",
+      "title": "Instruksi obat dan janji temu",
+      "nodes": {
+        "start": {
+          "say": "Take this medicine twice a day, after meals.",
+          "hint_id": "Minum obat ini dua kali sehari, sesudah makan.",
+          "words": ["medicine", "twice a day", "after meals"],
+          "choices": [
+            { "text": "Two times, after eat.", "rating": "ok",
+              "feedback": "Maksudnya benar. Ungkapan yang lazim: 'Twice a day, after meals.'", "next": "appt" },
+            { "text": "That's too often.", "rating": "rude",
+              "feedback": "Membantah aturan minum obat. Pastikan Anda paham: 'Twice a day, after meals. Got it.'", "next": "appt" },
+            { "text": "Twice a day, after meals. Got it.", "rating": "best",
+              "feedback": "Bagus. Mengulang instruksi adalah cara aman untuk memastikan. 'Got it' = 'Mengerti'.", "next": "appt" }
+          ]
+        },
+        "appt": {
+          "say": "Come back next Monday at ten for a check-up.",
+          "hint_id": "Kembali lagi Senin depan pukul sepuluh untuk pemeriksaan.",
+          "choices": [
+            { "text": "Next Monday at ten. See you then.", "rating": "best",
+              "feedback": "Pas. Hari dan jam diulang dengan benar. 'See you then' = 'Sampai jumpa saat itu'.", "next": "bye" },
+            { "text": "Monday, ten.", "rating": "ok",
+              "feedback": "Bisa dipahami. Lebih lengkap: 'Next Monday at ten.'", "next": "bye" },
+            { "text": "I'm busy. Maybe.", "rating": "rude",
+              "feedback": "Terdengar tidak menghargai. Kalau tidak bisa: 'Sorry, can I come on Tuesday?'", "next": "bye" }
+          ]
+        },
+        "bye": {
+          "say": "Good. Get well soon!",
+          "hint_id": "Bagus. Semoga lekas sembuh!"
+        }
+      },
+      "new_words": ["medicine", "twice a day", "after meals"]
+    }
+  ],
+
+  "announcements": [
+    {
+      "id": "station_announce_01", "place": "station",
+      "text": "Attention, please. The ten fifteen train to Westbridge is delayed by twenty minutes. It will now leave from platform two.",
+      "hint_id": "Mohon perhatian. Kereta pukul sepuluh lima belas ke Westbridge terlambat dua puluh menit. Kereta akan berangkat dari peron dua.",
+      "question": "Which platform does the train leave from?",
+      "question_id": "Kereta berangkat dari peron berapa?",
+      "choices": [
+        { "text": "Platform one.", "feedback": "Belum tepat. Dengarkan bagian akhir: 'from platform two'." },
+        { "text": "Platform two.", "correct": true, "feedback": "Benar. 'It will now leave from platform two.'" },
+        { "text": "Platform twenty.", "feedback": "Belum tepat. 'Twenty' adalah lama keterlambatan (twenty minutes), bukan nomor peron." }
+      ],
+      "new_words": ["delayed"]
+    },
+    {
+      "id": "station_announce_02", "place": "station",
+      "text": "Good afternoon, passengers. The next train to Harbor City arrives in five minutes. Please stand behind the yellow line.",
+      "hint_id": "Selamat siang, para penumpang. Kereta berikutnya ke Harbor City tiba lima menit lagi. Mohon berdiri di belakang garis kuning.",
+      "question": "When does the train arrive?",
+      "question_id": "Kapan keretanya tiba?",
+      "choices": [
+        { "text": "In five minutes.", "correct": true, "feedback": "Benar. 'arrives in five minutes' = tiba lima menit lagi." },
+        { "text": "In fifteen minutes.", "feedback": "Belum tepat. Yang disebut 'five', bukan 'fifteen'. Bunyi keduanya mirip, perhatikan akhirannya." },
+        { "text": "At five o'clock.", "feedback": "Belum tepat. 'in five minutes' berarti lima menit lagi, bukan pukul lima." }
+      ],
+      "new_words": ["passenger"]
+    },
+    {
+      "id": "station_announce_03", "place": "station",
+      "text": "Attention, please. The last train to Riverside leaves at eleven thirty tonight. The ticket office closes at eleven.",
+      "hint_id": "Mohon perhatian. Kereta terakhir ke Riverside berangkat pukul sebelas tiga puluh malam ini. Loket tiket tutup pukul sebelas.",
+      "question": "What time does the ticket office close?",
+      "question_id": "Loket tiket tutup jam berapa?",
+      "choices": [
+        { "text": "At eleven thirty.", "feedback": "Belum tepat. Sebelas tiga puluh adalah jam berangkat kereta terakhir." },
+        { "text": "At ten.", "feedback": "Belum tepat. Yang disebut 'eleven', bukan 'ten'." },
+        { "text": "At eleven.", "correct": true, "feedback": "Benar. 'The ticket office closes at eleven.'" }
+      ],
+      "new_words": ["close"]
+    }
+  ],
+
+  "seed_dialogs": [
+    {
+      "dialog_id": "library_borrow_01", "place": "library", "npc": "Jordan", "level": "B1",
+      "title": "Meminjam buku", "start": "n1",
+      "nodes": {
+        "n1": {
+          "npc_en": "Good afternoon. Would you like to borrow something today?",
+          "npc_id": "Selamat siang. Apakah Anda ingin meminjam sesuatu hari ini?",
+          "choices": [
+            { "text_en": "Yes, please. I'd like to borrow this novel. Here's my library card.", "text_id": "Ya, tolong. Saya ingin meminjam novel ini. Ini kartu perpustakaan saya.", "rating": "best",
+              "feedback_id": "Lengkap dan sopan: menyebut apa yang dipinjam dan langsung menyerahkan kartu.", "next": "n2", "new_words": ["library_019", "library_013", "library_023"] },
+            { "text_en": "I want this book.", "text_id": "Saya mau buku ini.", "rating": "ok",
+              "feedback_id": "Bisa dipahami, tapi 'I'd like to borrow …' lebih sopan daripada 'I want …'.", "next": "n2", "new_words": ["library_019"] },
+            { "text_en": "Obviously. Why else would I be here?", "text_id": "Ya jelas. Untuk apa lagi saya di sini?", "rating": "rude",
+              "feedback_id": "Terdengar sinis terhadap pertanyaan yang ramah. Cukup: 'Yes, please.'", "next": "n2", "new_words": [] }
+          ]
+        },
+        "n2": {
+          "npc_en": "Thank you. You can borrow up to three books at a time. Is this the only one?",
+          "npc_id": "Terima kasih. Anda bisa meminjam sampai tiga buku sekaligus. Hanya yang ini?",
+          "choices": [
+            { "text_en": "Just scan it. I'm in a hurry.", "text_id": "Pindai saja. Saya buru-buru.", "rating": "rude",
+              "feedback_id": "Memerintah pustakawan terdengar kasar. Jawab pertanyaannya dulu.", "next": "n3", "new_words": [] },
+            { "text_en": "For now, yes. I couldn't find the second title in the catalog, though.", "text_id": "Untuk sekarang, ya. Tapi saya tidak menemukan judul kedua di katalog.", "rating": "best",
+              "feedback_id": "Natural. 'though' di akhir kalimat menambahkan keterangan yang berlawanan dengan halus.", "next": "n3", "new_words": ["library_016", "library_024"] },
+            { "text_en": "Yes, only one.", "text_id": "Ya, hanya satu.", "rating": "ok",
+              "feedback_id": "Benar dan jelas, hanya tidak memberi informasi tambahan.", "next": "n3", "new_words": [] }
+          ]
+        },
+        "n3": {
+          "npc_en": "No problem, I'll check the catalog computer for you. Ah, it's on the bookshelf behind the reading table.",
+          "npc_id": "Tidak masalah, saya cek di komputer katalog. Ah, ada di rak buku di belakang meja baca.",
+          "choices": [
+            { "text_en": "Okay, thanks.", "text_id": "Oke, terima kasih.", "rating": "ok",
+              "feedback_id": "Sopan, meski singkat.", "next": "end", "new_words": [] },
+            { "text_en": "You could have told me that sooner.", "text_id": "Seharusnya Anda bilang dari tadi.", "rating": "rude",
+              "feedback_id": "Menyalahkan orang yang baru saja membantu. Ucapkan terima kasih.", "next": "end", "new_words": [] },
+            { "text_en": "That's really helpful. I'll get it from the bookshelf near the reading table.", "text_id": "Itu sangat membantu. Saya ambil dari rak buku dekat meja baca.", "rating": "best",
+              "feedback_id": "Menghargai bantuan dan mengulang petunjuknya untuk memastikan.", "next": "end", "new_words": ["library_001", "library_003"] }
+          ]
+        }
+      }
+    },
+    {
+      "dialog_id": "library_due_01", "place": "library", "npc": "Jordan", "level": "B1",
+      "title": "Menanyakan tanggal kembali", "start": "n1",
+      "nodes": {
+        "n1": {
+          "npc_en": "Here are your books. Is there anything else you need?",
+          "npc_id": "Ini buku-buku Anda. Ada lagi yang Anda perlukan?",
+          "choices": [
+            { "text_en": "When do I bring them back?", "text_id": "Kapan saya bawa kembali?", "rating": "ok",
+              "feedback_id": "Bisa dipahami. Istilah yang lazim di perpustakaan: 'What's the due date?'", "next": "n2", "new_words": [] },
+            { "text_en": "Yes, could you tell me the due date for these?", "text_id": "Ya, bisa beri tahu tanggal jatuh tempo untuk buku-buku ini?", "rating": "best",
+              "feedback_id": "Sopan dan tepat. 'Could you tell me …?' adalah cara halus untuk bertanya.", "next": "n2", "new_words": ["library_021"] },
+            { "text_en": "Don't forget to tell me the date this time.", "text_id": "Jangan lupa beri tahu tanggalnya kali ini.", "rating": "rude",
+              "feedback_id": "Terdengar menuduh. Tanyakan saja: 'Could you tell me the due date?'", "next": "n2", "new_words": [] }
+          ]
+        },
+        "n2": {
+          "npc_en": "They're due in two weeks, on the fifteenth. You can also renew them once.",
+          "npc_id": "Jatuh temponya dua minggu lagi, tanggal lima belas. Anda juga bisa memperpanjang sekali.",
+          "choices": [
+            { "text_en": "Great. If I haven't finished the last chapter by then, I'll renew it.", "text_id": "Bagus. Kalau saat itu saya belum selesai bab terakhir, saya perpanjang.", "rating": "best",
+              "feedback_id": "Kalimat pengandaian yang natural: 'If I haven't …, I'll …'.", "next": "n3", "new_words": ["library_017"] },
+            { "text_en": "Two weeks is nothing. That's a silly rule.", "text_id": "Dua minggu itu sebentar sekali. Aturan yang konyol.", "rating": "rude",
+              "feedback_id": "Mengejek aturan kepada petugas tidak mengubah apa pun. Tanyakan soal perpanjangan saja.", "next": "n3", "new_words": [] },
+            { "text_en": "Two weeks. Okay.", "text_id": "Dua minggu. Oke.", "rating": "ok",
+              "feedback_id": "Jelas, meski tanpa tanggapan lebih lanjut.", "next": "n3", "new_words": [] }
+          ]
+        },
+        "n3": {
+          "npc_en": "Good plan. You can return a book at the desk, or drop it in the return slot outside opening hours.",
+          "npc_id": "Rencana bagus. Anda bisa mengembalikan buku di meja, atau memasukkannya ke kotak pengembalian di luar jam buka.",
+          "choices": [
+            { "text_en": "I'll return it whenever I want.", "text_id": "Saya kembalikan kapan pun saya mau.", "rating": "rude",
+              "feedback_id": "Mengabaikan aturan peminjaman. Jawaban ini terdengar menantang.", "next": "end", "new_words": [] },
+            { "text_en": "Return slot. Got it.", "text_id": "Kotak pengembalian. Mengerti.", "rating": "ok",
+              "feedback_id": "Singkat dan jelas, cukup untuk situasi santai.", "next": "end", "new_words": ["library_004"] },
+            { "text_en": "Perfect. If I need to return a book late in the evening, I'll use the return slot.", "text_id": "Sempurna. Kalau saya perlu mengembalikan buku larut malam, saya pakai kotak pengembalian.", "rating": "best",
+              "feedback_id": "Menunjukkan Anda memahami kedua cara mengembalikan buku.", "next": "end", "new_words": ["library_020", "library_004"] }
+          ]
+        }
+      }
+    },
+    {
+      "dialog_id": "library_recommend_01", "place": "library", "npc": "Jordan", "level": "B2",
+      "title": "Meminta rekomendasi cerita", "start": "n1",
+      "nodes": {
+        "n1": {
+          "npc_en": "You look a little lost. Can I help you find something?",
+          "npc_id": "Anda terlihat agak bingung. Bisa saya bantu mencari sesuatu?",
+          "choices": [
+            { "text_en": "Yes, please. Could you recommend a book? I'm looking for a short story collection.", "text_id": "Ya, tolong. Bisa rekomendasikan buku? Saya mencari kumpulan cerita pendek.", "rating": "best",
+              "feedback_id": "Permintaan yang jelas: jenis bacaan disebut, dan 'Could you …?' terdengar sopan.", "next": "n2", "new_words": ["library_025", "library_014"] },
+            { "text_en": "Your shelves are a mess. I can't find anything.", "text_id": "Rak Anda berantakan. Saya tidak bisa menemukan apa pun.", "rating": "rude",
+              "feedback_id": "Mengeluh kepada orang yang menawarkan bantuan. Minta tolong saja.", "next": "n2", "new_words": [] },
+            { "text_en": "I want a story to read.", "text_id": "Saya mau cerita untuk dibaca.", "rating": "ok",
+              "feedback_id": "Bisa dipahami, tapi terlalu umum. Sebutkan jenis cerita yang dicari.", "next": "n2", "new_words": [] }
+          ]
+        },
+        "n2": {
+          "npc_en": "Of course. What genre do you usually enjoy, fiction or non-fiction?",
+          "npc_id": "Tentu. Genre apa yang biasanya Anda sukai, fiksi atau nonfiksi?",
+          "choices": [
+            { "text_en": "Fiction.", "text_id": "Fiksi.", "rating": "ok",
+              "feedback_id": "Menjawab pertanyaan, tapi satu kata membuat pustakawan sulit memilihkan.", "next": "n3", "new_words": ["library_027"] },
+            { "text_en": "Mostly fiction, but I'll read a biography if the person is interesting.", "text_id": "Kebanyakan fiksi, tapi saya mau membaca biografi kalau orangnya menarik.", "rating": "best",
+              "feedback_id": "Jawaban bernuansa: 'mostly …, but …' memberi gambaran selera yang lebih lengkap.", "next": "n3", "new_words": ["library_027", "library_029", "library_049"] },
+            { "text_en": "I don't care. Just pick one.", "text_id": "Terserah. Pilihkan saja satu.", "rating": "rude",
+              "feedback_id": "Terdengar tidak menghargai. Kalau memang bebas: 'I'm open to anything.'", "next": "n3", "new_words": [] }
+          ]
+        },
+        "n3": {
+          "npc_en": "Then try this one. The setting is a small coastal town, and every character feels real.",
+          "npc_id": "Kalau begitu coba yang ini. Latarnya kota kecil di pesisir, dan setiap tokohnya terasa nyata.",
+          "choices": [
+            { "text_en": "Sounds boring, but fine.", "text_id": "Kedengarannya membosankan, tapi baiklah.", "rating": "rude",
+              "feedback_id": "Meremehkan rekomendasi sebelum membacanya. Kalau ragu: 'I'm not sure, but I'll give it a try.'", "next": "end", "new_words": [] },
+            { "text_en": "That sounds great. I love a story with a strong setting and a believable character.", "text_id": "Kedengarannya bagus. Saya suka cerita dengan latar yang kuat dan tokoh yang meyakinkan.", "rating": "best",
+              "feedback_id": "Menanggapi dengan istilah sastra yang tepat: setting dan character.", "next": "end", "new_words": ["library_034", "library_033"] },
+            { "text_en": "Okay, I'll try it.", "text_id": "Oke, saya coba.", "rating": "ok",
+              "feedback_id": "Sopan dan cukup, meski tanpa tanggapan atas penjelasannya.", "next": "end", "new_words": [] }
+          ]
+        }
+      }
+    },
+    {
+      "dialog_id": "library_return_01", "place": "library", "npc": "Jordan", "level": "B2",
+      "title": "Mengembalikan buku", "start": "n1",
+      "nodes": {
+        "n1": {
+          "npc_en": "Welcome back! Are you here to return a book?",
+          "npc_id": "Selamat datang kembali! Anda mau mengembalikan buku?",
+          "choices": [
+            { "text_en": "Yes. Here.", "text_id": "Ya. Ini.", "rating": "ok",
+              "feedback_id": "Cukup, tapi terasa datar untuk sapaan yang hangat.", "next": "n2", "new_words": [] },
+            { "text_en": "Take it. It was a waste of time.", "text_id": "Ambil. Buang-buang waktu saja.", "rating": "rude",
+              "feedback_id": "Kasar. Kalau tidak suka bukunya: 'It wasn't really for me.'", "next": "n2", "new_words": [] },
+            { "text_en": "Yes, I'd like to return this novel. I really enjoyed the ending.", "text_id": "Ya, saya ingin mengembalikan novel ini. Saya sangat menikmati akhir ceritanya.", "rating": "best",
+              "feedback_id": "Ramah dan memberi kesan tentang buku, membuka obrolan.", "next": "n2", "new_words": ["library_013", "library_036"] }
+          ]
+        },
+        "n2": {
+          "npc_en": "I'm glad to hear that. What did you think of the plot?",
+          "npc_id": "Senang mendengarnya. Bagaimana menurut Anda alur ceritanya?",
+          "choices": [
+            { "text_en": "In my opinion, the plot was slow at first, but the theme of friendship was beautiful.", "text_id": "Menurut pendapat saya, alurnya lambat di awal, tapi tema persahabatannya indah.", "rating": "best",
+              "feedback_id": "Pendapat yang seimbang: 'In my opinion …, but …' menyebut kekurangan dan kelebihan.", "next": "n3", "new_words": ["library_046", "library_032", "library_035"] },
+            { "text_en": "It was good.", "text_id": "Bagus.", "rating": "ok",
+              "feedback_id": "Tidak salah, tapi tidak menjawab soal alur. Tambahkan alasan.", "next": "n3", "new_words": [] },
+            { "text_en": "Why are you asking? Just take the book.", "text_id": "Kenapa tanya-tanya? Ambil saja bukunya.", "rating": "rude",
+              "feedback_id": "Menolak obrolan ringan dengan ketus. Jawab singkat saja kalau sedang buru-buru.", "next": "n3", "new_words": [] }
+          ]
+        },
+        "n3": {
+          "npc_en": "I agree. The author has a new novel coming out next month, if you're interested.",
+          "npc_id": "Saya setuju. Penulisnya akan menerbitkan novel baru bulan depan, kalau Anda tertarik.",
+          "choices": [
+            { "text_en": "I don't have time for more books.", "text_id": "Saya tidak punya waktu untuk buku lain.", "rating": "rude",
+              "feedback_id": "Menutup obrolan dengan dingin. Lebih halus: 'Maybe later, thank you.'", "next": "end", "new_words": [] },
+            { "text_en": "Maybe. I'll see.", "text_id": "Mungkin. Lihat nanti.", "rating": "ok",
+              "feedback_id": "Wajar kalau belum yakin, meski kurang antusias.", "next": "end", "new_words": [] },
+            { "text_en": "I agree, this author is wonderful. Could you keep a copy for me?", "text_id": "Saya setuju, penulis ini hebat. Bisa simpankan satu untuk saya?", "rating": "best",
+              "feedback_id": "Menyetujui dengan 'I agree', lalu meminta dengan sopan.", "next": "end", "new_words": ["library_048", "library_015"] }
+          ]
+        }
+      }
+    },
+    {
+      "dialog_id": "library_fee_01", "place": "library", "npc": "Jordan", "level": "B2",
+      "title": "Bertanya soal denda keterlambatan", "start": "n1",
+      "nodes": {
+        "n1": {
+          "npc_en": "Let me see. This book was due last Friday.",
+          "npc_id": "Coba saya lihat. Buku ini jatuh tempo Jumat lalu.",
+          "choices": [
+            { "text_en": "So what? It's only a few days.", "text_id": "Lalu kenapa? Cuma beberapa hari.", "rating": "rude",
+              "feedback_id": "Meremehkan keterlambatan. Akui dulu, lalu tanyakan dendanya.", "next": "n2", "new_words": [] },
+            { "text_en": "I'm sorry about that. Is there a late fee?", "text_id": "Maaf soal itu. Apakah ada denda keterlambatan?", "rating": "best",
+              "feedback_id": "Meminta maaf lalu langsung menanyakan konsekuensinya. Dewasa dan sopan.", "next": "n2", "new_words": ["library_022"] },
+            { "text_en": "Oh. Do I pay?", "text_id": "Oh. Saya harus bayar?", "rating": "ok",
+              "feedback_id": "Bisa dipahami. Istilahnya: 'Is there a late fee?'", "next": "n2", "new_words": [] }
+          ]
+        },
+        "n2": {
+          "npc_en": "Yes, but it's small: fifty cents per day, so two dollars in total.",
+          "npc_id": "Ada, tapi kecil: lima puluh sen per hari, jadi totalnya dua dolar.",
+          "choices": [
+            { "text_en": "Okay, two dollars.", "text_id": "Oke, dua dolar.", "rating": "ok",
+              "feedback_id": "Menerima tanpa masalah, cukup untuk transaksi singkat.", "next": "n3", "new_words": [] },
+            { "text_en": "That's fair. I should have checked the due date on my library card.", "text_id": "Itu adil. Seharusnya saya memeriksa tanggal jatuh tempo di kartu perpustakaan saya.", "rating": "best",
+              "feedback_id": "'I should have …' dipakai untuk mengakui hal yang seharusnya dilakukan.", "next": "n3", "new_words": ["library_021", "library_023"] },
+            { "text_en": "Two dollars for an old book? That's ridiculous.", "text_id": "Dua dolar untuk buku tua? Konyol.", "rating": "rude",
+              "feedback_id": "Dendanya kecil dan aturannya jelas. Mengeluh di sini terdengar tidak sopan.", "next": "n3", "new_words": [] }
+          ]
+        },
+        "n3": {
+          "npc_en": "Thank you. Next time, you can renew it on the catalog computer before the due date.",
+          "npc_id": "Terima kasih. Lain kali, Anda bisa memperpanjang lewat komputer katalog sebelum tanggal jatuh tempo.",
+          "choices": [
+            { "text_en": "Good to know. I'll use the catalog computer next time. Thanks for being so understanding.", "text_id": "Baik, jadi tahu. Lain kali saya pakai komputer katalog. Terima kasih sudah pengertian.", "rating": "best",
+              "feedback_id": "Menerima saran dan berterima kasih atas sikap pustakawan.", "next": "end", "new_words": ["library_005"] },
+            { "text_en": "There won't be a next time.", "text_id": "Tidak akan ada lain kali.", "rating": "rude",
+              "feedback_id": "Terdengar marah. Padahal pustakawan memberi jalan keluar.", "next": "end", "new_words": [] },
+            { "text_en": "Okay, I'll remember.", "text_id": "Oke, saya ingat.", "rating": "ok",
+              "feedback_id": "Sopan dan cukup.", "next": "end", "new_words": [] }
+          ]
+        }
+      }
+    },
+    {
+      "dialog_id": "office_interview_01", "place": "office", "npc": "Mr. Whitfield", "level": "C1",
+      "title": "Simulasi wawancara kerja (lima giliran)", "start": "n1",
+      "nodes": {
+        "n1": {
+          "npc_en": "Good morning, and thank you for coming in. To begin, tell me about yourself.",
+          "npc_id": "Selamat pagi, dan terima kasih sudah datang. Untuk memulai, ceritakan tentang diri Anda.",
+          "choices": [
+            { "text_en": "Thank you for the opportunity. I'm a marketing professional with five years of experience managing client projects.", "text_id": "Terima kasih atas kesempatannya. Saya profesional pemasaran dengan lima tahun pengalaman mengelola proyek klien.", "rating": "best",
+              "feedback_id": "Ringkas, relevan, dan langsung menyebut pengalaman yang berkaitan dengan pekerjaan.", "next": "n2", "new_words": ["office_042", "office_035", "office_018"] },
+            { "text_en": "I work in marketing. I have some experience.", "text_id": "Saya bekerja di pemasaran. Saya punya sedikit pengalaman.", "rating": "ok",
+              "feedback_id": "Benar, tapi terlalu umum. Sebutkan berapa lama dan di bidang apa.", "next": "n2", "new_words": ["office_018"] },
+            { "text_en": "Didn't you read my resume?", "text_id": "Bukankah Anda sudah membaca resume saya?", "rating": "rude",
+              "feedback_id": "Pewawancara ingin mendengar langsung dari Anda. Pertanyaan balik ini terdengar menantang.", "next": "n2", "new_words": ["office_014"] }
+          ]
+        },
+        "n2": {
+          "npc_en": "Thank you. Why do you want this job in particular?",
+          "npc_id": "Terima kasih. Mengapa Anda ingin pekerjaan ini secara khusus?",
+          "choices": [
+            { "text_en": "It looks like a good position.", "text_id": "Kelihatannya posisi yang bagus.", "rating": "ok",
+              "feedback_id": "Positif, tapi tidak menjelaskan alasannya. Hubungkan dengan kemampuan Anda.", "next": "n3", "new_words": ["office_016"] },
+            { "text_en": "Honestly, the salary. Why else?", "text_id": "Jujur saja, gajinya. Apa lagi?", "rating": "rude",
+              "feedback_id": "Jujur, tapi memberi kesan Anda tidak tertarik pada pekerjaannya.", "next": "n3", "new_words": ["office_022"] },
+            { "text_en": "This position matches my qualifications, and I admire how much your company values teamwork.", "text_id": "Posisi ini sesuai dengan kualifikasi saya, dan saya mengagumi betapa perusahaan Anda menghargai kerja tim.", "rating": "best",
+              "feedback_id": "Menghubungkan kecocokan diri dengan nilai perusahaan. Itu yang dicari pewawancara.", "next": "n3", "new_words": ["office_043", "office_016", "office_019", "office_026"] }
+          ]
+        },
+        "n3": {
+          "npc_en": "What would you say is your greatest strength, and one weakness?",
+          "npc_id": "Menurut Anda, apa kelebihan terbesar Anda, dan satu kekurangan?",
+          "choices": [
+            { "text_en": "I don't have weaknesses. Next question.", "text_id": "Saya tidak punya kekurangan. Pertanyaan berikutnya.", "rating": "rude",
+              "feedback_id": "Terdengar sombong dan menghindar. Setiap kandidat diharapkan bisa menilai dirinya.", "next": "n4", "new_words": ["office_021"] },
+            { "text_en": "My strength is problem-solving under pressure. My weakness is taking on too much, so I now set a clear deadline for every task.", "text_id": "Kelebihan saya adalah pemecahan masalah di bawah tekanan. Kekurangan saya adalah mengambil terlalu banyak pekerjaan, jadi sekarang saya menetapkan tenggat yang jelas untuk setiap tugas.", "rating": "best",
+              "feedback_id": "Kekurangan disebut dengan jujur, lalu diikuti cara Anda mengatasinya.", "next": "n4", "new_words": ["office_020", "office_039", "office_021", "office_024"] },
+            { "text_en": "I'm responsible. I don't really have a weakness.", "text_id": "Saya bertanggung jawab. Saya tidak terlalu punya kekurangan.", "rating": "ok",
+              "feedback_id": "Kelebihannya jelas, tapi bagian kekurangan tidak dijawab.", "next": "n4", "new_words": ["office_037", "office_021"] }
+          ]
+        },
+        "n4": {
+          "npc_en": "Tell me about an achievement you're proud of.",
+          "npc_id": "Ceritakan pencapaian yang Anda banggakan.",
+          "choices": [
+            { "text_en": "Last year I led a project that was behind schedule. Through leadership and good communication skills, my colleagues and I finished it on time.", "text_id": "Tahun lalu saya memimpin proyek yang terlambat dari jadwal. Lewat kepemimpinan dan keterampilan komunikasi yang baik, saya dan rekan kerja menyelesaikannya tepat waktu.", "rating": "best",
+              "feedback_id": "Urutannya lengkap: situasi, tindakan, lalu hasil. Peran tim juga disebut.", "next": "n5", "new_words": ["office_041", "office_025", "office_040", "office_038", "office_030"] },
+            { "text_en": "My supervisor took the credit, so ask him.", "text_id": "Atasan saya yang mengambil pujiannya, jadi tanya dia saja.", "rating": "rude",
+              "feedback_id": "Menjelekkan atasan lama di wawancara hampir selalu merugikan Anda.", "next": "n5", "new_words": ["office_032"] },
+            { "text_en": "I finished a big project once.", "text_id": "Saya pernah menyelesaikan satu proyek besar.", "rating": "ok",
+              "feedback_id": "Ada pencapaiannya, tapi tanpa detail. Jelaskan peran Anda dan hasilnya.", "next": "n5", "new_words": ["office_025"] }
+          ]
+        },
+        "n5": {
+          "npc_en": "Impressive. Finally, do you have any questions about the salary or the benefits?",
+          "npc_id": "Mengesankan. Terakhir, apakah Anda punya pertanyaan tentang gaji atau tunjangan?",
+          "choices": [
+            { "text_en": "What's the salary?", "text_id": "Gajinya berapa?", "rating": "ok",
+              "feedback_id": "Wajar ditanyakan, tapi terlalu langsung. Awali dengan kalimat pengantar.", "next": "end", "new_words": ["office_022"] },
+            { "text_en": "I'm happy to negotiate the salary. Could you tell me more about the benefits, and whether remote work is possible? I look forward to hearing from you.", "text_id": "Saya terbuka untuk merundingkan gaji. Bisa jelaskan lebih lanjut tentang tunjangan, dan apakah kerja jarak jauh memungkinkan? Saya menantikan kabar dari Anda.", "rating": "best",
+              "feedback_id": "Fleksibel soal gaji, bertanya hal yang relevan, dan menutup dengan ungkapan profesional.", "next": "end", "new_words": ["office_023", "office_022", "office_047", "office_048", "office_050"] },
+            { "text_en": "Just send me the contract when you've decided.", "text_id": "Kirim saja kontraknya kalau sudah memutuskan.", "rating": "rude",
+              "feedback_id": "Terdengar memerintah dan terlalu yakin. Wawancara belum tentu berakhir dengan tawaran.", "next": "end", "new_words": ["office_046"] }
+          ]
+        }
+      }
+    },
+    {
+      "dialog_id": "taxi_hadi_01", "place": "terminal", "npc": "Pak Hadi", "level": "A2", "words_from": "any",
+      "title": "Naik taksi Pak Hadi", "start": "n1",
+      "note": "{dest}, {dest_id}, dan {fare} diisi game saat taksi dinaiki.",
+      "nodes": {
+        "n1": {
+          "npc_en": "Good afternoon! Please wear your seat belt. What's your destination?",
+          "npc_id": "Selamat siang! Silakan pakai sabuk pengaman. Tujuannya ke mana?",
+          "choices": [
+            { "text_en": "{dest}.", "text_id": "{dest_id}.", "rating": "ok",
+              "feedback_id": "Jelas, tapi terlalu singkat. Tambahkan 'please': 'To {dest}, please.'", "next": "n2", "new_words": [] },
+            { "text_en": "Good afternoon. My destination is {dest}, please. My seat belt is on.", "text_id": "Selamat siang. Tujuan saya {dest_id}. Sabuk pengaman sudah saya pakai.", "rating": "best",
+              "feedback_id": "Sopan dan lengkap: menyapa, menyebut tujuan, dan menjawab soal sabuk pengaman.", "next": "n2", "new_words": ["station_018", "terminal_047"] },
+            { "text_en": "Just drive. I'll tell you later.", "text_id": "Jalan saja. Nanti saya beri tahu.", "rating": "rude",
+              "feedback_id": "Sopir perlu tahu tujuan sebelum berangkat. Jawaban ini terdengar memerintah.", "next": "n2", "new_words": [] }
+          ]
+        },
+        "n2": {
+          "npc_en": "No problem. Which way do you want to go?",
+          "npc_id": "Baik. Mau lewat jalan mana?",
+          "choices": [
+            { "text_en": "You're the driver. Don't ask me.", "text_id": "Anda sopirnya. Jangan tanya saya.", "rating": "rude",
+              "feedback_id": "Ketus. Kalau tidak tahu jalan: 'I'm not sure. Which way is faster?'", "next": "n3", "new_words": ["terminal_013"] },
+            { "text_en": "Left. No, right.", "text_id": "Kiri. Bukan, kanan.", "rating": "ok",
+              "feedback_id": "Bisa dipahami, tapi membingungkan. Sebut satu arah dengan kalimat utuh: 'Turn right, please.'", "next": "n3", "new_words": [] },
+            { "text_en": "Go straight ahead, then turn left at the corner, please. Don't turn right, the road is closed.", "text_id": "Lurus ke depan, lalu belok kiri di tikungan. Jangan belok kanan, jalannya ditutup.", "rating": "best",
+              "feedback_id": "Petunjuk arah yang jelas dan berurutan: straight ahead, then turn left.", "next": "n3", "new_words": ["terminal_020", "terminal_021", "terminal_022"] }
+          ]
+        },
+        "n3": {
+          "npc_en": "All right, we're on the way.",
+          "npc_id": "Baik, kita berangkat.",
+          "choices": [
+            { "text_en": "Thank you. How far is it, and how long does the trip take?", "text_id": "Terima kasih. Seberapa jauh, dan berapa lama perjalanannya?", "rating": "best",
+              "feedback_id": "Dua pertanyaan yang berbeda: 'how far' untuk jarak, 'how long' untuk waktu.", "next": "n4", "new_words": ["terminal_023", "terminal_024"] },
+            { "text_en": "Why is this taking so long?", "text_id": "Kenapa lama sekali?", "rating": "rude",
+              "feedback_id": "Taksi baru saja berangkat. Tanyakan dengan netral: 'How long does the trip take?'", "next": "n4", "new_words": [] },
+            { "text_en": "How long?", "text_id": "Berapa lama?", "rating": "ok",
+              "feedback_id": "Bisa dipahami. Kalimat utuhnya: 'How long does the trip take?'", "next": "n4", "new_words": ["terminal_024"] }
+          ]
+        },
+        "n4": {
+          "npc_en": "It's not far, only a few minutes. We're nearly there. The fare is {fare} dollars.",
+          "npc_id": "Tidak jauh, hanya beberapa menit. Kita hampir sampai. Ongkosnya {fare} dolar.",
+          "choices": [
+            { "text_en": "{fare} dollars? I'll get off right now.", "text_id": "{fare} dolar? Saya turun sekarang juga.", "rating": "rude",
+              "feedback_id": "Terdengar marah soal ongkos yang wajar. Kalau ingin turun: 'I'll get off here, please.'", "next": "end", "new_words": ["station_030"] },
+            { "text_en": "Here's the fare. Keep the change. I'll get off here. Thank you, driver!", "text_id": "Ini ongkosnya. Simpan kembaliannya. Saya turun di sini. Terima kasih, Pak Sopir!", "rating": "best",
+              "feedback_id": "Penutup yang ramah: membayar, memberi kembalian, dan berterima kasih.", "next": "end", "new_words": ["station_020", "cafe_048", "terminal_046", "terminal_044"] },
+            { "text_en": "Okay. Here.", "text_id": "Oke. Ini.", "rating": "ok",
+              "feedback_id": "Cukup untuk membayar, tapi tanpa ucapan terima kasih.", "next": "end", "new_words": [] }
+          ]
+        }
+      }
+    }
+  ]
+}

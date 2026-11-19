@@ -1,0 +1,122 @@
+{
+  "npc": "Bram",
+  "lokasi": "Blue Heron Cafe, Pasar District",
+  "format": "Bram bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Bram membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "D01", "bab": "No One's Crazy", "judul": "Meeting Bram",
+      "giliran": [
+        {"bram": {"en": "Hello, I'm Bram. Pull up a chair. You look a little nervous about money. What's on your mind?", "id": "Halo, saya Bram. Silakan duduk. Kamu terlihat agak gugup soal uang. Apa yang ada di pikiranmu?"},
+         "pilihan": [
+           {"en": "I'm nervous because my friend bought a car, and I'm still renting.", "kualitas": "best", "balasan": {"en": "Thanks for being honest. You and your friend started from different places, so let's not compare starting lines.", "id": "Terima kasih sudah jujur. Kamu dan temanmu mulai dari tempat yang berbeda, jadi jangan membandingkan titik awal."}},
+           {"en": "Hi Bram, I need some help with my money.", "kualitas": "ok", "balasan": {"en": "Good. Asking for help is a strong first step. Tell me more when you're ready.", "id": "Bagus. Meminta bantuan adalah langkah pertama yang kuat. Ceritakan lebih banyak saat kamu siap."}},
+           {"en": "Money is boring. Can we talk about something else?", "kualitas": "poor", "balasan": {"en": "Fair enough. But money touches almost everything. Come back when you feel curious.", "id": "Baik. Tapi uang menyentuh hampir semua hal. Kembalilah saat kamu mulai penasaran."}}
+         ]},
+        {"bram": {"en": "Many people feel behind at some point. When you say 'behind', what do you mean?", "id": "Banyak orang merasa tertinggal di suatu titik. Saat kamu bilang 'tertinggal', maksudmu apa?"},
+         "pilihan": [
+           {"en": "I compare myself with others, and that makes me feel small.", "kualitas": "best", "balasan": {"en": "Comparison is the fastest way to feel poor, even with a good income. Let's define your own finish line.", "id": "Membandingkan diri adalah cara tercepat merasa miskin, meski penghasilanmu baik. Mari tentukan garis finis versimu sendiri."}},
+           {"en": "I think my salary is too low.", "kualitas": "ok", "balasan": {"en": "Income matters, but it isn't the whole story. Your habits matter just as much.", "id": "Penghasilan memang penting, tapi bukan keseluruhan cerita. Kebiasaanmu sama pentingnya."}},
+           {"en": "Nothing. I'm totally fine.", "kualitas": "poor", "balasan": {"en": "Maybe. But if you came here, part of you wants change. Let's start there.", "id": "Mungkin. Tapi kalau kamu datang ke sini, sebagian dirimu ingin berubah. Kita mulai dari situ."}}
+         ]},
+        {"bram": {"en": "Here's a simple truth: everyone's money choices make sense from their own life. What will you do first?", "id": "Ini kebenaran sederhana: setiap pilihan uang orang masuk akal menurut hidupnya. Apa yang akan kamu lakukan pertama?"},
+         "pilihan": [
+           {"en": "I'll write down what 'enough' means for me this week.", "kualitas": "best", "balasan": {"en": "Excellent. A written goal turns a feeling into a plan.", "id": "Bagus sekali. Tujuan yang tertulis mengubah perasaan menjadi rencana."}},
+           {"en": "I'll think about it someday.", "kualitas": "ok", "balasan": {"en": "Someday is fine, but pick a date. Your future self needs one.", "id": "Boleh saja, tapi pilih tanggalnya. Dirimu di masa depan butuh tanggal."}},
+           {"en": "I'll buy a car to catch up.", "kualitas": "poor", "balasan": {"en": "That's the goalpost moving. Pause before you buy anything big.", "id": "Itu target yang terus bergeser. Berhenti dulu sebelum membeli barang besar."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D02", "bab": "No One's Crazy", "judul": "Judging Dad",
+      "giliran": [
+        {"bram": {"en": "Your dad keeps everything in cash, and you think he's strange. How do you see it?", "id": "Ayahmu menyimpan semuanya dalam bentuk tunai, dan kamu menganggapnya aneh. Menurutmu bagaimana?"},
+         "pilihan": [
+           {"en": "Maybe he saw money disappear once. Cash feels safe to him.", "kualitas": "best", "balasan": {"en": "Exactly. Judge the result, not the person. What experience shaped his choice?", "id": "Tepat sekali. Nilai hasilnya, bukan orangnya. Pengalaman apa yang membentuk pilihannya?"}},
+           {"en": "He's just old-fashioned.", "kualitas": "ok", "balasan": {"en": "Old-fashioned is one word. Ask what experience shaped his choice.", "id": "Kuno itu hanya satu kata. Coba tanya pengalaman apa yang membentuk pilihannya."}},
+           {"en": "He's crazy and doesn't understand money.", "kualitas": "poor", "balasan": {"en": "Careful. Nobody's money habits come from nowhere. Each one has a history.", "id": "Hati-hati. Kebiasaan uang seseorang tidak muncul begitu saja. Setiap kebiasaan punya sejarah."}}
+         ]},
+        {"bram": {"en": "So what might have shaped his choice?", "id": "Jadi apa kira-kira yang membentuk pilihannya?"},
+         "pilihan": [
+           {"en": "A tough time when he lost money, so he values safety.", "kualitas": "best", "balasan": {"en": "Yes. Cash feels safe to someone who felt that loss.", "id": "Ya. Uang tunai terasa aman bagi orang yang pernah merasakan kerugian itu."}},
+           {"en": "Maybe he just likes keeping cash at home.", "kualitas": "ok", "balasan": {"en": "That's a fact, not a reason. Dig a little deeper.", "id": "Itu fakta, bukan alasan. Coba gali lebih dalam."}},
+           {"en": "He's just bad with money.", "kualitas": "poor", "balasan": {"en": "That's a judgment, not a reason. Look for the history behind the habit.", "id": "Itu penilaian, bukan alasan. Cari sejarah di balik kebiasaannya."}}
+         ]},
+        {"bram": {"en": "What can you learn from him?", "id": "Apa yang bisa kamu pelajari darinya?"},
+         "pilihan": [
+           {"en": "Safety matters, but I should also make my money grow.", "kualitas": "best", "balasan": {"en": "Balanced thinking. Safety and growth can work together.", "id": "Cara berpikir yang seimbang. Keamanan dan pertumbuhan bisa berjalan bersama."}},
+           {"en": "Nothing, he's just different.", "kualitas": "ok", "balasan": {"en": "Different is fine, but you can still learn from it.", "id": "Berbeda itu wajar, tapi kamu tetap bisa belajar darinya."}},
+           {"en": "Never save in cash.", "kualitas": "poor", "balasan": {"en": "Too absolute. Every choice fits a situation.", "id": "Terlalu mutlak. Setiap pilihan cocok untuk situasi tertentu."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D03", "bab": "No One's Crazy", "judul": "Three Generations",
+      "giliran": [
+        {"bram": {"en": "Your grandmother saves in gold, your parents use credit cards, and you use an app. Which way seems best to you?", "id": "Nenekmu menabung emas, orang tuamu memakai kartu kredit, dan kamu memakai aplikasi. Menurutmu mana yang terbaik?"},
+         "pilihan": [
+           {"en": "Each generation faced different prices and jobs, so each method made sense then.", "kualitas": "best", "balasan": {"en": "Exactly. Nobody is simply wrong. Each one responds to their own world.", "id": "Tepat sekali. Tidak ada yang sepenuhnya salah. Setiap generasi merespons dunianya sendiri."}},
+           {"en": "My way, of course.", "kualitas": "ok", "balasan": {"en": "Confidence is good, but the others had different worlds too.", "id": "Percaya diri itu bagus, tapi generasi lain juga punya dunia yang berbeda."}},
+           {"en": "Grandma's way is outdated.", "kualitas": "poor", "balasan": {"en": "Maybe in parts, but she lived through things you haven't. Respect her history.", "id": "Mungkin sebagian, tapi dia pernah melewati hal yang belum kamu alami. Hargai sejarahnya."}}
+         ]},
+        {"bram": {"en": "What works best for your world today?", "id": "Apa yang paling cocok untuk duniamu sekarang?"},
+         "pilihan": [
+           {"en": "The method I can keep doing consistently.", "kualitas": "best", "balasan": {"en": "Right. The better method is the one you can sustain.", "id": "Benar. Cara yang lebih baik adalah cara yang bisa kamu jalani terus."}},
+           {"en": "Whatever is trendy right now.", "kualitas": "ok", "balasan": {"en": "Trends change fast. Build habits that outlast trends.", "id": "Tren cepat berubah. Bangun kebiasaan yang bertahan lebih lama dari tren."}},
+           {"en": "Credit cards, because everyone uses them.", "kualitas": "poor", "balasan": {"en": "Careful. Credit costs money if you don't pay it off in full.", "id": "Hati-hati. Kredit membuat uangmu habis jika tidak dilunasi penuh."}}
+         ]},
+        {"bram": {"en": "Would you like to learn from each generation?", "id": "Apakah kamu ingin belajar dari setiap generasi?"},
+         "pilihan": [
+           {"en": "Yes, I'll keep their discipline and add my own tools.", "kualitas": "best", "balasan": {"en": "Great. Blend the wisdom of the past with today's tools.", "id": "Bagus. Padukan kebijaksanaan masa lalu dengan alat masa kini."}},
+           {"en": "Maybe, if it's convenient.", "kualitas": "ok", "balasan": {"en": "Convenience is fine, but learning takes some effort.", "id": "Kemudahan itu boleh, tapi belajar butuh usaha."}},
+           {"en": "No, I don't need old advice.", "kualitas": "poor", "balasan": {"en": "Old advice isn't always right, but it often holds lessons worth hearing.", "id": "Nasihat lama tidak selalu benar, tapi sering menyimpan pelajaran yang layak didengar."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D04", "bab": "Luck & Risk", "judul": "The Crypto Hero",
+      "giliran": [
+        {"bram": {"en": "A young man made a fortune in crypto. Is he simply a genius?", "id": "Ada anak muda yang kaya raya dari kripto. Apakah dia sekadar jenius?"},
+         "pilihan": [
+           {"en": "Probably not only that. Luck must have played a role.", "kualitas": "best", "balasan": {"en": "Right. Luck and skill mix together, and we rarely hear about the losers.", "id": "Benar. Keberuntungan dan kemampuan bercampur, dan kita jarang mendengar cerita orang yang kalah."}},
+           {"en": "Yes, he must be very smart.", "kualitas": "ok", "balasan": {"en": "He might be smart, but many people made the same bet and lost.", "id": "Mungkin dia pintar, tapi banyak orang membuat taruhan yang sama dan kalah."}},
+           {"en": "Yes, and I'll copy him right now.", "kualitas": "poor", "balasan": {"en": "Slow down. Copying a lucky result is risky.", "id": "Pelan-pelan. Meniru hasil yang beruntung itu berisiko."}}
+         ]},
+        {"bram": {"en": "So how do you judge a success story?", "id": "Lalu bagaimana kamu menilai sebuah kisah sukses?"},
+         "pilihan": [
+           {"en": "I ask how many people tried the same thing and failed.", "kualitas": "best", "balasan": {"en": "Excellent. Stories of winners hide the losers.", "id": "Bagus sekali. Cerita pemenang menyembunyikan mereka yang kalah."}},
+           {"en": "I look at how much money he made.", "kualitas": "ok", "balasan": {"en": "The amount is only half the story. Ask about the risk he took.", "id": "Jumlahnya hanya separuh cerita. Tanyakan juga risiko yang dia ambil."}},
+           {"en": "If it worked for him, it'll work for me.", "kualitas": "poor", "balasan": {"en": "That's the trap. Results without context can mislead.", "id": "Itulah jebakannya. Hasil tanpa konteks bisa menyesatkan."}}
+         ]},
+        {"bram": {"en": "What's the right attitude after a win or a loss?", "id": "Sikap seperti apa yang tepat setelah menang atau kalah?"},
+         "pilihan": [
+           {"en": "Stay humble after wins and kind to myself after losses.", "kualitas": "best", "balasan": {"en": "Well said. That attitude protects you in both directions.", "id": "Tepat. Sikap itu melindungimu dalam dua keadaan."}},
+           {"en": "Be as confident as possible.", "kualitas": "ok", "balasan": {"en": "Confidence helps, but overconfidence after a win often costs more.", "id": "Percaya diri membantu, tapi terlalu percaya diri setelah menang sering lebih mahal."}},
+           {"en": "Blame myself for every loss.", "kualitas": "poor", "balasan": {"en": "Own your mistakes, but don't be cruel to yourself. Learn and continue.", "id": "Akui kesalahanmu, tapi jangan kejam pada diri sendiri. Belajar lalu lanjut."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D05", "bab": "Luck & Risk", "judul": "The Bonus Investment",
+      "giliran": [
+        {"bram": {"en": "Your coworker's stock doubled after his bonus. What's your reaction?", "id": "Saham rekan kerjamu naik dua kali lipat setelah dia dapat bonus. Reaksimu apa?"},
+         "pilihan": [
+           {"en": "I'm happy for him, but I want to check my own risk first.", "kualitas": "best", "balasan": {"en": "Good. Keep your own plan separate from someone else's win.", "id": "Bagus. Jaga rencanamu sendiri terpisah dari kemenangan orang lain."}},
+           {"en": "I want to buy the same stock right now!", "kualitas": "ok", "balasan": {"en": "Hold on. Let's check whether it fits you first.", "id": "Tunggu dulu. Kita cek dulu apakah ini cocok untukmu."}},
+           {"en": "Let me borrow money to invest.", "kualitas": "poor", "balasan": {"en": "Borrowing to invest is dangerous. Please don't.", "id": "Meminjam untuk berinvestasi itu berbahaya. Tolong jangan."}}
+         ]},
+        {"bram": {"en": "Suppose the stock dropped by half next month. How would you feel?", "id": "Bayangkan bulan depan harga sahamnya turun separuh. Bagaimana perasaanmu?"},
+         "pilihan": [
+           {"en": "I'd be scared and probably want to sell everything.", "kualitas": "best", "balasan": {"en": "Honest answer. That tells us the plan doesn't fit you yet.", "id": "Jawaban yang jujur. Itu artinya rencananya belum cocok untukmu."}},
+           {"en": "I'd wait and see what happens.", "kualitas": "ok", "balasan": {"en": "Waiting is fine if you know your limit in advance.", "id": "Menunggu boleh saja, asal kamu tahu batasmu sejak awal."}},
+           {"en": "I'd buy even more immediately.", "kualitas": "poor", "balasan": {"en": "Some people do, but only with money they can truly afford to lose.", "id": "Sebagian orang memang begitu, tapi hanya dengan uang yang benar-benar sanggup mereka rugikan."}}
+         ]},
+        {"bram": {"en": "What should a good plan match?", "id": "Rencana yang baik harus sesuai dengan apa?"},
+         "pilihan": [
+           {"en": "My stomach, my goals, and my time horizon.", "kualitas": "best", "balasan": {"en": "Exactly. A plan must fit you, not just the market.", "id": "Tepat sekali. Rencana harus cocok denganmu, bukan hanya dengan pasar."}},
+           {"en": "The highest returns I can find.", "kualitas": "ok", "balasan": {"en": "Returns matter, but if you can't handle the ride, you'll quit.", "id": "Imbal hasil penting, tapi kalau kamu tidak sanggup menjalaninya, kamu akan menyerah."}},
+           {"en": "Whatever my friends are doing.", "kualitas": "poor", "balasan": {"en": "Friends' choices may not match your life.", "id": "Pilihan teman belum tentu cocok dengan hidupmu."}}
+         ]}
+      ]
+    }
+  ]
+}

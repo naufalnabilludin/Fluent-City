@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jejak English 1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#0F2A44;
+  --sea2:#1C4166;
+  --sea3:#15334F;
+  --sun:#FFC93C;
+  --sun2:#FFE08A;
+  --ok:#3DDC97;
+  --bad:#FF7A59;
+  --ink:#F4F7FB;
+  --ink2:#9DB4CC;
+  --lockc:#3A5470;
+  --line:rgba(157,180,204,.22);
+  --shadow:0 2px 0 rgba(0,0,0,.18),0 10px 22px rgba(5,15,28,.35);
+  --disp:'Baloo 2',ui-rounded,sans-serif;
+  --body:'Nunito',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--body);color:var(--ink);background:var(--sea);
+  background-image:radial-gradient(120% 70% at 50% -8%, rgba(255,201,60,.10), rgba(255,201,60,0) 55%);
+  min-height:100vh;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.55;
+}
+#app{max-width:640px;margin:0 auto;padding:0 16px 110px}
+
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:22px 0 14px}
+.hd h1{font-family:var(--disp);font-size:21px;font-weight:700;margin:0;letter-spacing:-.01em;color:var(--ink)}
+.hd .sub{font-family:var(--body);font-size:13px;color:var(--sun);margin-top:2px;font-weight:700;letter-spacing:.02em}
+.streak{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);
+  border-radius:12px;padding:7px 12px;font-family:var(--disp);font-weight:700;font-size:14px;color:var(--sun);white-space:nowrap;flex-shrink:0}
+.streak svg{width:16px;height:16px}
+
+.btn{font-family:var(--disp);font-size:16px;font-weight:700;border:0;border-radius:16px;padding:14px 18px;
+  cursor:pointer;background:var(--sun);color:#3A2B06;width:100%;transition:transform .12s;box-shadow:0 3px 0 #C99A1E,0 10px 20px rgba(0,0,0,.25)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #C99A1E,0 6px 14px rgba(0,0,0,.2)}
+.btn[disabled]{opacity:.38;cursor:default;box-shadow:none}
+.btn.sec{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--sun);box-shadow:none;border:1.5px solid rgba(255,201,60,.4)}
+.btn.ok{background:var(--ok);color:#06331F;box-shadow:0 3px 0 #2BAD76,0 10px 20px rgba(0,0,0,.25)}
+.btn.sm{padding:11px 16px;font-size:14px;width:auto}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row .btn{width:auto;flex:1;min-width:130px}
+
+.back{background:none;border:0;padding:8px 0 14px;font-family:var(--disp);font-size:13px;font-weight:700;
+  letter-spacing:.02em;color:var(--ink2);cursor:pointer;display:flex;align-items:center;gap:6px}
+.back svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.6}
+
+/* ---- peta pulau ---- */
+.path{position:relative;padding:14px 10px 6px;display:flex;flex-direction:column;align-items:center;gap:0}
+.isl{position:relative;width:100%;display:flex;justify-content:center;margin:-2px 0}
+.isl:nth-child(odd) .islbtn{margin-left:-62px}
+.isl:nth-child(even) .islbtn{margin-left:62px}
+.islwrap{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 0}
+.islwrap .stem{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--line);transform:translateX(-50%);z-index:0}
+.isl:first-child .islwrap .stem{top:50%}
+.isl:last-child .islwrap .stem{bottom:50%}
+.islbtn{position:relative;z-index:1;width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;
+  background:var(--lockc);color:var(--ink2);box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .14s}
+.islbtn:active{transform:translateY(2px)}
+.islbtn[disabled]{cursor:default}
+.islbtn.on{background:var(--sun);color:#3A2B06;box-shadow:0 5px 0 #C99A1E,0 0 0 5px rgba(255,201,60,.18)}
+.islbtn.done{background:var(--ok);color:#06331F;box-shadow:0 5px 0 #2BAD76}
+.islbtn svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.7}
+.islbtn .lock{width:20px;height:20px}
+.islnum{position:absolute;top:-6px;left:50%;transform:translateX(-50%);background:var(--sea);border:1.5px solid var(--line);
+  border-radius:8px;padding:1px 7px;font-family:var(--disp);font-size:10.5px;font-weight:700;color:var(--ink2);z-index:2}
+.islbtn.on~.islnum,.islname{}
+.islname{margin-top:8px;text-align:center;font-family:var(--disp);font-weight:700;font-size:13.5px;color:var(--ink);max-width:120px}
+.islname i{display:block;font-style:normal;font-weight:400;font-size:10.5px;color:var(--ink2);margin-top:1px}
+.stars{display:flex;gap:2px;margin-top:4px;justify-content:center}
+.stars svg{width:13px;height:13px}
+.stars svg.f{fill:var(--sun);stroke:var(--sun)}
+.stars svg.e{fill:none;stroke:var(--ink2);opacity:.5}
+
+.nextbar{margin:22px 0 4px}
+.allfin{text-align:center;padding:24px 14px;background:var(--sea2);border-radius:18px;border:1.5px solid var(--line);margin-bottom:18px}
+.allfin .big{font-size:40px}
+.allfin h2{font-family:var(--disp);font-size:20px;margin:8px 0 6px;color:var(--sun)}
+.allfin p{font-size:14px;color:var(--ink2);margin:0;line-height:1.6}
+
+/* ---- island mission list ---- */
+.islhead{padding:2px 0 4px;text-align:center}
+.islhead .kick{font-family:var(--disp);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--sun)}
+.islhead h2{font-family:var(--disp);font-size:24px;font-weight:700;margin:4px 0 0;color:var(--ink)}
+.islhead .en{font-size:13.5px;color:var(--ink2);margin-top:2px}
+.islhead .starsbig{display:flex;gap:4px;justify-content:center;margin-top:10px}
+.islhead .starsbig svg{width:24px;height:24px}
+
+.mis{display:flex;flex-direction:column;gap:11px;margin-top:18px}
+.mb{display:flex;align-items:center;gap:13px;text-align:left;width:100%;cursor:pointer;font-family:inherit;
+  background:var(--sea2);border:1.5px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow);
+  transition:transform .12s;color:var(--ink)}
+.mb:active{transform:translateY(2px)}
+.mb[disabled]{opacity:.45;cursor:default}
+.mb .ic{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.07);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;color:var(--sun)}
+.mb .ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
+.mb.done .ic{background:rgba(61,220,151,.18);color:var(--ok)}
+.mb .tx{flex:1;min-width:0}
+.mb .tx b{display:block;font-family:var(--disp);font-size:15.5px;font-weight:700}
+.mb .tx s{display:block;text-decoration:none;font-size:12.5px;color:var(--ink2);margin-top:1px}
+.mb .ck{font-family:var(--disp);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);flex-shrink:0}
+.mb.done .ck{color:var(--ok)}
+
+/* ---- exercise shell ---- */
+.xh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 0 14px;margin-bottom:6px}
+.xh .t{font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.xh .t b{display:block;font-family:var(--disp);font-size:17px;color:var(--ink);text-transform:none;margin-top:2px;font-weight:700}
+.xh .step{font-family:var(--disp);font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--sun);white-space:nowrap}
+
+.card{background:var(--sea2);border:1.5px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.card+.card{margin-top:13px}
+.cap{font-family:var(--disp);font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-bottom:9px}
+
+/* lesson card */
+.tabs{display:flex;gap:7px;margin-bottom:13px;flex-wrap:wrap}
+.tab{font-family:var(--disp);font-size:12.5px;font-weight:700;border:1.5px solid var(--line);background:transparent;
+  color:var(--ink2);border-radius:10px;padding:8px 13px;cursor:pointer}
+.tab.on{background:var(--sun);color:#3A2B06;border-color:var(--sun)}
+.lessontxt{font-size:15px;line-height:1.65;color:var(--ink)}
+.exbox{display:flex;flex-direction:column;gap:10px;margin-top:13px}
+.exline{background:rgba(255,255,255,.05);border-radius:12px;padding:11px 13px}
+.exline .en{font-size:15px;font-weight:700}
+.exline .id{font-size:12.5px;color:var(--ink2);margin-top:2px;font-style:italic}
+
+/* susun kalimat / bos */
+.idtext{font-size:16px;font-weight:700;line-height:1.5;color:var(--ink)}
+.buildzone{min-height:52px;border:2px dashed var(--line);border-radius:14px;padding:10px;margin:14px 0 12px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.chip{font-family:var(--disp);font-size:15px;font-weight:700;background:var(--sun);color:#3A2B06;border:0;border-radius:10px;
+  padding:9px 14px;cursor:pointer;box-shadow:0 2px 0 #C99A1E}
+.chip:active{transform:translateY(1px)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.pool .chip{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+.pool .chip[disabled]{opacity:.25;cursor:default}
+.buildzone .chip.good{background:var(--ok);color:#06331F;box-shadow:0 2px 0 #2BAD76}
+.buildzone .chip.bad{background:var(--bad);color:#3A1200;box-shadow:0 2px 0 #C45435}
+
+/* pilih yang tepat */
+.q{font-size:17px;font-weight:700;line-height:1.5;color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.opt{text-align:left;font-family:var(--body);font-size:15.5px;font-weight:700;background:rgba(255,255,255,.06);
+  border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;cursor:pointer;color:var(--ink);transition:.14s}
+.opt:active{transform:translateY(1px)}
+.opt.good{border-color:var(--ok);background:rgba(61,220,151,.14);color:#BFF5DC}
+.opt.bad{border-color:var(--bad);background:rgba(255,122,89,.1);color:#FFD2C2;opacity:.75}
+.opt[disabled]{cursor:default}
+
+.fb{margin-top:13px;padding:13px 15px;border-radius:13px;font-size:14.5px;line-height:1.55}
+.fb.good{background:rgba(61,220,151,.12);color:#BFF5DC}
+.fb.bad{background:rgba(255,122,89,.1);color:#FFD2C2}
+.fb b{font-family:var(--disp);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:3px;opacity:.85}
+
+/* bicara */
+.frame{background:rgba(255,255,255,.06);border-radius:13px;padding:13px 15px;font-size:16px;font-weight:700;line-height:1.5;color:var(--ink)}
+.frame .tr{font-size:12.5px;color:var(--ink2);font-weight:400;font-style:italic;margin-top:3px}
+textarea{width:100%;font-family:var(--body);font-size:15.5px;color:var(--ink);background:rgba(255,255,255,.06);
+  border:1.5px solid var(--line);border-radius:13px;padding:12px 14px;resize:vertical;line-height:1.55;
+  margin-top:12px;outline:none}
+textarea:focus{border-color:var(--sun)}
+textarea::placeholder{color:var(--ink2)}
+.mic{width:100%;border:1.5px solid var(--line);background:rgba(255,255,255,.05);border-radius:14px;padding:16px;
+  display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-family:var(--disp);
+  font-size:15px;font-weight:700;color:var(--ink);margin-top:12px}
+.mic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8}
+.mic.on{border-color:var(--sun);color:var(--sun);background:rgba(255,201,60,.08)}
+.mic.on svg{animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.wcount{font-family:var(--disp);font-size:11px;color:var(--ink2);margin-top:6px;text-align:right}
+.chk-list{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.chk-item{display:flex;align-items:center;gap:9px;font-size:14px;padding:9px 12px;border-radius:11px;background:rgba(255,255,255,.04)}
+.chk-item .dot{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--line);color:transparent}
+.chk-item.ok .dot{background:var(--ok);border-color:var(--ok);color:#06331F}
+.chk-item.ok{color:#BFF5DC}
+.chk-item.no .dot{border-color:var(--bad);color:var(--bad)}
+.chk-item .dot svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.6}
+.modelbox{margin-top:14px;padding:13px 15px;border-radius:13px;background:rgba(61,220,151,.1)}
+.modelbox b{font-family:var(--disp);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);display:block;margin-bottom:4px}
+.modelbox .en{font-size:15.5px;font-weight:700;color:var(--ink)}
+.modelbox .tr{font-size:12.5px;color:var(--ink2);font-style:italic;margin-top:2px}
+
+/* hasil pulau */
+.result{text-align:center;padding:10px 4px}
+.resultstars{display:flex;gap:10px;justify-content:center;margin:8px 0 16px}
+.resultstars svg{width:46px;height:46px}
+.result h2{font-family:var(--disp);font-size:22px;margin:0 0 8px;color:var(--sun)}
+.sentencecard{background:var(--sea2);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;text-align:left}
+.sentencecard .en{font-size:16px;font-weight:700}
+.sentencecard .id{font-size:13px;color:var(--ink2);margin-top:3px;font-style:italic}
+
+/* koleksi */
+.coll-grid{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+.coll-card{background:var(--sea2);border:1.5px solid var(--line);border-radius:15px;padding:14px 16px;position:relative}
+.coll-card .hdr{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.coll-card .isl{font-family:var(--disp);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+.coll-card .dt{font-family:var(--disp);font-size:10px;color:var(--ink2)}
+.coll-card p{margin:8px 0 0;font-size:15px;line-height:1.6;font-weight:600}
+.empty{text-align:center;padding:30px 10px;color:var(--ink2);font-size:14.5px}
+
+/* saya / profil */
+.statrow{display:flex;gap:10px;margin-top:16px}
+.stat{flex:1;background:var(--sea2);border:1.5px solid var(--line);border-radius:15px;padding:15px;text-align:center}
+.stat .n{font-family:var(--disp);font-size:24px;font-weight:700;color:var(--sun)}
+.stat .l{font-size:11.5px;color:var(--ink2);margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.badge{width:72px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.badge .ic{width:56px;height:56px;border-radius:50%;background:var(--lockc);display:flex;align-items:center;justify-content:center;color:var(--ink2)}
+.badge.got .ic{background:var(--sun);color:#3A2B06}
+.badge .ic svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7}
+.badge .nm{font-size:10.5px;color:var(--ink2);line-height:1.3}
+.badge.got .nm{color:var(--ink)}
+.setrow{display:flex;align-items:center;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--line)}
+.setrow:last-child{border-bottom:0}
+.setrow .lbl{font-size:14.5px;font-weight:700}
+.swtch{width:44px;height:26px;border-radius:13px;background:var(--lockc);border:0;cursor:pointer;position:relative;flex-shrink:0}
+.swtch .kn{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:.18s}
+.swtch.on{background:var(--ok)}
+.swtch.on .kn{left:21px}
+
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--sea2);border-top:1.5px solid var(--line);
+  display:flex;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.nav button{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:7px 4px;cursor:pointer;color:var(--ink2);font-family:var(--disp);font-size:10.5px;font-weight:700}
+.nav button svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8}
+.nav button.on{color:var(--sun)}
+
+/* star fx */
+#fx{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;pointer-events:none;background:rgba(15,42,68,.55)}
+#fx.on{display:flex}
+#fx .big{display:flex;flex-direction:column;align-items:center;gap:10px;transform:scale(.6);opacity:0;animation:pop .6s cubic-bezier(.3,1.6,.4,1) forwards}
+#fx .big .st{display:flex;gap:10px}
+#fx .big .st svg{width:52px;height:52px}
+#fx .big h3{font-family:var(--disp);font-size:20px;color:var(--sun);margin:0}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+
+.warn{font-size:13px;color:var(--ink2);font-style:italic;margin-top:11px;line-height:1.55}
+@media(max-width:380px){
+  .islbtn{width:72px;height:72px}
+  .islbtn svg{width:24px;height:24px}
+  .isl:nth-child(odd) .islbtn{margin-left:-40px}
+  .isl:nth-child(even) .islbtn{margin-left:40px}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="hd">
+    <div><h1>Jejak English 1.0</h1><div class="sub">Kepulauan Kalimat</div></div>
+    <div class="streak" id="streakBox">0</div>
+  </div>
+  <div id="main"></div>
+</div>
+
+<div id="fx"></div>
+<div class="nav" id="nav">
+  <button data-nav="map" id="navMap"></button>
+  <button data-nav="coll" id="navColl"></button>
+  <button data-nav="me" id="navMe"></button>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============== DATA ============== */
+var ISLANDS = [
+  { id:'who', num:1, name:'Pulau Siapa', nameEn:'(Who)', icon:'person',
+    lesson:{
+      inti:"Kalimat Inggris selalu punya subjek: siapa yang melakukan. I, you, we, they untuk banyak orang atau diri sendiri. He untuk laki-laki, she untuk perempuan, it untuk benda atau hewan.",
+      kenapa:"Bahasa Indonesia sering menghilangkan subjek karena konteksnya sudah jelas (\"Mau ke Pare?\" tanpa kata \"kamu\" tetap jelas). Bahasa Inggris tidak menebak - subjek harus selalu ada. \"It\" dipakai untuk benda dan hewan karena bahasa Inggris membedakan jenis kelamin pada kata ganti orang, sedangkan benda dianggap netral.",
+      gaul:"\"I'm\" adalah singkatan dari \"I am\". Ini sangat umum dipakai: \"I'm from Serang,\" bukan \"I am from Serang\" yang terasa sedikit kaku dalam percakapan santai.",
+      examples:[{en:"I am a copywriter.",id:"Saya seorang copywriter."},{en:"They are in Pare.",id:"Mereka di Pare."},{en:"She works at a magazine.",id:"Dia bekerja di majalah."}]
+    },
+    build:{ translate:"Susun jadi kalimat Inggris.", drills:[
+      {text:"Saya seorang penulis.", words:["a","writer","I","am"], answer:"I am a writer"},
+      {text:"Kami teman lama.", words:["old","We","friends","are"], answer:"We are old friends"},
+      {text:"Dia editor saya.", words:["my","is","She","editor"], answer:"She is my editor"},
+      {text:"Mereka ada di Pare.", words:["in","They","Pare","are"], answer:"They are in Pare"}
+    ]},
+    mcq:{ drills:[
+      {q:"___ am from Serang.", options:["I","You","We"], answer:"I", explain:"Karena ini tentang diri sendiri, pakai I."},
+      {q:"___ is my brother.", options:["He","She","They"], answer:"He", explain:"Brother itu laki-laki, jadi He."},
+      {q:"___ work in Tangerang.", options:["I","We","It"], answer:"We", explain:"\"It\" tidak dipakai untuk orang."},
+      {q:"___ is a cat.", options:["He","She","It"], answer:"It", explain:"Kucing bukan orang, jadi pakai It."}
+    ]},
+    speak:{ question:"Siapa kamu, dan kamu dari mana?", questionTr:"Perkenalkan dirimu secara singkat.",
+      frame:"I am ___. I am from ___.", frameTr:"Isi dengan namamu dan asalmu.",
+      requiredGroups:[["am"]], groupLabels:["am"], minWords:4,
+      model:"I am Naufal. I am from Serang.", modelTr:"Saya Naufal. Saya dari Serang." },
+    boss:{ drills:[
+      {text:"Kami adalah tim kecil dari Serang.", words:["a","We","team","small","are","from","Serang"], answer:"We are a small team from Serang"},
+      {text:"Dia guru yang baik.", words:["a","He","teacher","good","is"], answer:"He is a good teacher"},
+      {text:"Mereka editor di majalah itu.", words:["editors","They","at","the","magazine","are"], answer:"They are editors at the magazine"}
+    ]}
+  },
+  { id:'tobe', num:2, name:'Pulau Ada', nameEn:'(Am-Is-Are)', icon:'spark',
+    lesson:{
+      inti:"Kata kerja \"to be\" berarti adalah, ada, atau berada. Bentuknya: am untuk I, is untuk he/she/it, are untuk you/we/they.",
+      kenapa:"Kata kerja harus cocok dengan subjeknya, disebut subject-verb agreement. \"I is\" atau \"she are\" salah karena bentuknya tidak cocok dengan subjeknya. Ini aturan tetap yang berlaku untuk semua subjek, tidak ada pengecualian.",
+      gaul:"You're, she's, they're adalah singkatan dari you are, she is, they are. Sangat umum dipakai dalam percakapan dan chat sehari-hari. \"Ain't\" juga sering terdengar, tapi lebih baik pakai isn't atau aren't untuk pemula.",
+      examples:[{en:"I am tired today.",id:"Saya lelah hari ini."},{en:"She is in Pare.",id:"Dia di Pare."},{en:"They are at home.",id:"Mereka di rumah."}]
+    },
+    build:{ translate:"Susun jadi kalimat Inggris.", drills:[
+      {text:"Saya di Serang.", words:["in","I","Serang","am"], answer:"I am in Serang"},
+      {text:"Hari ini panas di Serang.", words:["hot","It","today","in","Serang","is"], answer:"It is hot in Serang today"},
+      {text:"Mereka di kafe.", words:["at","They","the","cafe","are"], answer:"They are at the cafe"},
+      {text:"Kami sibuk.", words:["busy","We","are"], answer:"We are busy"}
+    ]},
+    mcq:{ drills:[
+      {q:"He ___ tall.", options:["am","is","are"], answer:"is", explain:"He pakai is."},
+      {q:"I ___ ready.", options:["am","is","are"], answer:"am", explain:"I selalu pakai am."},
+      {q:"My laptop ___ new.", options:["am","is","are"], answer:"is", explain:"Laptop itu benda tunggal (it), jadi is."},
+      {q:"You ___ my best friend.", options:["am","is","are"], answer:"are", explain:"You selalu pakai are."}
+    ]},
+    speak:{ question:"Bagaimana perasaanmu hari ini?", questionTr:"Ceritakan perasaan atau kondisimu sekarang.",
+      frame:"I am ___ today.", frameTr:"Isi dengan perasaan atau kondisimu.",
+      requiredGroups:[["am"]], groupLabels:["am"], minWords:4,
+      model:"I am tired today, but happy.", modelTr:"Saya lelah hari ini, tapi senang." },
+    boss:{ drills:[
+      {text:"Saya tidak terlambat.", words:["not","I","am","late"], answer:"I am not late"},
+      {text:"Mereka siap.", words:["ready","They","are"], answer:"They are ready"},
+      {text:"Dia tidak di rumah.", words:["isn't","She","home","at"], answer:"She isn't at home"}
+    ]}
+  },
+  { id:'aksi', num:3, name:'Pulau Aksi', nameEn:'(Action)', icon:'bolt',
+    lesson:{
+      inti:"Pola dasar: Subjek + Kata kerja + Objek. Untuk he/she/it, kata kerja ditambah -s atau -es: write jadi writes, watch jadi watches.",
+      kenapa:"Akhiran -s menandai bahwa subjeknya orang ketiga tunggal (he/she/it). I, you, we, they tidak memakai -s. Kata yang berakhir -ch, -sh, -s, -x, -o ditambah -es (watches, goes). Kata berakhir konsonan+y diubah jadi -ies (study jadi studies). Have adalah pengecualian: menjadi has.",
+      gaul:"\"I'm writing\" memakai -ing untuk kegiatan yang sedang berlangsung sekarang, beda dengan \"I write\" untuk kebiasaan. Keduanya sering tertukar oleh pemula, tapi untuk sekarang cukup kuasai bentuk kebiasaan dulu.",
+      examples:[{en:"I write captions every day.",id:"Saya menulis caption setiap hari."},{en:"She sends the file on Monday.",id:"Dia mengirim file setiap Senin."},{en:"He checks the article before lunch.",id:"Dia mengecek artikel sebelum makan siang."}]
+    },
+    build:{ translate:"Susun jadi kalimat Inggris.", drills:[
+      {text:"Saya menulis caption setiap hari.", words:["captions","I","write","every","day"], answer:"I write captions every day"},
+      {text:"Dia mengirim file.", words:["the","She","sends","file"], answer:"She sends the file"},
+      {text:"Kami belajar Inggris di malam hari.", words:["English","We","learn","at","night"], answer:"We learn English at night"},
+      {text:"Mereka tinggal di Pare.", words:["in","They","live","Pare"], answer:"They live in Pare"}
+    ]},
+    mcq:{ drills:[
+      {q:"I ___ captions every day.", options:["write","writes"], answer:"write", explain:"Subjek I tidak pakai -s."},
+      {q:"She ___ the file.", options:["send","sends"], answer:"sends", explain:"She adalah orang ketiga tunggal, jadi +s."},
+      {q:"He ___ the article.", options:["check","checks"], answer:"checks", explain:"He pakai -s."},
+      {q:"They ___ in Pare.", options:["live","lives"], answer:"live", explain:"They tidak pakai -s."}
+    ]},
+    speak:{ question:"Apa yang kamu kerjakan setiap hari?", questionTr:"Ceritakan rutinitas kerjamu.",
+      frame:"I ___ every day.", frameTr:"Isi dengan kata kerja dan kegiatanmu.",
+      requiredGroups:[["every"]], groupLabels:["every day"], minWords:4,
+      model:"I write articles every day.", modelTr:"Saya menulis artikel setiap hari." },
+    boss:{ drills:[
+      {text:"Saya menyelesaikan artikel malam ini.", words:["the","I","finish","article","tonight"], answer:"I finish the article tonight"},
+      {text:"Dia menelepon klien setiap Senin.", words:["the","She","calls","client","every","Monday"], answer:"She calls the client every Monday"},
+      {text:"Kami bertemu di kafe.", words:["at","We","meet","the","cafe"], answer:"We meet at the cafe"}
+    ]}
+  },
+  { id:'notask', num:4, name:'Pulau Tidak & Tanya', nameEn:'(Not & Ask)', icon:'qmark',
+    lesson:{
+      inti:"Untuk negatif dan tanya, pakai do/does. I/you/we/they pakai don't dan Do. He/she/it pakai doesn't dan Does. Setelah doesn't atau does, kata kerja kembali ke bentuk dasar tanpa -s.",
+      kenapa:"\"Do\" dan \"does\" membawa tanda negatif atau tanya, sehingga kata kerja utama tidak perlu berubah lagi. \"She doesn't works\" salah karena \"does\" sudah menandai orang ketiga tunggal; kata kerjanya harus kembali ke \"work\". Untuk to be, tidak perlu do/does - cukup tukar posisi atau tambah not.",
+      gaul:"\"You work here?\" tanpa \"do\" sering dipakai dalam percakapan santai dengan nada naik di akhir. Di tulisan, tetap pakai \"Do you work here?\".",
+      examples:[{en:"I don't work on Sunday.",id:"Saya tidak bekerja hari Minggu."},{en:"Does he drink coffee?",id:"Apakah dia minum kopi?"},{en:"Where do you study?",id:"Di mana kamu belajar?"}]
+    },
+    build:{ translate:"Susun jadi kalimat Inggris.", drills:[
+      {text:"Saya tidak bekerja hari Minggu.", words:["don't","I","work","on","Sunday"], answer:"I don't work on Sunday"},
+      {text:"Dia tidak menulis cerita.", words:["doesn't","She","write","stories"], answer:"She doesn't write stories"},
+      {text:"Apakah mereka tinggal di Pare?", words:["they","Do","live","in","Pare"], answer:"Do they live in Pare"},
+      {text:"Di mana kamu belajar?", words:["do","Where","you","study"], answer:"Where do you study"}
+    ]},
+    mcq:{ drills:[
+      {q:"She ___ write stories.", options:["doesn't","don't"], answer:"doesn't", explain:"She pakai doesn't, lalu kata kerja dasar."},
+      {q:"___ you work here?", options:["Do","Does"], answer:"Do", explain:"You pakai Do."},
+      {q:"___ he drink coffee?", options:["Do","Does"], answer:"Does", explain:"He pakai Does."},
+      {q:"They ___ live in Pare.", options:["doesn't","don't"], answer:"don't", explain:"They pakai don't."}
+    ]},
+    speak:{ question:"Apa yang TIDAK kamu lakukan di akhir pekan?", questionTr:"Ceritakan kegiatan yang kamu hindari di akhir pekan.",
+      frame:"I don't ___ on weekends.", frameTr:"Isi dengan kegiatan yang tidak kamu lakukan.",
+      requiredGroups:[["don't"]], groupLabels:["don't"], minWords:5,
+      model:"I don't check email on weekends.", modelTr:"Saya tidak mengecek email di akhir pekan." },
+    boss:{ drills:[
+      {text:"Apakah kamu siap?", words:["you","Are","ready"], answer:"Are you ready"},
+      {text:"Kapan kelasnya mulai?", words:["does","When","start","the","class"], answer:"When does the class start"},
+      {text:"Mereka tidak tinggal di Pare.", words:["live","They","don't","in","Pare"], answer:"They don't live in Pare"}
+    ]}
+  },
+  { id:'waktu', num:5, name:'Pulau Waktu', nameEn:'(Time)', icon:'hourglass',
+    lesson:{
+      inti:"Tiga waktu utama: sekarang (I work every day), kemarin (I worked / I went - banyak kata kerja tidak beraturan), dan besok (I will call you / I am going to visit Pare).",
+      kenapa:"Kata kerja beraturan ditambah -ed untuk masa lalu (work jadi worked). Kata kerja tidak beraturan berubah total (go jadi went) dan harus dihafal. \"Will\" dipakai untuk janji atau keputusan spontan, \"going to\" untuk rencana yang sudah dipikirkan sebelumnya. Setelah \"didn't\", kata kerja kembali ke bentuk dasar, sama seperti aturan \"doesn't\".",
+      gaul:"\"I'll\" adalah singkatan dari \"I will\". \"I'm gonna\" adalah bentuk santai dari \"I am going to\", dipakai dalam percakapan tapi tidak di tulisan formal.",
+      examples:[{en:"I worked late yesterday.",id:"Saya bekerja sampai larut kemarin."},{en:"She went to Tangerang last week.",id:"Dia pergi ke Tangerang minggu lalu."},{en:"I will call you tomorrow.",id:"Saya akan meneleponmu besok."}]
+    },
+    build:{ translate:"Susun jadi kalimat Inggris.", drills:[
+      {text:"Kemarin saya pergi ke Tangerang.", words:["to","Yesterday","I","went","Tangerang"], answer:"Yesterday I went to Tangerang"},
+      {text:"Dia menulis caption semalam.", words:["the","She","wrote","caption","last","night"], answer:"She wrote the caption last night"},
+      {text:"Saya akan meneleponmu besok.", words:["you","I","will","call","tomorrow"], answer:"I will call you tomorrow"},
+      {text:"Mereka akan belajar di Pare tahun depan.", words:["to","They","study","are","going","in","Pare","next","year"], answer:"They are going to study in Pare next year"}
+    ]},
+    mcq:{ drills:[
+      {q:"Yesterday I ___ to Tangerang.", options:["go","went","goes"], answer:"went", explain:"go berubah tidak beraturan jadi went."},
+      {q:"She ___ the caption last night.", options:["write","writes","wrote"], answer:"wrote", explain:"write berubah tidak beraturan jadi wrote."},
+      {q:"I ___ send the file tomorrow, I promise.", options:["will","am going to"], answer:"will", explain:"Janji memakai will."},
+      {q:"I ___ visit Pare next month. It's already planned.", options:["will","am going to"], answer:"am going to", explain:"Rencana yang sudah dipikirkan memakai going to."}
+    ]},
+    speak:{ question:"Apa rencanamu besok?", questionTr:"Ceritakan satu rencana untuk besok.",
+      frame:"Tomorrow I will ___.", frameTr:"Isi dengan rencana kamu.",
+      requiredGroups:[["will"]], groupLabels:["will"], minWords:4,
+      model:"Tomorrow I will send the draft.", modelTr:"Besok saya akan mengirim draf." },
+    boss:{ drills:[
+      {text:"Saya tidak punya waktu pagi ini.", words:["have","I","didn't","time","this","morning"], answer:"I didn't have time this morning"},
+      {text:"Dia pergi ke Tangerang minggu lalu.", words:["to","She","went","Tangerang","last","week"], answer:"She went to Tangerang last week"},
+      {text:"Mereka akan belajar di Pare bulan depan.", words:["to","They","are","going","study","in","Pare","next","month"], answer:"They are going to study in Pare next month"}
+    ]}
+  },
+  { id:'ingin', num:6, name:'Pulau Ingin', nameEn:'(Want)', icon:'heart',
+    lesson:{
+      inti:"Want to dan need to diikuti kata kerja dengan \"to\". Can dan must langsung diikuti kata kerja dasar tanpa \"to\".",
+      kenapa:"Want dan need adalah kata kerja biasa yang diikuti kata kerja lain dalam bentuk infinitif (to + kata kerja dasar). Can dan must adalah modal verbs yang langsung diikuti kata kerja dasar tanpa \"to\", dan tidak pernah berubah bentuk untuk he/she/it.",
+      gaul:"Wanna (want to), gonna (going to), dan gotta (have got to / have to) sangat umum dalam percakapan santai: \"I wanna learn speaking,\" \"I gotta go.\" Jangan dipakai di tulisan formal.",
+      examples:[{en:"I want to learn speaking.",id:"Saya ingin belajar speaking."},{en:"She needs to check the file.",id:"Dia perlu mengecek file."},{en:"We can meet tomorrow.",id:"Kami bisa bertemu besok."}]
+    },
+    build:{ translate:"Susun jadi kalimat Inggris.", drills:[
+      {text:"Saya ingin belajar speaking.", words:["to","I","want","learn","speaking"], answer:"I want to learn speaking"},
+      {text:"Kami bisa bertemu besok.", words:["meet","We","can","tomorrow"], answer:"We can meet tomorrow"},
+      {text:"Dia ingin mengunjungi Pare.", words:["to","He","wants","visit","Pare"], answer:"He wants to visit Pare"},
+      {text:"Mereka harus datang tepat waktu.", words:["on","They","must","arrive","time"], answer:"They must arrive on time"}
+    ]},
+    mcq:{ drills:[
+      {q:"I ___ sleep early.", options:["want to","can"], answer:"want to", explain:"Keinginan memakai want to."},
+      {q:"We ___ speak English.", options:["can","wants to"], answer:"can", explain:"Kemampuan memakai can, tanpa -s dan tanpa to."},
+      {q:"She ___ finish the report.", options:["need to","needs to"], answer:"needs to", explain:"She memakai needs to (+s)."},
+      {q:"They ___ arrive on time.", options:["must","musts"], answer:"must", explain:"Must tidak pernah berubah bentuk."}
+    ]},
+    speak:{ question:"Apa yang ingin kamu pelajari bulan ini?", questionTr:"Ceritakan satu hal yang ingin kamu pelajari.",
+      frame:"I want to ___.", frameTr:"Isi dengan hal yang ingin kamu pelajari.",
+      requiredGroups:[["want"]], groupLabels:["want to"], minWords:4,
+      model:"I want to learn public speaking.", modelTr:"Saya ingin belajar public speaking." },
+    boss:{ drills:[
+      {text:"Saya perlu menyelesaikan artikel ini.", words:["this","I","need","to","finish","article"], answer:"I need to finish this article"},
+      {text:"Saya bisa menulis dalam bahasa Inggris.", words:["in","I","can","write","English"], answer:"I can write in English"},
+      {text:"Saya harus tidur lebih awal.", words:["early","I","must","sleep"], answer:"I must sleep early"}
+    ]}
+  },
+  { id:'tempat', num:7, name:'Pulau Tempat', nameEn:'(Place)', icon:'pin',
+    lesson:{
+      inti:"Kata tempat: in (di dalam), on (di atas permukaan), under (di bawah), next to (di samping), in front of (di depan), between (di antara), near (dekat), behind (di belakang).",
+      kenapa:"\"In\" dipakai untuk ruang tertutup atau area (in the room, in Serang). \"On\" untuk permukaan (on the table) atau hari (on Monday). \"At\" untuk titik lokasi spesifik (at home, at the cafe). Ketiganya sering tertukar karena dalam bahasa Indonesia semuanya diterjemahkan \"di\".",
+      gaul:"\"By\" juga berarti dekat, sering dipakai gantinya \"next to\": \"by the window.\" \"I'm chilling at the cafe\" berarti sedang santai di kafe, bahasa santai untuk sekadar duduk-duduk.",
+      examples:[{en:"My laptop is on the desk.",id:"Laptop saya di atas meja."},{en:"The cafe is next to the station.",id:"Kafenya di samping stasiun."},{en:"The office is in Serang.",id:"Kantornya di Serang."}]
+    },
+    build:{ translate:"Susun jadi kalimat Inggris.", drills:[
+      {text:"Laptop saya di atas meja.", words:["on","My","laptop","is","the","desk"], answer:"My laptop is on the desk"},
+      {text:"Kafenya di samping stasiun.", words:["next","The","cafe","to","is","the","station"], answer:"The cafe is next to the station"},
+      {text:"Saya menunggu di luar kantor.", words:["outside","I","wait","the","office"], answer:"I wait outside the office"},
+      {text:"Catatan itu di bawah buku.", words:["under","The","notebook","is","the","book"], answer:"The notebook is under the book"}
+    ]},
+    mcq:{ drills:[
+      {q:"The cat is ___ the table.", options:["under","on","next to"], answer:"under", explain:"Di bawah meja = under."},
+      {q:"I sit ___ my friend.", options:["next to","at","on"], answer:"next to", explain:"Di samping = next to."},
+      {q:"The office is ___ Serang.", options:["in","at","on"], answer:"in", explain:"Kota memakai in."},
+      {q:"My bag is ___ the chair.", options:["behind","in front of","near"], answer:"behind", explain:"Di belakang = behind."}
+    ]},
+    speak:{ question:"Di mana kamu duduk sekarang?", questionTr:"Jelaskan posisimu dan sekitarmu.",
+      frame:"I am ___. My ___ is ___.", frameTr:"Jelaskan posisi dan satu benda di sekitarmu.",
+      requiredGroups:[["is"]], groupLabels:["is"], minWords:5,
+      model:"I am in my room. My phone is on the table.", modelTr:"Saya di kamar. Ponsel saya di atas meja." },
+    boss:{ drills:[
+      {text:"Kantornya ada di Serang.", words:["The","office","is","in","Serang"], answer:"The office is in Serang"},
+      {text:"Saya duduk di antara dua teman.", words:["between","I","sit","my","two","friends"], answer:"I sit between my two friends"},
+      {text:"Tasku dekat pintu.", words:["near","My","bag","is","the","door"], answer:"My bag is near the door"}
+    ]}
+  },
+  { id:'angka', num:8, name:'Pulau Angka', nameEn:'(Numbers)', icon:'hash',
+    lesson:{
+      inti:"Angka 0-100, harga rupiah (two million rupiah), dan jam (seven o'clock, half past seven). Kata tanya: what, where, when, how, how much (harga), how many (jumlah).",
+      kenapa:"\"At\" dipakai untuk jam (at seven), \"on\" untuk hari (on Monday), \"in\" untuk bulan dan tahun (in December). \"How much\" untuk sesuatu yang tidak dihitung satuan seperti uang, \"how many\" untuk yang bisa dihitung satu per satu seperti jumlah siswa.",
+      gaul:"\"Around seven\" berarti sekitar jam tujuh, dipakai kalau waktunya belum pasti. Di Indonesia, \"2jt\" sering dipakai untuk dua juta, tapi dalam bahasa Inggris tetap ditulis \"two million rupiah\", bukan disingkat.",
+      examples:[{en:"The course costs two million rupiah.",id:"Kursusnya seharga dua juta rupiah."},{en:"The class starts at seven.",id:"Kelasnya mulai jam tujuh."},{en:"How many students are in the class?",id:"Berapa banyak siswa di kelas itu?"}]
+    },
+    build:{ translate:"Susun jadi kalimat Inggris.", drills:[
+      {text:"Kelasnya mulai jam tujuh.", words:["starts","The","class","at","seven"], answer:"The class starts at seven"},
+      {text:"Rapatnya hari Senin.", words:["on","The","meeting","is","Monday"], answer:"The meeting is on Monday"},
+      {text:"Kami pergi ke Pare bulan Desember.", words:["to","We","go","Pare","in","December"], answer:"We go to Pare in December"},
+      {text:"Kursusnya seharga dua juta rupiah.", words:["two","The","course","costs","million","rupiah"], answer:"The course costs two million rupiah"}
+    ]},
+    mcq:{ drills:[
+      {q:"The class starts ___ seven.", options:["at","on","in"], answer:"at", explain:"Jam memakai at."},
+      {q:"The meeting is ___ Monday.", options:["at","on","in"], answer:"on", explain:"Hari memakai on."},
+      {q:"We go to Pare ___ December.", options:["at","on","in"], answer:"in", explain:"Bulan memakai in."},
+      {q:"___ is this book?", options:["How much","How many"], answer:"How much", explain:"Harga tidak dihitung satuan, pakai How much."}
+    ]},
+    speak:{ question:"Jam berapa kamu biasanya mulai kerja?", questionTr:"Ceritakan jam mulai dan harga sesuatu yang kamu beli hari ini.",
+      frame:"I start at ___. It costs ___.", frameTr:"Isi dengan jam dan harga.",
+      requiredGroups:[["at"]], groupLabels:["at"], minWords:5,
+      model:"I start at eight. It costs ten thousand rupiah.", modelTr:"Saya mulai jam delapan. Harganya sepuluh ribu rupiah." },
+    boss:{ drills:[
+      {text:"Berapa banyak siswa di kelas itu?", words:["many","How","students","are","in","the","class"], answer:"How many students are in the class"},
+      {text:"Kelasnya mulai jam setengah delapan.", words:["starts","The","class","at","half","past","seven"], answer:"The class starts at half past seven"},
+      {text:"Berapa harga buku ini?", words:["much","How","is","this","book"], answer:"How much is this book"}
+    ]}
+  }
+];
+var MKEYS=['lesson','build','mcq','speak','boss'];
+var MMETA=[
+  {k:'lesson', ic:'book', nm:'Kartu Pelajaran', s:'Teori singkat, lalu contoh'},
+  {k:'build', ic:'puzzle', nm:'Susun Kalimat', s:'Ketuk kata, susun jadi kalimat'},
+  {k:'mcq', ic:'listchk', nm:'Pilih yang Tepat', s:'Kuis cepat, empat soal'},
+  {k:'speak', ic:'mic', nm:'Bicara', s:'Jawab dengan kerangka, dicek otomatis'},
+  {k:'boss', ic:'trophy', nm:'Bos Kalimat', s:'Tiga kalimat, kumpulkan bintang'}
+];
+
+/* ============== STATE ============== */
+var LS='jejak_l10_v1';
+var PRACTICE=/[?&]mode=latihan\b/.test(location.search);
+var LEVEL_ID='1.0';
+var tts=null, dict=null, db=null, uid=null;
+var state={ done:{}, stars:{}, collection:[], streak:{count:0,last:''} };
+try{ var raw=localStorage.getItem(LS); if(raw){ var p=JSON.parse(raw); if(p&&typeof p==='object'){
+  state.done=p.done||{}; state.stars=p.stars||{}; state.collection=p.collection||[]; state.streak=p.streak||{count:0,last:''};
+} } }catch(e){}
+
+var saveT=null;
+/* laporan ke game: hanya saat dibuka di iframe dan bukan mode latihan */
+function reportLevel(){
+  if(PRACTICE||!window.parent||window.parent===window) return;
+  var n=ISLANDS.length, done=0, starSum=0;
+  ISLANDS.forEach(function(u){ if(islandDone(u.id)) done++; starSum+=getStars(u.id); });
+  var score=Math.round(starSum/(n*3)*100);
+  window.parent.postMessage({type:'jejak-progress', level:LEVEL_ID, done:done, total:n, score:score, passed:done===n && score>=80},'*');
+}
+function save(){
+  if(PRACTICE) return;
+  reportLevel();
+  try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){}
+  if(db&&uid){
+    clearTimeout(saveT);
+    saveT=setTimeout(function(){
+      try{ db.collection('data/users/'+uid).doc('l10progress').set({done:state.done,stars:state.stars,collection:state.collection,streak:state.streak,at:Date.now()}).catch(function(){}); }catch(e){}
+    },700);
+  }
+}
+function exDone(id,k){ return !!(state.done[id]&&state.done[id][k]); }
+function markDone(id,k){ if(!state.done[id]) state.done[id]={}; state.done[id][k]=true; save(); }
+function islandCount(id){ var n=0; for(var i=0;i<MKEYS.length;i++) if(exDone(id,MKEYS[i])) n++; return n; }
+function islandDone(id){ return islandCount(id)===MKEYS.length; }
+function unlocked(i){ return i===0 || islandDone(ISLANDS[i-1].id); }
+function setStars(id,n){ state.stars[id]=Math.max(state.stars[id]||0,n); save(); }
+function getStars(id){ return state.stars[id]||0; }
+function totalStars(){ var n=0; for(var k in state.stars) n+=state.stars[k]; return n; }
+function islandsDoneCount(){ var n=0; ISLANDS.forEach(function(u){ if(islandDone(u.id)) n++; }); return n; }
+function todayKey(){ var d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(); }
+function bumpStreak(){
+  var t=todayKey();
+  if(state.streak.last===t) return;
+  var y=new Date(Date.now()-86400000); var yk=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  if(state.streak.last===yk) state.streak.count=(state.streak.count||0)+1;
+  else state.streak.count=1;
+  state.streak.last=t; save();
+}
+
+/* ============== ICONS & HELPERS ============== */
+var IC={
+  person:'<circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6.2 7-6.2s7 2.6 7 6.2"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+  bolt:'<path d="M13 2 4 14h6l-1 8 9-12h-6Z"/>',
+  qmark:'<circle cx="12" cy="12" r="9.3"/><path d="M9.3 9a2.8 2.8 0 1 1 3.9 2.5c-.9.5-1.2 1-1.2 2"/><path d="M12 17v.01"/>',
+  hourglass:'<path d="M6 3h12M6 21h12M7 3c0 4 3 5.5 5 6.5M17 3c0 4-3 5.5-5 6.5M7 21c0-4 3-5.5 5-6.5M17 21c0-4-3-5.5-5-6.5"/>',
+  heart:'<path d="M12 20s-7.5-4.8-9.8-9.2C.6 7.4 2.6 4 6 4c2 0 3.4 1.1 6 3.8C14.6 5.1 16 4 18 4c3.4 0 5.4 3.4 3.8 6.8C19.5 15.2 12 20 12 20Z"/>',
+  pin:'<path d="M12 21s7-6.2 7-11.4A7 7 0 0 0 5 9.6C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.6" r="2.6"/>',
+  hash:'<path d="M9 3 7 21M17 3l-2 18M3.5 9h17M2.5 15h17"/>',
+  book:'<path d="M4 5.5A2 2 0 0 1 6 3.5h13v17H6a2 2 0 0 0-2 2Z"/><path d="M8 8h7"/><path d="M8 12h7"/>',
+  puzzle:'<path d="M9 3.5h3.5a1.6 1.6 0 0 1 0 3.2 1.6 1.6 0 0 0 0 3.3H17v3.5a1.6 1.6 0 0 1-3.2 0 1.6 1.6 0 0 0-3.3 0V17H7a1.6 1.6 0 0 1 0-3.2 1.6 1.6 0 0 0 0-3.3H3.5V7a1.6 1.6 0 0 1 3.2 0A1.6 1.6 0 0 0 9 6.7Z"/>',
+  listchk:'<path d="m4 7 1.6 1.6L8 6M4 13l1.6 1.6L8 12M4 19l1.6 1.6L8 18"/><path d="M11 7h9M11 13h9M11 19h9"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/>',
+  trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 5H4.5A2.5 2.5 0 0 0 7 9M17 5h2.5A2.5 2.5 0 0 1 17 9"/><path d="M12 14v3M9 20h6M10 17h4v3h-4Z"/>',
+  chk:'<path d="M4.5 12.5 9 17l10.5-10.5"/>',
+  arrow:'<path d="M15 5l-7 7 7 7"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>',
+  star:'<path d="M12 2.5 14.9 9l7.1.6-5.4 4.6 1.6 6.9L12 17.6 5.8 21.1l1.6-6.9L2 9.6 9.1 9Z"/>',
+  map:'<path d="M4 6.5 9 4l6 2 5-2.5v15L14 21l-6-2-5 2.5Z"/><path d="M9 4v15"/><path d="M15 6v15"/>',
+  bookmark:'<path d="M6 3.5h12v17l-6-3.5-6 3.5Z"/>',
+  flame:'<path d="M12 21.5c4 0 6.5-2.8 6.5-6.3 0-3-2-4.8-2.7-7.6-1 1.5-1.5 2.4-1.5 2.4-.3-3.4-2.1-5.3-3.3-6.7-.2 2.3-1 4-2.4 5.7C7.1 10.6 5.8 12 5.8 15c0 3.6 2.6 6.5 6.2 6.5Z"/>',
+  user:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c0-4.1 3.4-7 7.5-7s7.5 2.9 7.5 7"/>'
+};
+function svg(k,cls){ return '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="'+(cls||'')+'">'+IC[k]+'</svg>'; }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function el(id){ return document.getElementById(id); }
+var main=el('main');
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function wordCount(t){ return (t||'').trim().split(/\s+/).filter(Boolean).length; }
+function hasWord(text,w){ var re=new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i'); return re.test(text||''); }
+function dateStr(ts){ var d=new Date(ts||Date.now()); var m=['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES']; return (d.getDate()<10?'0':'')+d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear(); }
+function speakText(t,opts){ if(!tts) return Promise.resolve(); try{ return tts.speak(t,opts||{language:'en'}).catch(function(){}); }catch(e){ return Promise.resolve(); } }
+var dictH={}, dictWired=false;
+function wireDict(){ if(dictWired||!dict) return; dictWired=true; try{
+  if(dict.onState) dict.onState(function(ev){ if(dictH.state) dictH.state(ev); });
+  if(dict.onFinal) dict.onFinal(function(ev){ if(dictH.final) dictH.final(ev); });
+  if(dict.onPartial) dict.onPartial(function(ev){ if(dictH.partial) dictH.partial(ev); });
+}catch(e){} }
+function dictListen(h){ wireDict(); dictH=h||{}; }
+function checkAll(text, requiredGroups, minWords){
+  var results=requiredGroups.map(function(g){ return g.some(function(w){ return hasWord(text,w); }); });
+  var words=wordCount(text);
+  var allOk=results.every(Boolean) && words>=minWords;
+  return {results:results, words:words, allOk:allOk};
+}
+function buildChecklist(groupLabels, groupResults, words, minWords){
+  var h='<div class="chk-list">';
+  groupResults.forEach(function(g,n){
+    h+='<div class="chk-item '+(g?'ok':'no')+'"><span class="dot">'+(g?svg('chk'):'')+'</span>Memakai kata <b style="font-weight:800">'+esc(groupLabels[n])+'</b></div>';
+  });
+  var lenOk=words>=minWords;
+  h+='<div class="chk-item '+(lenOk?'ok':'no')+'"><span class="dot">'+(lenOk?svg('chk'):'')+'</span>Panjang jawaban cukup ('+words+' dari minimal '+minWords+' kata)</div>';
+  h+='</div>';
+  return h;
+}
+function starSvg(filled){ return svg('star', filled?'f':'e'); }
+function starsRow(n,max){ max=max||3; var h=''; for(var i=0;i<max;i++) h+=starSvg(i<n); return h; }
+
+function playStars(n,label,cb){
+  var fx=el('fx');
+  var h='<div class="big"><div class="st">'+starsRow(n)+'</div><h3>'+esc(label)+' selesai!</h3></div>';
+  fx.innerHTML=h; fx.classList.add('on');
+  setTimeout(function(){ fx.classList.remove('on'); fx.innerHTML=''; if(cb) cb(); },1100);
+}
+
+/* ============== NAV ============== */
+var view={name:'map'};
+function setActiveNav(name){
+  el('navMap').className=(name==='map'?'on':'');
+  el('navColl').className=(name==='coll'?'on':'');
+  el('navMe').className=(name==='me'?'on':'');
+}
+el('navMap').innerHTML=svg('map')+'Peta';
+el('navColl').innerHTML=svg('bookmark')+'Koleksi';
+el('navMe').innerHTML=svg('user')+'Saya';
+el('navMap').addEventListener('click',renderMap);
+el('navColl').addEventListener('click',renderCollection);
+el('navMe').addEventListener('click',renderProfile);
+function refreshStreak(){ el('streakBox').innerHTML=svg('flame')+(state.streak.count||0); }
+
+/* ============== PETA PULAU ============== */
+function renderMap(){
+  view={name:'map'};
+  setActiveNav('map');
+  refreshStreak();
+  var doneAll=ISLANDS.every(function(u){ return islandDone(u.id); });
+  var h='';
+  if(doneAll){
+    h+='<div class="allfin"><div class="big">\ud83c\udfc6</div><h2>Kepulauan Kalimat selesai dijelajahi!</h2>'+
+       '<p>Delapan pulau, dan kamu sudah menguasai pola kalimat dasar, tiga waktu, dan kata-kata penting sehari-hari. Siap lanjut ke Jejak English 1.1.</p></div>';
+  }
+  h+='<div class="path">';
+  ISLANDS.forEach(function(u,i){
+    var open=unlocked(i), full=islandDone(u.id), st=getStars(u.id);
+    var cls=full?'done':(open?'on':'');
+    h+='<div class="isl"><div class="islwrap"><div class="stem"></div>'+
+       '<div class="islnum">'+u.num+'</div>'+
+       '<button class="islbtn '+cls+'" data-go="'+i+'"'+(open?'':' disabled')+'>'+
+       (open?svg(u.icon):svg('lock','lock'))+'</button>'+
+       '<div class="islname">'+esc(u.name)+'<i>'+esc(u.nameEn)+'</i></div>'+
+       (full?'<div class="stars">'+starsRow(st)+'</div>':(open?'':'<div class="stars"><span style="font-size:10.5px;color:var(--ink2)">terkunci</span></div>'))+
+       '</div></div>';
+  });
+  h+='</div>';
+  var nxt=null;
+  for(var i=0;i<ISLANDS.length;i++){ if(unlocked(i) && !islandDone(ISLANDS[i].id)){ nxt=i; break; } }
+  if(nxt!==null) h+='<div class="nextbar"><button class="btn" id="nextgo">Lanjut ke '+esc(ISLANDS[nxt].name)+'</button></div>';
+  main.innerHTML=h;
+  main.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ renderIsland(+b.getAttribute('data-go')); }); });
+  if(el('nextgo')) el('nextgo').addEventListener('click',function(){ renderIsland(nxt); });
+  window.scrollTo(0,0);
+}
+
+function backBtn(fn,label){
+  var b=document.createElement('button');
+  b.className='back'; b.innerHTML=svg('arrow')+(label||'Peta');
+  b.addEventListener('click',fn);
+  return b;
+}
+
+function openMission(i,k){
+  if(k==='lesson') misLesson(i);
+  if(k==='build') misBuild(i);
+  if(k==='mcq') misMcq(i);
+  if(k==='speak') misSpeak(i);
+  if(k==='boss') misBoss(i);
+}
+function nextMissionTarget(i){
+  var u=ISLANDS[i], k;
+  for(k=0;k<MKEYS.length;k++){ if(!exDone(u.id,MKEYS[k])) return {label:'Mulai: '+MMETA[k].nm, key:MKEYS[k]}; }
+  return null;
+}
+function renderIsland(i){
+  view={name:'island',i:i};
+  var u=ISLANDS[i];
+  main.innerHTML='';
+  main.appendChild(backBtn(renderMap));
+  var full=islandDone(u.id), st=getStars(u.id);
+  var h='<div class="islhead"><div class="kick">Pulau '+u.num+'</div><h2>'+esc(u.name)+'</h2><div class="en">'+esc(u.nameEn)+'</div>'+
+    (full?'<div class="starsbig">'+starsRow(st)+'</div>':'')+'</div><div class="mis">';
+  MMETA.forEach(function(m){
+    var d=exDone(u.id,m.k);
+    h+='<button class="mb'+(d?' done':'')+'" data-mis="'+m.k+'">'+
+       '<span class="ic">'+svg(d?'chk':m.ic)+'</span>'+
+       '<span class="tx"><b>'+m.nm+'</b><s>'+m.s+'</s></span>'+
+       '<span class="ck">'+(d?'selesai':'mulai')+'</span></button>';
+  });
+  h+='</div>';
+  var nxt=nextMissionTarget(i);
+  if(nxt) h+='<div class="nextbar"><button class="btn" id="nextgo">'+esc(nxt.label)+'</button></div>';
+  else h+='<div class="nextbar"><button class="btn ok" id="nextgo">Kembali ke peta</button></div>';
+  var w=document.createElement('div'); w.innerHTML=h; main.appendChild(w);
+  w.querySelectorAll('[data-mis]').forEach(function(b){ b.addEventListener('click',function(){ openMission(i,b.getAttribute('data-mis')); }); });
+  w.querySelector('#nextgo').addEventListener('click',function(){ if(nxt) openMission(i,nxt.key); else renderMap(); });
+  window.scrollTo(0,0);
+}
+
+function finishMission(i,k,extra){
+  try{
+    var u=ISLANDS[i];
+    var was=islandDone(u.id);
+    markDone(u.id,k);
+    bumpStreak();
+    if(!was && islandDone(u.id)){
+      playStars(getStars(u.id), u.name, function(){ renderIslandResult(i); });
+    } else {
+      renderIsland(i);
+    }
+  }catch(err){
+    var box=el('fbz')||el('xb')||main;
+    var d=document.createElement('div');
+    d.className='warn'; d.style.marginTop='12px';
+    d.textContent='Gagal menyimpan: '+(err&&err.message?err.message:String(err));
+    box.appendChild(d);
+  }
+}
+
+function renderIslandResult(i){
+  view={name:'island',i:i};
+  var u=ISLANDS[i];
+  main.innerHTML='';
+  var h='<div class="result"><div class="resultstars">'+starsRow(getStars(u.id))+'</div>'+
+    '<h2>'+esc(u.name)+' selesai!</h2><p style="color:var(--ink2);font-size:14.5px">Kamu sudah menyelesaikan lima misi di pulau ini.</p>';
+  var last=state.collection.filter(function(c){ return c.islandId===u.id; }).pop();
+  if(last) h+='<div class="sentencecard"><div class="en">'+esc(last.text)+'</div><div class="id">Tersimpan di Koleksi</div></div>';
+  var nextIdx=i+1<ISLANDS.length?i+1:null;
+  h+='<div class="row" style="margin-top:8px">';
+  if(nextIdx!==null) h+='<button class="btn" id="goNext">Lanjut ke '+esc(ISLANDS[nextIdx].name)+'</button>';
+  h+='<button class="btn sec" id="goMap">Kembali ke peta</button></div></div>';
+  main.innerHTML=h;
+  if(el('goNext')) el('goNext').addEventListener('click',function(){ renderIsland(nextIdx); });
+  el('goMap').addEventListener('click',renderMap);
+  window.scrollTo(0,0);
+}
+
+function shell(i,title,step){
+  var u=ISLANDS[i];
+  main.innerHTML='';
+  main.appendChild(backBtn(function(){ renderIsland(i); },esc(u.name)));
+  var w=document.createElement('div');
+  w.innerHTML='<div class="xh"><div class="t">'+esc(u.name)+'<b>'+title+'</b></div><div class="step" id="stepLbl">'+(step||'')+'</div></div><div id="xb"></div>';
+  main.appendChild(w);
+  window.scrollTo(0,0);
+  return el('xb');
+}
+function setStep(s){ var e=el('stepLbl'); if(e) e.innerHTML=s; }
+
+/* ---------------- 1. Kartu Pelajaran ---------------- */
+function misLesson(i){
+  var u=ISLANDS[i], L=u.lesson;
+  var box=shell(i,'Kartu Pelajaran','Teori');
+  var tabK='inti';
+  function paint(){
+    var h='<div class="card"><div class="tabs">'+
+      '<button class="tab'+(tabK==='inti'?' on':'')+'" data-t="inti">Inti</button>'+
+      '<button class="tab'+(tabK==='kenapa'?' on':'')+'" data-t="kenapa">Kenapa?</button>'+
+      '<button class="tab'+(tabK==='gaul'?' on':'')+'" data-t="gaul">Versi gaul</button></div>'+
+      '<div class="lessontxt">'+esc(tabK==='inti'?L.inti:(tabK==='kenapa'?L.kenapa:L.gaul))+'</div>'+
+      '<div class="exbox">';
+    L.examples.forEach(function(ex){
+      h+='<div class="exline"><div class="en">'+esc(ex.en)+'</div><div class="id">'+esc(ex.id)+'</div></div>';
+    });
+    h+='</div></div><div class="row" style="margin-top:14px"><button class="btn" id="ok">Oke, paham</button></div>';
+    box.innerHTML=h;
+    box.querySelectorAll('[data-t]').forEach(function(b){ b.addEventListener('click',function(){ tabK=b.getAttribute('data-t'); paint(); }); });
+    el('ok').addEventListener('click',function(){ finishMission(i,'lesson'); });
+  }
+  paint();
+}
+
+/* ---------------- Sentence builder (dipakai Susun Kalimat & Bos Kalimat) ---------------- */
+function sentenceBuilder(box, drills, labelPrefix, onAllDone){
+  var di=0, picked=[], pool=[], firstTry=[];
+  var attemptedThisDrill=false;
+
+  function step(){
+    if(di>=drills.length){ onAllDone(firstTry); return; }
+    setStep(labelPrefix+' '+(di+1)+'/'+drills.length);
+    var d=drills[di];
+    picked=[]; attemptedThisDrill=true;
+    pool=shuffle(d.words.map(function(w,n){ return {w:w, id:n, used:false}; }));
+    paint(d);
+  }
+  function paint(d){
+    var h='<div class="card"><div class="cap">Terjemahkan</div><div class="idtext">'+esc(d.text)+'</div>'+
+      '<div class="buildzone" id="zone"></div>'+
+      '<div class="pool" id="pool"></div></div>'+
+      '<div class="row" style="margin-top:14px"><button class="btn" id="check" disabled>Periksa</button></div><div id="fbz"></div>';
+    box.innerHTML=h;
+    renderChips();
+    el('check').addEventListener('click',function(){ onCheck(d); });
+  }
+  function renderChips(){
+    var zone=el('zone'), poolEl=el('pool');
+    zone.innerHTML=''; poolEl.innerHTML='';
+    picked.forEach(function(p){
+      var b=document.createElement('button'); b.className='chip'; b.textContent=p.w;
+      b.addEventListener('click',function(){
+        picked=picked.filter(function(x){ return x.id!==p.id; });
+        pool.forEach(function(x){ if(x.id===p.id) x.used=false; });
+        renderChips();
+      });
+      zone.appendChild(b);
+    });
+    pool.forEach(function(p){
+      var b=document.createElement('button'); b.className='chip'; b.textContent=p.w; b.disabled=p.used;
+      b.addEventListener('click',function(){
+        if(p.used) return;
+        p.used=true; picked.push(p); renderChips();
+      });
+      poolEl.appendChild(b);
+    });
+    var chk=el('check'); if(chk) chk.disabled = picked.length!==pool.length;
+  }
+  function onCheck(d){
+    var built=picked.map(function(p){ return p.w; }).join(' ');
+    var ok = built.toLowerCase()===d.answer.toLowerCase();
+    if(firstTry[di]===undefined) firstTry[di]=ok;
+    var zone=el('zone');
+    zone.querySelectorAll('.chip').forEach(function(c){ c.classList.add(ok?'good':'bad'); c.disabled=true; });
+    el('check').disabled=true;
+    var h='<div class="fb '+(ok?'good':'bad')+'"><b>'+(ok?'Tepat':'Belum tepat')+'</b>Kalimat yang benar: <i>'+esc(d.answer)+'</i></div>'+
+      '<div class="row" style="margin-top:13px">'+(tts?'<button class="btn sec sm" id="sp">Dengar</button>':'')+
+      '<button class="btn" id="nx">'+(di+1>=drills.length?'Selesai':'Lanjut')+'</button></div>';
+    el('fbz').innerHTML=h;
+    if(tts&&el('sp')) el('sp').addEventListener('click',function(){ speakText(d.answer,{language:'en'}); });
+    el('nx').addEventListener('click',function(){
+      di++;
+      if(di>=drills.length){ onAllDone(firstTry); } else { step(); }
+    });
+  };
+  step();
+}
+
+/* ---------------- 2. Susun Kalimat ---------------- */
+function misBuild(i){
+  var u=ISLANDS[i];
+  var box=shell(i,'Susun Kalimat','Soal');
+  sentenceBuilder(box, u.build.drills, 'Soal', function(){ finishMission(i,'build'); });
+}
+
+/* ---------------- 3. Pilih yang Tepat ---------------- */
+function misMcq(i){
+  var u=ISLANDS[i], drills=u.mcq.drills;
+  var box=shell(i,'Pilih yang Tepat','Soal');
+  var qi=0;
+  function qview(){
+    if(qi>=drills.length){
+      box.innerHTML='<div class="card"><div class="cap">Selesai</div>'+
+        '<div style="font-size:15px;line-height:1.6">Kuis selesai. Pola ini akan muncul lagi di Bos Kalimat.</div></div>'+
+        '<div class="row" style="margin-top:14px"><button class="btn" id="fin">Lanjut</button></div>';
+      el('fin').addEventListener('click',function(){ finishMission(i,'mcq'); });
+      return;
+    }
+    setStep('Soal '+(qi+1)+'/'+drills.length);
+    var d=drills[qi];
+    var h='<div class="card"><div class="q">'+esc(d.q)+'</div><div class="opts" id="opts"></div></div><div id="fbz"></div>';
+    box.innerHTML=h;
+    var optsEl=el('opts');
+    shuffle(d.options).forEach(function(o){
+      var b=document.createElement('button'); b.className='opt'; b.textContent=o;
+      b.addEventListener('click',function(){
+        var ok=o===d.answer;
+        optsEl.querySelectorAll('.opt').forEach(function(x){
+          x.disabled=true;
+          if(x.textContent===d.answer) x.classList.add('good');
+          else if(x===b) x.classList.add('bad');
+        });
+        el('fbz').innerHTML='<div class="fb '+(ok?'good':'bad')+'"><b>'+(ok?'Tepat':'Belum tepat')+'</b>'+esc(d.explain)+'</div>'+
+          '<div class="row" style="margin-top:13px"><button class="btn" id="nx">'+(qi+1>=drills.length?'Selesai':'Lanjut')+'</button></div>';
+        el('nx').addEventListener('click',function(){ qi++; qview(); });
+      });
+      optsEl.appendChild(b);
+    });
+    window.scrollTo(0,0);
+  }
+  qview();
+}
+
+/* ---------------- 4. Bicara ---------------- */
+function misSpeak(i){
+  var u=ISLANDS[i], sp=u.speak;
+  var box=shell(i,'Bicara','Jawab');
+  var saved=false;
+
+  function askView(){
+    setStep('Pertanyaan');
+    var h='<div class="card"><div class="cap">Pertanyaan</div><div class="q">'+esc(sp.question)+'</div>'+
+      '<div style="font-size:13px;color:var(--ink2);margin-top:4px;font-style:italic">'+esc(sp.questionTr)+'</div>'+
+      '<div class="cap" style="margin-top:16px">Kerangka bantuan</div><div class="frame">'+esc(sp.frame)+'<div class="tr">'+esc(sp.frameTr)+'</div></div>'+
+      (dict
+        ? '<button class="mic" id="mic">'+svg('mic')+'<span>Tekan lalu bicara</span></button><textarea id="ta" rows="2" placeholder="...atau ketik di sini"></textarea>'
+        : '<textarea id="ta" rows="3" placeholder="Tulis jawabanmu di sini, lalu baca dengan suara keras"></textarea>')+
+      '<div class="wcount" id="wc">0 kata</div>'+
+      '<div class="row" style="margin-top:12px"><button class="btn" id="chk">Periksa jawaban</button></div><div id="fbz"></div></div>';
+    box.innerHTML=h;
+    var ta=el('ta');
+    ta.addEventListener('input',function(){ el('wc').textContent=wordCount(ta.value)+' kata'; });
+
+    if(dict){
+      var mic=el('mic'), on=false, buf='';
+      mic.addEventListener('click',function(){
+        if(on){ try{ dict.stop(); }catch(e){} return; }
+        buf=ta.value||'';
+        try{
+          dictListen({
+            state:function(ev){ on=ev.state==='listening'; mic.classList.toggle('on',on); mic.querySelector('span').textContent=on?'Mendengarkan...':'Tekan lalu bicara'; },
+            final:function(ev){ buf=(buf?buf+' ':'')+(ev.text||''); ta.value=buf; el('wc').textContent=wordCount(ta.value)+' kata'; },
+            partial:function(ev){ ta.value=(buf?buf+' ':'')+(ev.text||''); el('wc').textContent=wordCount(ta.value)+' kata'; }
+          });
+          dict.start().catch(function(){});
+        }catch(e){}
+      });
+    }
+
+    el('chk').addEventListener('click',function(){
+      var text=(ta.value||'').trim();
+      var r=checkAll(text, sp.requiredGroups, sp.minWords);
+      var listHtml=buildChecklist(sp.groupLabels, r.results, r.words, sp.minWords);
+      if(r.allOk){
+        el('fbz').innerHTML='<div class="fb good"><b>Lengkap</b>Jawabanmu sudah memenuhi kerangka. Lihat contoh di bawah untuk perbandingan.</div>'+
+          listHtml+
+          '<div class="modelbox"><b>Satu contoh yang natural</b><div class="en">'+esc(sp.model)+'</div><div class="tr">'+esc(sp.modelTr)+'</div></div>'+
+          '<div class="row" style="margin-top:14px">'+(tts?'<button class="btn sec sm" id="spm">Dengar contoh</button>':'')+
+          '<button class="btn" id="sv">Simpan ke Koleksi</button></div>';
+        if(tts&&el('spm')) el('spm').addEventListener('click',function(){ speakText(sp.model,{language:'en'}); });
+        el('sv').addEventListener('click',function(){
+          if(!saved){ state.collection.push({islandId:u.id,islandName:u.name,text:text,at:Date.now()}); save(); saved=true; }
+          finishMission(i,'speak');
+        });
+      }else{
+        el('fbz').innerHTML='<div class="fb bad"><b>Hampir</b>Masih ada bagian yang belum terpenuhi. Cek daftar di bawah, lalu revisi jawabanmu.</div>'+listHtml+
+          '<div class="warn">Tidak perlu persis sama dengan kerangka - yang penting kata kuncinya ada dan kalimatmu cukup panjang.</div>';
+      }
+      window.scrollTo(0,document.body.scrollHeight);
+    });
+  }
+  askView();
+}
+
+/* ---------------- 5. Bos Kalimat ---------------- */
+function misBoss(i){
+  var u=ISLANDS[i];
+  var box=shell(i,'Bos Kalimat','Tantangan');
+  var introHtml='<div class="card" style="text-align:center"><div style="font-size:40px">\ud83d\udc09</div>'+
+    '<div class="cap" style="margin-top:8px">Tantangan Akhir</div>'+
+    '<div style="font-size:15px;line-height:1.6">Tiga kalimat terakhir di pulau ini. Benar di percobaan pertama memberi bintang penuh.</div></div>'+
+    '<div class="row" style="margin-top:14px"><button class="btn" id="go">Mulai</button></div>';
+  box.innerHTML=introHtml;
+  el('go').addEventListener('click',function(){
+    sentenceBuilder(box, u.boss.drills, 'Tantangan', function(firstTry){
+      var stars=firstTry.filter(Boolean).length;
+      setStars(u.id, stars);
+      finishMission(i,'boss', stars);
+    });
+  });
+}
+
+/* ============== KOLEKSI ============== */
+function renderCollection(){
+  view={name:'coll'};
+  setActiveNav('coll');
+  var h='<div class="islhead"><div class="kick">Koleksi</div><h2>Kalimat-kalimatmu</h2><div class="en">Kumpulan kalimat dari latihan Bicara</div></div>';
+  if(!state.collection.length){
+    h+='<div class="empty">Belum ada kalimat tersimpan. Selesaikan misi Bicara di sebuah pulau, lalu kalimatmu akan muncul di sini.</div>';
+  } else {
+    h+='<div class="coll-grid">';
+    state.collection.slice().reverse().forEach(function(c){
+      h+='<div class="coll-card"><div class="hdr"><span class="isl">'+esc(c.islandName)+'</span><span class="dt">'+dateStr(c.at)+'</span></div><p>'+esc(c.text)+'</p></div>';
+    });
+    h+='</div>';
+  }
+  main.innerHTML=h;
+  window.scrollTo(0,0);
+}
+
+/* ============== SAYA ============== */
+function renderProfile(){
+  view={name:'me'};
+  setActiveNav('me');
+  var done=islandsDoneCount();
+  var h='<div class="islhead"><div class="kick">Saya</div><h2>Progresmu</h2></div>'+
+    '<div class="statrow">'+
+      '<div class="stat"><div class="n">'+(state.streak.count||0)+'</div><div class="l">Hari berturut</div></div>'+
+      '<div class="stat"><div class="n">'+totalStars()+'</div><div class="l">Bintang</div></div>'+
+      '<div class="stat"><div class="n">'+done+'/'+ISLANDS.length+'</div><div class="l">Pulau selesai</div></div>'+
+    '</div>'+
+    '<div class="cap" style="margin-top:22px">Lencana pulau</div><div class="badges">';
+  ISLANDS.forEach(function(u){
+    var got=islandDone(u.id);
+    h+='<div class="badge'+(got?' got':'')+'"><div class="ic">'+svg(got?u.icon:'lock')+'</div><div class="nm">'+esc(u.name)+'</div></div>';
+  });
+  h+='</div><div class="card" style="margin-top:22px">'+
+    '<div class="setrow"><div class="lbl">Suara (TTS)</div><div style="color:var(--ink2);font-size:13px">'+(tts?'Aktif':'Tidak tersedia')+'</div></div>'+
+    '<div class="setrow"><div class="lbl">Mikrofon</div><div style="color:var(--ink2);font-size:13px">'+(dict?'Aktif':'Tidak tersedia')+'</div></div>'+
+    '</div>';
+  main.innerHTML=h;
+  window.scrollTo(0,0);
+}
+
+/* ============== BOOT ============== */
+renderMap();
+
+(function(){
+  if(!window.claude||!claude.use) return;
+  claude.use('tts').then(function(t){ if(t){ tts=t; if(view.name==='map') renderMap(); } }).catch(function(){});
+  claude.use('dictation').then(function(d){ if(d) dict=d; }).catch(function(){});
+  Promise.all([claude.use('db'),claude.use('user')]).then(function(r){
+    var d=r[0], u=r[1];
+    if(!d||!u) return;
+    db=d;
+    return u.id().then(function(id){
+      uid=id;
+      return d.collection('data/users/'+id).doc('l10progress').get().then(function(doc){
+        var v=doc&&(doc.data?doc.data():doc);
+        if(v&&(v.done||v.collection)){
+          var local=Object.keys(state.done).length+(state.collection||[]).length;
+          var remote=Object.keys(v.done||{}).length+(v.collection||[]).length;
+          if(remote>=local){
+            /* Salin objek dari database: data dari server bisa beku (tidak bisa ditambah),
+               sehingga finishMission gagal menulis progres baru. */
+            state.done=JSON.parse(JSON.stringify(v.done||{}));
+            state.stars=JSON.parse(JSON.stringify(v.stars||{}));
+            state.collection=JSON.parse(JSON.stringify(v.collection||[]));
+            state.streak=JSON.parse(JSON.stringify(v.streak||{count:0,last:''}));
+            try{ localStorage.setItem(LS,JSON.stringify(state)); }catch(e){}
+            /* Jangan re-render paksa saat pengguna sedang di dalam pulau/misi -
+               itu akan menghapus layar yang sedang aktif tanpa sepengetahuan mereka.
+               Map saja yang aman untuk disegarkan otomatis. */
+            if(view.name==='map') renderMap();
+            refreshStreak();
+          }else save();
+        }else save();
+      });
+    });
+  }).catch(function(){});
+})();
+
+})();
+</script>
+</body>
+</html>

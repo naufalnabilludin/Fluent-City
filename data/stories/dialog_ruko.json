@@ -1,0 +1,127 @@
+[
+{"dialog_id":"minimart_dialog_01","place":"minimart","npc":"Pak Roni","title":"Membeli susu di minimarket","start":"n1","nodes":{
+"n1":{"npc_en":"Good morning! Can I help you find something?","npc_id":"Selamat pagi! Ada yang bisa saya bantu carikan?","choices":[
+{"text_en":"Yes, please. Where is the milk?","text_id":"Ya, tolong. Susunya di mana?","rating":"best","feedback_id":"Pertanyaan jelas dan sopan.","next":"n2","new_words":["minimart_033","minimart_023"],"accept":["yes please where is the milk","yes where is the milk","where is the milk","yes please wheres the milk"]},
+{"text_en":"Milk.","text_id":"Susu.","rating":"ok","feedback_id":"Benar, tapi kalimat lengkap lebih sopan.","next":"n2","new_words":["minimart_023"],"accept":["milk","milk please"]},
+{"text_en":"Just tell me where it is.","text_id":"Cepat beri tahu saya di mana.","rating":"rude","feedback_id":"Terdengar memaksa. Coba lebih sopan.","next":"n2","new_words":[]}]},
+"n2":{"npc_en":"The milk is on aisle three, next to the eggs. Do you want a basket?","npc_id":"Susunya ada di lorong tiga, sebelah telur. Mau keranjang?","choices":[
+{"text_en":"Yes, thank you. I'll take a basket.","text_id":"Ya, terima kasih. Saya ambil keranjang.","rating":"best","feedback_id":"Jawaban sopan dan jelas.","next":"n3","new_words":["minimart_004","minimart_011"],"accept":["yes thank you ill take a basket","yes thank you i'll take a basket","yes please ill take a basket","yes thank you"]},
+{"text_en":"No, I'm fine.","text_id":"Tidak, saya tidak apa-apa.","rating":"ok","feedback_id":"Sopan, tapi kurang hangat.","next":"n3","new_words":[],"accept":["no im fine","no thank you"]},
+{"text_en":"I don't need your help.","text_id":"Saya tidak butuh bantuanmu.","rating":"rude","feedback_id":"Terdengar ketus padahal dia hanya membantu.","next":"n3","new_words":[]}]},
+"n3":{"npc_en":"Your total is ten dollars. Would you like a receipt?","npc_id":"Totalnya sepuluh dolar. Mau struk?","choices":[
+{"text_en":"Yes, please. Can I pay by card?","text_id":"Ya, tolong. Boleh bayar pakai kartu?","rating":"best","feedback_id":"Pertanyaan pembayaran yang tepat.","next":"end","new_words":["minimart_005","minimart_029"],"accept":["yes please can i pay by card","yes please pay by card","yes can i pay by card"]},
+{"text_en":"Yes.","text_id":"Ya.","rating":"ok","feedback_id":"Singkat, tapi cukup untuk transaksi.","next":"end","new_words":["minimart_005"],"accept":["yes","yes please"]},
+{"text_en":"Whatever.","text_id":"Terserah.","rating":"rude","feedback_id":"Terdengar tidak peduli.","next":"end","new_words":[]}]}}},
+
+{"dialog_id":"neighbor_house_dialog_01","place":"neighbor_house","npc":"Bu Sari","title":"Berkunjung ke rumah tetangga","start":"n1","nodes":{
+"n1":{"npc_en":"Hello! Come in, come in. Welcome to our home.","npc_id":"Halo! Masuk, masuk. Selamat datang di rumah kami.","choices":[
+{"text_en":"Thank you for having me. It smells great.","text_id":"Terima kasih sudah mengundang saya. Baunya enak sekali.","rating":"best","feedback_id":"Hangat dan memuji rumahnya dengan tepat.","next":"n2","new_words":["neighbor_house_018","neighbor_house_022"],"accept":["thank you for having me it smells great","thank you for having me","thanks for having me it smells great"]},
+{"text_en":"Hi.","text_id":"Hai.","rating":"ok","feedback_id":"Sopan, tapi bisa lebih hangat.","next":"n2","new_words":[],"accept":["hi","hello"]},
+{"text_en":"Why is it so messy?","text_id":"Kenapa berantakan sekali?","rating":"rude","feedback_id":"Komentar yang menyakitkan untuk tuan rumah.","next":"n2","new_words":[]}]},
+"n2":{"npc_en":"Please, have a seat on the sofa. Would you like some tea?","npc_id":"Silakan duduk di sofa. Mau teh?","choices":[
+{"text_en":"Yes, please. Thank you.","text_id":"Ya, tolong. Terima kasih.","rating":"best","feedback_id":"Menerima tawaran dengan sopan.","next":"n3","new_words":["neighbor_house_016","neighbor_house_040"],"accept":["yes please thank you","yes please","yes thank you"]},
+{"text_en":"No, thanks.","text_id":"Tidak, terima kasih.","rating":"ok","feedback_id":"Sopan, tapi lebih baik sebutkan alasan.","next":"n3","new_words":[],"accept":["no thanks","no thank you"]},
+{"text_en":"I want coffee, not tea.","text_id":"Saya mau kopi, bukan teh.","rating":"rude","feedback_id":"Terdengar memaksa dan kurang sopan.","next":"n3","new_words":[]}]},
+"n3":{"npc_en":"Help yourself to the cookies. Are you staying for dinner?","npc_id":"Silakan ambil kuenya. Mau makan malam di sini?","choices":[
+{"text_en":"Yes, I'd love to. Thank you for inviting me.","text_id":"Mau sekali. Terima kasih sudah mengundang saya.","rating":"best","feedback_id":"Balasan yang hangat dan tulus.","next":"end","new_words":["neighbor_house_017","neighbor_house_019","neighbor_house_038"],"accept":["yes id love to thank you for inviting me","yes i would love to","yes i'd love to thank you","yes i would love to thank you for inviting me"]},
+{"text_en":"Maybe next time.","text_id":"Mungkin lain kali.","rating":"ok","feedback_id":"Sopan, tapi terdengar menolak.","next":"end","new_words":[],"accept":["maybe next time"]},
+{"text_en":"No. I'm leaving now.","text_id":"Tidak. Saya mau pulang sekarang.","rating":"rude","feedback_id":"Pulang tiba-tiba terasa tidak sopan.","next":"end","new_words":[]}]}}},
+
+{"dialog_id":"restaurant_dialog_01","place":"restaurant","npc":"Chef Lina","title":"Memesan makan di Noodle House","start":"n1","nodes":{
+"n1":{"npc_en":"Welcome to Noodle House! Table for how many?","npc_id":"Selamat datang di Noodle House! Untuk berapa orang?","choices":[
+{"text_en":"Table for two, please.","text_id":"Meja untuk dua orang, ya.","rating":"best","feedback_id":"Singkat, jelas, dan sopan.","next":"n2","new_words":["restaurant_036"],"accept":["table for two please","table for two","a table for two please"]},
+{"text_en":"Two.","text_id":"Dua.","rating":"ok","feedback_id":"Dimengerti, tapi bisa lebih sopan.","next":"n2","new_words":[],"accept":["two","two people"]},
+{"text_en":"Just give me a table.","text_id":"Beri saja saya meja.","rating":"rude","feedback_id":"Terdengar memaksa.","next":"n2","new_words":[]}]},
+"n2":{"npc_en":"Here is your table. What would you like to order?","npc_id":"Ini mejanya. Mau pesan apa?","choices":[
+{"text_en":"I'll have the noodles, mild, please.","text_id":"Saya pesan mi, tidak pedas, ya.","rating":"best","feedback_id":"Pesanan yang jelas dengan permintaan khusus.","next":"n3","new_words":["restaurant_024","restaurant_017","restaurant_012"],"accept":["ill have the noodles mild please","i will have the noodles mild please","noodles mild please"]},
+{"text_en":"Noodles.","text_id":"Mi.","rating":"ok","feedback_id":"Pesanan dimengerti, tapi tanpa permintaan khusus.","next":"n3","new_words":["restaurant_024"],"accept":["noodles","noodles please"]},
+{"text_en":"I'm not hungry. Forget it.","text_id":"Saya tidak lapar. Lupakan saja.","rating":"rude","feedback_id":"Pergi tanpa memesan terasa tidak sopan.","next":"n3","new_words":[]}]},
+"n3":{"npc_en":"Noodles, mild. Would you like a drink too?","npc_id":"Mi, tidak pedas. Mau minum juga?","choices":[
+{"text_en":"Yes, some water, please.","text_id":"Ya, tolong air putih.","rating":"best","feedback_id":"Melengkapi pesanan dengan sopan.","next":"end","new_words":["restaurant_050"],"accept":["yes some water please","yes water please","yes some water"]},
+{"text_en":"No.","text_id":"Tidak.","rating":"ok","feedback_id":"Singkat, tapi cukup.","next":"end","new_words":[],"accept":["no","no thanks"]},
+{"text_en":"Hurry up with my food.","text_id":"Cepat sedikit dengan makananku.","rating":"rude","feedback_id":"Terdengar tidak sabar.","next":"end","new_words":[]}]}}},
+
+{"dialog_id":"post_office_dialog_01","place":"post_office","npc":"Pak Yusuf","title":"Mengirim paket di kantor pos","start":"n1","nodes":{
+"n1":{"npc_en":"Good morning. What can I do for you today?","npc_id":"Selamat pagi. Ada yang bisa saya bantu hari ini?","choices":[
+{"text_en":"I'd like to send this package to Bandung, please.","text_id":"Saya mau mengirim paket ini ke Bandung, ya.","rating":"best","feedback_id":"Tujuan dan maksud sudah jelas.","next":"n2","new_words":["post_office_013","post_office_036"],"accept":["id like to send this package to bandung","i would like to send this package to bandung","id like to send this to bandung"]},
+{"text_en":"Send this.","text_id":"Kirim ini.","rating":"ok","feedback_id":"Benar, tapi tujuannya belum disebut.","next":"n2","new_words":["post_office_013"],"accept":["send this","send this package"]},
+{"text_en":"Hurry, I'm busy.","text_id":"Cepat, saya sibuk.","rating":"rude","feedback_id":"Terdengar tidak sabar di kantor pos.","next":"n2","new_words":[]}]},
+"n2":{"npc_en":"Please put it on the scale. Is it fragile?","npc_id":"Tolong letakkan di timbangan. Apakah ini mudah pecah?","choices":[
+{"text_en":"Yes, it's fragile. Please be careful.","text_id":"Ya, mudah pecah. Tolong hati-hati.","rating":"best","feedback_id":"Memberi info penting dengan sopan.","next":"n3","new_words":["post_office_029","post_office_003"],"accept":["yes its fragile please be careful","yes it's fragile please be careful","yes it is fragile"]},
+{"text_en":"No.","text_id":"Tidak.","rating":"ok","feedback_id":"Benar, tapi bisa lebih jelas.","next":"n3","new_words":["post_office_003"],"accept":["no"]},
+{"text_en":"Just send it, I don't care.","text_id":"Kirim saja, saya tidak peduli.","rating":"rude","feedback_id":"Terdengar acuh pada barang sendiri.","next":"n3","new_words":[]}]},
+"n3":{"npc_en":"The price is fifteen dollars. Please fill out this form and sign here.","npc_id":"Harganya lima belas dolar. Tolong isi formulir ini dan tanda tangan di sini.","choices":[
+{"text_en":"Sure. I'll fill it out now.","text_id":"Baik. Saya isi sekarang.","rating":"best","feedback_id":"Mengikuti instruksi dengan tepat.","next":"end","new_words":["post_office_027","post_office_026"],"accept":["sure ill fill it out now","sure i'll fill it out now","sure i will fill it out now"]},
+{"text_en":"Okay.","text_id":"Oke.","rating":"ok","feedback_id":"Dimengerti, tapi bisa lebih ramah.","next":"end","new_words":[],"accept":["okay","ok"]},
+{"text_en":"This is ridiculous.","text_id":"Ini konyol sekali.","rating":"rude","feedback_id":"Keluhan seperti ini terdengar kasar di loket.","next":"end","new_words":[]}]}}},
+
+{"dialog_id":"salon_dialog_01","place":"salon","npc":"Kak Rima","title":"Potong rambut di Fresh Cut","start":"n1","nodes":{
+"n1":{"npc_en":"Hi! Welcome to Fresh Cut. Do you have an appointment?","npc_id":"Hai! Selamat datang di Fresh Cut. Sudah punya janji temu?","choices":[
+{"text_en":"No, but do you take walk-ins?","text_id":"Belum, tapi bisa datang tanpa janji?","rating":"best","feedback_id":"Pertanyaan yang jelas dan sopan.","next":"n2","new_words":["salon_026","salon_025"],"accept":["no but do you take walk ins","no do you take walk ins","no but do you take walkins"]},
+{"text_en":"No.","text_id":"Tidak.","rating":"ok","feedback_id":"Benar, tapi bisa ditambah pertanyaan.","next":"n2","new_words":["salon_025"],"accept":["no","no i dont"]},
+{"text_en":"I don't have time for this.","text_id":"Saya tidak punya waktu untuk ini.","rating":"rude","feedback_id":"Terdengar ketus di salon.","next":"n2","new_words":[]}]},
+"n2":{"npc_en":"Yes, we can help. How would you like it cut today?","npc_id":"Tentu bisa. Mau dipotong seperti apa hari ini?","choices":[
+{"text_en":"Just a trim, a bit shorter on the sides, please.","text_id":"Cukup dirapikan, sedikit lebih pendek di samping, ya.","rating":"best","feedback_id":"Menjelaskan gaya dengan jelas.","next":"n3","new_words":["salon_013","salon_035","salon_020"],"accept":["just a trim a bit shorter on the sides please","a bit shorter on the sides please","just a bit shorter please"]},
+{"text_en":"Short hair.","text_id":"Rambut pendek.","rating":"ok","feedback_id":"Dimengerti, tapi kurang detail.","next":"n3","new_words":["salon_020"],"accept":["short hair","short"]},
+{"text_en":"Whatever you think.","text_id":"Terserah kamu saja.","rating":"rude","feedback_id":"Terdengar tidak peduli dengan hasilnya.","next":"n3","new_words":[]}]},
+"n3":{"npc_en":"Okay. First, I'll wash your hair. Please take a seat.","npc_id":"Oke. Pertama, saya cuci rambutmu. Silakan duduk.","choices":[
+{"text_en":"Thank you, that sounds perfect.","text_id":"Terima kasih, kedengarannya sempurna.","rating":"best","feedback_id":"Ungkapan terima kasih yang hangat.","next":"end","new_words":["salon_049","salon_030"],"accept":["thank you that sounds perfect","thanks that sounds perfect","that sounds perfect"]},
+{"text_en":"Okay.","text_id":"Oke.","rating":"ok","feedback_id":"Singkat, tapi cukup.","next":"end","new_words":[],"accept":["okay","ok"]},
+{"text_en":"Hurry up.","text_id":"Cepat sedikit.","rating":"rude","feedback_id":"Terdengar tidak sabar.","next":"end","new_words":[]}]}}},
+
+{"dialog_id":"hotel_dialog_01","place":"hotel","npc":"Mr. James","title":"Check-in di City Inn","start":"n1","nodes":{
+"n1":{"npc_en":"Good evening. Welcome to City Inn. Do you have a reservation?","npc_id":"Selamat malam. Selamat datang di City Inn. Sudah punya reservasi?","choices":[
+{"text_en":"Yes, I have a reservation. I'd like to check in.","text_id":"Ya, saya sudah reservasi. Saya mau check-in.","rating":"best","feedback_id":"Jawaban lengkap dan jelas.","next":"n2","new_words":["hotel_013","hotel_011"],"accept":["yes i have a reservation id like to check in","yes i have a reservation i'd like to check in","yes i have a reservation i would like to check in","yes i have a reservation"]},
+{"text_en":"Yes.","text_id":"Ya.","rating":"ok","feedback_id":"Benar, tapi bisa menyebut check-in.","next":"n2","new_words":["hotel_013"],"accept":["yes","yes i do"]},
+{"text_en":"Obviously. Just give me a room.","text_id":"Jelas. Berikan saja saya kamar.","rating":"rude","feedback_id":"Terdengar tidak sopan kepada resepsionis.","next":"n2","new_words":[]}]},
+"n2":{"npc_en":"Can I see your passport, please? How many nights will you stay?","npc_id":"Boleh saya lihat paspormu? Berapa malam kamu menginap?","choices":[
+{"text_en":"Here it is. I'll stay for two nights.","text_id":"Ini. Saya menginap dua malam.","rating":"best","feedback_id":"Memberi info yang diminta dengan jelas.","next":"n3","new_words":["hotel_025","hotel_043","hotel_037"],"accept":["here it is ill stay for two nights","here it is i'll stay for two nights","here it is two nights"]},
+{"text_en":"Two nights.","text_id":"Dua malam.","rating":"ok","feedback_id":"Benar, tapi paspornya belum diberikan.","next":"n3","new_words":["hotel_043"],"accept":["two nights","two"]},
+{"text_en":"Why do you need that?","text_id":"Kenapa kamu perlu itu?","rating":"rude","feedback_id":"Terdengar curiga, padahal ini prosedur standar hotel.","next":"n3","new_words":[]}]},
+"n3":{"npc_en":"Here is your key card. Your room is on the third floor. Breakfast is included.","npc_id":"Ini kartu kuncimu. Kamarmu di lantai tiga. Sarapan sudah termasuk.","choices":[
+{"text_en":"Thank you. I'll keep the key card safe.","text_id":"Terima kasih. Saya akan menjaga kartu kuncinya.","rating":"best","feedback_id":"Ucapan terima kasih yang sopan.","next":"end","new_words":["hotel_039","hotel_019"],"accept":["thank you ill keep the key card safe","thank you i'll keep the key card safe","i'll keep the key card safe","thank you i will keep the key card safe"]},
+{"text_en":"Thanks.","text_id":"Terima kasih.","rating":"ok","feedback_id":"Sopan, tapi bisa lebih spesifik.","next":"end","new_words":[],"accept":["thanks","thank you"]},
+{"text_en":"Okay, whatever.","text_id":"Oke, terserah.","rating":"rude","feedback_id":"Terdengar tidak peduli.","next":"end","new_words":[]}]}}},
+
+{"dialog_id":"garage_dialog_01","place":"garage","npc":"Mas Budi","title":"Servis mobil di Quick Fix","start":"n1","nodes":{
+"n1":{"npc_en":"Hey! What's wrong with your car?","npc_id":"Hei! Ada masalah apa dengan mobilmu?","choices":[
+{"text_en":"The car won't start this morning.","text_id":"Mobilnya tidak mau hidup pagi ini.","rating":"best","feedback_id":"Gejala dijelaskan dengan jelas.","next":"n2","new_words":["garage_039","garage_038"],"accept":["the car wont start this morning","the car won't start this morning","my car wont start this morning"]},
+{"text_en":"It's broken.","text_id":"Rusak.","rating":"ok","feedback_id":"Benar, tapi kurang jelas gejalanya.","next":"n2","new_words":["garage_038"],"accept":["its broken","it's broken","broken"]},
+{"text_en":"Just fix it, you know cars.","text_id":"Perbaiki saja, kamu kan tahu mobil.","rating":"rude","feedback_id":"Terdengar memaksa dan kurang sopan.","next":"n2","new_words":[]}]},
+"n2":{"npc_en":"Let me check the battery. Please open the hood.","npc_id":"Saya cek akinya dulu. Tolong buka kap mesinnya.","choices":[
+{"text_en":"Sure. Can you check the battery and the oil?","text_id":"Baik. Bisa cek aki dan oli?","rating":"best","feedback_id":"Permintaan pemeriksaan yang tepat.","next":"n3","new_words":["garage_016","garage_015","garage_011"],"accept":["sure can you check the battery and the oil","sure can you check the battery","can you check the battery and the oil"]},
+{"text_en":"Okay.","text_id":"Oke.","rating":"ok","feedback_id":"Dimengerti, tapi bisa lebih spesifik.","next":"n3","new_words":["garage_016"],"accept":["okay","ok"]},
+{"text_en":"Do your job already.","text_id":"Kerjakan saja pekerjaanmu.","rating":"rude","feedback_id":"Terdengar tidak sopan kepada montir.","next":"n3","new_words":[]}]},
+"n3":{"npc_en":"The battery is dead. I can fix it today. Cash only, please.","npc_id":"Akinya habis. Saya bisa perbaiki hari ini. Hanya tunai, ya.","choices":[
+{"text_en":"Okay, please fix it. How long will it take?","text_id":"Oke, tolong perbaiki. Berapa lama?","rating":"best","feedback_id":"Menyetujui dan menanyakan waktu dengan sopan.","next":"end","new_words":["garage_017","garage_036"],"accept":["okay please fix it how long will it take","okay please fix it","please fix it how long will it take"]},
+{"text_en":"Okay.","text_id":"Oke.","rating":"ok","feedback_id":"Setuju, tapi tanpa bertanya waktunya.","next":"end","new_words":[],"accept":["okay","ok"]},
+{"text_en":"That's too expensive.","text_id":"Itu terlalu mahal.","rating":"rude","feedback_id":"Keluhan yang langsung tanpa penjelasan terdengar kasar.","next":"end","new_words":[]}]}}},
+
+{"dialog_id":"cinema_dialog_01","place":"cinema","npc":"Dina","title":"Membeli tiket di Star Cinema","start":"n1","nodes":{
+"n1":{"npc_en":"Hi! Welcome to Star Cinema. What movie would you like to see?","npc_id":"Hai! Selamat datang di Star Cinema. Mau nonton film apa?","choices":[
+{"text_en":"Two tickets for the seven o'clock show, please.","text_id":"Dua tiket untuk tayangan jam tujuh, ya.","rating":"best","feedback_id":"Jumlah dan jam tayang disebut dengan jelas.","next":"n2","new_words":["cinema_012","cinema_013"],"accept":["two tickets for the seven oclock show please","two tickets for the seven o'clock show please","two tickets for the seven o clock show please"]},
+{"text_en":"Two tickets.","text_id":"Dua tiket.","rating":"ok","feedback_id":"Benar, tapi jam tayangnya belum disebut.","next":"n2","new_words":["cinema_012"],"accept":["two tickets","two tickets please"]},
+{"text_en":"Just sell me the ticket.","text_id":"Jual saja tiketnya.","rating":"rude","feedback_id":"Terdengar memaksa di loket.","next":"n2","new_words":[]}]},
+"n2":{"npc_en":"Great. Which seat do you want? Row F is still open.","npc_id":"Bagus. Mau kursi yang mana? Baris F masih kosong.","choices":[
+{"text_en":"Row F, please. Near the middle, please.","text_id":"Baris F, ya. Dekat tengah, ya.","rating":"best","feedback_id":"Permintaan kursi yang spesifik.","next":"n3","new_words":["cinema_015","cinema_016"],"accept":["row f please near the middle please","row f please","row f near the middle"]},
+{"text_en":"Any seat.","text_id":"Kursi mana saja.","rating":"ok","feedback_id":"Sopan, tapi tidak spesifik.","next":"n3","new_words":["cinema_014"],"accept":["any seat","any"]},
+{"text_en":"Give me the best seat or I leave.","text_id":"Beri saya kursi terbaik atau saya pergi.","rating":"rude","feedback_id":"Ancaman seperti itu terdengar kasar.","next":"n3","new_words":[]}]},
+"n3":{"npc_en":"Do you want subtitles? And would you like a combo?","npc_id":"Mau subtitle? Dan mau paket?","choices":[
+{"text_en":"Yes, subtitles, please. And a large combo.","text_id":"Ya, subtitle, ya. Dan paket besar.","rating":"best","feedback_id":"Menjawab kedua pertanyaan dengan jelas.","next":"end","new_words":["cinema_017","cinema_025","cinema_028"],"accept":["yes subtitles please and a large combo","subtitles please and a large combo","yes subtitles please"]},
+{"text_en":"Yes.","text_id":"Ya.","rating":"ok","feedback_id":"Benar, tapi hanya menjawab satu pertanyaan.","next":"end","new_words":[],"accept":["yes","yes please"]},
+{"text_en":"Nope, I don't want anything.","text_id":"Tidak, saya tidak mau apa-apa.","rating":"rude","feedback_id":"Tidak sopan menolak tanpa penjelasan.","next":"end","new_words":[]}]}}},
+
+{"dialog_id":"gym_dialog_01","place":"gym","npc":"Coach Ari","title":"Mulai latihan di Iron Gym","start":"n1","nodes":{
+"n1":{"npc_en":"Hi! Welcome to Iron Gym. Are you a beginner?","npc_id":"Hai! Selamat datang di Iron Gym. Kamu pemula?","choices":[
+{"text_en":"Yes, I'm a beginner. I'd like a trial.","text_id":"Ya, saya pemula. Saya mau coba dulu.","rating":"best","feedback_id":"Jawaban jelas dan menyebut kebutuhan.","next":"n2","new_words":["gym_021","gym_026"],"accept":["yes im a beginner id like a trial","yes i'm a beginner i'd like a trial","yes im a beginner i would like a trial","yes im a beginner"]},
+{"text_en":"Yes.","text_id":"Ya.","rating":"ok","feedback_id":"Benar, tapi bisa menyebut kebutuhan.","next":"n2","new_words":["gym_021"],"accept":["yes","yes i am"]},
+{"text_en":"No, I'm better than you.","text_id":"Tidak, saya lebih hebat dari kamu.","rating":"rude","feedback_id":"Terdengar sombong kepada pelatih.","next":"n2","new_words":[]}]},
+"n2":{"npc_en":"Good. Let's start with a warm up, then stretch your legs.","npc_id":"Bagus. Ayo mulai dengan pemanasan, lalu regangkan kakimu.","choices":[
+{"text_en":"Okay. Do I need a towel and a water bottle?","text_id":"Oke. Perlu handuk dan botol air?","rating":"best","feedback_id":"Menanyakan perlengkapan dengan tepat.","next":"n3","new_words":["gym_034","gym_035","gym_013"],"accept":["okay do i need a towel and a water bottle","do i need a towel and a water bottle","okay do i need a towel"]},
+{"text_en":"Okay.","text_id":"Oke.","rating":"ok","feedback_id":"Setuju, tapi bisa bertanya perlengkapan.","next":"n3","new_words":["gym_013"],"accept":["okay","ok"]},
+{"text_en":"I don't need a warm up.","text_id":"Saya tidak perlu pemanasan.","rating":"rude","feedback_id":"Pemanasan penting untuk mencegah cedera.","next":"n3","new_words":[]}]},
+"n3":{"npc_en":"Do ten push-ups, three sets. Keep your back straight.","npc_id":"Lakukan sepuluh push-up, tiga set. Jaga punggungmu tetap lurus.","choices":[
+{"text_en":"Got it. Ten reps and three sets. Thank you.","text_id":"Mengerti. Sepuluh repetisi dan tiga set. Terima kasih.","rating":"best","feedback_id":"Mengulang instruksi dengan benar.","next":"end","new_words":["gym_017","gym_018","gym_039"],"accept":["got it ten reps and three sets thank you","got it ten reps and three sets","ten reps and three sets"]},
+{"text_en":"Okay.","text_id":"Oke.","rating":"ok","feedback_id":"Dimengerti, tapi tanpa mengulang instruksi.","next":"end","new_words":[],"accept":["okay"]},
+{"text_en":"Too hard. I'm going home.","text_id":"Terlalu berat. Saya mau pulang.","rating":"rude","feedback_id":"Menyerah langsung terdengar kurang sopan.","next":"end","new_words":[]}]}}}
+]

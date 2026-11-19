@@ -1,0 +1,2959 @@
+[
+ {
+  "dialog_id": "nita_intro",
+  "npc": "ms_nita",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good morning class! Today we'll practice the past tense. Any questions before we start?",
+    "npc_id": "Selamat pagi, kelas! Hari ini kita latihan bentuk lampau. Ada pertanyaan sebelum mulai?",
+    "choices": [
+     {
+      "text_en": "Yes, can you explain the past tense again?",
+      "text_id": "Ya, bisa dijelaskan lagi tentang bentuk lampau?",
+      "rating": "best",
+      "feedback_id": "Pertanyaan yang baik dan sopan untuk belajar lebih jelas.",
+      "next": "n2",
+      "new_words": [
+       "school_015",
+       "school_046"
+      ],
+      "accept": [
+       "yes can you explain the past tense again"
+      ]
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "ok",
+      "feedback_id": "Jawaban valid, tapi tidak memanfaatkan kesempatan bertanya.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "no"
+      ]
+     },
+     {
+      "text_en": "This is boring.",
+      "text_id": "Ini membosankan.",
+      "rating": "rude",
+      "feedback_id": "Komentar ini kurang sopan di depan guru dan teman sekelas.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Of course! Let's look at some examples in your textbook.",
+    "npc_id": "Tentu! Ayo lihat beberapa contoh di buku pelajaranmu.",
+    "choices": [
+     {
+      "text_en": "Okay, I understand now, thank you!",
+      "text_id": "Oke, sekarang saya paham, terima kasih!",
+      "rating": "best",
+      "feedback_id": "Menunjukkan pemahaman dan rasa terima kasih — bagus.",
+      "next": "n3",
+      "new_words": [
+       "school_047",
+       "school_005"
+      ],
+      "accept": [
+       "okay i understand now thank you"
+      ]
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Cukup, tapi tidak menunjukkan apakah sudah paham.",
+      "next": "n3",
+      "new_words": [
+       "school_005"
+      ],
+      "accept": [
+       "okay"
+      ]
+     },
+     {
+      "text_en": "I still don't get it, whatever.",
+      "text_id": "Saya masih tidak paham, terserah.",
+      "rating": "rude",
+      "feedback_id": "Nada 'whatever' terdengar tidak menghargai bantuan guru.",
+      "next": "n3",
+      "new_words": [
+       "school_048"
+      ]
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Great! Let's do a quick quiz to check your progress.",
+    "npc_id": "Bagus! Ayo kita kuis singkat untuk melihat kemajuanmu.",
+    "choices": [
+     {
+      "text_en": "Sure, I'm ready!",
+      "text_id": "Tentu, saya siap!",
+      "rating": "best",
+      "feedback_id": "Sikap positif terhadap evaluasi belajar.",
+      "next": "end",
+      "new_words": [
+       "school_023",
+       "school_041"
+      ],
+      "accept": [
+       "sure im ready"
+      ]
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Netral, cukup sopan.",
+      "next": "end",
+      "new_words": [
+       "school_023"
+      ],
+      "accept": [
+       "okay"
+      ]
+     },
+     {
+      "text_en": "Do we have to?",
+      "text_id": "Apa harus?",
+      "rating": "rude",
+      "feedback_id": "Terdengar malas menghadapi evaluasi yang wajar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "nita_past_tense",
+  "npc": "ms_nita",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 0,
+   "after": "nita_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Any questions about the past tense today?",
+    "npc_id": "Ada pertanyaan tentang past tense hari ini?",
+    "choices": [
+     {
+      "text_en": "Yes. When do I use went instead of go?",
+      "text_id": "Ya. Kapan saya pakai went, bukan go?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "school_019",
+       "school_047"
+      ],
+      "accept": [
+       "yes when do i use went instead of go"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Iya.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "yes"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No, I'm bored.",
+      "text_id": "Tidak, aku bosan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Good question! Use went for something that already happened. Can you give me an example?",
+    "npc_id": "Pertanyaan bagus! Pakai went untuk hal yang sudah terjadi. Bisa beri contoh?",
+    "choices": [
+     {
+      "text_en": "I went to school yesterday.",
+      "text_id": "Saya pergi ke sekolah kemarin.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "school_015",
+       "school_018"
+      ],
+      "accept": [
+       "i went to school yesterday"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "I went.",
+      "text_id": "Saya pergi.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "i went"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Do it yourself.",
+      "text_id": "Kerjakan sendiri.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Excellent sentence! Keep practicing and raise your hand more often.",
+    "npc_id": "Kalimat yang bagus! Terus berlatih dan angkat tangan lebih sering.",
+    "choices": [
+     {
+      "text_en": "Thank you, Ms. Nita. I will.",
+      "text_id": "Terima kasih, Ms. Nita. Akan saya lakukan.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "school_028"
+      ],
+      "accept": [
+       "thank you ms nita i will"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "nita_quiz",
+  "npc": "ms_nita",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "nita_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Are you ready for a quick quiz?",
+    "npc_id": "Siap untuk kuis singkat?",
+    "choices": [
+     {
+      "text_en": "Yes, I'm ready. What's the topic?",
+      "text_id": "Siap. Topiknya apa?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "school_023",
+       "school_016"
+      ],
+      "accept": [
+       "yes im ready whats the topic"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Ready.",
+      "text_id": "Siap.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "ready"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Not now.",
+      "text_id": "Nanti saja.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Grammar and vocabulary. Question one: She ___ to the library yesterday. What's the answer?",
+    "npc_id": "Grammar dan kosakata. Soal pertama: She ___ to the library yesterday. Jawabannya apa?",
+    "choices": [
+     {
+      "text_en": "She went to the library yesterday.",
+      "text_id": "Dia pergi ke perpustakaan kemarin.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "school_021"
+      ],
+      "accept": [
+       "she went to the library yesterday"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Went.",
+      "text_id": "Went.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "went"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "I don't know, skip.",
+      "text_id": "Tidak tahu, lewati.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Correct! Your score is good. Keep practicing with your partner.",
+    "npc_id": "Benar! Nilaimu bagus. Terus berlatih dengan pasanganmu.",
+    "choices": [
+     {
+      "text_en": "Thank you, Ms. Nita! Good progress.",
+      "text_id": "Terima kasih, Ms. Nita! Kemajuannya bagus.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "school_024",
+       "school_041"
+      ],
+      "accept": [
+       "thank you ms nita good progress"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Thanks.",
+      "text_id": "Terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "thanks"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "nita_deep",
+  "npc": "ms_nita",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "nita_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Between us, learning English can be hard. How do you feel about it?",
+    "npc_id": "Antara kita, belajar bahasa Inggris memang sulit. Bagaimana perasaanmu?",
+    "choices": [
+     {
+      "text_en": "Sometimes confusing, but I'm improving every week.",
+      "text_id": "Kadang membingungkan, tapi saya makin baik setiap minggu.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "school_041",
+       "school_048"
+      ],
+      "accept": [
+       "sometimes confusing but im improving every week"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Hard.",
+      "text_id": "Sulit.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "hard"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "It's boring.",
+      "text_id": "Membosankan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Mistakes are part of learning. Would you like a weekly challenge?",
+    "npc_id": "Kesalahan adalah bagian dari belajar. Mau tantangan mingguan?",
+    "choices": [
+     {
+      "text_en": "Yes, I'd love a weekly challenge!",
+      "text_id": "Mau sekali tantangan mingguan!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "school_050",
+       "school_039"
+      ],
+      "accept": [
+       "yes id love a weekly challenge"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Maybe.",
+      "text_id": "Mungkin.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "maybe"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Great! Next week's challenge starts Monday. Good luck!",
+    "npc_id": "Bagus! Tantangan minggu depan mulai Senin. Semoga berhasil!",
+    "choices": [
+     {
+      "text_en": "Thank you, Ms. Nita. See you Monday!",
+      "text_id": "Terima kasih, Ms. Nita. Sampai Senin!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "school_044"
+      ],
+      "accept": [
+       "thank you ms nita see you monday"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "tria_intro",
+  "npc": "tria",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good morning, do you have an appointment today?",
+    "npc_id": "Selamat pagi, apakah kamu ada janji temu hari ini?",
+    "choices": [
+     {
+      "text_en": "Yes, at ten o'clock. Here's my insurance card.",
+      "text_id": "Ya, jam sepuluh. Ini kartu asuransi saya.",
+      "rating": "best",
+      "feedback_id": "Jawaban lengkap dan membantu proses pendaftaran.",
+      "next": "n2",
+      "new_words": [
+       "clinic_015",
+       "clinic_036"
+      ],
+      "accept": [
+       "yes at ten oclock heres my insurance card"
+      ]
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Ya.",
+      "rating": "ok",
+      "feedback_id": "Benar, meski tidak memberi detail waktu.",
+      "next": "n2",
+      "new_words": [
+       "clinic_015"
+      ],
+      "accept": [
+       "yes"
+      ]
+     },
+     {
+      "text_en": "Obviously, why else would I be here?",
+      "text_id": "Jelas, kenapa lagi saya di sini?",
+      "rating": "rude",
+      "feedback_id": "Pertanyaan resepsionis wajar untuk konfirmasi — jawaban ini terdengar kasar.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Great, please fill out this form while you wait.",
+    "npc_id": "Baik, tolong isi formulir ini sambil menunggu.",
+    "choices": [
+     {
+      "text_en": "Sure, no problem.",
+      "text_id": "Tentu, tidak masalah.",
+      "rating": "best",
+      "feedback_id": "Tanggapan kooperatif dan sopan.",
+      "next": "n3",
+      "new_words": [
+       "clinic_037",
+       "clinic_003"
+      ],
+      "accept": [
+       "sure no problem"
+      ]
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Cukup, meski datar.",
+      "next": "n3",
+      "new_words": [
+       "clinic_003"
+      ],
+      "accept": [
+       "okay"
+      ]
+     },
+     {
+      "text_en": "Do I have to?",
+      "text_id": "Apa harus?",
+      "rating": "rude",
+      "feedback_id": "Mengisi formulir adalah prosedur normal, bukan permintaan aneh.",
+      "next": "n3",
+      "new_words": []
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Hello, what symptoms are you feeling today?",
+    "npc_id": "Halo, gejala apa yang kamu rasakan hari ini?",
+    "choices": [
+     {
+      "text_en": "I have a headache and a slight fever.",
+      "text_id": "Saya sakit kepala dan sedikit demam.",
+      "rating": "best",
+      "feedback_id": "Deskripsi gejala yang jelas membantu diagnosis dokter.",
+      "next": "end",
+      "new_words": [
+       "clinic_017",
+       "clinic_019",
+       "clinic_018"
+      ],
+      "accept": [
+       "i have a headache and a slight fever"
+      ]
+     },
+     {
+      "text_en": "I feel sick.",
+      "text_id": "Saya merasa tidak enak badan.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi dokter perlu detail lebih lanjut.",
+      "next": "end",
+      "new_words": [
+       "clinic_017"
+      ],
+      "accept": [
+       "i feel sick"
+      ]
+     },
+     {
+      "text_en": "Just give me medicine.",
+      "text_id": "Kasih saya obat saja.",
+      "rating": "rude",
+      "feedback_id": "Dokter perlu tahu gejalanya dulu sebelum memberi obat.",
+      "next": "end",
+      "new_words": [
+       "clinic_027"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "tria_insurance",
+  "npc": "tria",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 0,
+   "after": "tria_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "The doctor will see you soon. Do you have an insurance card?",
+    "npc_id": "Dokter akan segera menemui Anda. Ada kartu asuransi?",
+    "choices": [
+     {
+      "text_en": "Yes, here it is. Thank you, Tria.",
+      "text_id": "Ada, ini. Terima kasih, Tria.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_036"
+      ],
+      "accept": [
+       "yes here it is thank you tria"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Iya.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "yes"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No, leave me alone.",
+      "text_id": "Tidak, biarkan saya.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Please fill out this form before you sit. Need a pen?",
+    "npc_id": "Tolong isi formulir ini sebelum duduk. Perlu pulpen?",
+    "choices": [
+     {
+      "text_en": "Yes, please. I'll fill it out now.",
+      "text_id": "Ya, tolong. Saya isi sekarang.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_037"
+      ],
+      "accept": [
+       "yes please ill fill it out now"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thank you. Please wait on the waiting chairs. Get well soon!",
+    "npc_id": "Terima kasih. Silakan tunggu di kursi tunggu. Semoga cepat sembuh!",
+    "choices": [
+     {
+      "text_en": "Thanks, Tria. I'll wait.",
+      "text_id": "Terima kasih, Tria. Saya tunggu.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_002",
+       "clinic_048"
+      ],
+      "accept": [
+       "thanks tria ill wait"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "tria_allergy",
+  "npc": "tria",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "tria_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Do you have any allergy or medicine you take?",
+    "npc_id": "Ada alergi atau obat yang rutin Anda minum?",
+    "choices": [
+     {
+      "text_en": "I have an allergy to dust. Is that a problem?",
+      "text_id": "Saya alergi debu. Apakah itu masalah?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_026",
+       "clinic_027"
+      ],
+      "accept": [
+       "i have an allergy to dust is that a problem"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Iya.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [
+       "clinic_026"
+      ],
+      "accept": [
+       "yes"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "None of your business.",
+      "text_id": "Bukan urusanmu.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Thank you for telling me. We'll note it on the form. Do you need a prescription?",
+    "npc_id": "Terima kasih sudah memberi tahu. Kami catat di formulir. Perlu resep?",
+    "choices": [
+     {
+      "text_en": "Yes, please. Can I get the medicine at the pharmacy?",
+      "text_id": "Ya, tolong. Bisa ambil obatnya di apotek?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_028",
+       "clinic_029"
+      ],
+      "accept": [
+       "yes please can i get the medicine at the pharmacy"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Iya.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "yes"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Yes, the pharmacy is on the first floor. Take it twice a day after meals.",
+    "npc_id": "Ya, apoteknya di lantai satu. Minum dua kali sehari setelah makan.",
+    "choices": [
+     {
+      "text_en": "Thank you, Tria. I'll remember that.",
+      "text_id": "Terima kasih, Tria. Saya akan ingat.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_033",
+       "clinic_035"
+      ],
+      "accept": [
+       "thank you tria ill remember that"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "tria_deep",
+  "npc": "tria",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "tria_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Honestly, it's a long shift today. Do you usually come here when you're sick?",
+    "npc_id": "Jujur, shift hari ini panjang. Biasanya kamu datang ke sini saat sakit?",
+    "choices": [
+     {
+      "text_en": "Not often. When I'm sick, I rest and drink water.",
+      "text_id": "Tidak sering. Kalau sakit, saya istirahat dan minum air.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_041",
+       "clinic_042"
+      ],
+      "accept": [
+       "not often when im sick i rest and drink water"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Sometimes.",
+      "text_id": "Kadang-kadang.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sometimes"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "I never get sick.",
+      "text_id": "Saya tidak pernah sakit.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Good. Rest is important. Thank you for being patient with us today.",
+    "npc_id": "Bagus. Istirahat itu penting. Terima kasih sudah sabar hari ini.",
+    "choices": [
+     {
+      "text_en": "You've been very kind, Tria. Thank you.",
+      "text_id": "Kamu sangat baik, Tria. Terima kasih.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_048"
+      ],
+      "accept": [
+       "youve been very kind tria thank you"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Thanks.",
+      "text_id": "Terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "thanks"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Take care of yourself! See you soon.",
+    "npc_id": "Jaga dirimu ya! Sampai jumpa.",
+    "choices": [
+     {
+      "text_en": "You too, Tria.",
+      "text_id": "Kamu juga, Tria.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_049"
+      ],
+      "accept": [
+       "you too tria"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Bye.",
+      "text_id": "Dah.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "bye"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "brian_intro",
+  "npc": "dr_brian",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good morning. I'm Dr. Brian. How are you feeling today?",
+    "npc_id": "Selamat pagi. Saya dr. Brian. Bagaimana perasaanmu hari ini?",
+    "choices": [
+     {
+      "text_en": "Not very well. I have a headache and a little fever.",
+      "text_id": "Kurang enak badan. Saya sakit kepala dan sedikit demam.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_019",
+       "clinic_018"
+      ],
+      "accept": [
+       "not very well i have a headache and a little fever"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Not well.",
+      "text_id": "Kurang enak.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "not well"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "I'm fine, why are you asking?",
+      "text_id": "Saya baik-baik saja, kenapa tanya?",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I'm sorry to hear that. Let me check your temperature. Do you have a cough too?",
+    "npc_id": "Maaf mendengarnya. Saya cek suhumu dulu. Kamu juga batuk?",
+    "choices": [
+     {
+      "text_en": "No cough, but I feel dizzy sometimes.",
+      "text_id": "Tidak batuk, tapi kadang pusing.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_024"
+      ],
+      "accept": [
+       "no cough but i feel dizzy sometimes"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "no"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Stop asking.",
+      "text_id": "Berhenti bertanya.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thank you for telling me. Rest and drink water. I'll write a prescription.",
+    "npc_id": "Terima kasih sudah memberi tahu. Istirahat dan minum air. Saya tuliskan resep.",
+    "choices": [
+     {
+      "text_en": "Thank you, Dr. Brian. I'll rest.",
+      "text_id": "Terima kasih, Dr. Brian. Saya akan istirahat.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_041",
+       "clinic_042"
+      ],
+      "accept": [
+       "thank you dr brian ill rest"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "brian_symptom",
+  "npc": "dr_brian",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "brian_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "What symptoms are you having? A sore throat or a stomachache?",
+    "npc_id": "Gejala apa yang kamu rasakan? Sakit tenggorokan atau sakit perut?",
+    "choices": [
+     {
+      "text_en": "A sore throat, since yesterday. Should I take medicine?",
+      "text_id": "Sakit tenggorokan sejak kemarin. Perlu minum obat?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_023",
+       "clinic_027"
+      ],
+      "accept": [
+       "a sore throat since yesterday should i take medicine"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Sore throat.",
+      "text_id": "Sakit tenggorokan.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [
+       "clinic_023"
+      ],
+      "accept": [
+       "sore throat"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Nothing.",
+      "text_id": "Tidak ada.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Take the medicine after meals, twice a day. Do you have any allergy to medicine?",
+    "npc_id": "Minum obatnya setelah makan, dua kali sehari. Ada alergi obat?",
+    "choices": [
+     {
+      "text_en": "No, I don't have any allergy. Thank you.",
+      "text_id": "Tidak, saya tidak punya alergi. Terima kasih.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_026",
+       "clinic_034"
+      ],
+      "accept": [
+       "no i dont have any allergy thank you"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "no"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Why do you ask?",
+      "text_id": "Kenapa tanya?",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Good. If it's not better in three days, come back for a checkup.",
+    "npc_id": "Bagus. Kalau dalam tiga hari belum membaik, datang lagi untuk pemeriksaan.",
+    "choices": [
+     {
+      "text_en": "I'll come back, Dr. Brian. Thank you!",
+      "text_id": "Saya akan kembali, Dr. Brian. Terima kasih!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_047"
+      ],
+      "accept": [
+       "ill come back dr brian thank you"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "brian_deep",
+  "npc": "dr_brian",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "brian_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Between us, I like helping people feel better. Did you ever feel nervous at the clinic?",
+    "npc_id": "Antara kita, saya senang membantu orang merasa lebih baik. Pernah merasa gugup di klinik?",
+    "choices": [
+     {
+      "text_en": "Sometimes, but you make me feel calm.",
+      "text_id": "Kadang, tapi Dokter membuat saya tenang.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_048"
+      ],
+      "accept": [
+       "sometimes but you make me feel calm"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "A little.",
+      "text_id": "Sedikit.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "a little"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Thank you. Staying calm helps your body heal faster. Do you exercise?",
+    "npc_id": "Terima kasih. Tetap tenang membantu tubuh pulih lebih cepat. Kamu berolahraga?",
+    "choices": [
+     {
+      "text_en": "Yes, I walk every morning.",
+      "text_id": "Ya, saya jalan kaki setiap pagi.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "yes i walk every morning"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Sometimes.",
+      "text_id": "Kadang-kadang.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sometimes"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Not at all.",
+      "text_id": "Sama sekali tidak.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "That's great. Keep it up. Get well soon!",
+    "npc_id": "Bagus sekali. Pertahankan. Semoga cepat sembuh!",
+    "choices": [
+     {
+      "text_en": "Thank you, Dr. Brian. I will.",
+      "text_id": "Terima kasih, Dr. Brian. Pasti.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "clinic_048"
+      ],
+      "accept": [
+       "thank you dr brian i will"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "sam_intro",
+  "npc": "sam",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hey! Nice weather today, isn't it?",
+    "npc_id": "Hei! Cuacanya bagus hari ini, ya?",
+    "choices": [
+     {
+      "text_en": "Yes, it's so sunny. I love sitting by the fountain.",
+      "text_id": "Ya, cerah sekali. Saya suka duduk di dekat air mancur.",
+      "rating": "best",
+      "feedback_id": "Tanggapan ramah yang memperluas obrolan santai.",
+      "next": "n2",
+      "new_words": [
+       "park_025",
+       "park_002"
+      ],
+      "accept": [
+       "yes its so sunny i love sitting by the fountain"
+      ]
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Ya.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi cukup singkat untuk obrolan santai.",
+      "next": "n2",
+      "new_words": [
+       "park_025"
+      ],
+      "accept": [
+       "yes"
+      ]
+     },
+     {
+      "text_en": "I don't care about the weather.",
+      "text_id": "Saya tidak peduli soal cuaca.",
+      "rating": "rude",
+      "feedback_id": "Menutup obrolan santai yang ramah dengan nada dingin.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I come here to relax and play guitar. Do you have a hobby?",
+    "npc_id": "Saya ke sini untuk bersantai dan main gitar. Kamu punya hobi?",
+    "choices": [
+     {
+      "text_en": "I like jogging in the park every morning.",
+      "text_id": "Saya suka jogging di taman setiap pagi.",
+      "rating": "best",
+      "feedback_id": "Jawaban personal yang membuat obrolan lebih hidup.",
+      "next": "n3",
+      "new_words": [
+       "park_029",
+       "park_019",
+       "park_033"
+      ],
+      "accept": [
+       "i like jogging in the park every morning"
+      ]
+     },
+     {
+      "text_en": "Not really.",
+      "text_id": "Tidak juga.",
+      "rating": "ok",
+      "feedback_id": "Jawaban wajar, meski kurang detail.",
+      "next": "n3",
+      "new_words": [
+       "park_029"
+      ],
+      "accept": [
+       "not really"
+      ]
+     },
+     {
+      "text_en": "Why does it matter?",
+      "text_id": "Memangnya penting?",
+      "rating": "rude",
+      "feedback_id": "Pertanyaan ramah dibalas dengan nada defensif.",
+      "next": "n3",
+      "new_words": []
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "That's great! Enjoy the fresh air today.",
+    "npc_id": "Bagus sekali! Nikmati udara segarnya hari ini.",
+    "choices": [
+     {
+      "text_en": "Thanks, you too! Your song sounds beautiful.",
+      "text_id": "Terima kasih, kamu juga! Lagumu terdengar indah.",
+      "rating": "best",
+      "feedback_id": "Pujian tulus yang menutup obrolan dengan hangat.",
+      "next": "end",
+      "new_words": [
+       "park_048",
+       "park_032"
+      ],
+      "accept": [
+       "thanks you too your song sounds beautiful"
+      ]
+     },
+     {
+      "text_en": "Thanks.",
+      "text_id": "Terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Sopan, meski singkat.",
+      "next": "end",
+      "new_words": [
+       "park_048"
+      ],
+      "accept": [
+       "thanks"
+      ]
+     },
+     {
+      "text_en": "...",
+      "text_id": "(berjalan pergi tanpa bicara)",
+      "rating": "rude",
+      "feedback_id": "Mengakhiri obrolan tanpa kata terasa kurang sopan.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "sam_weather",
+  "npc": "sam",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 0,
+   "after": "sam_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Do you prefer sunny days or rainy days?",
+    "npc_id": "Kamu lebih suka hari cerah atau hujan?",
+    "choices": [
+     {
+      "text_en": "Sunny days, but I like a cloudy walk too.",
+      "text_id": "Hari cerah, tapi saya juga suka jalan kaki saat berawan.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_025",
+       "park_026"
+      ],
+      "accept": [
+       "sunny days but i like a cloudy walk too"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Sunny.",
+      "text_id": "Cerah.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sunny"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Rain is better.",
+      "text_id": "Hujan lebih baik.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Good choice. Have you ever seen the ducks by the pond?",
+    "npc_id": "Pilihan bagus. Pernah lihat bebek di kolam?",
+    "choices": [
+     {
+      "text_en": "Yes, I love watching the ducks by the pond.",
+      "text_id": "Pernah, saya suka melihat bebek di kolam.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_016",
+       "park_003"
+      ],
+      "accept": [
+       "yes i love watching the ducks by the pond"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Iya.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "yes"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Ducks are boring.",
+      "text_id": "Bebek membosankan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Ducks are fun! Enjoy the fresh air today. See you around.",
+    "npc_id": "Bebek itu menyenangkan! Nikmati udara segar hari ini. Sampai jumpa.",
+    "choices": [
+     {
+      "text_en": "Thank you, Sam. I'll enjoy it.",
+      "text_id": "Terima kasih, Sam. Saya akan menikmatinya.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_048"
+      ],
+      "accept": [
+       "thank you sam ill enjoy it"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "sam_guitar",
+  "npc": "sam",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "sam_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "I play guitar here sometimes. Do you play any instrument?",
+    "npc_id": "Kadang saya main gitar di sini. Kamu main alat musik?",
+    "choices": [
+     {
+      "text_en": "No, but I'd love to learn guitar. Could you teach me a song?",
+      "text_id": "Tidak, tapi saya ingin belajar gitar. Bisa ajari saya satu lagu?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_030",
+       "park_032"
+      ],
+      "accept": [
+       "no but id love to learn guitar could you teach me a song"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "no"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Music is noise.",
+      "text_id": "Musik itu berisik.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Sure! Start with simple chords. Want to try one now?",
+    "npc_id": "Tentu! Mulai dari kord sederhana. Mau coba sekarang?",
+    "choices": [
+     {
+      "text_en": "Yes, let's try. Show me the chords.",
+      "text_id": "Ya, ayo coba. Tunjukkan kordnya.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_033"
+      ],
+      "accept": [
+       "yes lets try show me the chords"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Maybe later.",
+      "text_id": "Nanti saja.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "maybe later"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Great! Practice every day for ten minutes. Relax and enjoy it.",
+    "npc_id": "Bagus! Latihan setiap hari sepuluh menit. Santai dan nikmati.",
+    "choices": [
+     {
+      "text_en": "Thanks, Sam. I'll practice.",
+      "text_id": "Terima kasih, Sam. Saya akan latihan.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_029"
+      ],
+      "accept": [
+       "thanks sam ill practice"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "sam_deep",
+  "npc": "sam",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "sam_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "I come here to relax after work. What do you do to relax?",
+    "npc_id": "Saya ke sini untuk santai setelah kerja. Kamu biasanya santai dengan apa?",
+    "choices": [
+     {
+      "text_en": "I go jogging by the river and watch the sunset.",
+      "text_id": "Saya jogging di tepi sungai dan melihat matahari terbenam.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_019",
+       "park_045",
+       "park_047"
+      ],
+      "accept": [
+       "i go jogging by the river and watch the sunset"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Walk.",
+      "text_id": "Jalan kaki.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "walk"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Nothing.",
+      "text_id": "Tidak ada.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Beautiful! The riverbank is my favorite place too. Want to join me sometime?",
+    "npc_id": "Indah! Tepi sungai juga tempat favoritku. Mau ikut kapan-kapan?",
+    "choices": [
+     {
+      "text_en": "Yes, I'd love to join you. Thanks, Sam!",
+      "text_id": "Ya, saya mau ikut. Terima kasih, Sam!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_040"
+      ],
+      "accept": [
+       "yes id love to join you thanks sam"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Maybe.",
+      "text_id": "Mungkin.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "maybe"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "No thanks.",
+      "text_id": "Tidak, terima kasih.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Great! See you at the riverbank. Stay peaceful!",
+    "npc_id": "Bagus! Sampai jumpa di tepi sungai. Tetap tenang ya!",
+    "choices": [
+     {
+      "text_en": "See you, Sam. Stay peaceful too!",
+      "text_id": "Sampai jumpa, Sam. Kamu juga tetap tenang!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_049"
+      ],
+      "accept": [
+       "see you sam stay peaceful too"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Bye.",
+      "text_id": "Dah.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "bye"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "afwa_intro",
+  "npc": "afwa",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi! I'm Afwa. I jog here every morning. Want to join me on the path?",
+    "npc_id": "Hai! Saya Afwa. Saya jogging di sini setiap pagi. Mau ikut di jalur?",
+    "choices": [
+     {
+      "text_en": "Sure! Which path is the best?",
+      "text_id": "Boleh! Jalur mana yang terbaik?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_015",
+       "park_019"
+      ],
+      "accept": [
+       "sure which path is the best"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Jogging is boring.",
+      "text_id": "Jogging itu membosankan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "The riverside path is the best, with trees and fresh air. Do you like exercise?",
+    "npc_id": "Jalur tepi sungai paling bagus, ada pohon dan udara segar. Kamu suka olahraga?",
+    "choices": [
+     {
+      "text_en": "Yes, I try to exercise every week.",
+      "text_id": "Ya, saya coba olahraga setiap minggu.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_035",
+       "park_048"
+      ],
+      "accept": [
+       "yes i try to exercise every week"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Sometimes.",
+      "text_id": "Kadang-kadang.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sometimes"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Great! Let's jog together next time. See you!",
+    "npc_id": "Bagus! Kita jogging bareng lain kali. Sampai jumpa!",
+    "choices": [
+     {
+      "text_en": "Thank you, Afwa. See you!",
+      "text_id": "Terima kasih, Afwa. Sampai jumpa!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thank you afwa see you"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Bye.",
+      "text_id": "Dah.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "bye"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "afwa_weather",
+  "npc": "afwa",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 0,
+   "after": "afwa_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "The sky looks cloudy. Do you think it will rain?",
+    "npc_id": "Langitnya berawan. Menurutmu akan hujan?",
+    "choices": [
+     {
+      "text_en": "Maybe. Let's jog before it rains.",
+      "text_id": "Mungkin. Ayo jogging sebelum hujan.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_026",
+       "park_027"
+      ],
+      "accept": [
+       "maybe lets jog before it rains"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Maybe.",
+      "text_id": "Mungkin.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "maybe"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "I don't care.",
+      "text_id": "Saya tidak peduli.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Good idea! Bring a water bottle. What's your favorite time to exercise?",
+    "npc_id": "Ide bagus! Bawa botol air. Kamu paling suka olahraga jam berapa?",
+    "choices": [
+     {
+      "text_en": "Early morning, when the air is fresh.",
+      "text_id": "Pagi sekali, saat udaranya segar.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_048"
+      ],
+      "accept": [
+       "early morning when the air is fresh"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Morning.",
+      "text_id": "Pagi.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "morning"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Never.",
+      "text_id": "Tidak pernah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Perfect! Stay healthy. See you tomorrow!",
+    "npc_id": "Sempurna! Tetap sehat. Sampai besok!",
+    "choices": [
+     {
+      "text_en": "See you, Afwa!",
+      "text_id": "Sampai jumpa, Afwa!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "see you afwa"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "afwa_bike",
+  "npc": "afwa",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "afwa_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Do you like cycling? There is a new bike lane by the pond.",
+    "npc_id": "Kamu suka bersepeda? Ada jalur sepeda baru di dekat kolam.",
+    "choices": [
+     {
+      "text_en": "Yes! Is the bike lane safe for beginners?",
+      "text_id": "Suka! Jalur sepedanya aman untuk pemula?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_036",
+       "park_037"
+      ],
+      "accept": [
+       "yes is the bike lane safe for beginners"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Iya.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "yes"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Cycling is dangerous.",
+      "text_id": "Bersepeda itu berbahaya.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "It's very safe. Please keep to the left and don't race.",
+    "npc_id": "Sangat aman. Tolong jalan di sisi kiri dan jangan balapan.",
+    "choices": [
+     {
+      "text_en": "Thanks for the tip, Afwa.",
+      "text_id": "Terima kasih tipsnya, Afwa.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thanks for the tip afwa"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Enjoy your ride! Have a nice day.",
+    "npc_id": "Selamat bersepeda! Semoga harimu menyenangkan.",
+    "choices": [
+     {
+      "text_en": "You too, Afwa!",
+      "text_id": "Kamu juga, Afwa!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "you too afwa"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Bye.",
+      "text_id": "Dah.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "bye"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "afwa_deep",
+  "npc": "afwa",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "afwa_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "I'm training for a community run. Want to volunteer as a helper?",
+    "npc_id": "Saya sedang latihan untuk lari komunitas. Mau jadi relawan?",
+    "choices": [
+     {
+      "text_en": "I'd love to help. What do I need to do?",
+      "text_id": "Saya mau bantu. Apa yang harus saya lakukan?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_040",
+       "park_039"
+      ],
+      "accept": [
+       "id love to help what do i need to do"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Maybe.",
+      "text_id": "Mungkin.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "maybe"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No time.",
+      "text_id": "Tidak ada waktu.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "We'll clean the path and cheer for runners. It's fun and healthy.",
+    "npc_id": "Kita bersihkan jalur dan menyemangati pelari. Seru dan sehat.",
+    "choices": [
+     {
+      "text_en": "Sounds like a great community event!",
+      "text_id": "Kedengarannya acara komunitas yang seru!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "sounds like a great community event"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thank you for helping! See you at the event.",
+    "npc_id": "Terima kasih sudah membantu! Sampai jumpa di acara.",
+    "choices": [
+     {
+      "text_en": "Thank you, Afwa. I'll be there.",
+      "text_id": "Terima kasih, Afwa. Saya akan datang.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thank you afwa ill be there"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Bye.",
+      "text_id": "Dah.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "bye"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "azwa_intro",
+  "npc": "azwa",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi! I'm Azwa. I'm walking my dog, Mochi. Want to say hello?",
+    "npc_id": "Hai! Saya Azwa. Saya sedang jalan dengan anjing saya, Mochi. Mau menyapa?",
+    "choices": [
+     {
+      "text_en": "Hi, Mochi! What a cute dog.",
+      "text_id": "Hai, Mochi! Lucu sekali anjingnya.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_020",
+       "park_021"
+      ],
+      "accept": [
+       "hi mochi what a cute dog"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Hi.",
+      "text_id": "Hai.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "hi"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "I don't like dogs.",
+      "text_id": "Saya tidak suka anjing.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Thank you! Mochi loves the grass. Do you have any pets?",
+    "npc_id": "Terima kasih! Mochi suka rumput. Kamu punya hewan peliharaan?",
+    "choices": [
+     {
+      "text_en": "No, but I'd like a pet someday.",
+      "text_id": "Tidak, tapi saya ingin punya suatu hari nanti.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_013"
+      ],
+      "accept": [
+       "no but id like a pet someday"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "no"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Pets are dirty.",
+      "text_id": "Hewan peliharaan itu kotor.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Maybe you can walk Mochi sometime! Bye for now.",
+    "npc_id": "Mungkin kapan-kapan kamu bisa jalan dengan Mochi! Dah dulu.",
+    "choices": [
+     {
+      "text_en": "I'd love that, Azwa. Bye!",
+      "text_id": "Saya mau sekali, Azwa. Dah!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "id love that azwa bye"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Bye.",
+      "text_id": "Dah.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "bye"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "azwa_picnic",
+  "npc": "azwa",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 0,
+   "after": "azwa_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "It's a beautiful day for a picnic. Do you want to sit on the picnic blanket?",
+    "npc_id": "Hari yang indah untuk piknik. Mau duduk di atas kain piknik?",
+    "choices": [
+     {
+      "text_en": "Yes, the grass looks nice. Is the shade okay?",
+      "text_id": "Ya, rumputnya bagus. Teduhnya cukup?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_023",
+       "park_050"
+      ],
+      "accept": [
+       "yes the grass looks nice is the shade okay"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Iya.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "yes"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No, too hot.",
+      "text_id": "Tidak, terlalu panas.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Yes, there's a big tree for shade. Would you like some tea?",
+    "npc_id": "Ada pohon besar untuk teduh. Mau teh?",
+    "choices": [
+     {
+      "text_en": "Thanks, I'd love some tea.",
+      "text_id": "Terima kasih, saya mau teh.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thanks id love some tea"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Enjoy the picnic! Keep the park clean.",
+    "npc_id": "Selamat piknik! Jaga taman tetap bersih.",
+    "choices": [
+     {
+      "text_en": "I will, Azwa. We'll clean up after.",
+      "text_id": "Pasti, Azwa. Kita bereskan setelahnya.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_041"
+      ],
+      "accept": [
+       "i will azwa well clean up after"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "azwa_clean",
+  "npc": "azwa",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "azwa_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "There's a lot of litter near the bench. Can you help me clean up?",
+    "npc_id": "Banyak sampah di dekat bangku. Bisa bantu saya bersihkan?",
+    "choices": [
+     {
+      "text_en": "Sure! Where is the trash bin?",
+      "text_id": "Tentu! Tempat sampahnya di mana?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_010",
+       "park_043"
+      ],
+      "accept": [
+       "sure where is the trash bin"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Sure.",
+      "text_id": "Tentu.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sure"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Not my job.",
+      "text_id": "Bukan tugasku.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "The bin is by the fountain. Please recycle the bottles here.",
+    "npc_id": "Tempat sampahnya dekat air mancur. Tolong daur ulang botolnya di sini.",
+    "choices": [
+     {
+      "text_en": "Good idea. I'll recycle them.",
+      "text_id": "Ide bagus. Saya daur ulang.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_042"
+      ],
+      "accept": [
+       "good idea ill recycle them"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thank you! The park looks much better. You're a great neighbor!",
+    "npc_id": "Terima kasih! Tamannya jadi jauh lebih bagus. Kamu tetangga yang hebat!",
+    "choices": [
+     {
+      "text_en": "Thanks, Azwa. I'm glad to help.",
+      "text_id": "Terima kasih, Azwa. Senang bisa membantu.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thanks azwa im glad to help"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "azwa_deep",
+  "npc": "azwa",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "azwa_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Mochi and I come here every day to watch the sunset. Have you seen it?",
+    "npc_id": "Mochi dan saya ke sini setiap hari untuk melihat matahari terbenam. Pernah melihatnya?",
+    "choices": [
+     {
+      "text_en": "Not yet, but I'd love to see it with you.",
+      "text_id": "Belum, tapi saya ingin melihatnya bersamamu.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_047"
+      ],
+      "accept": [
+       "not yet but id love to see it with you"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Belum.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "no"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Sunsets are boring.",
+      "text_id": "Matahari terbenam itu membosankan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Then come this evening! The sky turns orange over the river bridge.",
+    "npc_id": "Kalau begitu datang malam ini! Langitnya jadi oranye di atas jembatan sungai.",
+    "choices": [
+     {
+      "text_en": "That sounds beautiful. I'll come tonight.",
+      "text_id": "Kedengarannya indah. Saya datang malam ini.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "park_045",
+       "park_046"
+      ],
+      "accept": [
+       "that sounds beautiful ill come tonight"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Maybe.",
+      "text_id": "Mungkin.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "maybe"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "See you tonight! Keep smiling, friend.",
+    "npc_id": "Sampai nanti malam! Tetap semangat, teman.",
+    "choices": [
+     {
+      "text_en": "Thank you, Azwa. See you!",
+      "text_id": "Terima kasih, Azwa. Sampai jumpa!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thank you azwa see you"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Bye.",
+      "text_id": "Dah.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "bye"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "...",
+      "text_id": "(diam saja)",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ }
+]

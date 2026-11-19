@@ -1,0 +1,122 @@
+{
+  "npc": "Bram",
+  "lokasi": "Blue Heron Cafe, Pasar District",
+  "format": "Bram bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Bram membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "D06", "bab": "Never Enough", "judul": "Earning More, Feeling Less",
+      "giliran": [
+        {"bram": {"en": "Your income rose this year. Do you feel richer?", "id": "Penghasilanmu naik tahun ini. Apakah kamu merasa lebih kaya?"},
+         "pilihan": [
+           {"en": "Not really. My wants grew at the same speed.", "kualitas": "best", "balasan": {"en": "That's the goalpost moving. Good that you noticed it early.", "id": "Itulah target yang terus bergeser. Bagus kamu menyadarinya sejak awal."}},
+           {"en": "Yes, a little bit.", "kualitas": "ok", "balasan": {"en": "Good. Now let's make that feeling last.", "id": "Bagus. Sekarang kita buat perasaan itu bertahan."}},
+           {"en": "Income doesn't matter at all.", "kualitas": "poor", "balasan": {"en": "It matters, but wants can quietly eat it.", "id": "Penghasilan memang penting, tapi keinginan bisa diam-diam menghabiskannya."}}
+         ]},
+        {"bram": {"en": "How can you stop the goalpost from moving?", "id": "Bagaimana caranya agar target itu berhenti bergeser?"},
+         "pilihan": [
+           {"en": "Decide what 'enough' looks like before I earn more.", "kualitas": "best", "balasan": {"en": "Yes. Define enough first, then let extra income work for you.", "id": "Ya. Tentukan dulu apa itu cukup, lalu biarkan penghasilan tambahan bekerja untukmu."}},
+           {"en": "Spend less.", "kualitas": "ok", "balasan": {"en": "Spending less helps, but you also need a clear finish line.", "id": "Mengeluarkan lebih sedikit membantu, tapi kamu tetap butuh garis finis yang jelas."}},
+           {"en": "Earn more and more.", "kualitas": "poor", "balasan": {"en": "Without a finish line, the goalpost will keep moving even as you earn more.", "id": "Tanpa garis finis, target akan terus bergeser walau penghasilanmu naik."}}
+         ]},
+        {"bram": {"en": "Where should you start writing down your 'enough'?", "id": "Dari mana sebaiknya kamu mulai menuliskan 'cukup' versimu?"},
+         "pilihan": [
+           {"en": "A list of what I truly need and what I truly value.", "kualitas": "best", "balasan": {"en": "Excellent. Needs and values define your enough.", "id": "Bagus sekali. Kebutuhan dan nilai hidupmu yang menentukan apa itu cukup."}},
+           {"en": "A number I saw online.", "kualitas": "ok", "balasan": {"en": "A number from someone else may not fit your life.", "id": "Angka dari orang lain belum tentu cocok dengan hidupmu."}},
+           {"en": "The car my neighbor has.", "kualitas": "poor", "balasan": {"en": "That's comparison again. Choose your own picture.", "id": "Itu membandingkan lagi. Pilih gambaranmu sendiri."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D07", "bab": "Never Enough", "judul": "The Neighbor's SUV",
+      "giliran": [
+        {"bram": {"en": "Your neighbor has a bigger house and a new SUV. How does that make you feel?", "id": "Tetanggamu punya rumah lebih besar dan SUV baru. Bagaimana perasaanmu?"},
+         "pilihan": [
+           {"en": "Left behind, honestly. I'm trying not to compare.", "kualitas": "best", "balasan": {"en": "Naming the feeling is the first step.", "id": "Menyebut perasaanmu adalah langkah pertama."}},
+           {"en": "Jealous, I guess.", "kualitas": "ok", "balasan": {"en": "Jealousy is normal. Notice it, then decide what to do with it.", "id": "Iri itu wajar. Sadari, lalu putuskan apa yang akan kamu lakukan dengannya."}},
+           {"en": "Angry. He doesn't deserve it.", "kualitas": "poor", "balasan": {"en": "Anger won't change your budget. Focus on your own path.", "id": "Marah tidak akan mengubah anggaranmu. Fokus pada jalanmu sendiri."}}
+         ]},
+        {"bram": {"en": "Who are you trying to impress with your money?", "id": "Kamu ingin mengesankan siapa dengan uangmu?"},
+         "pilihan": [
+           {"en": "Honestly, I'm not sure. Maybe people I barely know.", "kualitas": "best", "balasan": {"en": "That's common. Respect from strangers costs a lot and lasts very little.", "id": "Itu sangat umum. Rasa hormat dari orang asing mahal dan hanya bertahan sebentar."}},
+           {"en": "Everyone, I guess.", "kualitas": "ok", "balasan": {"en": "Trying to impress everyone is an endless race.", "id": "Berusaha mengesankan semua orang adalah perlombaan tanpa akhir."}},
+           {"en": "The people on social media.", "kualitas": "poor", "balasan": {"en": "Those feeds show highlights, not real finances.", "id": "Feed media sosial hanya menampilkan sorotan, bukan keuangan yang sebenarnya."}}
+         ]},
+        {"bram": {"en": "What's worth more than any new car?", "id": "Apa yang lebih berharga daripada mobil baru mana pun?"},
+         "pilihan": [
+           {"en": "Knowing what I truly want from money.", "kualitas": "best", "balasan": {"en": "Yes. Clarity protects you from endless comparison.", "id": "Ya. Kejelasan melindungimu dari perbandingan tanpa henti."}},
+           {"en": "A bigger house.", "kualitas": "ok", "balasan": {"en": "A house can be wonderful, but make sure it fits your plan.", "id": "Rumah bisa menyenangkan, tapi pastikan cocok dengan rencanamu."}},
+           {"en": "A new SUV, of course.", "kualitas": "poor", "balasan": {"en": "Maybe later. Clarity first, purchases second.", "id": "Mungkin nanti. Kejelasan dulu, pembelian belakangan."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D08", "bab": "Confounding Compounding", "judul": "Boring Compounding?",
+      "giliran": [
+        {"bram": {"en": "Compounding sounds boring, but it's powerful. Why do you think people talk about it so much?", "id": "Bunga majemuk kedengarannya membosankan, tapi sangat kuat. Menurutmu kenapa orang sering membicarakannya?"},
+         "pilihan": [
+           {"en": "Because time makes growth earn its own growth.", "kualitas": "best", "balasan": {"en": "Exactly. Time does most of the heavy lifting.", "id": "Tepat sekali. Waktulah yang paling banyak bekerja."}},
+           {"en": "Because it makes money.", "kualitas": "ok", "balasan": {"en": "True, but the secret is how time multiplies it.", "id": "Benar, tapi rahasianya ada pada bagaimana waktu melipatgandakannya."}},
+           {"en": "It's a math trick for rich people.", "kualitas": "poor", "balasan": {"en": "It's math anyone can use. Time is the key ingredient.", "id": "Itu matematika yang bisa dipakai siapa saja. Waktu adalah bahan kuncinya."}}
+         ]},
+        {"bram": {"en": "Imagine Rp1 million a month at 8% a year for 30 years. What do you think the total would be?", "id": "Bayangkan Rp1 juta per bulan dengan imbal hasil 8% per tahun selama 30 tahun. Kira-kira totalnya berapa?"},
+         "pilihan": [
+           {"en": "Around Rp1.49 billion, from Rp360 million I put in.", "kualitas": "best", "balasan": {"en": "Right! Most of that growth comes from the last decade.", "id": "Benar! Sebagian besar pertumbuhan itu datang dari dekade terakhir."}},
+           {"en": "Around Rp500 million.", "kualitas": "ok", "balasan": {"en": "Close to the idea, but compounding grows much faster over time.", "id": "Mendekati, tapi bunga majemuk tumbuh jauh lebih cepat seiring waktu."}},
+           {"en": "Rp360 million, the same as what I put in.", "kualitas": "poor", "balasan": {"en": "Compounding adds growth on top of growth. Look again.", "id": "Bunga majemuk menambah pertumbuhan di atas pertumbuhan. Coba hitung lagi."}}
+         ]},
+        {"bram": {"en": "What matters most when you start early?", "id": "Apa yang paling penting saat kamu mulai lebih awal?"},
+         "pilihan": [
+           {"en": "Starting early matters more than starting big.", "kualitas": "best", "balasan": {"en": "Exactly. Time is your strongest partner.", "id": "Tepat sekali. Waktu adalah sekutumu yang paling kuat."}},
+           {"en": "Starting with a big amount.", "kualitas": "ok", "balasan": {"en": "Big helps, but time usually beats size.", "id": "Jumlah besar membantu, tapi waktu biasanya lebih menentukan."}},
+           {"en": "Waiting until I have more money.", "kualitas": "poor", "balasan": {"en": "Waiting shrinks the time that compounding needs.", "id": "Menunggu memperpendek waktu yang dibutuhkan bunga majemuk."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D09", "bab": "Confounding Compounding", "judul": "Buffett's Secret",
+      "giliran": [
+        {"bram": {"en": "Warren Buffett is one of the most famous investors. What do you think his secret is?", "id": "Warren Buffett adalah salah satu investor paling terkenal. Menurutmu apa rahasianya?"},
+         "pilihan": [
+           {"en": "Patience and decades of compounding.", "kualitas": "best", "balasan": {"en": "Right. Much of his wealth came later in life, after many years.", "id": "Benar. Sebagian besar kekayaannya datang di usia lanjut, setelah bertahun-tahun."}},
+           {"en": "Being very smart with stocks.", "kualitas": "ok", "balasan": {"en": "Skill helps, but time and patience did much of the work.", "id": "Kemampuan membantu, tapi waktu dan kesabaran mengerjakan sebagian besar."}},
+           {"en": "Luck, only luck.", "kualitas": "poor", "balasan": {"en": "Luck plays a role, but he kept investing for decades.", "id": "Keberuntungan berperan, tapi dia terus berinvestasi selama puluhan tahun."}}
+         ]},
+        {"bram": {"en": "Where should you focus: time or returns?", "id": "Kamu sebaiknya fokus ke mana: waktu atau imbal hasil?"},
+         "pilihan": [
+           {"en": "Both, but I shouldn't break the chain by quitting.", "kualitas": "best", "balasan": {"en": "Well said. Consistency keeps compounding alive.", "id": "Tepat. Konsistensi membuat bunga majemuk tetap hidup."}},
+           {"en": "Returns, always the highest returns.", "kualitas": "ok", "balasan": {"en": "Chasing the highest returns often leads to risky choices.", "id": "Mengejar imbal hasil tertinggi sering membawa pilihan yang berisiko."}},
+           {"en": "Time only.", "kualitas": "poor", "balasan": {"en": "Time matters most, but returns still count.", "id": "Waktu paling penting, tapi imbal hasil tetap berarti."}}
+         ]},
+        {"bram": {"en": "What's the biggest mistake in compounding?", "id": "Apa kesalahan terbesar dalam bunga majemuk?"},
+         "pilihan": [
+           {"en": "Quitting after a bad year.", "kualitas": "best", "balasan": {"en": "Yes. A bad year is normal. Quitting is the real mistake.", "id": "Ya. Tahun yang buruk itu wajar. Berhenti adalah kesalahan yang sebenarnya."}},
+           {"en": "Not investing early enough.", "kualitas": "ok", "balasan": {"en": "True, but quitting in the middle is equally costly.", "id": "Benar, tapi berhenti di tengah jalan sama mahalnya."}},
+           {"en": "Investing too much money.", "kualitas": "poor", "balasan": {"en": "Too much can be risky, but the bigger mistake is stopping.", "id": "Terlalu banyak memang berisiko, tapi kesalahan yang lebih besar adalah berhenti."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D10", "bab": "Confounding Compounding", "judul": "Down 20%",
+      "giliran": [
+        {"bram": {"en": "You invested for two years and you're down 20%. How do you feel?", "id": "Kamu sudah berinvestasi dua tahun dan rugi 20%. Bagaimana perasaanmu?"},
+         "pilihan": [
+           {"en": "Worried, but I'll check my time horizon first.", "kualitas": "best", "balasan": {"en": "Good. Your time horizon tells us whether this dip really matters.", "id": "Bagus. Jangka waktumu menentukan apakah penurunan ini benar-benar penting."}},
+           {"en": "I want to sell everything now.", "kualitas": "ok", "balasan": {"en": "Let's pause. Check your plan before selling in panic.", "id": "Kita tahan dulu. Cek rencanamu sebelum menjual karena panik."}},
+           {"en": "I'll put in even more money now.", "kualitas": "poor", "balasan": {"en": "Be careful. Adding money in panic can be risky too.", "id": "Hati-hati. Menambah uang karena panik juga bisa berisiko."}}
+         ]},
+        {"bram": {"en": "Do you need this money within two years?", "id": "Apakah kamu membutuhkan uang ini dalam dua tahun?"},
+         "pilihan": [
+           {"en": "No, it's for retirement.", "kualitas": "best", "balasan": {"en": "Then a 20% dip on a long road is noise.", "id": "Kalau begitu, penurunan 20% di jalan yang panjang hanyalah kebisingan."}},
+           {"en": "Maybe, I'm not sure.", "kualitas": "ok", "balasan": {"en": "Then write down when you'll need it. Clarity helps.", "id": "Kalau begitu, tulis kapan kamu membutuhkannya. Kejelasan membantu."}},
+           {"en": "Yes, I need it tomorrow.", "kualitas": "poor", "balasan": {"en": "Then this money shouldn't be in risky investments.", "id": "Kalau begitu, uang ini tidak seharusnya ada di investasi berisiko."}}
+         ]},
+        {"bram": {"en": "What should you do during a dip?", "id": "Apa yang sebaiknya kamu lakukan saat harga turun?"},
+         "pilihan": [
+           {"en": "Stay on the road and review the plan calmly.", "kualitas": "best", "balasan": {"en": "Yes. Review calmly, not emotionally.", "id": "Ya. Tinjau dengan tenang, bukan dengan emosi."}},
+           {"en": "Wait and see.", "kualitas": "ok", "balasan": {"en": "Waiting is okay if you have a clear plan.", "id": "Menunggu tidak apa-apa asal kamu punya rencana yang jelas."}},
+           {"en": "Sell and never invest again.", "kualitas": "poor", "balasan": {"en": "One dip shouldn't end your journey.", "id": "Satu penurunan tidak seharusnya mengakhiri perjalananmu."}}
+         ]}
+      ]
+    }
+  ]
+}

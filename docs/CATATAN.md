@@ -1,0 +1,900 @@
+# CATATAN — Lingo District (Fluent City)
+
+Diperbarui: 13 November 2026 · Status: **Fase 2c selesai dibangun** (taksi, mobil pribadi, lalu lintas, lampu merah, pejalan kaki) di atas Fase 1–3a. Kesepuluh tempat di PLAN.md ada. Save tetap **v3**. Parameter gerak dan kamera pemain tidak diubah.
+
+## Berkas
+
+| Berkas | Isi |
+|---|---|
+| `index.html` | Mesin game (Three.js r160 dari CDN jsDelivr) + salinan tertanam konten dialog |
+| `content/dialog.json` | **Sumber konten**: 30 percakapan + 3 pengumuman stasiun + kamus 115 kata |
+| `vocab.json` | 500 kosakata (50 per tempat). Dibaca game untuk label benda dan papan menu. **Salinan** dari `vocab_1.json` |
+| `dialog_seed.json` | 10 contoh percakapan. Game memakai `cafe_dialog_01` lewat adapter. **Salinan** dari `dialog_seed_1.json` |
+| `PLAN.md` | Dokumen acuan tunggal (tidak diubah oleh build) |
+| `tools/sync-dialog.js` | Menyalin `dialog.json`, `vocab.json`, dan `dialog_seed.json` ke dalam `index.html` |
+| `content/reading.json` | 5 cerita pendek perpustakaan + 3 soal pemahaman per cerita |
+| `tools/check-reading.js` | Memeriksa cerita dan `new_words` dialog terhadap `vocab.json` |
+| `tools/serve.js` | Server lokal kecil (opsional) |
+
+## Cara menjalankan
+
+- **Paling mudah:** klik dua kali `index.html` (perlu internet untuk Three.js). Dialog dibaca dari salinan tertanam.
+- **Lewat server lokal:** `node tools/serve.js`, lalu buka `http://localhost:5173`. Dialog dibaca langsung dari `content/dialog.json`.
+
+**Penting saat mengubah dialog:** browser memblokir `fetch` file lokal pada `file://`, jadi `index.html` membawa salinan `dialog.json`. Setelah mengedit `content/dialog.json`, jalankan `node tools/sync-dialog.js` supaya salinannya ikut berubah. Sumber yang sedang dipakai bisa dicek di konsol: `LINGO.DLG.source`.
+
+## Status pengujian — baca ini dulu
+
+Saya menguji di panel browser bawaan aplikasi Claude lewat `http://localhost:5173`. Sebagian besar uji dilakukan dengan skrip yang mengirim event keyboard/klik ke halaman dan membaca hasilnya, bukan dengan tangan.
+
+**Belum bisa diuji di sisi browser:**
+
+- **Pointer lock.** Panel bawaan tetap menolaknya. Mode tahan klik kiri dipertahankan dan itulah yang terbukti jalan. Kode pointer lock masih ada, belum pernah terkunci di depan saya.
+- **Suara yang benar-benar terdengar.** `speechSynthesis` melapor "sedang berbicara" dan ada 3 suara terpasang, tetapi saya tidak bisa mendengar. Kualitas suara, aksen, dan apakah 0,7× terasa pas belum dinilai.
+- **`file://` asli di Chrome/Edge.** Panel bawaan membuka file lokal sebagai salinan statis (`data:`), bukan `file://` sungguhan. Di sana salinan tertanam terpakai dengan benar, tetapi localStorage tidak ada. Perilaku localStorage pada `file://` asli belum saya lihat sendiri.
+- **Unduhan file ekspor dan pemilih file impor.** Tombol Ekspor melapor "file diunduh", tetapi saya tidak bisa memeriksa file di folder Unduhan atau membuka dialog pilih file. Jalur kotak teks (salin-tempel JSON) teruji penuh.
+- **Ulangan pada hari kalender berikutnya.** Diuji dengan memajukan tanggal buatan (`?maju=N`), bukan dengan menunggu sehari.
+- **Rasa dan kenyamanan:** apakah transisi kamera 0,6 dtk enak, apakah teks terbaca nyaman, apakah 20 menit bermain terasa seperti belajar. Juga FPS, layar penuh, Firefox, Safari.
+- **Jendela pendek.** Panel uji hanya ± 486 px tingginya; di sana panel dialog menutupi lebih dari separuh layar dan pemain di latar depan menutupi sebagian Maya. Di jendela laptop normal seharusnya lebih lega, tetapi belum saya lihat.
+
+Catatan: saat menguji, tombol Ekspor saya tekan sekali, jadi mungkin ada file `lingo-district-progres-2026-11-13.json` di folder Unduhan Anda. Data simpan uji di `localhost:5173` sudah saya hapus.
+
+## Fase 2c: taksi, mobil pribadi, dan kota yang lebih ramai (putaran terbaru)
+
+Berkas prompt ada di folder proyek dengan nama `promt fase-2c.md` (bukan `prompts/fase-2c.md`). Dikerjakan setelah Fase 3a, sesuai prasyaratnya.
+
+### Jalan
+
+Sebelum fase ini hanya ada satu jalan (jalan raya distrik selatan), sedangkan Skyline Tower menghadap lapangan. Supaya taksi bisa sampai "di depan" kantor lewat jalan, ditambahkan:
+- **Jalan Stasiun** (lorong yang sudah ada) sekarang beraspal dan berlajur dua.
+- **Jalur lapangan**: satu lajur dari mulut Jalan Stasiun, menyusuri tepi selatan lapangan, lalu ke utara di sisi barat pasar sampai depan Skyline Tower. Hanya taksi dan mobil pemain yang lewat di sini; mobil NPC tidak.
+- Lokasi dan interior tempat tidak diubah. Tidak ada penduduk, kios, atau pohon yang dipindah.
+
+Lalu lintas berjalan di **kanan**.
+
+### Taksi
+
+- **Halte** (tiang kuning berikon mobil) di depan Stasiun Fluent Central, Terminal Bus, dan Skyline Tower. Dekat halte: "Tekan E untuk memanggil taksi".
+- Taksi kuning muncul ± 20–26 m dari halte dan tiba dalam **3–4,5 detik** (terukur). Begitu taksi berhenti dan pemain berada dalam 4 m, pemain otomatis duduk di kursi penumpang.
+- **Tujuan:** tiga tempat lain selain tempat asal, dari empat titik: Stasiun, Terminal, Skyline Tower, dan **Taman Riverside** (titik turun saja, tanpa halte, supaya dari setiap halte selalu ada tiga pilihan).
+- Taksi berjalan sendiri di lajur jalan dengan **7 m/s**, sama dengan mobil NPC, mematuhi lampu merah dan menjaga jarak. Layar menampilkan kota dari dalam taksi (kursi penumpang kanan; Pak Hadi terlihat di kiri).
+- **E saat berjalan** = turun sebelum sampai (pemain diturunkan di sisi kanan taksi). Sampai tujuan = pemain turun di depan tempat itu.
+- **Ongkos: ditampilkan saja** ($1 per 12 m, minimum $2), karena game belum punya sistem saldo. Tidak ada yang dikurangi dan tidak ada data baru di save.
+
+### Dialog Pak Hadi
+
+`taxi_hadi_01` di `content/dialog.json` (bagian `seed_dialogs`, format `dialog_seed.json`), 4 giliran, A2–B1: menyebut tujuan → meminta arah belok → menanyakan jarak dan lama → membayar ongkos.
+- Terjadi saat naik taksi, setelah tujuan dipilih. Otomatis sampai pernah diselesaikan sekali; sesudah itu taksi langsung berangkat.
+- Nama tujuan dan ongkos di dalam kalimat diisi game (`{dest}`, `{dest_id}`, `{fare}`), jadi cocok dengan perjalanan yang sedang berlangsung.
+- `new_words` (13 kata, semuanya ada di `vocab.json`): destination, seat belt, straight ahead, turn left, turn right, driver, how far, how long, fare, keep the change, get off here, thank you driver, get off. Kata-kata ini berasal dari tiga tempat (station, terminal, cafe), jadi dialognya bertanda `"words_from": "any"`.
+
+### Mobil pribadi
+
+- Dua mobil diparkir di lajur parkir tepi utara jalan raya. Dekat mobil: "Tekan E untuk naik mobil"; **E lagi untuk keluar** (pemain diturunkan di sisi trotoar).
+- **W/S** maju dan mundur (maks 8 m/s maju, 3 m/s mundur), **A/D** belok, **Spasi** rem. Kamera orang ketiga yang sama mengikuti dari belakang.
+- **Tidak bisa menembus:** bangunan, pohon, tiang, mobil lain, dan penduduk menghentikan mobil. Mobil juga **tidak bisa naik ke trotoar atau lapangan**: begitu salah satu ujungnya keluar dari badan jalan, mobil berhenti.
+- **Tidak bisa masuk interior:** saat mengemudi tidak ada prompt pintu sama sekali; pemain harus turun dulu.
+
+### Kota lebih ramai: angka yang dipakai
+
+| Objek bergerak | Jumlah |
+|---|---|
+| Mobil NPC (berputar di jalan raya) | **4** |
+| Taksi | 1 (hanya ada saat dipanggil) |
+| Mobil parkir yang bisa dikemudikan | 2 |
+| Pejalan kaki | **6** |
+| Lampu lalu lintas | 3 tiang di persimpangan Jalan Stasiun × jalan raya |
+
+- Mobil NPC mengikuti jalur tetap, berhenti di garis henti saat merah (dan saat kuning jika masih jauh), menjaga jarak dari kendaraan di depan, dan berhenti jika pemain berdiri di lajurnya. Siklus lampu 22 detik.
+- Pejalan kaki bolak-balik di trotoar jalan raya dan di tepi lapangan. Tidak punya nama, prompt, atau dialog; berhenti jika pemain menghalangi.
+- Batasnya ada di satu baris (`VEH`) dan mudah diubah.
+
+### Versi save
+
+**Tetap v3.** Fase ini tidak menambah data save (ongkos hanya ditampilkan, riwayat taksi tidak dicatat), jadi tidak ada migrasi baru. Penyelesaian dialog Pak Hadi dan kata-katanya masuk ke kolom yang sudah ada (`missions`, `vocab`).
+
+### Hasil tes (panel browser bawaan, port uji terpisah 5174)
+
+| Tes | Hasil |
+|---|---|
+| Memanggil taksi dari ketiga halte, memilih tujuan, turun di tujuan | **Lolos.** Stasiun → Skyline Tower (79 m, 12,3 dtk, $7), Skyline Tower → Terminal (86 m, 12,6 dtk, $7), Terminal → Taman dengan **turun di tengah jalan lewat E** (19 m, $2). Di tiap halte daftar berisi tiga tujuan tanpa tempat asal. Taksi tidak pernah keluar dari badan jalan |
+| Dialog Pak Hadi selesai, semua new_words ada di vocab.json | **Lolos.** Empat giliran dengan umpan balik, tidak ada `{…}` yang tertinggal ("My destination is Skyline Tower", "The fare is 7 dollars"), 11 kata dari jawaban terbaik tercatat "dikenal". `node tools/check-reading.js` memastikan ke-13 id ada di `vocab.json` |
+| Mobil dinaiki, dikendarai, dikeluarkan; berhenti saat menabrak | **Lolos.** Maju sampai 8 m/s, rem berhenti dalam 35 frame, belok kiri/kanan mengubah arah, mundur 3 m/s. Di ujung jalan berhenti dengan bumper 0,18 m dari gedung sekolah; menabrak mobil parkir lain dan trotoar juga berhenti. Keluar menurunkan pemain di trotoar |
+| Lampu merah berfungsi, mobil NPC tidak menabrak | **Lolos.** 90 detik simulasi: **0** mobil melewati garis henti saat merah, 16 kali berhenti, tiap mobil menyelesaikan ± 3,8 putaran. Jarak terdekat dua mobil di lajur yang sama 5,2 m (panjang mobil 4,2 m). Pemain berdiri di lajur: mobil berhenti 0,55 m di depannya, pemain tidak terdorong; setelah pemain pergi lalu lintas jalan lagi |
+| Objek bergerak tidak melambatkan browser | **Lolos menurut ukuran di panel uji.** Logika semua kendaraan dan pejalan kaki 0,011 ms per frame; satu frame penuh di jalan raya 18,7 ms. Ini angka panel uji, bukan laptop Anda |
+| Tempat, interior, papan kata, misi, fast travel tetap berfungsi | **Lolos.** Pintu sekolah masuk-keluar, papan menu kafe 50 kata, label "mug", panel misi, fast travel ke taman, pengumuman stasiun, buku catatan, pengaturan; jalan 2,2 m/s, lari 4,5 m/s, luncuran 0,53 m. Save uji (v3, level C1) dimuat utuh |
+| Tidak ada error di konsol | **Lolos** pada muatan bersih terakhir |
+
+### Masalah yang ditemukan dan diperbaiki saat tes
+
+1. Taksi berhenti 0,4 m sebelum halte dan tidak pernah "tiba". Diperbaiki pada perhitungan jarak henti.
+2. Halte stasiun awalnya tepat di depan garis lampu merah, sehingga taksi menunggu hijau dulu sebelum merapat. Halte digeser 2,5 m ke barat.
+3. Pemain yang menunggu di tepi jalan dianggap "di dalam lajur" sehingga semua mobil, termasuk taksinya, berhenti menunggu dia. Batasnya dipersempit.
+4. Mobil parkir kedua tidak punya penghalang sampai pernah dikemudikan, jadi bisa ditembus. Diperbaiki.
+5. Satu kesalahan ketik saya sempat membuat halaman tidak termuat; tertangkap oleh pemeriksaan sintaks berikutnya.
+
+### Ketidakcocokan yang ditemukan
+
+- **Pak Hadi belum ada di `PLAN.md`.** Prompt menyebut ia "ditambahkan di PLAN.md untuk fase ini", tetapi berkasnya tidak memuat nama itu. Saya memakai nama dari prompt dan tidak mengubah PLAN.md.
+- **"Halte di depan Kantor" membutuhkan jalan baru** (lihat bagian Jalan), karena kantor tidak berada di tepi jalan mana pun.
+- **"Tiga tempat lain"** tidak mungkin dari tiga halte saja; karena itu Taman Riverside ditambahkan sebagai titik turun keempat.
+
+### Belum bisa diuji di browser / belum selesai
+
+- **Rasa mengemudi.** Angka kecepatan dan tabrakan cocok, tetapi apakah setir terasa enak, apakah keluar dari tempat parkir mudah, dan apakah berhenti mendadak di tepi jalan terasa mengganggu hanya bisa dinilai dengan mengemudi sendiri. Dalam satu percobaan keluar parkir sambil berbelok, mobil sempat tertahan beberapa kali.
+- **Pandangan dari dalam taksi** tidak saya lihat sebagai gambar; hanya dipastikan kamera berada di dalam kabin (0,41 m dari pusat taksi). Tampilan Pak Hadi di kursi dan kamera dialog di dalam taksi belum dilihat.
+- **Tampilan jalan, lampu lalu lintas, dan halte** diperiksa lewat dua tangkapan layar siang hari. Malam hari belum.
+- **FPS di laptop** dengan lalu lintas menyala belum diukur.
+- **Mobil hanya bisa di jalan raya, Jalan Stasiun, dan jalur lapangan.** Area bus terminal dan pelataran stasiun bukan jalan.
+- **Mobil NPC tidak berbelok** ke Jalan Stasiun dan tidak ada di jalur lapangan.
+- **Tidak ada suara mesin atau klakson** (bunyi pintu dipakai saat naik dan turun).
+- **Saldo dan riwayat perjalanan** belum ada.
+- Kewajaran bahasa dialog Pak Hadi belum dibaca pemeriksa.
+
+## Fase 3a: Perpustakaan, Kantor, dan Audio
+
+Berkas prompt ada di folder proyek dengan nama `promt fase-3a.md` (bukan `prompts/fase-3a.md`); itu yang saya ikuti.
+
+### Tempat baru
+
+| Tempat | Level buka | Letak | Masuk lewat | Penduduk | Benda berlabel | Papan kata |
+|---|---|---|---|---|---|---|
+| Perpustakaan | **B2** | sisi utara lapangan, gedung lavender di kiri kafe | pintu baru (E) | Jordan, pustakawan | 10 | dinding barat |
+| Kantor Skyline Tower | **C1** | sisi utara lapangan, gedung biru tinggi di kanan | pintu baru (E) | Mr. Whitfield, manajer | 10 | dinding selatan |
+
+Keduanya ditambahkan sebagai dua baris baru di tabel `PLACE_DATA` dan dibangun oleh `buildPlaceFromData` yang sama dengan Fase 3d; tidak ada sistem kedua. Level baru mengikuti sistem yang ada: **B2 = 3 percakapan klinik selesai**, **C1 = 4 percakapan perpustakaan selesai**. Keduanya juga muncul di fast travel setelah terbuka.
+
+### Percakapan yang ditambahkan (di `content/dialog.json`, bagian `seed_dialogs`, format `dialog_seed.json`)
+
+| id | Penduduk | Topik | Giliran | Level |
+|---|---|---|---|---|
+| `library_borrow_01` | Jordan | Meminjam buku | 3 | B1 |
+| `library_due_01` | Jordan | Menanyakan tanggal kembali | 3 | B1 |
+| `library_recommend_01` | Jordan | Meminta rekomendasi cerita | 3 | B2 |
+| `library_return_01` | Jordan | Mengembalikan buku | 3 | B2 |
+| `library_fee_01` | Jordan | Bertanya soal denda keterlambatan | 3 | B2 |
+| `office_interview_01` | Mr. Whitfield | Simulasi wawancara kerja | **5** | C1 |
+
+Tiap giliran punya tiga pilihan (best / ok / rude) dengan umpan balik; `new_words` per pilihan berisi id `vocab.json` dari tempat yang sama (diperiksa skrip). Contoh dari `dialog_seed.json` (`library_dialog_01`, `office_dialog_01`) tetap ditawarkan lebih dulu, jadi Jordan punya 6 percakapan dan Mr. Whitfield 2. Hitungan misi menjadi **x/45**.
+
+### Cerita pendek (di `content/reading.json`)
+
+| id | Judul | Tingkat | Panjang |
+|---|---|---|---|
+| `reading_01` | A Quiet Day at the Library | B1 awal | 86 kata |
+| `reading_02` | The Late Fee | B1 | 106 kata |
+| `reading_03` | Fiction or Non-fiction? | B1 akhir | 117 kata |
+| `reading_04` | The Bookmark in Chapter Five | B2 awal | 146 kata |
+| `reading_05` | The Librarian's Opinion | B2 akhir | 162 kata |
+
+- Kelimanya ditulis baru untuk game ini; tidak ada yang disalin dari sumber mana pun.
+- Dibuka di **meja cerita** di perpustakaan ("Tekan E untuk membaca cerita"). Kata `vocab.json` tempat *library* digarisbawahi dan bisa diklik: muncul arti, contoh Inggris dan Indonesia, tombol Dengar, dan kata itu dicatat "dikenal".
+- Tiap cerita ditutup tiga soal pilihan ganda (satu benar), dengan umpan balik untuk tiap jawaban.
+- **Buku catatan (Tab) sekarang menampilkan kosakata `vocab.json` yang berstatus "dikenal"**, dikelompokkan per tempat (mis. "Perpustakaan · 12/50 dikenal"). Ini menutup catatan "belum tampil di buku catatan" dari Fase 3c/3d. Ulangan berjarak masih memakai kamus lama.
+
+**Penyimpangan dari aturan kata, perlu Anda putuskan.** Aturannya: cerita hanya boleh memakai kata *library* di `vocab.json` plus kata fungsi. Itu tidak bisa dipenuhi secara harfiah: 50 kata itu hampir semuanya kata benda, dan tanpa kata kerja umum kalimatnya tidak wajar. Yang saya lakukan: kata isi diambil dari daftar *library* (23–30% teks tiap cerita, 13–25 kata berbeda per cerita), sisanya kata fungsi, ditambah **70 kata dasar** di luar daftar: ask, beautiful, best, book, came, clear, closed, come, comes, day, different, dollars, finds, finish, found, friend, give, gives, go, goes, good, home, know, little, long, looks, love, need, new, old, open, people, person, put, puts, question, quiet, read, reader, readers, reading, reads, real, sad, say, says, sea, short, show, sit, slow, sorry, starts, story, student, text, thank, think, time, town, true, turn, want, wanted, wants, week, went, word, writes, written. Nama yang dipakai hanya Maya dan Kiki. `node tools/check-reading.js` menolak kata apa pun di luar ketiga kelompok itu. Mengganti topik tidak menolong, karena batasnya ada di jenis kata, bukan di topik.
+
+### Audio
+
+- **Suara penduduk:** `speechSynthesis`, dengan pilihan **aksen Amerika/Inggris** dan **kecepatan bicara** di pengaturan. Suara dipilih menurut jenis kelamin jika perangkat menyediakannya. Browser tidak memberi tahu jenis kelamin suara, jadi ditebak dari nama suara (mis. Zira, David); kalau tidak ada yang cocok, tinggi nada yang membedakan.
+- **Efek suara (Web Audio, tanpa file):** langkah kaki dengan tiga bunyi (aspal, ubin, rumput), pintu, bel kafe saat masuk kafe, nada benar, nada "cukup", dan nada salah yang lembut. Nada benar/salah berlaku di dialog, ulangan, pengumuman stasiun, dan soal cerita.
+- **Ambience kota:** derau lalu lintas dengan mobil lewat sesekali, dan kicau burung (hanya di luar ruangan dan saat terang). Di dalam ruangan lalu lintas terdengar jauh lebih pelan.
+- **Musik latar:** melodi pentatonik sederhana, **mati secara bawaan**, bisa dinyalakan.
+- **Pengaturan (tombol P atau tombol "Pengaturan" di kiri atas):** sakelar utama "Semua suara", lalu suara penduduk, efek suara, ambience, musik, volume, aksen, kecepatan, dan tombol "Coba suara". Pilihan tersimpan di `settings` pada save (kolom opsional; versi save tetap v3, save lama mendapat nilai bawaan).
+- **Tanpa `speechSynthesis` atau Web Audio:** game tetap berjalan dan menampilkan teks saja. `AudioContext` baru dibuat setelah klik "mulai".
+
+### Hasil tes (panel browser bawaan, port uji terpisah 5174)
+
+| Tes | Hasil |
+|---|---|
+| Perpustakaan dan Kantor bisa dicapai; masuk dan keluar dengan E | **Lolos.** Berjalan dari lapangan ke tiap pintu → "Tekan E untuk masuk" → di dalam → "Tekan E untuk keluar" → kembali di depan pintu. Sebelum levelnya tercapai pintu menolak dengan pesan syarat |
+| Semua objek berlabel muncul; papan kata 50 kata | **Lolos.** 10 benda di perpustakaan dan 10 di kantor didekati dengan berjalan, isi panel sama dengan `vocab.json`; kedua papan menampilkan 50 baris urut id dan bisa digulir |
+| Lima percakapan Jordan dan wawancara Mr. Whitfield selesai | **Lolos.** Keenamnya (plus dua contoh seed) dijalankan sampai ringkasan; umpan balik tampil di setiap giliran (3 per percakapan Jordan, 5 di wawancara); kata dari jawaban yang dipilih tercatat "dikenal" |
+| Lima cerita bisa dibaca, kata diklik menampilkan arti, tercatat di buku catatan | **Lolos.** Kelimanya dibuka (angka dan klik), kotak arti berisi arti + dua contoh, soal dijawab lewat tombol dan klik, hasil tersimpan. Kata yang sebelumnya "baru" berubah "baru → dikenal", tersimpan, dan muncul di buku catatan |
+| Semua suara bisa dimatikan dan dinyalakan | **Lolos sejauh bisa diperiksa.** Sakelar utama mati: efek suara dan suara penduduk tidak dipanggil; nyala lagi: keduanya jalan. Sakelar per jenis juga. Aksen Inggris mengirim `en-GB`, kecepatan 0,7 mengirim rate 0,7 |
+| Progres fase sebelumnya utuh; konsol tanpa error | **Lolos.** Save gaya Fase 3d (tanpa kolom suara) dimuat utuh: kata, kotak, misi, status kosakata, perjalanan, hitungan misi harian. Jalan 2,2 m/s, lari 4,5 m/s, luncuran 0,53 m. Tidak ada error konsol |
+
+Rincian audio yang terukur: langkah kaki memanggil bunyi ubin di lapangan, aspal di jalan raya, rumput di taman; masuk kafe memanggil pintu 1× dan bel 1×; jawaban kasar memanggil nada salah, jawaban terbaik nada benar; Maya dibacakan dengan suara "Zira", pilihan untuk suara laki-laki "David".
+
+### Belum bisa diuji di browser / belum selesai
+
+- **Saya tidak bisa mendengar apa pun.** Yang terbukti hanyalah bahwa fungsi suara dipanggil dengan parameter yang benar dan `AudioContext` berstatus berjalan. Apakah langkah di aspal dan ubin terdengar berbeda, apakah nada salah terasa "lembut", apakah ambience terlalu keras, dan apakah musiknya enak, harus Anda dengar sendiri.
+- **Aksen Inggris tidak ada di perangkat uji** (hanya tiga suara en-US: David, Mark, Zira). Jadi pilihan "Inggris" di sana tetap memakai suara Amerika dengan bahasa diset `en-GB`. Di perangkat yang punya suara en-GB belum dicoba.
+- **Jenis suara penduduk adalah asumsi saya.** PLAN.md tidak menetapkannya; daftarnya ada di `VOICE_GENDER` (satu baris, mudah diubah).
+- **Tampilan** perpustakaan dan kantor diperiksa lewat satu tangkapan layar per ruang. Ruang rapat kaca dan benda kecil di meja tidak dilihat dari dekat.
+- **Kewajaran bahasa** enam percakapan dan lima cerita belum dibaca pemeriksa (menurut PLAN.md: Anda sendiri).
+- **Ulangan berjarak belum memakai kosakata `vocab.json`**; buku catatan hanya menampilkannya.
+- **Tes lompat level** belum ada; pemain baru harus melewati klinik untuk membuka perpustakaan dan perpustakaan untuk membuka kantor.
+- Brief menyebut "mobil, taksi" sebagai hal yang tidak boleh diubah. Saat Fase 3a dikerjakan keduanya belum ada di game; keduanya ditambahkan sesudahnya di Fase 2c.
+
+## Fase 3d: interior dan benda berlabel di 7 tempat
+
+### Tempat yang selesai (7 dari 7; tidak ada yang dilewati)
+
+| Tempat | Bentuk | Masuk lewat | Benda berlabel | Papan kata |
+|---|---|---|---|---|
+| Apartemen | ruang baru: kamar + dapur + ruang duduk | pintu apartemen yang sudah ada | 12 | dinding barat |
+| Pasar Harbor Market | ruang baru: aula pasar | **pintu baru** di dinding timur, di belakang kios (antara kios roti dan kios buah Azwa) | 14 | dinding selatan |
+| Sekolah Language Academy | ruang kelas Fase 2b, ditambah benda | pintu sekolah (tidak berubah) | 10 | dinding selatan |
+| Stasiun Fluent Central | ruang baru: lobi | pintu stasiun yang sudah ada | 10 | dinding selatan |
+| Terminal Bus | ruang baru: ruang tunggu | **pintu baru** di gedung krem di selatan area bus | 10 | dinding selatan |
+| Taman Riverside | area luar, tanpa pintu | — (langsung didekati) | 10 | papan berdiri di samping jalan setapak |
+| Klinik Bay Clinic | dua ruang Fase 2b, ditambah benda | pintu klinik (tidak berubah) | 10 | dinding pemisah ruang tunggu |
+
+Total benda berlabel di game: 85 (76 baru + 9 kafe). Perpustakaan dan Kantor tidak termasuk fase ini dan belum ada.
+
+**Versi save: tetap v3.** Tidak ada kolom baru; status kata tempat-tempat ini masuk ke `vocab` yang sama. Save v1 dan v2 tetap dimigrasi seperti sebelumnya.
+
+### Cara dibangun: satu tabel data, satu sistem
+
+- **`PLACE_DATA`** (di `index.html`) adalah tabel data tujuh tempat: ukuran dan warna ruang, letak pintu, letak papan kata, dan daftar benda. Tiap benda hanya berisi nama anchor (`a`), jenis bentuk (`p`), dan posisi. Tidak ada kata Inggris di tabel; teks label dibaca dari `vocab.json`.
+- **`buildPlaceFromData`** membangun tiap tempat dari tabel itu, memakai fungsi Fase 3c yang sama: `registerInterior` (pintu + fade), `addVocabObject` (label), `addVocabBoard` (papan). Tidak ada sistem kedua.
+- **`PROPS`** adalah pustaka ± 20 bentuk sederhana yang dipakai ulang (kotak, benda kecil, panel dinding, bangku, rak, tiang papan, peti, dll.). Menambah atau menggeser benda = mengubah satu baris data.
+- Tabelnya berada di dalam `index.html`, bukan berkas JSON terpisah. Alasannya: ini data tata letak (koordinat dan bentuk), bukan konten bahasa, dan berkas terpisah berarti satu salinan tertanam lagi untuk `file://`.
+- Tempat yang sudah punya ruang (sekolah, klinik) dan taman tidak diberi ruang baru; tabel hanya menambahkan benda dan papan ke koordinat yang ada.
+
+**Penghematan yang ditambahkan:** lampu ruangan hanya menyala untuk interior yang sedang dimasuki, dan lampu jalan kota dimatikan saat di dalam; di dalam ruangan jarak pandang dipendekkan ke 40 m dan peta bayangan kota tidak dihitung ulang. Terukur di panel uji: 61 draw call di lobi stasiun, 227 di lapangan; waktu per frame di dalam ± 22 ms dibanding ± 52 ms di lapangan (angka panel uji, bukan laptop Anda).
+
+### Hasil tes (panel browser bawaan, port uji terpisah 5174)
+
+| Tes | Hasil |
+|---|---|
+| Masuk dan keluar di 6 tempat berinterior | **Lolos untuk keenamnya.** Berjalan ke pintu → prompt → E → pemain di dalam → berjalan ke pintu keluar → E → kembali ke depan pintu luar. Empat pintu baru memakai "Tekan E untuk masuk/keluar"; sekolah dan klinik tetap memakai teks lamanya. Keempat pintu luar juga dicapai dengan berjalan dari jalan/lapangan |
+| Label objek muncul, jumlah sesuai daftar | **Lolos: 12 / 14 / 10 / 10 / 10 / 10 / 10.** Tiap benda didekati dengan berjalan sampai panel muncul dan isinya sama persis dengan `vocab.json`; jarak terjauh 1,29 m. Satu perbaikan saat tes: titik label kolam taman dipindah ke tepi kolam karena dari tengah tidak terjangkau (1,75 m) |
+| Papan kata menampilkan 50 kata per tempat | **Lolos di 7 tempat.** 50 baris urut id, bisa digulir, tutup dengan E/Esc, pemain tidak bergeser |
+| Status kata tersimpan setelah reload | **Lolos.** 350 kata (7 × 50) tetap "dikenal" setelah muat ulang; kata kafe dan perpustakaan yang tidak disentuh tetap "baru" |
+| Tidak ada error di konsol | **Lolos** |
+| Tempat yang sudah ada tidak rusak | **Lolos.** 18 penduduk di posisi yang sama; jalan 2,2 m/s, lari 4,5 m/s, luncuran 0,53 m; perbandingan baris kode dengan build 3c hanya menunjukkan 8 baris yang berubah, semuanya yang disengaja |
+
+Tombol Dengar juga diperiksa di ketujuh tempat (satu benda per tempat, lewat klik atau tombol F, plus satu baris di papan kata taman): teks yang dikirim ke `speechSynthesis` selalu "word. example_en" dari `vocab.json`, en-US, kecepatan 1. Suaranya sendiri tidak bisa saya dengar.
+
+### Dialog
+
+Sesuai aturan, tidak ada dialog baru. Tujuh contoh dari `dialog_seed.json` dipasang lewat adapter Fase 3c dan ditawarkan lebih dulu oleh: Jodi (apartemen), Mr. Okafor (pasar), Ms. Nita (sekolah), Daniel (stasiun), Ms. Reyes (terminal), Sam (taman), Tria (klinik). Ketujuhnya dijalankan sampai selesai dalam tes dan kata dari jawaban yang dipilih tercatat "dikenal". Percakapan lama tiap penduduk menyusul sesudahnya. Hitungan misi menjadi **x/37**.
+
+### Ketidakcocokan yang ditemukan (tidak diperbaiki; `vocab.json`, `dialog_seed.json`, `PLAN.md` tidak diubah)
+
+1. **Nama anchor tidak selalu sama dengan katanya.** Label menampilkan kata di `vocab.json`, sedangkan bendanya dibuat menurut nama anchor: ticket_counter_01 → "ticket", platform_sign_01 → "platform", exit_sign_01 → "exit", form_rack_01 → "form", fish_counter_01 → "fish", fish_counter_chicken → "chicken", bus_diorama_01 → "bus", certificate_frame_01 → "certificate", playground_swing_01 → "swing", dan tujuh peti buah/sayur → nama buah/sayurnya. Jadi di loket tiket yang berlabel adalah "ticket", bukan "ticket counter".
+2. **`clinic_dialog_01` berisi dua penutur** (`"npc": "Tria & dr. Brian"`). Mesin dialog hanya mengenal satu penutur per percakapan, jadi seluruhnya diucapkan Tria, termasuk baris ketiga yang sebenarnya milik dokter.
+3. **PLAN.md bagian 2 menetapkan pemindahan penduduk** (Afwa dan Azwa ke taman, Kiki ke pasar menggantikan Azwa, kafe hanya Maya). Brief fase ini tidak memintanya, jadi **belum dilakukan**: Afwa dan Kiki masih di depan kafe, Azwa masih di kios buah. Ruby ada di game tetapi tidak ada di daftar PLAN.
+4. **PLAN 3.3 dan 3.6 menyebut pasar dan terminal sebagai area terbuka**, sedangkan brief meminta keduanya berinterior. Saya mengikuti brief: keduanya mendapat ruang tertutup dengan pintu baru. Kios dan halte di luar tidak diubah.
+5. **PLAN 3.3 mencantumkan "cash box" dan "plastic bag"** sebagai objek pasar, tetapi `vocab.json` tidak punya anchor untuk keduanya (dan brief tidak memintanya).
+6. **Tabel status di PLAN.md** masih menulis lima tempat "Belum", padahal semuanya sudah ada.
+7. `vocab_1.json` dan `dialog_seed_1.json` masih ada di folder sebagai salinan identik dari `vocab.json` dan `dialog_seed.json`. Game hanya membaca yang tanpa akhiran.
+
+### Belum selesai / belum bisa diuji
+
+- **Ruang baru belum berpenghuni.** Jodi, Daniel, Ms. Reyes, dan para pedagang tetap di luar seperti sebelumnya; apartemen, aula pasar, lobi stasiun, dan ruang tunggu terminal hanya berisi benda dan papan.
+- **Tampilan** diperiksa lewat satu tangkapan layar per ruang baru dan satu di taman, dari satu sudut. Benda kecil (bantal, spidol, label harga, hand sanitizer) dan panel dinding tidak dilihat dari dekat; beberapa bentuk sangat sederhana.
+- **Panel dinding polos.** Papan jadwal, peta, peta rute, dan papan informasi hanya bergaris; tidak ada tulisan, karena kode tidak boleh memuat kata Inggris.
+- **Kehalusan fade, suara, dan FPS di laptop** tidak bisa dinilai dari panel ini.
+- **Keluar dari lobi stasiun** menempatkan pemain di pelataran, sehingga pengumuman stasiun bisa terpicu saat itu (jika jeda 90 detiknya sudah lewat). Belum dinilai apakah itu mengganggu.
+- **Status "dikenal" masih belum tampil di buku catatan** dan belum terhubung ke ulangan (sama seperti 3c).
+- Perpustakaan dan Kantor: belum ada bangunan, interior, maupun penduduknya.
+
+## Fase 3c: sistem interior generik + pilot Kafe Blue Heron
+
+### Yang dibangun
+
+**Sistem interior generik.** Satu interior didaftarkan dengan `registerInterior` (sepasang pintu + titik muncul), benda berlabel dengan `addVocabObject(tempat, anchor, posisi)`, dan papan daftar kata dengan `addVocabBoard`. Kode hanya menyimpan **nama anchor**; semua kata, arti, dan contoh dibaca dari `vocab.json` saat game berjalan. Fase 3d tinggal menulis fungsi bangun ruang per tempat dan menambahkan slug tempatnya ke `PILOT_PLACES`.
+
+**Pilihan teknis untuk langkah 1: ruang di koordinat jauh, dalam scene yang sama** (kafe di x = 320, jauh dari kota), bukan scene terpisah. Alasannya: tabrakan, kamera orang ketiga, penduduk, dialog, dan layar memudar yang sudah ada langsung berlaku tanpa kode kedua; sekolah dan klinik (Fase 2b) sudah memakai cara yang sama. Harganya: benda interior tetap berada di scene (belum dimuat-saat-dibutuhkan), dan bayangan matahari tidak menjangkau ke sana.
+
+**Masuk dan keluar.** Pintu coral di muka kafe diberi penanda (permata kuning melayang). Dekat pintu muncul "Tekan E untuk masuk"; E → layar memudar hitam 0,4 dtk → pemain muncul di dalam menghadap meja bar → terang kembali 0,4 dtk. Di dalam, pintu selatan berlabel "Tekan E untuk keluar" dan mengembalikan pemain ke depan pintu luar.
+
+**Interior kafe.** Meja bar di depan dengan Maya di belakangnya, rak dan mesin kopi, etalase kue di samping kasir, dua meja duduk, satu kursi dekat jendela, rak nampan, meja bumbu, papan menu di dinding barat, tanda wifi (ikon saja, tanpa label).
+
+**9 benda berlabel** (anchor → id di `vocab.json`): menu_01 → cafe_008, counter_01 → cafe_009, mug_01 → cafe_010, straw_01 → cafe_011, napkin_01 → cafe_012, bakery_case_01 → cafe_013, tray_01 → cafe_014, cashier_01 → cafe_015, window_seat_01 → cafe_016. Tiap benda punya penanda kecil dan bisa didekati sampai 0,6–0,93 m.
+
+**Label kosakata.** Dalam jarak 1,5 unit dari benda, panel di kanan layar menampilkan word, pos, meaning_id, example_en, example_id, dan tombol **Dengar** (juga tombol **F**), yang membaca "word. example_en" dengan `speechSynthesis` (en-US, kecepatan 1). Jika dua benda dalam jangkauan, yang terdekat yang tampil. Saat pertama kali tampil, kata dicatat "dikenal".
+
+**Papan menu.** Dekat papan muncul "Tekan E untuk membuka menu". E membuka daftar seluruh 50 kata `place = "cafe"`, urut id, tiap baris berisi word, pos, meaning_id, example_en, dan tombol Dengar. Bisa digulir (roda mouse, ↑ ↓, PageDown); tutup dengan E atau Esc. Saat dibuka, semua kata yang tampil dicatat "dikenal". Panel tidak menggerakkan pemain atau kamera, dan tidak bisa dibuka saat dialog.
+
+**Dialog Maya.** Maya sekarang berdiri di dalam kafe. Adapter kecil (`adaptSeedDialog`) mengubah bentuk `dialog_seed.json` (dialog_id, start, npc_en/npc_id, text_en, feedback_id, new_words per pilihan) menjadi bentuk yang dibaca mesin dialog, tanpa mengubah isi JSON. `cafe_dialog_01` ditawarkan lebih dulu; tiga percakapan lama Maya menyusul sesudahnya. Saat dialog selesai, kata di `new_words` dari pilihan yang diambil pemain dicatat "dikenal".
+
+### Versi save: **v3**
+
+- Kolom baru `"vocab": { "cafe_010": "dikenal", ... }`. Status "baru" tidak disimpan: kata yang tidak ada di `vocab` berarti "baru".
+- Migrasi berantai: **v1 → v2 → v3** saat dimuat maupun diimpor. v2 → v3 hanya menambah `vocab: {}`; tidak ada data lama yang diubah.
+- Salinan data sebelum migrasi disimpan sekali di `lingo-district-save-v1-backup` atau `lingo-district-save-v2-backup`. Versi lain (mis. 4) ditolak dengan pesan.
+
+### Hasil tes (di panel browser bawaan, lewat port uji terpisah 5174)
+
+| Tes | Hasil |
+|---|---|
+| Masuk dan keluar kafe dengan E, fade berjalan | **Lolos.** Berjalan dari lapangan ke pintu → prompt "Tekan E untuk masuk" → pemain pindah ke dalam pada ± 0,4 dtk → kembali bisa bergerak. Keluar mengembalikan ke depan pintu luar. Layar gelap di tengah pudar terlihat di satu tangkapan layar |
+| Label objek muncul saat mendekat, hilang saat menjauh | **Lolos untuk 9 benda.** Panel muncul dengan isi persis sama dengan `vocab.json`; hilang pada jarak 1,50–1,53 |
+| Tombol "Dengar" membaca kata dengan benar | **Lolos sejauh bisa diperiksa.** Teks yang dikirim ke `speechSynthesis`: "mug. I love this ceramic mug.", lang en-US, rate 1, suara en-US; browser melapor sedang berbicara. Tombol F sama. Saya tidak bisa mendengarnya |
+| Setelah reload, status kata tetap tersimpan | **Lolos.** 9 kata benda, lalu 50 kata setelah papan menu, tetap "dikenal" setelah muat ulang; kata tempat lain tetap "baru" |
+| Dialog Maya terbuka dan kata baru tercatat | **Lolos.** E di depan bar membuka `cafe_dialog_01`; tiga giliran selesai ★★★; cafe_020, 003, 001, 004, 041, 006 menjadi "dikenal" |
+| Tidak ada error di konsol | **Lolos.** Hanya catatan log biasa |
+| Tempat lain di kota tidak berubah | **Lolos, dengan dua pengecualian yang disengaja** (lihat di bawah). 17 penduduk lain di posisi yang sama; pintu sekolah masuk-keluar; label bench; jalan 2,2 m/s, lari 4,5 m/s, luncuran 0,53 m |
+| Papan menu: terbuka dengan E, 50 kata, bisa digulir, bisa ditutup | **Lolos.** 50 baris urut id cafe_001–cafe_050, isi cocok dengan `vocab.json`; tinggi isi 3220 px dalam area 641 px, gulir berfungsi; tutup dengan E dan dengan Esc; pemain tidak bergerak saat W ditekan |
+| Dengar di papan menu, status tercatat setelah reload | **Lolos sejauh bisa diperiksa.** Baris ke-42 mengirim "croissant. I'll have a croissant too." (en-US, rate 1); 50 status tersimpan dan bertahan setelah muat ulang |
+
+Juga diperiksa: save v2 gaya Fase 2b dimuat utuh sebagai v3 (kata, misi, level, misi harian, waktu); kamera tidak pernah keluar dari dinding kafe dalam sapuan 240 frame; pemain level A0 ditolak di pintu kafe dengan pesan syarat.
+
+### Yang ikut berubah di luar interior kafe (disengaja)
+
+1. **Maya pindah dari depan kafe ke dalam kafe.** Tempat lamanya di bawah kanopi sekarang kosong. Kiki dan Afwa tetap di luar.
+2. **Dua pelanggan pagi yang "mengobrol" digeser ± 3 m ke timur.** Di posisi lama mereka berdiri tepat di jalur menuju pintu dan menjepit pemain; ini ditemukan saat tes.
+3. **Warna layar memudar menjadi hitam** (sebelumnya navy), dan itu berlaku juga untuk pintu sekolah/klinik dan fast travel karena lapisannya sama.
+4. Hitungan misi menjadi **x/30** (tambah `cafe_dialog_01`); petunjuk bawah mendapat "F Dengar".
+
+### Masalah isi dan penamaan yang ditemukan (tidak diperbaiki, sesuai batasan)
+
+1. **Nama berkas berbeda dari brief.** Di folder: `PLAN_1.md`, `vocab_1.json`, `dialog_seed_1.json`. Game membaca `vocab.json` dan `dialog_seed.json`, jadi saya membuat **salinan identik** dengan nama itu (aslinya tidak disentuh). Sekarang ada dua salinan; tentukan mana yang menjadi sumber.
+2. **Id dialog:** brief menyebut `kafe_dialog_01`, isi berkas `cafe_dialog_01`. Yang dipakai adalah yang ada di berkas.
+3. **`new_words` ada di tiap pilihan, bukan di tingkat dialog.** Saya menafsirkan "kata di new_words" sebagai kata dari pilihan yang diambil pemain. Akibatnya jawaban kasar (new_words kosong) tidak mencatat apa pun.
+4. **`PLAN_1.md` bagian 2 belum mutakhir:** sekolah, stasiun, terminal, taman, dan klinik tertulis "Belum", padahal sudah ada sejak Fase 2a/2b. Ruby ada di game tetapi tidak ada di daftar NPC PLAN. Afwa masih di kafe (PLAN belum memutuskan).
+5. **"wifi sign"** tercantum sebagai objek kafe di PLAN 3.2, tetapi `vocab.json` tidak punya objek untuk itu (hanya frasa "wifi", cafe_029). Sesuai brief, tanda wifi dibuat sebagai dekorasi tanpa label.
+6. **Frasa cafe_047 "that's four dollars"** tidak muncul persis di `cafe_dialog_01` (Maya berkata "That'll be four dollars") dan tidak ada di new_words mana pun.
+7. **Dua kamus berjalan berdampingan.** Buku catatan dan ulangan (Tab, U) masih memakai kamus lama di `content/dialog.json` dengan kunci kata; status "dikenal" memakai id `vocab.json`. Kata seperti "coffee" ada di keduanya dan tidak saling tahu.
+
+### Belum selesai / belum bisa diuji
+
+- **Suara tidak bisa saya dengar.** Yang terbukti hanya teks, bahasa, dan kecepatan yang dikirim ke browser.
+- **Kehalusan pudar** hanya terlihat dari satu tangkapan layar di tengah transisi; pengukuran opasitas dari skrip tidak bergerak di panel ini.
+- **Status "dikenal" belum ditampilkan di buku catatan** dan belum terhubung ke ulangan berjarak; saat ini hanya terlihat di panel label dan di kepala papan menu.
+- **Interior 9 tempat lain** (Fase 3d) belum. Sekolah dan klinik punya ruang dari Fase 2b, tetapi belum punya benda berlabel dari `vocab.json`.
+- **Sembilan dialog seed lain** dimuat tetapi sengaja belum dipakai.
+- **Klik pada tombol Dengar membutuhkan kursor;** jika pointer lock aktif di Chrome asli, pakai tombol F. Itu belum diuji dengan pointer lock sungguhan.
+- **Pilihan jawaban di dialog seed tidak menampilkan terjemahan `text_id`;** datanya terbawa oleh adapter tetapi panel dialog belum punya tempatnya.
+- Dibuka lewat `file://`, game memakai salinan tertanam; `index.html` kini ± 375 KB. Setelah mengubah `vocab.json` atau `dialog_seed.json`, jalankan `node tools/sync-dialog.js`.
+
+## Fase 2b: sekolah, klinik, misi harian, fast travel, level
+
+### Daftar tempat yang sudah ada
+
+| # | Tempat | Level buka | Letak | Interior | Penduduk | Percakapan |
+|---|---|---|---|---|---|---|
+| 1 | Apartemen | A0 | barat lapangan | belum | Naufal, Ruby, Ai, Jodi | 4 |
+| 2 | Blue Heron Café | A1 | utara lapangan | belum | Maya, Afwa, Kiki | 5 |
+| 3 | Harbor Market | A1 | timur lapangan | terbuka (kios) | Mr. Okafor, Ojak, Hayat, Azwa, Adam | 7 |
+| 4 | Language Academy | A1 | ujung barat jalan raya | **ada** (ruang kelas) | Ms. Nita + 5 siswa | 4 |
+| 5 | Stasiun Fluent Central | A2 | tengah distrik selatan | belum | Daniel | 2 + 3 pengumuman |
+| 6 | Terminal Bus | A2 | tenggara | terbuka | Ms. Reyes | 2 |
+| 7 | Taman Riverside | A2 | barat daya | terbuka | Sam | 2 |
+| 8 | Bay Clinic | B1 | ujung timur jalan raya | **ada** (ruang tunggu + ruang periksa) | Tria, dr. Brian + 2 pasien | 4 |
+
+Total 18 penduduk berdialog, 30 percakapan, 115 kata. Perpustakaan dan Kantor (peta PDF) belum ada.
+
+Sekolah dan klinik dicapai dengan berjalan: lewat Jalan Stasiun ke jalan raya, lalu ke barat (sekolah) atau ke timur (klinik). Waktu lari terukur: kafe → pintu sekolah 19 dtk, pasar → pintu klinik 15 dtk.
+
+### Percakapan baru
+
+| Tempat | Penduduk | Percakapan (`id`) | Kata baru |
+|---|---|---|---|
+| Sekolah | Ms. Nita | Kelas harian: kosakata kelas (`school_vocab_01`) | whiteboard, pen, notebook |
+| | | Kelas harian: tata bahasa ringan (`school_grammar_01`) — likes / doesn't like | grammar, sentence, correct |
+| | | Latihan berpasangan (`school_pair_01`) — Ms. Nita berperan sebagai turis | practice, a little, you're welcome |
+| | | Tantangan mingguan: pesanan untuk tiga orang (`school_boss_01`, 4 giliran, bertanda `"boss": true`) | order, each, all together |
+| Klinik | Tria | Mendaftar di resepsionis (`clinic_register_01`) | appointment, form, fill in |
+| | dr. Brian | Menjelaskan keluhan (`clinic_symptom_01`) | headache, sore throat, fever |
+| | | Mendengar penjelasan dokter (`clinic_explain_01`) | a cold, rest, feel better |
+| | | Instruksi obat dan janji temu (`clinic_medicine_01`) | medicine, twice a day, after meals |
+
+Struktur sama seperti bagian 06 (tiga pilihan best / ok / rude + umpan balik). Dua kolom opsional baru di `dialog.json`: `"requires"` (percakapan dr. Brian baru bisa dimulai setelah mendaftar ke Tria) dan `"travel"` (percakapan beli tiket membuka pilihan tujuan).
+
+### Interior dan pintu
+
+- Tekan **E** di pintu ("Masuk ke Language Academy" / "Masuk ke Bay Clinic"). Layar memudar 0,4 dtk, pemain muncul di dalam, layar terang lagi 0,4 dtk. Keluar dengan E di pintu "EXIT".
+- **Ruang kelas:** papan tulis, meja guru, 12 meja-kursi dengan lorong tengah, 5 siswa duduk, Ms. Nita di depan papan tulis.
+- **Klinik:** ruang tunggu dengan meja resepsionis (Tria), kursi tunggu dan 2 pasien; ambang pintu "DOCTOR" ke ruang periksa dengan ranjang, meja dokter, lemari obat, dan dr. Brian.
+- Interior dibangun di luar kota (jauh dari peta) dan hanya bisa dicapai lewat pintu. Prompt pintu hanya muncul jika tidak ada penduduk yang aktif.
+
+### Level dan pembukaan tempat
+
+| Level | Syarat | Tempat yang terbuka |
+|---|---|---|
+| A0 | awal | Apartemen |
+| A1 | tutorial selesai/dilewati, atau satu percakapan tetangga selesai | Kafe, Pasar, Sekolah |
+| A2 | 6 percakapan selesai di apartemen/kafe/pasar/sekolah | Stasiun, Terminal, Taman |
+| B1 | 4 percakapan selesai di stasiun/terminal/taman | Klinik |
+
+- Tempat terkunci tetap bisa didatangi dengan berjalan, tetapi penduduknya belum mau bicara dan pintunya belum terbuka; muncul pesan berisi syaratnya. Tujuan terkunci tidak muncul di fast travel.
+- Level dan tempat terbuka disimpan (`player.level`, `world.unlocked`). Level tidak pernah turun dan tempat tidak pernah terkunci lagi.
+
+### Sistem misi harian
+
+- Setiap hari kalender dibuat **satu misi utama** dan **satu misi kecil**, dipilih dari yang sudah ada di game berdasarkan tanggal (hari yang sama selalu memberi misi yang sama untuk keadaan yang sama).
+- **Misi utama:** menyelesaikan satu percakapan tertentu. Hanya dipilih dari percakapan yang memang bisa dimulai sekarang (tempat terbuka, prasyarat terpenuhi), mendahulukan yang belum pernah selesai. Hadiah +30 XP.
+- **Misi kecil** (+15 XP), salah satu dari: mengulang N kata (hanya jika ada ≥ 3 kata jatuh tempo), mengunjungi sebuah tempat yang terbuka, menjawab benar satu pengumuman stasiun, atau menemukan benda berlabel (bench / lamp / bicycle).
+- Selesai otomatis saat percakapan atau tugasnya selesai; muncul pemberitahuan dan langsung tersimpan.
+- **Tampil di HUD** (kartu kiri atas, setelah tutorial; selama tutorial ada baris "Misi hari ini: tekan J") dan di **panel J**: dua misi hari ini, level dan kemajuan ke level berikutnya, serta daftar tempat (terbuka/terkunci, x/y percakapan).
+
+### Fast travel
+
+- Selesaikan "Beli tiket kereta" dengan Daniel → muncul "Tiket ke mana?" berisi **hanya tempat yang sudah terbuka** (stasiun sendiri tidak ditampilkan). Pilih dengan angka atau klik; layar memudar dan pemain tiba di depan tempat itu. Esc = tidak jadi.
+- Pertama kali, Daniel menawarkan "Tanya jadwal kereta" dulu; sesudah kedua percakapannya selesai, bicara dengan Daniel selalu membuka pembelian tiket.
+
+### Skema progres v2 dan migrasi
+
+- Data simpan sekarang `"v": 2`. Tambahan: `player.level`, `world.unlocked`, `world.trips`, `daily`, `dailyCount`.
+- Data `"v": 1` (Fase 1, 1b, 2a) **dimigrasi otomatis** saat dimuat maupun saat diimpor: kata, kotak, tanggal ulang, bintang, XP, tutorial, dan waktu dipertahankan; level dan tempat terbuka dihitung dari percakapan yang sudah selesai (tempat yang pernah Anda selesaikan percakapannya langsung terbuka).
+- Salinan data v1 asli disimpan sekali di kunci `lingo-district-save-v1-backup`. Versi lain (mis. `"v": 3`) ditolak dengan pesan.
+
+### Hasil uji kriteria (skrip di panel browser bawaan)
+
+| # | Kriteria | Hasil |
+|---|---|---|
+| 1 | Sekolah dan klinik bisa dicapai dan percakapannya selesai | **Lolos.** Jalan kaki dari kafe ke pintu sekolah dan dari pasar ke pintu klinik tanpa macet; masuk lewat E; di dalam berjalan ke Ms. Nita, Tria, dan dr. Brian; kedelapan percakapan selesai ★★★ dengan 3 kata masing-masing; keluar lewat E kembali ke depan pintu |
+| 2 | Misi harian muncul dan tercatat selesai | **Lolos.** Misi utama (Jodi) selesai saat percakapannya selesai (+30 XP), misi kecil selesai saat label "bench" terlihat (+15 XP); keduanya tersimpan dan tetap selesai setelah muat ulang. Hari berikutnya memberi misi baru. Jenis misi kecil lain (ulangan 5 kata, pengumuman, kunjungan) juga diselesaikan lewat kejadian sungguhan |
+| 3 | Fast travel berfungsi dan hanya menampilkan tempat terbuka | **Lolos.** Di level A2 daftar berisi 6 tujuan tanpa klinik; di B1 klinik ikut muncul. Memilih Harbor Market memindahkan pemain ke depan pasar. Esc membatalkan |
+| 4 | Progres lama tetap bisa dimuat | **Lolos.** Data v1 gaya Fase 1 dan gaya Fase 2a dimuat dan diimpor: semua kata dan percakapan utuh, versi menjadi 2, cadangan v1 tersimpan |
+
+Tambahan yang diperiksa: kafe dan pintu sekolah menolak di A0, pintu klinik menolak di A2 (dengan pesan syarat); dr. Brian menolak sebelum mendaftar ke Tria; kamera tidak pernah keluar dari dinding klinik dalam sapuan 360 frame; jalan 2,2 m/s, lari 4,5 m/s, luncuran 0,53 m tetap sama.
+
+### Kejadian saat pengujian yang perlu Anda ketahui
+
+Saat menguji migrasi, saya menimpa data simpan di `localhost:5173` yang ternyata progres Anda yang sedang bermain di tab pratinjau (XP 100, 10 kata, 4 percakapan). Sesi Anda masih hidup di tab itu, jadi data saya pulihkan dari sana ke penyimpanan browser, dan saya juga menaruh salinannya di `lingo-district-save-v1-backup`. Sisa pengujian saya pindahkan ke port lain (5174) supaya terpisah. **Mohon periksa setelah memuat ulang:** layar awal seharusnya menulis "Progres ditemukan (data lama dimigrasi ke versi 2): 10 kata…". Itu sekaligus menjadi uji migrasi dengan data asli Anda.
+
+### Belum bisa diuji di browser untuk putaran ini
+
+- **Layar memudar.** Pengujian berjalan di tab latar belakang, tempat animasi CSS tidak bergerak. Saya hanya bisa memastikan urutannya (mode terkunci → pindah → kembali bermain) dan bahwa lapisan pemudar dinyalakan; apakah pudarnya terlihat halus 0,4 dtk belum saya lihat.
+- **Tampilan interior** hanya dari empat tangkapan layar (kelas siang, klinik siang dan malam, ruang periksa). Kelas pada malam hari, dan kamera saat pemain rapat ke dinding atau di ambang pintu klinik, belum dilihat. Tangkapan pertama terlalu terang, lalu lampu ruangan saya turunkan; hasil akhirnya hanya dicek sekali.
+- **Kamera dialog di dalam ruangan** (terutama Tria yang rapat ke dinding dan Ms. Nita di depan papan tulis) tidak dilihat satu per satu.
+- **Misi harian pada hari kalender sungguhan.** Pergantian hari diuji dengan memajukan tanggal buatan, bukan menunggu tengah malam.
+- **Rasa progres level.** Apakah 6 dan 4 percakapan terasa pas, dan apakah pemain baru mengerti kenapa Maya belum mau bicara di A0, hanya bisa dinilai dengan memainkannya.
+- **Suara** untuk delapan percakapan baru, **FPS** dengan dua interior tambahan, **pointer lock**, `file://` asli, dan unduhan file ekspor: masih terbuka seperti sebelumnya.
+- Kewajaran kalimat Inggris dan umpan balik: ditulis dan dibaca ulang sendiri, belum oleh penutur asli atau guru.
+
+### Asumsi putaran ini
+
+1. **Sekolah dan klinik menggantikan dua gedung latar** di ujung barat dan timur jalan raya distrik selatan.
+2. **"Terkunci" tidak memakai penghalang fisik.** Pemain tetap bebas berjalan ke mana pun; yang dikunci adalah dialog, pintu, dan tujuan fast travel.
+3. **Sekolah dibuka di A1** (seperti peta PDF) walau letaknya di distrik selatan; **klinik di B1**.
+4. **Bahasa percakapan klinik tetap A2** supaya terjangkau, walau tempatnya berlabel B1.
+5. **Tes lompat level** (jalan pintas di PDF) belum ada.
+6. **"Tantangan mingguan" belum berjadwal mingguan**: ia percakapan keempat Ms. Nita, terbuka setelah tiga lainnya.
+7. **Siswa dan pasien bukan penduduk**: tanpa nama, prompt, atau dialog.
+8. **Misi harian memakai tanggal perangkat**, sama seperti ulangan; `?maju=N` ikut memajukannya.
+9. **Selama tutorial, kartu HUD tetap menampilkan tutorial**; misi harian terlihat lewat J dan pindah ke HUD setelah tutorial selesai.
+10. Lampu di dalam ruangan menyala tetap; siklus siang-malam hanya sedikit memengaruhi interior.
+
+## Fase 2a: stasiun, terminal, taman, pengumuman, siklus waktu
+
+### Tempat baru
+
+Kota sekarang punya **distrik selatan**. Jalannya: dari sisi selatan lapangan, masuk **Jalan Stasiun** (lorong 8 m di antara gedung krem dan lavender, di bawah papan "Station · Bus Terminal · Park"), lalu sampai di jalan raya dengan penyeberangan. Tidak ada teleport atau jalan pintas; satu-satunya akses adalah lorong itu.
+
+| Tempat | Letak | Isi |
+|---|---|---|
+| Stasiun Fluent Central | tengah-selatan, di seberang penyeberangan | gedung biru dengan kanopi, pintu, jam yang menunjukkan waktu game, papan keberangkatan, loket tiket (Daniel), bangku tunggu |
+| Terminal Bus | tenggara, kiri jalan dari arah stasiun ke timur | kios informasi (Ms. Reyes), halte beratap B dan C, dua bus parkir (12 Riverside, 7 Harbor) |
+| Taman Riverside | barat daya | gerbang taman, rumput, jalan setapak, pohon, bunga, bangku, pagar tepi sungai, Sam dengan gitar |
+
+Di sekelilingnya ada gedung latar dan sungai di selatan taman. Waktu tempuh lari (terukur): kafe → stasiun 12,5 dtk, kafe → terminal 16 dtk, kafe → taman 17 dtk; dari pasar 9–14 dtk.
+
+### Penduduk baru (total 15)
+
+| Penduduk | Tempat dan peran | Baju | Percakapan (`id`) | Kata baru |
+|---|---|---|---|---|
+| Daniel | Stasiun · petugas loket, cepat dan singkat | merah marun + topi | Tanya jadwal kereta (`station_schedule_01`) | leave, platform, on time |
+| | | | Beli tiket kereta (`station_ticket_01`) | ticket, one-way, return |
+| Ms. Reyes | Terminal · petugas informasi, tegas tapi membantu | teal tua | Tanya rute bus (`terminal_route_01`) | which bus, every, how long |
+| | | | Tanya arah ke stasiun (`terminal_direction_01`) | how do I get to, go straight, on your left |
+| Sam | Taman · musisi jalanan, santai | biru + topi coral + gitar | Ngobrol soal hobi (`park_hobby_01`) | music, guitar, free time |
+| | | | Ngobrol soal cuaca (`park_weather_01`) | sunny, rain, umbrella |
+
+Semua level A2, struktur sama seperti sebelumnya (tiga pilihan best / ok / rude + umpan balik + kalimat penutup), tepat 3 kata baru per percakapan. Percakapan kedua tiap penduduk terbuka setelah yang pertama selesai. Hitungan misi menjadi **x/21**.
+
+### Pengumuman stasiun
+
+- Disimpan di `content/dialog.json` bagian `announcements` (3 pengumuman, masing-masing satu pertanyaan tiga pilihan dan satu kata baru: delayed, passenger, close).
+- Diputar otomatis saat pemain melangkah masuk ke pelataran stasiun (area di depan gedung, x −11..11, z 44,6..51,9). Jeda 90 detik sebelum bisa terpicu lagi. Yang belum dijawab benar didahulukan.
+- **Dengan suara:** teks disembunyikan dulu (latihan mendengar). R mengulang, S memutar 0,7×, T menampilkan teks. Setelah menjawab, teks dan terjemahannya tampil.
+- **Tanpa suara:** teks pengumuman langsung tampil dengan tulisan "Suara tidak tersedia".
+- Jawaban benar: +10 XP pertama kali, kata baru masuk buku catatan. Gerak terkunci selama panel terbuka; Esc menutup.
+
+### Siklus waktu
+
+- **1 menit nyata = 1 jam game** (terukur tepat 1,000 jam per 60 dtk); sehari penuh = 24 menit. Mulai pukul 08.00. Jam dan fase tampil di kartu kiri atas ("Pagi · 08.10") dan di jam gedung stasiun.
+- Fase: Pagi 05–11, Siang 11–15, Sore 15–18.30, Malam 18.30–05.
+- Yang berubah: warna langit dan kabut, warna dan kekuatan matahari, cahaya sekitar, arah bayangan (berputar pelan dan terus-menerus), lampu jalan, jendela gedung yang menyala saat malam, dan 7 lampu titik di kafe, pasar, apartemen, stasiun, terminal, taman.
+- **Kafe lebih ramai di pagi hari:** 6 pelanggan tambahan (dua antre di gerobak Afwa, satu duduk di meja, satu di dekat pintu, dua mengobrol) muncul hanya pada fase Pagi. Mereka tidak punya dialog. Mereka tidak akan muncul tepat di atas pemain.
+- Waktu ikut tersimpan (kolom opsional `world.time`; skema tetap `"v": 1`).
+- Untuk mencoba: `index.html?jam=22` memulai pada pukul 22.00; dari konsol `LINGO.setHour(17.5)`.
+
+### Hasil uji kriteria (skrip di panel browser bawaan, `http://localhost:5173`)
+
+| # | Kriteria | Hasil |
+|---|---|---|
+| 1 | Ketiga tempat dicapai dengan berjalan, percakapan berjalan sampai akhir | **Lolos.** Pemain digerakkan dengan W + Shift melalui titik-titik rute dari depan kafe dan dari pasar ke tiap tempat (6 perjalanan): tidak pernah macet, prompt E muncul di jarak 1,65–1,72 m, dan keenam percakapan selesai ★★★ dengan 3 kata masuk buku catatan |
+| 2 | Pengumuman stasiun terdengar atau teksnya tampil | **Lolos sejauh bisa diperiksa.** Saat masuk pelataran: panel terbuka, `speechSynthesis` melapor sedang berbicara, teks tersembunyi. Dengan suara dipaksa gagal: teks langsung tampil, tanpa error. Jawaban benar dan salah keduanya memberi umpan balik |
+| 3 | Siklus waktu berubah lancar dan tidak mengganggu gerakan | **Lolos.** Disampel tiap 1/60 dtk selama 24 jam: perubahan terbesar per frame 0,0002 (kekuatan matahari) dan 0,0003 (warna langit); tidak ada lompatan di pergantian hari. Di keempat fase: jalan 2,2 m/s, lari 4,5 m/s, berhenti dalam 16 frame dengan luncuran 0,53 m — sama persis |
+| 4 | Progres Fase 1 dan 1b tetap utuh | **Lolos.** Data simpan gaya lama (tanpa `world`) dimuat tanpa perubahan: kata, kotak, tanggal ulang, bintang, XP sama. Setelah bermain di tempat baru, data lama tetap ada dan skema tetap v1 |
+
+### Yang diubah pada kode lama (minimal)
+
+- Deretan gedung selatan lapangan dibelah untuk lorong; satu pohon digeser dari depan lorong.
+- Dinding pengaman tak terlihat diganti agar mengikuti bentuk baru (lapangan + lorong + distrik).
+- Fungsi tabrakan mendapat satu baris: penghalang yang sedang nonaktif (pelanggan pagi yang belum muncul) dilewati.
+- Area bayangan matahari diperlebar agar mencakup distrik selatan; kabut sedikit dijauhkan.
+- `CFG` gerak dan kamera, mesin dialog, ulangan, dan format simpan tidak disentuh.
+
+### Belum bisa diuji di browser untuk putaran ini
+
+- **Suara pengumuman.** Saya hanya tahu browser melapor "sedang berbicara". Apakah terdengar jelas sebagai pengumuman, dan apakah kecepatannya pas untuk A2, belum dinilai.
+- **Siklus waktu dalam waktu nyata.** Kelancaran diukur dari angka per frame dan lima tangkapan layar (pagi, siang, sore, malam di stasiun, malam di lapangan), bukan dengan menonton 24 menit penuh. Bayangan yang berputar pelan bisa terlihat "merayap" di tepinya; itu belum saya lihat sendiri.
+- **Kenyamanan malam.** Dari tangkapan layar malam masih terbaca, tetapi terlalu gelap atau tidak di layar laptop Anda belum diketahui. Jendela gedung menyala serentak dan seragam.
+- **FPS.** Distrik baru menambah banyak benda, 7 lampu titik, dan area bayangan lebih luas (ketajaman bayangan turun sedikit). Belum diukur di laptop.
+- **Rute lain.** Uji jalan memakai rute yang saya tentukan. Menyusuri tepi distrik, pagar sungai, sela bus, belakang kios informasi belum dicoba satu per satu.
+- **Kamera di lorong dan dekat bus.** Tidak ada uji khusus kamera di lorong 8 m; kamera seharusnya maju saat rapat ke dinding seperti di Fase 0.
+- **Pengumuman memotong langkah.** Panel pengumuman terbuka otomatis dan mengunci gerak; apakah itu terasa mengganggu saat hendak ke loket Daniel hanya bisa dinilai dengan memainkannya.
+- **Munculnya pelanggan pagi** (membesar dalam 0,6 dtk) dan hilangnya saat siang belum dilihat sebagai gerakan.
+- Kewajaran kalimat Inggris dan umpan balik: ditulis dan dibaca ulang sendiri, belum oleh penutur asli.
+- Pointer lock, `file://` asli, unduhan file ekspor: masih terbuka seperti sebelumnya.
+
+### Asumsi putaran ini
+
+1. **Ketiga tempat diletakkan di satu distrik selatan** yang terhubung lewat satu lorong, bukan disebar seperti peta PDF (di sana Klinik dan Sekolah berada di antaranya; keduanya belum ada).
+2. **Percakapan cuaca Sam memakai bentuk lampau** ("It was so sunny today") supaya tetap masuk akal saat dimainkan malam hari.
+3. **Arah dari Ms. Reyes cocok dengan peta:** dari kios informasi berjalan lurus ke barat, stasiun memang di sebelah kiri.
+4. **Pengumuman dicatat di `missions`** dengan id-nya sendiri, jadi ikut terekspor; jumlah "percakapan" di pesan impor ikut menghitungnya.
+5. **Pelanggan pagi bukan penduduk:** tidak punya nama, prompt, atau dialog.
+6. **Malam tidak menutup apa pun:** semua penduduk tetap di tempat sepanjang hari. Jadwal harian belum ada.
+7. Tulisan "Fase 1" di kartu kiri atas diganti "Fase 2".
+
+## Penambahan penduduk (Fase 1b)
+
+Kota sekarang berisi **12 penduduk**: 3 lama (Ruby, Maya, Mr. Okafor) + 9 baru. Semua dibuat dengan fungsi `makeCharacter` yang sama; tiap orang punya warna baju sendiri.
+
+| Penduduk | Tempat dan peran | Posisi | Baju | Percakapan (`id`) | Level | Kata baru |
+|---|---|---|---|---|---|---|
+| Naufal | Apartemen · tetangga, pemandu tutorial | depan-kanan titik awal | teal | Kenalan dengan Naufal (`apartment_naufal_01`) | A1 | new, next door, help |
+| Ai | Apartemen · tetangga yang banyak bertanya | dekat kotak surat | mint | Tetangga yang banyak bertanya (`apartment_ai_01`) | A1 | where are you from, student, city |
+| Jodi | Apartemen · penjaga lobi | samping pintu apartemen | seragam biru + topi | Ambil kiriman di lobi (`apartment_jodi_01`) | A2 | mail, package, sign |
+| Afwa | Kafe · barista cepat | gerobak kopi di kiri kafe | ungu + celemek coral | Pesan cepat di gerobak kopi (`cafe_afwa_01`) | A1 | tea, sandwich, cookie |
+| Kiki | Kafe · pelanggan yang membaca | duduk di bangku meja luar, memegang buku | merah muda | Obrolan santai di meja kafe (`cafe_kiki_01`) | A2 | weather, beautiful, book |
+| Azwa | Pasar · penjual buah, suka menawar | kios buah kedua (paling selatan) | oranye + celemek mint | Menawar pisang (`market_azwa_01`) | A2 | banana, bunch, extra |
+| Ojak | Pasar · penjual sayur, irit kata | kios sayur | hijau + topi cokelat | Beli sayur (`market_ojak_01`) | A1 | carrot, tomato, half |
+| Adam | Pasar · pembeli pencari oleh-oleh | lorong pasar, membawa ransel | biru langit | Bantu pembeli mencari oleh-oleh (`market_adam_01`) | A2 | looking for, souvenir, gift |
+| Hayat | Pasar · penjual roti yang sabar | kios roti | terakota + topi krem | Roti isi apa? (`market_hayat_01`) | A2 | bread, inside, cheese |
+
+Setiap percakapan baru: 2–3 giliran dengan tiga pilihan (best / ok / rude + umpan balik), satu kalimat penutup, dan tepat 3 kata baru. Total 27 kata baru; kamus menjadi 70 kata.
+
+**Hasil uji kriteria** (skrip di panel browser bawaan, lewat `http://localhost:5173`):
+
+| # | Kriteria | Hasil |
+|---|---|---|
+| 1 | Semua 9 penduduk bisa didekati dan dialognya berjalan | **Lolos.** Untuk tiap penduduk (12 termasuk yang lama): pemain berjalan dengan W sampai prompt E muncul, lalu dialog diselesaikan sampai ringkasan ★★★. Percakapan yang terbuka selalu milik penduduk yang didekati |
+| 2 | Kata baru masuk buku catatan | **Lolos.** Tiap percakapan baru menambah tepat 3 kata; buku catatan berisi 45 baris setelah 12 percakapan |
+| 3 | Progres tetap ada setelah refresh | **Lolos.** Setelah muat ulang: 45 kata, 12 percakapan selesai, kesembilan percakapan baru tercatat selesai |
+| 4 | Tidak ada yang tersangkut atau berdiri di dalam bangunan | **Lolos, dengan satu catatan.** Tidak ada penduduk di dalam gedung, di luar lapangan, atau menimpa penduduk lain. Kiki sengaja duduk di bangku yang termasuk area tabrakan meja; itu satu-satunya tumpang-tindih. Penduduk tidak berjalan, jadi tidak bisa tersangkut |
+
+Jarak saat prompt muncul: 1,75–1,78 m untuk yang berdiri bebas, 2,07 m untuk penjual di balik meja kios (batas 2,2 m). Hanya satu penduduk aktif di setiap pengujian.
+
+**Yang berubah di dunia:**
+- Gerobak kopi baru (untuk Afwa) di depan gedung mint, kiri kafe.
+- Kios pakaian menjadi **kios roti** (Hayat); ditambah **kios buah kedua** (Azwa) di selatan; lantai pasar diperpanjang; satu pohon di pojok tenggara dihapus.
+- Karakter mendapat pilihan baru: ransel, buku, pose duduk, pose membaca. Kiki menunduk ke bukunya dan baru menoleh saat pemain mendekat (< 4 m).
+- **Tutorial sekarang dipandu Naufal** (langkah 4: "Dekati Naufal…"). Percakapan Ruby "Sapa tetangga" menjadi percakapan biasa, sehingga hitungan misi menjadi **x/15** (16 percakapan dikurangi 1 tutorial).
+
+**Belum bisa diuji di browser untuk putaran ini:**
+- Uji berjalan dilakukan dari satu arah datang per penduduk, di tab latar belakang yang digerakkan skrip. Mendekat dari arah lain (terutama memutari gerobak Afwa atau lewat belakang kios) belum dicoba.
+- Tampilan hanya diperiksa lewat tiga tangkapan layar (apartemen, kafe, pasar) di jendela kecil. Ai, Ojak, dan Afwa tidak terlihat jelas di tangkapan itu; pose duduk Kiki terlihat wajar dari depan saja.
+- Kamera dialog untuk sembilan penduduk baru tidak dilihat satu per satu. Yang paling perlu dicek: Afwa (rapat ke dinding), Jodi (rapat ke dinding apartemen), Kiki (duduk, lebih rendah dari bidikan kamera).
+- Suara tetap tidak bisa saya dengar; tiap penduduk baru diberi tinggi nada berbeda, belum dinilai.
+- Kewajaran kalimat Inggris dan umpan balik Indonesia saya tulis dan baca ulang sendiri; belum dibaca penutur asli atau guru.
+- Pointer lock, `file://` asli, dan unduhan file ekspor masih terbuka seperti sebelumnya.
+
+## Kriteria selesai Fase 1
+
+| # | Kriteria | Hasil |
+|---|---|---|
+| 1 | Satu percakapan kafe selesai dari awal sampai akhir | **Lolos.** "Pesan kopi" dengan Maya: E → 3 giliran (tombol 1/2/3, Enter, Spasi, dan klik) → kalimat penutup → ringkasan bintang → kembali bermain |
+| 2 | Kata baru masuk buku catatan | **Lolos.** 6 kata (coffee, please, hot, iced, for here, to go) muncul di buku catatan dengan arti, contoh, tempat, kotak, tanggal ulang |
+| 3 | Progres tetap ada setelah refresh | **Lolos.** Setelah muat ulang: 6 kata, XP 26, 1 percakapan; layar awal menulis "Progres ditemukan"; Maya lanjut ke percakapan berikutnya |
+| 4 | Ekspor dan impor berfungsi | **Lolos lewat kotak teks.** Ekspor → hapus progres → impor = data kembali persis. Jalur file belum bisa saya periksa (lihat di atas) |
+
+## Yang sudah berfungsi (Fase 1)
+
+**Dunia**
+- Apartemen "Fluent Apartments" di sisi barat sebagai titik awal; pemain muncul di depan pintunya.
+- Pasar "Harbor Market" di sisi timur: gerbang berspanduk, empat kios (sayur, buah, roti, buah).
+- Dua belas penduduk (lihat tabel di atas untuk sembilan yang baru). Semua menoleh ke pemain; hanya satu yang aktif pada satu waktu.
+- Mr. Okafor bisa dicapai dengan berjalan biasa: pemain tertahan meja kios pada jarak 2,0 m, prompt E muncul.
+
+**Tutorial** (kartu kiri atas, 5 langkah): lihat sekitar → jalan → lari → ngobrol dengan Naufal → buka buku catatan. Ada tombol "Lewati tutorial". Setelah selesai, kartu berubah menjadi misi berikutnya dan hitungan x/15.
+
+**Dialog**
+- 6 percakapan roadmap + sapaan Ruby + 9 percakapan penduduk baru, semuanya di `content/dialog.json` dengan struktur bagian 06 (`id, place, level, npc, nodes, choices{text, rating, feedback, next}, new_words`).
+  - Kafe (Maya): Pesan kopi · Pilih ukuran · Bayar
+  - Pasar (Mr. Okafor): Tanya harga · Tawar-menawar · Bayar belanjaan
+  - Apartemen (Ruby): Sapa tetangga
+- Panel di bawah layar: kalimat NPC, terjemahan, tiga pilihan, umpan balik berwarna (✓ Natural / ~ Dipahami / ✗ Kurang sopan), daftar kata baru per giliran.
+- Kamera mendekat ke sudut bahu: terukur **0,58 dtk**, FOV 60° → 45°, lalu kembali saat selesai.
+- Kontrol gerak terkunci saat dialog: menahan W selama dialog = bergeser 0 m.
+- Tombol 1/2/3 atau klik; Enter/Spasi untuk lanjut; Esc keluar tanpa menyimpan. Menekan angka dua kali tidak menghitung dua jawaban.
+- R mengulang kalimat, S memutar 0,7×, lewat `speechSynthesis`.
+- 1–3 bintang per percakapan; XP di kiri atas.
+- Urutan per NPC: yang belum selesai dulu, sesudah itu yang bintangnya paling sedikit.
+
+**Tanpa suara:** saya memaksa `speechSynthesis.speak` melempar error di tengah dialog → tidak ada error di konsol, tombol R/S hilang, muncul tulisan "Suara tidak tersedia · teks saja", percakapan tetap selesai ★★★.
+
+**Buku catatan (Tab):** daftar kata dengan arti, kalimat contoh, tempat asal, kotak, tanggal ulang, status (Baru / Dikenal / Dikuasai), tanda "ulang sekarang". Klik kata untuk mendengarnya.
+
+**Ulangan berjarak:** lima kotak 1, 3, 7, 14, 30 hari.
+- Kata baru masuk kotak 1, jatuh tempo besok.
+- Benar: kotak 1 → 2, jatuh tempo +3 hari. Salah: tetap/turun ke kotak 1, +1 hari. Kata kotak 2 dijawab salah → kotak 1. (Semua teruji.)
+- Kata jatuh tempo muncul di sesi berikutnya: layar awal memberi tahu jumlahnya dan ulangan terbuka otomatis setelah klik mulai. Bisa juga lewat tombol U atau dari buku catatan.
+- Soal: pilih arti Indonesia dari tiga pilihan.
+
+**Simpan:** localStorage, kunci `lingo-district-save`, dengan `"v": 1` (bentuk mengikuti bagian 09: `player, words, missions, tutorial, settings`). Disimpan setiap percakapan selesai dan setiap jawaban ulangan.
+
+**Ekspor / impor** (di buku catatan): Ekspor menaruh JSON di kotak teks dan mengunduhnya; Impor dari file atau dari teks. Impor yang salah ditolak dengan pesan, tanpa merusak progres: bukan JSON, `"v": 2`, atau bukan objek. Nilai aneh dirapikan (kotak 99 → 5, tanggal rusak → hari ini). "Hapus progres" butuh dua kali klik.
+
+**Tanpa localStorage:** game tetap jalan, dan memberi tahu supaya memakai Ekspor.
+
+**Fase 0 tidak diubah:** `CFG` gerak sama persis (jalan 2,2 m/s, lari 4,5 m/s, 14/18 m/s², kapsul 0,35 m, kamera 5,5 m / 0,12 dtk). Mode tahan klik kiri dipertahankan. Label bench/lamp/bicycle tetap ada.
+
+## Yang belum ada / belum berfungsi
+
+- Interior: apartemen dan kafe masih dari luar; pintu belum bisa dibuka. Semua penduduk berada di luar; Jodi "penjaga lobi" berdiri di samping pintu karena lobi belum ada.
+- Perpustakaan dan Kantor (Fase 3). Interior apartemen, kafe, dan stasiun.
+- Tangga dukungan tingkat 2–4 (lengkapi, susun, ketik): baru tingkat 1 (pilih).
+- Semua jawaban menuju giliran berikutnya; belum ada cabang cerita yang berbeda menurut jawaban.
+- NPC belum mengingat pemain (nama, pesanan kemarin). Nama pemain belum bisa diisi.
+- Status "Dikuasai" baru dihitung dari jumlah benar di ulangan (≥ 3), belum "di tiga konteks berbeda".
+- Kata dari label benda (bench, lamp, bicycle) belum masuk buku catatan.
+- Belum ada: minimap, streak, tes lompat level, jadwal harian penduduk, efek suara, pengaturan suara/kecepatan di layar.
+- Dari Fase 0 yang masih terbuka: anak tangga otomatis, melambat dekat NPC, skid + debu, idle variasi.
+
+## Asumsi yang dibuat
+
+1. **Penduduk baru ditambahkan, yang lama tidak diganti.** Jadi ada dua barista (Maya, Afwa) dan dua penjual buah (Mr. Okafor, Azwa). Ketiga percakapan roadmap pasar tetap dipegang Mr. Okafor. Kata ganti dihindari di teks karena jenis kelamin penduduk baru tidak disebutkan.
+2. **Tutorial memakai percakapan Naufal** (ditandai `"tutorial": true` di `dialog.json`). Hitungan misi "x/15" tidak menyertakannya.
+3. **Salinan tertanam** dibuat supaya game tetap bisa dibuka dengan klik dua kali. Konsekuensinya ada langkah sinkronisasi (lihat atas).
+4. **Kamus kata ada di `dialog.json`** (bagian `words`: arti + contoh), karena buku catatan dan ulangan membutuhkannya.
+5. **S hanya berarti "pelan" saat dialog/ulangan.** Di luar itu S tetap mundur. Tidak bentrok karena gerak terkunci saat dialog.
+6. **Kursor dilepas saat dialog/buku/ulangan** supaya pilihan bisa diklik (berlaku jika pointer lock suatu saat aktif).
+7. **Bintang:** semua natural = ★★★; tanpa jawaban kasar dan minimal separuh natural = ★★; selain itu ★. **XP:** natural 10, dipahami 5, kasar 1, +10 saat pertama kali selesai, +2 per jawaban ulangan benar.
+8. **Esc di tengah percakapan tidak menyimpan apa pun** untuk percakapan itu.
+9. **Ulangan maksimal 20 kata per sesi**, urutan diacak.
+10. **Tanggal memakai jam lokal perangkat.** `?maju=N` di alamat (mis. `index.html?maju=1`) memajukan tanggal N hari untuk mencoba ulangan.
+11. **Gambar digeser ke atas saat dialog** (setengah tinggi panel) supaya lawan bicara tidak tertutup panel.
+12. Pohon di sisi timur dipindah untuk memberi tempat pasar; satu gedung barat menjadi apartemen.
+
+## Yang perlu Anda uji di browser (Chrome/Edge di laptop)
+
+**Belum bisa saya uji:**
+- [ ] Klik dua kali `index.html`: dialog jalan? Selesaikan satu percakapan, **refresh**, progres masih ada? (localStorage pada `file://`)
+- [ ] Suara: kalimat Maya terdengar otomatis? R mengulang, S jelas lebih pelan? Suara Mr. Okafor lebih berat, Maya lebih tinggi — mengganggu atau enak?
+- [ ] Ekspor: file `.json` benar-benar terunduh? Impor dari file itu berhasil?
+- [ ] Pointer lock di Chrome asli (masih terbuka dari Fase 0).
+
+**Alur belajar:**
+- [ ] Mainkan tutorial dari awal tanpa "Lewati". Ada langkah yang membingungkan?
+- [ ] Panggil taksi di tiap halte, coba ketiga tujuan, dan turun di tengah jalan dengan E. Pandangan dari dalam taksi enak?
+- [ ] Kemudikan mobil parkir: setir, rem, keluar dari tempat parkir. Mobil berhenti di tepi jalan dan di depan bangunan?
+- [ ] Amati persimpangan satu menit: mobil berhenti saat merah? Ada yang saling tembus?
+- [ ] Dengarkan: langkah di aspal vs ubin, pintu, bel kafe, nada benar/salah, ambience. Matikan dan nyalakan dari Pengaturan (P).
+- [ ] Perpustakaan: baca kelima cerita, klik beberapa kata. Kantor: jalankan wawancara lima giliran.
+- [ ] Masuk keenam tempat berinterior (pintu pasar ada di belakang kios; pintu terminal di gedung krem selatan). Benda dan labelnya masuk akal? Ada yang sulit dijangkau?
+- [ ] Jalan-jalan di taman: sepuluh benda mudah ditemukan? Papan kata di samping jalan setapak terbuka?
+- [ ] Masuk kafe lewat E: pudar hitamnya halus? Dekati 9 benda, tekan Dengar/F: suaranya benar dan beraksen US?
+- [ ] Buka papan menu, gulir sampai kata ke-50, coba beberapa tombol Dengar.
+- [ ] Bicara dengan Maya di dalam: percakapan baru terasa wajar?
+- [ ] Muat ulang tab pratinjau: progres Anda (10 kata) masih ada dan tertulis "dimigrasi ke versi 2"?
+- [ ] Masuk sekolah dan klinik lewat E: pudarnya halus? Interior nyaman dilihat siang dan malam? Kamera aman di dalam?
+- [ ] Selesaikan misi utama dan misi kecil hari ini; cek kartu HUD dan panel J. Besok: misi berganti?
+- [ ] Beli tiket ke Daniel dan coba beberapa tujuan. Tujuan terkunci benar-benar tidak muncul?
+- [ ] Mulai dari nol (Hapus progres): alur A0 → A1 → A2 → B1 terasa wajar?
+- [ ] Jalan dari kafe ke stasiun, terminal, dan taman. Lorong dan penyeberangan mudah ditemukan? Kamera aman di lorong?
+- [ ] Masuk pelataran stasiun: pengumuman terdengar? Jawab pertanyaannya. Terasa mengganggu atau pas?
+- [ ] Biarkan game berjalan beberapa menit (atau pakai `?jam=17`, `?jam=22`): perubahan cahaya halus? Malam masih nyaman? Pelanggan pagi di kafe muncul dan hilang dengan wajar?
+- [ ] FPS di distrik selatan dan saat malam.
+- [ ] Datangi kesembilan penduduk baru dan selesaikan percakapannya. Kalimatnya terasa natural? Kamera dialog menampilkan lawan bicara dengan jelas (cek Afwa, Jodi, Kiki)?
+- [ ] Selesaikan ketiga percakapan kafe dan ketiga percakapan pasar. Ada umpan balik yang terasa salah atau terlalu keras?
+- [ ] Kamera saat dialog: lawan bicara terlihat jelas di atas panel? Transisi masuk/keluar halus?
+- [ ] Buka `index.html?maju=1` → ulangan terbuka otomatis? Lalu `?maju=4`, dst.
+- [ ] Besoknya buka lagi tanpa `?maju`: kata kemarin muncul untuk diulang?
+
+**Fase 0, pastikan tidak rusak:**
+- [ ] Jalan, lari, berhenti masih terasa sama.
+- [ ] Kamera tidak menembus dinding apartemen dan tiang/kios pasar. (Kios dan tiang tidak dihitung penghalang kamera; kalau terlihat aneh, catat.)
+- [ ] Menabrak kios, tiang gerbang, peti: meluncur, tidak tersangkut.
+
+## Untuk pengujian dari konsol
+
+`LINGO.setDayOffset(n)` juga mengganti misi harian, `LINGO.openMissions()`, `LINGO.openTravel()`, `LINGO.setHour(jam)` (ubah waktu game), `LINGO.openAnnouncement()` (buka pengumuman), `LINGO.save` (progres), `LINGO.DLG.source` (asal konten), `LINGO.setDayOffset(n)` (majukan tanggal tanpa muat ulang), `LINGO.exportJSON()`, `LINGO.importText(teks)`.
+
+## Sambungan Bank (setelah Fase 2d)
+- `vocabnew.json` (550 kata, 50 berplace "bank") dan `dialog_seednew.json` (11 dialog, termasuk `bank_dialog_01`, Ms. Dina) dari folder Downloads disalin menjadi `vocab.json` dan `dialog_seed.json` di proyek (isinya tidak diubah; 500 kata dan 10 dialog lama identik). Salinan lama: scratchpad `vocab.old500.json`, `dialog_seed.old10.json`. `node tools/sync-dialog.js` dijalankan ulang.
+- Teruji: 10 benda Bank terbaca lewat `object_anchor` (teller, safe, exchange rate board, brochure rack, ATM, passbook, deposit slip, queue ticket, armchair, security gate); papan kata menampilkan 50 kata; E masuk/keluar pintu Bank; Ms. Dina membuka `bank_dialog_01` dengan E dan selesai; tidak ada galat konsol. `dina: 'f'` ditambahkan ke `VOICE_GENDER`.
+- Belum diuji ulang di sesi ini: taksi menuju Bank dari semua halte (diuji di Fase 2d sebelumnya hanya sebagian) dan kata baru di dialog Dina saat SRS.
+
+## Fase 3f: kerangka ruko batch 1 (FreshMart, Rumah Tetangga, Noodle House)
+- Tiga gedung pengisi Fase 2d diberi pintu, papan nama, dan interior (gedung tidak dipindah, 11 tempat lama tidak diubah):
+  - FreshMart (`minimarket`): pintu (−15,08; −35,6) menghadap selatan ke Jalan Belakang, interior x=800.
+  - Rumah Tetangga (`house`): pintu (−51,5; 6,21) menghadap barat ke Jalan Barat (pinggiran), interior x=860.
+  - Noodle House (`restaurant`): pintu (22,8; −35,6) menghadap selatan ke Jalan Belakang, interior x=920.
+- Tiap ruko: 10 objek dengan anchor dari PLAN 3.12–3.14. Selama kata belum ada di vocab.json, label menampilkan anchor_id dengan status "kerangka". Kalau nanti anchor itu ada di vocab.json, label otomatis memakai kata aslinya.
+- Papan kata: "🔒 Coming soon — kosakata akan segera hadir" (otomatis berganti daftar kata saat vocab.json punya kata untuk tempat itu).
+- NPC: Pak Roni, Bu Sari, Chef Lina. E memunculkan satu kalimat sapaan (teks dari prompt Fase 3f) sebagai toast + TTS; tanpa pilihan, tanpa misi/XP.
+- Ruko tidak dimasukkan ke daftar `PLACES` (jadi tidak muncul di fast travel/taksi). Pintunya dikunci sampai level A1 (`minLevel`), sesuai PLAN.
+- Perubahan kecil pada sistem lama: `speak()` menerima pembicara opsional; `updateVocab()` menerima objek kerangka; `useDoor()` memeriksa `minLevel`.
+- Teruji (port 5174): masuk/keluar E ketiga ruko, kunci A0, 30 label anchor_id muncul ≤1,5 m, papan "Coming soon", sapaan ketiga NPC, label Bank tetap "ATM", fast travel tetap 10 tujuan, tanpa galat konsol.
+- Belum diuji: suara sapaan benar-benar terdengar; tampilan interior dari dekat secara visual (hanya diuji lewat skrip).
+
+## Fase 3g dan 3h: kerangka ruko batch 2 dan 3
+Mekanik sama dengan Fase 3f (label anchor_id, papan "Coming soon", NPC hanya menyapa, kunci level A1, tidak masuk fast travel/taksi). Semua di gedung pengisi Fase 2d; tidak ada gedung atau tempat lama yang dipindah.
+- Kantor Pos (`postoffice`, Pak Yusuf): pintu (−29; −35,6) menghadap selatan, Jalan Belakang (pusat). Interior x=980.
+- Salon Fresh Cut (`salon`, Kak Rima): pintu (−51,5; 17,46) menghadap barat, Jalan Barat (perumahan, sebelah Rumah Tetangga). Interior x=1040.
+- Hotel City Inn (`hotel`, Mr. James): pintu (45,5; 23,4) menghadap selatan ke Jalan Tenggara (sisi timur, ± 27 m dari Bank). Interior x=1100.
+- Bengkel & SPBU Quick Fix (`garage`, Mas Budi): pintu (−55,4; −38,5) menghadap barat ke Jalan Barat (jalur utama mobil, pinggiran). Pompa bensin di dalam dekat kaca depan. Interior x=1160.
+- Bioskop Star Cinema (`cinema`, Dina, kasir tiket): pintu (38,66; −25) menghadap utara ke Jalan Belakang (timur pusat, dekat Skyline Tower). Interior x=1220. Id NPC `dina_cinema`, berbeda dari Ms. Dina di Bank.
+- Iron Gym (`gym`, Coach Ari): pintu (−51,5; −18,97) menghadap barat, Jalan Barat (perumahan). Interior x=1280.
+- `buildRuko()` sekarang juga mendukung pintu menghadap utara (dipakai bioskop).
+- Teruji (port 5174): kesembilan ruko masuk/keluar dengan E, 90/90 label anchor_id muncul ≤1,5 m, 9 papan "Coming soon", 9 sapaan; label Bank tetap kata asli; tanpa galat konsol. Draw call di lapangan ± 512.
+- Catatan: anchor ruko ada di PLAN_2.md (bagian 3.12–3.20); PLAN.md di folder proyek masih versi lama tanpa ruko.
+- Belum diuji: suara sapaan terdengar; tampilan interior dilihat langsung oleh pemain.
+
+## Integrasi vocab 1000 kata dan dialog ruko
+- Berkas `vocab.json` di folder proyek sebelumnya masih versi 550 kata. Versi 1000 kata ada di `vocabruko.json`, jadi isinya disalin menjadi `vocab.json` tanpa diubah (550 entri lama identik). Salinan 550 kata disimpan di scratchpad `vocab.550.json`. `vocabruko.json` dibiarkan.
+- Vocab dimuat dengan `fetch('vocab.json')` dan cadangan tertanam `#vocabFallback`; `node tools/sync-dialog.js` menanam ulang 1000 kata. Field yang dikenali tetap sama (id, place, word, pos, meaning_id, example_en, example_id, level, type, object_anchor).
+- `dialog_ruko.json` dimuat di sumber yang sama dengan `dialog_seed.json` (`SEED.list` = 11 + 9 = 20), dengan cadangan tertanam baru `#rukoFallback`; `tools/sync-dialog.js` ikut menanamnya. Ke-9 dialog ruko **belum ditawarkan** ke pemain: NPC ruko masih hanya menyapa. Field `accept` belum dipakai.
+- Semua 75 `new_words` di 9 dialog ruko ada di vocab.json dan sesuai tempatnya. Tidak ada yang hilang.
+- Kunci internal 3 ruko disamakan dengan slug `place` di vocab.json: `minimarket` → `minimart`, `house` → `neighbor_house`, `postoffice` → `post_office` (koordinat dan gedung tidak berubah).
+- Akibatnya, sesuai PLAN ("Coming soon sampai vocab diisi"), 90 label ruko kini menampilkan kata asli dan papan kata 9 ruko menampilkan 50 kata, bukan "Coming soon".
+- Teruji (port 5174): 1000 kata (50 × 20 tempat), 20 dialog, papan 20 tempat masing-masing 50 kata, dialog lama Maya, Ms. Dina, Jodi, Mr. Okafor selesai; sapaan Pak Roni tetap; tanpa galat konsol.
+- **Dialog ruko diaktifkan (atas permintaan):** ke-9 dialog `dialog_ruko.json` kini didaftarkan ke NPC-nya (Pak Roni, Bu Sari, Chef Lina, Pak Yusuf, Kak Rima, Mr. James, Mas Budi, Dina, Coach Ari). E membuka dialog 3 giliran dengan pilihan best/ok/rude; sapaan satu kalimat hanya dipakai kalau dialognya gagal dimuat. Field `accept` tetap belum dipakai (menunggu Fase 3e suara).
+  - Dialog ruko memberi XP dan mencatat `new_words` seperti dialog lain, tetapi tidak dipakai untuk naik level dan tidak dipilih sebagai misi utama harian (tempat ruko tidak ada di daftar `PLACES`).
+  - Jumlah percakapan di HUD/misi bertambah 9.
+  - Teruji (port 5174): 9 dialog dibuka dengan E dan selesai 3 giliran, dialog bisa diulang, level tidak berubah, tanpa galat konsol.
+
+
+## Fase 3e: jawab dengan suara (Tahap 1)
+Berkas `prompts/fase-3e-suara.md` tidak ada di proyek maupun Downloads. Atas persetujuan pemilik proyek, fase ini dibangun dari satu baris di PLAN ("tombol Bicara, SpeechRecognition, field accept di dialog"). Asumsi ditandai di bawah.
+
+**Yang ditambahkan**
+- Tombol **Bicara** (tombol `B`) di panel dialog, di samping Ulangi dan Pelan. Aktif hanya saat pemain harus memilih jawaban.
+- Tekan B → game mendengarkan satu kalimat (SpeechRecognition bawaan Chrome/Edge, bahasa mengikuti setelan aksen US/UK). Suara NPC dihentikan dulu supaya tidak ikut terdengar mikrofon. Tekan B lagi untuk berhenti mendengarkan.
+- Ucapan dicocokkan dengan teks tiap pilihan dan daftar `accept` pilihan itu (huruf kecil, tanpa tanda baca). Cocok → pilihan itu dipilih persis seperti diklik (penilaian, umpan balik, XP sama). Baris "Terdengar: …" menampilkan apa yang didengar.
+- Tidak cocok → tidak ada penalti; pemain bisa menekan B lagi atau tetap memilih dengan 1–3 / klik. Pilihan klik tidak dihilangkan.
+- Field `accept` sekarang dibawa dari `dialog_ruko.json` (54 pilihan best/ok). Dialog lama tanpa `accept` tetap bisa dijawab dengan suara: yang dicocokkan teks pilihannya.
+
+**Asumsi (karena prompt tidak ada)**
+- Ambang kemiripan 0,75 per kata (satu kata meleset dari empat masih diterima); kalau dua pilihan sama miripnya, tidak ada yang dipilih. Bisa diubah di `voice.threshold`.
+- Pilihan "rude" juga bisa terpilih kalau kalimatnya diucapkan persis (tidak punya `accept`, hanya teksnya).
+- Tidak ada setelan baru dan skema simpan tidak berubah.
+- Pilihan diam ("...") di 9 dialog seed tidak bisa diucapkan; hanya bisa diklik.
+
+**Teruji (port 5174, lewat skrip yang menyuapkan teks ke pencocok, bukan mikrofon)**
+- 601 dari 610 frasa (semua teks pilihan + semua `accept` di 57 dialog) terpilih ke pilihan yang benar; 9 sisanya pilihan "..." di atas.
+- Kalimat tak berhubungan → tidak ada yang dipilih, dialog tetap di giliran yang sama.
+- Varian `accept` ("where is the milk") → pilihan best; huruf besar dan tanda baca diabaikan; kalimat dengan satu kata tambahan masih cocok.
+- Tombol mati saat umpan balik dan ringkasan; angka 1–3 dan klik tetap jalan; tanpa galat konsol.
+- Mikrofon ditolak → muncul pesan "Mikrofon tidak diizinkan…" dan dialog tetap bisa dilanjutkan dengan klik.
+
+**Belum bisa diuji**
+- Pengenalan suara sungguhan. Panel browser bawaan memblokir mikrofon, jadi belum pernah ada ucapan nyata yang dikenali di depan saya. Perlu dicoba di Chrome/Edge laptop: izin mikrofon, ketepatan pengenalan untuk aksen Indonesia, dan apakah ambang 0,75 terasa pas.
+- Pengenalan suara Chrome butuh internet; perilaku saat offline hanya ditangani lewat pesan galat, belum dilihat langsung.
+- Firefox dan Safari: tombol Bicara mati dengan keterangan "tidak tersedia" (belum dilihat langsung).
+
+## Fase peta dan taksi ke semua tempat
+- Peta (M) + minimap pojok kanan bawah (Shift+M sembunyikan/tampilkan); taksi kini mengantar ke semua 20 tempat dari halte mana pun.
+- Rincian: satu daftar `CITY_PLACES` (11 tempat + 9 ruko, koordinat diambil dari pintu/titik tiba yang sudah ada) dipakai peta dan taksi. Taksi mencari rute di jaringan jalan (garis tengah + lajur kanan), boleh putar balik di awal kalau jauh lebih pendek, dan menurunkan pemain 1,4 m di depan pintu tujuan. Daftar tujuan diurutkan dari yang terdekat, dengan jarak (± m) dan ongkos; pilih dengan 1–9 atau ↑ ↓ Enter.
+- Save naik ke versi 4: `world.visited` (tempat yang sudah dikunjungi) dan `settings.minimap`. Migrasi v3 → v4 menyimpan salinan `lingo-district-save-v3-backup`; tempat dengan percakapan selesai otomatis dianggap sudah dikunjungi.
+- Teruji (port 5174): 76/76 perjalanan (4 halte × 19 tujuan) tiba dan pintu tujuan langsung menawarkan "masuk" (taman tidak punya pintu); M buka/tutup, zoom, geser; Shift+M; migrasi save v3; tanpa galat konsol.
+- Belum diuji: tampilan peta penuh di layar laptop normal (panel uji hanya ± 800×365 px, nama ikon bisa bertumpuk saat belum diperbesar); ikon emoji bergantung font emoji sistem.
+
+## Fase NPC pilot: percakapan berganti dan hubungan (Ai, Naufal, Jodi)
+- **Mesin dialog NPC pilot:** `npc_profiles.json` dan `npc_pilot_dialog.json` dimuat seperti `dialog_seed.json` (fetch + salinan tertanam `#npcProfilesFallback`, `#npcPilotFallback`; `tools/sync-dialog.js` ikut menanamnya). Untuk Ai, Naufal, Jodi: belum kenal → dialog `intro` (Jodi: `apartment_dialog_01` dari dialog_seed.json); sudah kenal → acak dari dialog `once` yang belum selesai, `minRelasi` terpenuhi, dan `after` sudah selesai; tidak ada yang cocok → satu sapaan dari `relasi_sapaan` (rendah 0–1, sedang 2, akrab 3–5) tanpa pilihan, tidak memberi XP. Pilihan acak tetap sama sampai dialog itu selesai (supaya misi harian bisa dipenuhi).
+- Dialog lama ketiga NPC (`apartment_ai_01`, `apartment_naufal_01`, `apartment_jodi_01`) tetap disimpan tetapi tidak dipilih lagi dan tidak dihitung di jumlah percakapan. `naufal_intro` menggantikan obrolan Naufal sebagai langkah tutorial. Dialog pilot berstatus tempat `apartment`, jadi tetap dihitung untuk naik level A2. `accept` belum dipakai.
+- **Aturan relasi (per percakapan selesai):** best ≥ 2 → +1; rude ≥ 2 → −1; selain itu tetap; batas 0–5. Lalu `dialog_id` masuk `done`, `visits` +1, dan `met = true` setelah intro. Sapaan juga menambah `visits`. Ringkasan dialog menulis "Hubungan … naik/turun (n/5)".
+- **Save versi 5:** `npcState[npc_id] = { met, visits, done, relasi }`. Migrasi v4 → v5 mengisi nilai awal dan menyimpan salinan `lingo-district-save-v4-backup`; data lain tidak diubah.
+- Teruji (port 5174, lewat E sungguhan, skrip memilih jawaban): Ai intro → food → weekend → plants → deep (relasi 1→5), lalu sapaan akrab tanpa pilihan; Naufal relasi 2 → 0 dengan dua jawaban rude, lalu sapaan rendah; Jodi `apartment_dialog_01` → `jodi_rules` → `jodi_lobby`; npcState sama setelah muat ulang; save v4 dimigrasi ke v5 dengan npcState awal; tanpa galat konsol.
+- **Masalah isi (dilaporkan, tidak diubah):** kalau pemain menjawab biasa/kasar sehingga relasi tetap 0, Jodi tidak punya topik yang terbuka (`jodi_lobby` dan `jodi_rules` butuh relasi 1), begitu pula `ai_plants`/`ai_weekend` dan `naufal_quiet`/`naufal_song` setelah topik pertama. Pemain lalu hanya mendapat sapaan dan tidak ada cara menaikkan relasi.
+- Belum diuji: langsung di Chrome laptop dengan tangan (uji di panel bawaan lewat skrip).
+- **Aturan tambahan supaya pemain tidak terkunci (pilihan pemilik proyek: B + A):**
+  - *B, ulang topik:* kalau masih ada topik yang belum selesai tetapi semuanya terkunci (relasi kurang), E menawarkan ulang dialog yang sudah selesai dengan bintang paling sedikit, dengan toast "Mengulang … — jawab dengan baik untuk memperbaiki hubungan". Aturan relasi sama (best ≥ 2 → +1, rude ≥ 2 → −1). Sapaan hanya muncul kalau semua topik benar-benar selesai.
+  - *A, sering bertemu:* selama terkunci, menekan E pada NPC itu di hari kalender yang berbeda dihitung "ketemu"; setiap 3 kali, relasi +1 (hanya sampai syarat topik terkunci terdekat), dengan toast "Kamu sering menyapa …".
+  - `npcState` mendapat dua kolom tambahan opsional: `temu` (0–2) dan `hariTemu` (tanggal). Save v5 lama tanpa kolom itu tetap terbaca (nilai awal 0 / kosong), jadi versi save tidak dinaikkan.
+  - Teruji (port 5174, hari dipalsukan lewat `hariTemu`): Jodi dijawab "ok" → relasi 0 → dua kali ulang perkenalan → hari ketiga relasi naik ke 1 → `jodi_lobby` terbuka; Naufal terkunci di relasi 0 → ulang perkenalan dengan jawaban best → relasi 1 → `naufal_quiet` terbuka; Ai yang semua topiknya selesai tetap mendapat sapaan; tanpa galat konsol.
+
+## NPC sesi 1: Maya, Jordan, Rina, Mr. Whitfield, Ms. Dina
+- `npc_sesi1_profiles.json` (5 profil) dan `npc_sesi1_dialog.json` (20 dialog) dimuat oleh pemuat NPC pilot yang sama, sebagai sumber kedua (salinan tertanam `#npcSesi1ProfilesFallback`, `#npcSesi1DialogFallback`; `tools/sync-dialog.js` ikut menanamnya). Aturan intro/topik/relasi/sapaan dan aturan B + A tidak diubah. Berkas pilot Ai/Naufal/Jodi tidak diubah.
+- Penyesuaian pemuat (tanpa mengubah data): profil `mr_whitfield` dan `ms_dina` dicocokkan ke NPC game `whitfield` dan `dina` lewat nama; `npcState` memakai id NPC game. Tempat tiap dialog diambil dari `place` kata `new_words`-nya (cafe, library, office, bank), jadi dialog perpustakaan tetap dihitung untuk naik ke C1. Sebelumnya pemuat memasang semua dialog pilot ke `apartment`.
+- Penempatan: Maya, Jordan, Mr. Whitfield, Ms. Dina di posisi lama. **Rina baru** di ruang baca perpustakaan (x−4,7; z 1,5 dari pusat ruang), di sisi barat meja baca; Jordan tidak bergeser.
+- Semua 20 dialog dan 95 `new_words` cocok dengan vocab.json dan tempat NPC-nya; tidak ada dialog_id yang bertabrakan.
+- **Akibat aturan pilot (dilaporkan):** dialog lama kelima NPC tidak dipilih lagi, termasuk `office_interview_01` (simulasi wawancara Fase 3a) dan lima dialog Jordan dari Fase 3a. Datanya tetap ada. `maya_loyalty` hanya punya 2 giliran; aturan relasi tetap jalan (best ≥ 2 dari 2).
+- Teruji (port 5174, lewat E, skrip memilih jawaban): intro tiap NPC muncul sekali; topik muncul sesuai relasi dan tidak berulang; setelah topik habis muncul sapaan; Rina dengan jawaban "ok" tetap relasi 0, `rina_comprehension` (butuh 1) tidak muncul dan aturan B mengulang `rina_magazine`; `npcState` delapan NPC sama setelah muat ulang; tanpa galat konsol.
+- **Simulasi wawancara dipertahankan (keputusan pemilik proyek):** `office_interview_01` kini topik tambahan Mr. Whitfield lewat `PILOT_EXTRA` di index.html: terbuka setelah `whitfield_intro` (relasi minimal 0) dan boleh diulang untuk latihan (`once: false`). Aturan relasi sama. Karena selalu tersedia, Mr. Whitfield tidak pernah sampai ke sapaan; setelah topik lain habis, E selalu membuka wawancara. Lima dialog lama Jordan tetap tidak dipakai.
+  - Teruji (port 5174): sebelum perkenalan yang muncul `whitfield_intro`; sesudahnya wawancara (5 giliran) muncul bergantian dengan topik lain, bisa diulang, relasi naik sampai 5; tanpa galat konsol.
+
+## NPC sesi 2 + 3: restoran/ruko dan Pasar Harbor Market
+- `npc_sesi2_*` dan `npc_sesi3_*` (10 profil, 40 dialog) dimuat sebagai sumber ketiga dan keempat pemuat NPC pilot, dengan salinan tertanam `#npcSesi2/3ProfilesFallback`, `#npcSesi2/3DialogFallback` (ikut `tools/sync-dialog.js`). Mesin dan aturan relasi tidak diubah. Total sekarang 18 NPC memakai mesin pilot.
+- Semua 40 dialog dan `new_words`-nya ada di vocab.json dan sesuai tempatnya (restaurant, minimart, cinema, hotel, market); tidak ada `dialog_id` bertabrakan. Judul topik kini diambil dari bagian terakhir `dialog_id` (supaya `dina_cinema_intro` terbaca "Perkenalan").
+- Id profil dicocokkan ke NPC game: `chef_lina` → `lina`, `pak_roni` → `roni`, `mr_james` → `james`, `mr_okafor` → `okafor` (lewat nama); `dina_cinema` sama persis, jadi tidak tertukar dengan Ms. Dina (`dina`, bank).
+- Penempatan sesi 2: Chef Lina, Pak Roni, Dina, Mr. James di posisi lama. **Bagas baru**, pelayan di Noodle House (x+3,6; z 0,6), 4,1 m dari Chef Lina. Label peran Chef Lina diganti "Koki kepala" dan Pak Roni "Pemilik minimart" sesuai kartu profil.
+- Penempatan sesi 3: Mr. Okafor tetap di kios buah luar. Di dalam pasar: Ojak di konter ikan, Adam di peti sayur, Hayat di kios kecil (`stall_01`), Kiki di rak pakaian. Tidak ada kios baru; jarak antar-NPC pasar minimal 3,6 m.
+- **Perubahan posisi yang perlu diketahui:** Kiki sebelumnya duduk di Kafe (pelanggan, dengan buku). Prompt menyebut "kios pakaian, posisi yang sudah ada", tetapi posisi itu tidak ada; Kiki dipindah ke rak pakaian sesuai PLAN ("Kiki pindah ke Pasar", "kafe hanya Maya"). Ojak, Hayat (dulu di kios luar z 4 dan z 14) dan Adam (dulu pembeli) kini di dalam pasar, jadi dua kios luar itu kosong. Azwa masih di kios luar z 18,8, dan Afwa masih di gerobak kopi dekat kafe, padahal PLAN menyebut keduanya di Taman; tidak diubah karena di luar tugas ini.
+- Dialog lama 10 NPC ini tidak dipilih lagi (aturan pilot), termasuk 4 dialog ruko di `dialog_ruko.json` (Pak Roni, Chef Lina, Dina, Mr. James). Datanya tetap ada.
+- Teruji (port 5174, lewat E, skrip memilih jawaban): intro tiap NPC muncul sekali; topik sesuai relasi, tidak berulang; sapaan setelah topik habis; Dina bioskop dan Ms. Dina bank punya status terpisah; `npcState` 18 NPC sama setelah muat ulang; tanpa galat konsol.
+
+## NPC sesi 4 + 5: sekolah, klinik, taman, stasiun, terminal, taksi, ruko
+- `npc_sesi4_*` (6 profil, 23 dialog) dan `npc_sesi5_*` (8 profil, 30 dialog) dimuat sebagai sumber kelima dan keenam pemuat NPC pilot (salinan tertanam `#npcSesi4/5…Fallback`, ikut `tools/sync-dialog.js`). Mesin dan aturan relasi tidak diubah. Total: 32 NPC dan 130 percakapan di mesin pilot.
+- Semua 53 dialog dan `new_words`-nya cocok dengan vocab.json dan tempatnya (Pak Hadi: station/terminal; `hadi_deep` tanpa kata baru); tidak ada `dialog_id` bertabrakan.
+- Perbaikan pemuat: nama profil kini dicocokkan tanpa membedakan huruf besar ("Dr. Brian" = NPC "dr. Brian"), dan dialog dipasang memakai nama NPC di game. Sebelumnya ketiga dialog dr. Brian terlewat diam-diam.
+- Penempatan: Ms. Nita, Tria, dr. Brian, Sam, Daniel, Ms. Reyes, Pak Yusuf, Kak Rima, Mas Budi, Coach Ari, Bu Sari tetap di posisi lama. **Afwa** pindah dari gerobak kopi dekat kafe ke Taman, dekat rak sepeda (−16,0; 49,0). **Azwa** pindah dari kios buah luar pasar ke Taman, dekat meja piknik (−27,4; 49,8). Jarak ke Sam 6,4 dan 6,7 m; Tria–dr. Brian 8,8 m; Daniel dan Ms. Reyes tidak punya NPC lain dalam 2,5 m. Kios luar pasar z 18,8 kini kosong.
+- **Pak Hadi:** dialog `hadi_*` hanya di taksi. Setelah memilih tujuan: kalau ada topik, dialognya diputar lalu taksi berangkat; kalau tidak, satu sapaan sebagai toast lalu langsung berangkat. Tempat dialognya `terminal` (sama dengan dialog taksi lama). E pada Pak Hadi di luar taksi tidak membuka dialog. `taxi_hadi_01` tidak dipakai lagi.
+- **Fast travel dijaga:** `station_ticket_01` (loket tiket Daniel) dipertahankan sebagai topik yang bisa diulang setelah `daniel_intro`, lewat `PILOT_EXTRA`. Setelah topik Daniel habis, E selalu membuka tiket, mirip perilaku lama. Bedanya, pertemuan pertama dengan Daniel kini perkenalan dulu, belum tiket.
+- **Tidak dipakai lagi (data tetap ada):** dialog lama 14 NPC ini, termasuk `clinic_dialog_01` "Tria & dr. Brian" (seed), 3 dialog lama dr. Brian, 4 dialog Ms. Nita, `cafe_afwa_01`, `market_azwa_01`, `station_schedule_01`, dua dialog Ms. Reyes, dua dialog Sam, dan 5 dialog ruko (Pak Yusuf, Kak Rima, Mas Budi, Coach Ari, Bu Sari).
+- Teruji (port 5174, lewat E; skrip memilih jawaban): intro tiap NPC sekali; topik sesuai relasi, tidak berulang (topik yang terkunci memicu aturan B, misalnya `sari_intro` dan `brian_intro` diulang sebelum topik `deep`); sapaan setelah topik habis; Daniel membuka fast travel; 5 perjalanan taksi memutar `hadi_intro` → `hadi_route` → ulang → `hadi_deep` → sapaan, semua tiba; `npcState` 32 NPC sama setelah muat ulang; tanpa galat konsol.
+
+## Dialog tambahan Naufal (35) dan validator NPC
+- **Validator baru:** `node tools/check-npc.js` memeriksa semua berkas NPC pilot (`npc_profiles.json` + `npc_pilot_dialog.json`, dan `npc_sesiN_*`): dialog_id unik; npc ada di profil; 3 pilihan best/ok/rude per node; next valid (node yang ada atau `end`); `accept` ada untuk best dan ok; `new_words` ada di vocab.json (untuk Ai/Naufal/Jodi harus `apartment`); `requires.after` dan `dialog_ids`/`intro_dialog_id` di kartu profil menunjuk dialog yang ada (termasuk `dialog_seed.json`). Keluar dengan kode 1 kalau ada masalah.
+- `npc_naufal_tambahan_dialog.json` (35 dialog: 27 topic, 8 deep) ditambahkan di akhir `npc_pilot_dialog.json` tanpa menulis ulang baris lama: 14 → 49 dialog. Kartu `naufal` di `npc_profiles.json` diganti dengan `npc_naufal_profile_baru.json` (40 `dialog_ids`); kartu Ai dan Jodi tidak berubah. Salinan lama di scratchpad (`npc_pilot_dialog.pre-naufal.json`, `npc_profiles.pre-naufal.json`). `tools/sync-dialog.js` dijalankan ulang.
+- Validasi: semua lolos (165 dialog di 6 pasang berkas).
+- Tampilan: topik tanpa judul di `PILOT_TITLE` kini berjudul "Obrolan" (topic) atau "Obrolan akrab" (deep), bukan potongan id.
+- Teruji (port 5174): Naufal memuat 40 dialog; 10 kali E memutar 10 dialog berbeda dengan relasi naik sampai 5; perkenalan Naufal tetap langkah tutorial; tidak ada peringatan pemuat atau galat konsol.
+
+## Cerita pendek 6–8 (tanpa soal)
+- `cerita_pendek_baru.json` ditambahkan ke `content/reading.json` sebagai cerita 6–8 (5 → 8), tanpa mengubah teks, level, atau urutan cerita 1–5: "The Farthest Place" (B1 akhir), "How Well Do You Know Your Country?" (B2 awal), "Two Bills" (B2 akhir). Pemetaan: `story_id` → `id`, `judul_en` → `title_en`, `subjudul_id` → `title_id`, `teks_en` dipecah per baris kosong menjadi `text` (6, 8, 6 paragraf), `place: "library"` (panel ada di perpustakaan), `questions: []`; `sumber` disimpan apa adanya. Salinan lama di scratchpad `reading.pre-cerita.json`.
+- **Cerita tanpa soal (atas persetujuan pemilik proyek):** setelah teks muncul tombol "Selesai membaca · Enter" yang mencatat cerita sebagai dibaca (`plays` +1, +5 XP pertama kali, tanpa bintang). Daftar menampilkan "dibaca N×" tanpa bintang untuk cerita ini. Cerita 1–5 tetap: soal, bintang, dan penghitung tidak berubah.
+- `tools/check-reading.js`: cerita tanpa soal dilaporkan sebagai bacaan bebas; kata di luar daftar kata library hanya dicatat sebagai info (72, 103, 88 kata), bukan masalah. Cerita 1–5 tetap diperiksa seperti sebelumnya.
+- Teruji (port 5174): panel menampilkan 8 cerita; angka 6, 7, 8 dan klik membuka cerita dengan judul, level, subjudul, dan paragraf yang benar; "Selesai membaca" mencatat dibaca; cerita 1 masih ke "Pertanyaan 1 dari 3"; daftar bisa digulir sampai cerita 8 (tidak terpotong); Esc kembali ke daftar lalu menutup panel; tanpa galat konsol.
+
+## Sistem lalu lintas (traffic.js)
+- **Berkas:** `traffic.js` (modul terpisah, tanpa Three.js, dimuat `index.html` lewat `<script src>` supaya tetap jalan di file://) dan `tools/test-traffic.js` (uji tanpa browser; membaca jaringan jalan RN/RE langsung dari `index.html`). Kalau `traffic.js` tidak ada, game tetap jalan tanpa mobil NPC. Rute `LOOPS` lama tidak dipakai lagi.
+- **Lajur:** tiap ruas dua lajur, satu per arah, lalu lintas kanan; 32 lajur di 16 ruas. Mobil NPC (12) memilih arah secara acak di tiap simpul. Tiga jalur servis sempit di dalam lapangan (penghubung selatan, jalur lapangan, depan Skyline Tower) tidak dipakai mobil NPC dan tidak dilebarkan, karena melebarkannya menabrak pohon, tiang pasar, dan benda lapangan. Gerbang timur dilebarkan 5 → 6,2 m.
+- **Antre dan tabrakan:** mobil mengikuti benda pertama di jalur yang akan dilewatinya (lajur, tikungan, lajur berikut) dengan jarak bumper 1,4 m. Tabrakan = dua lingkaran badan tumpang tindih; berlaku juga terhadap taksi dan mobil pemain.
+- **Pembebasan macet:** berhenti > 6 dtk di belakang penghalang yang diam → menyalip lewat lajur lawan kalau kosong 46 m ke depan; > 18 dtk tanpa bisa menyalip, atau > 22 dtk terkunci di persimpangan → memudar dan muncul di titik aman. Tabrakan → diam 3 dtk, memudar 0,6 dtk, muncul di titik aman terdekat di lajurnya (bebas 7,5 m), memudar masuk 0,6 dtk. Menunggu lampu merah dan parkir tidak dihitung macet.
+- **Lampu dan persimpangan:** 4 persimpangan baru berlampu (Barat×Belakang, Utara×Tengah, Belakang×Tengah, Timur×Belakang), bergantian per sumbu (siklus 24 dtk); persimpangan lama Jalan Stasiun tetap memakai `SIG`. Masuk hanya kalau hijau, jalur keluar kosong, dan tidak ada mobil dari arah lain di dalam kotak; belok kiri menunggu arah lawan. Taksi ikut berhenti di lampu baru lewat `TRAFFIC.stopAhead`.
+- **Parkir ruko:** 4 kantong di luar lajur utama (3,35 m dari tengah lajur): FreshMart dan Noodle House di sisi selatan Jalan Belakang (seberang ruko), City Inn di Jalan Timur, Fresh Cut di Jalan Barat. Masuk di hulu, keluar di hilir, 3 slot + 1–2 tempat tunggu. Parkir berbentuk antrean searah: mobil terdepan keluar dulu. Penuh → mobil lewat saja. Kantong juga bisa dimasuki mobil pemain dan tampil di peta. Delapan pohon di z −25,2 dibuang dan satu jalur pejalan kaki dipindah ke trotoar utara.
+- **Hasil uji** (`node tools/test-traffic.js`, semua lolos; A–C diulang di browser port 5174 dengan hasil sama):
+  - A. Dua mobil ditabrakkan: terdeteksi, pulih 4,1 dtk, keduanya jalan lagi; tabrakan di dalam persimpangan juga pulih.
+  - B. Lima mobil di lampu merah, dua lajur: semua berhenti di garis henti, jarak 6,0 m, setelah hijau lewat dalam 6,6 dtk tanpa tabrakan; hijau tetapi jalur keluar penuh → menunggu di garis.
+  - C. Parkir penuh: 2 mobil menunggu di kantong, 3 berikutnya batal parkir dan lewat pada 7 m/dtk, tidak ada yang berhenti di lajur utama.
+  - D. Macet biasa: menyalip setelah ± 6 dtk; lajur lawan penuh → dipindah setelah 18 dtk.
+  - E. 12 mobil × 20 menit × 3: 0 tabrakan, berhenti tanpa alasan paling lama 9,1 dtk, tidak pernah keluar lajur.
+  - Browser: 4 menit berjalan tanpa tabrakan dan tanpa galat konsol; 5 perjalanan taksi tiba dan berhenti di lampu baru.
+- **Belum terpecahkan / belum diuji:** taksi dan mobil pemain tidak ikut aturan kotak persimpangan, jadi mobil NPC sesekali tersenggol taksi (terjadi 1 kali dalam 5 perjalanan; mobil itu pulih sendiri ± 4 dtk). Mobil yang menyalip memakai lajur lawan tanpa sein. Tampilan (lampu satu mata, garis slot) sederhana. Belum dilihat langsung lewat mata pemain di laptop; FPS belum diukur (± 970 draw call di lapangan).
+
+## Bram's Money Corner (Harbor Market) — NPC baru, ditambahkan lewat chat 16 Nov 2026
+- **PLAN.md diperbarui** (lewat chat, atas persetujuan pemilik proyek): Bram ditambahkan ke daftar NPC Pasar (bagian 2) dan ke 3.3 Pasar Harbor Market sebagai "Bram's Money Corner". Dicatat eksplisit bahwa ini pengecualian dari alur normal ("edit PLAN.md dulu baru minta model mengerjakan").
+- **NPC Bram** dipasang di interior Harbor Market yang sudah ada (bukan tempat baru), di pojok kosong x+2.0/z+2.0 dari pusat ruangan: meja kecil, kursi, koin dekorasi, dan papan nama. Jarak ke NPC/benda pasar lain ≥ 2 m (Ojak, Adam, meja timbang, keranjang).
+- **Bukan NPC pilot dan bukan mesin dialog pilihan/rating:** E pada Bram membuka panel baru `#bram` (pola sama dengan panel "Cerita pendek"): daftar 50 topik (D01–D50) → klik satu → tampil 4 baris percakapan dua bahasa (Anda/Bram) dari `bram_dialogues.json` lewat `bram-dialog-loader.js`. Tidak ada pilihan jawaban, rating, XP, atau kata baru ke vocab.json/buku catatan — sesuai permintaan awal ("loader sederhana... menampilkan dialog per id").
+- `bram-dialog-loader.js` dimuat lewat `<script src>` (seperti `traffic.js`), sebelum skrip modul utama.
+- Teruji (port 5174): Bram terjangkau dan dikenali `activeNpc`; E membuka panel berisi 50 topik; memilih topik (diuji D42) menampilkan judul, bab, dan 4 baris dua bahasa yang benar; "Daftar topik" dan Esc mengembalikan ke daftar; Esc dari daftar menutup panel; tampilan visual pojok meja tidak bertumpuk dengan NPC/benda lain; tanpa galat konsol.
+- Belum diuji: suara/TTS untuk baris Bram (panel ini tidak memanggil `speak()`, jadi tidak ada audio — sesuai cakupan "loader sederhana" yang diminta); belum ada ikon Bram di peta (`PLACE_ICON`/`CITY_PLACES` tidak diubah, karena Bram adalah NPC di dalam Harbor Market yang sudah ada, bukan tempat baru).
+
+## Perbaikan: dialog Bram tidak muncul saat dibuka lewat file://
+Pemilik proyek melaporkan toast "Dialog Bram belum termuat" saat `index.html` dibuka langsung di Edge (`file://...`). Penyebabnya: `bram_dialogues.json` belum punya salinan tertanam seperti data lain di game ini, padahal browser memblokir `fetch()` file lokal pada `file://`.
+- Ditambahkan `<script type="application/json" id="bramDialoguesFallback">` dan didaftarkan ke `tools/sync-dialog.js` (sekarang menanam 200 baris dialog Bram, sama seperti vocab.json/dialog_seed.json/dst). `bram-dialog-loader.js` memang sudah ditulis untuk memakai fallback ini sejak awal, hanya belum ada isinya.
+- **Penting kalau `bram_dialogues.json` diedit lagi:** jalankan `node tools/sync-dialog.js` supaya salinan tertanam ikut berubah, baru dites.
+- Teruji (port 5174): `BramDialogLoader.load()` ke URL yang sengaja salah tetap berhasil memuat 50 dialog dari salinan tertanam; lewat server biasa (fetch asli) maupun lewat fallback, panel Bram membuka 50 topik dan menampilkan isi D01 dengan benar.
+
+## Perbaikan: Bram dibuat interaktif seperti NPC lain (bukan panel baca teks)
+Pemilik proyek minta Bram bisa "tanya jawab" lewat panel yang sama seperti Ojak dkk (giliran, tombol pilihan, R/S/B dengar), bukan menampilkan 4 baris sekaligus di satu layar.
+- Tekan E pada Bram masih membuka daftar 50 topik (tidak berubah). Memilih satu topik sekarang membuka **panel dialog #dlg yang sama dipakai semua NPC lain** (`buildBramConv()` + `openBramTopic()`), bukan panel teks `#bram` lagi: setiap baris dari `bram_dialogues.json` jadi satu giliran, dengan satu tombol untuk melanjutkan (naskah Bram tidak bercabang, jadi tidak ada pilihan benar/salah seperti NPC lain; teks pilihannya hanya label UI "Dengarkan jawaban Bram" / "Lanjutkan", bukan dialog baru). Header giliran bergonta-ganti "Anda" / "Bram · Financial coach" sesuai siapa yang bicara (lewat field baru `node.who`, satu baris tambahan di `renderNode()`, aman untuk NPC lain karena baru dipakai kalau `node.who` ada).
+- Topik yang sudah dibaca tuntas tercatat di `save.missions["D01"..."D50"]` (3 bintang, +40 XP) seperti NPC lain; keluar lewat Esc di tengah percakapan tidak menyimpan progres (sama seperti NPC lain). Tidak menambah kata ke vocab.json atau buku catatan (`new_words: []`), sesuai cakupan tugas integrasi data.
+- Teruji (port 5174): D01 dan D25 dibuka dari daftar, keempat giliran tampil benar (urutan, isi, label "Anda"/"Bram"), tombol lanjut dan R/S/B berfungsi, D01 diselesaikan sampai ringkasan (3 bintang, tersimpan), D25 dibatalkan dengan Esc (tidak tersimpan), daftar 50 topik tetap bisa dibuka lagi; tanpa galat konsol.
+
+## Dialog Bram diganti dengan versi interaktif asli (best/ok/poor dari pemilik proyek)
+Pemilik proyek mengunggah 10 berkas `dialog bram/dialog-01-05.json` … `dialog-46-50.json`: Bram bicara dulu tiap giliran, pemain pilih 1 dari 3 jawaban (kualitas best/ok/poor), dan Bram membalas berbeda-beda sesuai pilihan — persis format NPC lain, bukan naskah linear seperti sebelumnya.
+- **Digabung** jadi `bram_dialogue_game.json` (50 dialog, D01–D50, urutan dan isi tidak diubah) lewat skrip sekali pakai; 10 berkas sumber di `dialog bram/` dibiarkan apa adanya.
+- **`tools/check-bram.js` diperluas**: memvalidasi juga berkas baru ini (50 dialog unik, masing-masing persis 3 giliran, tiap giliran persis 3 pilihan dengan satu each best/ok/poor, baris Bram dan balasan lengkap dua bahasa). Hasil: **semua lolos**.
+- **Salinan tertanam** ditambahkan (`#bramGameFallback`) dan didaftarkan ke `tools/sync-dialog.js`, sama seperti data lain.
+- **Mesin dialog:** `buildBramConv()` ditulis ulang total untuk memakai `bram_dialogue_game.json`, dan sekarang betul-betul memakai mesin `#dlg` yang sama seperti Ojak dkk: per giliran, node utama (Bram bicara, 3 pilihan asli dengan rating best/ok/rude — "poor" dipetakan ke "rude" karena mesin hanya punya 3 tingkat) → node balasan (satu per pilihan, berisi balasan Bram yang benar-benar berbeda) → giliran berikutnya. `bram_dialogues.json`/`bram-dialog-loader.js`/`bram-dialog-viewer.html` (format lama, linear) dibiarkan, hanya jadi cadangan halaman pratinjau, tidak dipakai lagi oleh game.
+- **Dua patch kecil, aman untuk NPC lain** (hanya aktif kalau field barunya ada):
+  - `advanceDialog()`: node balasan (`isReply: true`) tidak menambah penghitung giliran, supaya "giliran X/3" tetap sesuai 3 giliran asli, bukan ikut menghitung node balasan.
+  - `choose()`: pilihan "Lanjutkan" di node balasan (`cosmetic: true`) tidak ikut masuk `dlg.ratings`, supaya bintang/XP akhir murni dari 3 pilihan sungguhan, bukan tercampur klik "Lanjutkan".
+- Teruji (port 5174): D01 (dicoba kombinasi best→poor→ok) dan D50 (semua best) — Bram bicara dulu tiap giliran, 3 pilihan asli tampil benar, balasan sesuai pilihan yang diambil, giliran 1/3→2/3→3/3→penutup, `dlg.ratings` persis 3 entri sesuai pilihan sungguhan (`["best","rude","ok"]` untuk D01), bintang/XP sesuai (1 bintang/+26 XP untuk campuran, 3 bintang untuk semua best), tersimpan ke `save.missions`, kembali ke `play` setelah selesai; tanpa galat konsol.
+- **Perlu diketahui:** kesepuluh berkas sumber menulis "lokasi": "Blue Heron Cafe, Pasar District" (menyebut kafe, bukan hanya pasar). Bram tetap di Harbor Market (lokasi yang sudah disetujui dan dites sebelumnya), tidak dipindah ke kafe, karena tidak ada instruksi eksplisit untuk memindahkannya.
+
+## Kampus Tahap 1: kerangka kawasan Fluent University (fase-kampus-tahap1.md, PLAN 2b dan 5 langkah 11b)
+- **Berkas baru:** `campus_layout.json` (campus_id, gerbang, jalan, penghubung ke kota, landmark, 6 `faculty_slots` dengan `status: "locked"` dan `unlock_phase: 2`; koordinat denah SVG 680 × 740 + rumus konversi ke dunia: skala 0,12 m/unit, origin x −150, z −59,28). Tanpa kosakata/dialog. Dibaca dari salinan tertanam `#campusLayoutFallback` saat dunia disusun → **setelah mengubah `campus_layout.json`, jalankan `node tools/sync-dialog.js`**.
+- **Lokasi:** di barat kota, x −146,4 … −72, z −55,7 … 25,9 (± 74 × 82 m), urutan dan proporsi denah dijaga (utara denah = utara peta). Gerbang menghadap selatan di x −109,2 z 21,4…24. **Jalan penghubung** baru x −112,8 … −64, z 25 … 32 menyambung ke Jalan Barat di simpul WS (x −60,5 z 28,5); jalan kota lain tidak dipindah.
+- **Dibangun:** latar kawasan, jalan utama + jalan melintang + jalan gerbang (bisa dilalui pemain dan mobil pemain), gerbang dua pilar dengan papan "Fluent University" di dua sisi, rektorat (12 m, tiang depan, papan nama, tidak bisa dimasuki), plaza + tiang bendera, lapangan utama (rumput, garis, 2 gawang), taman tengah (elips + 4 pohon), parkir mobil dan motor (garis slot, papan P; bisa dimasuki mobil pemain). **Enam gedung jurusan** (Komunikasi, Psikologi, Antropologi di barat; Ekonomi, Ilmu Budaya, Filsafat di timur): papan nama + fakultas di atas pintu, pintu dengan papan "Segera dibuka", E memunculkan toast "Coming soon · Segera dibuka — Jurusan … dibuka di tahap berikutnya" tanpa fade/interior.
+- **Taksi:** tujuan baru "Fluent University (gerbang)" (bukan tempat ke-21; tag ungu "Kampus" di daftar), pemain turun di depan gerbang. Simpul taksi `UG` + ruas `WS–UG` ditambahkan; ruas ini buntu sehingga dilewati mobil NPC (`traffic.js` SKIP `WS|UG`).
+- **Peta:** kawasan digambar di minimap dan peta penuh (latar ungu muda, lapangan, taman, jalan, gedung, label "🎓 Fluent University"); peta penuh diperluas ke barat supaya kampus terlihat. Kampus tidak masuk `CITY_PLACES` (hitungan tetap "20 tempat", tidak ada tanda "sudah dikunjungi").
+- **Perubahan kecil di sistem lama:** tanah dasar 280 → 420 m; dinding tak terlihat barat kota diganti dinding kawasan kampus (bertanda `wall`, tidak digambar di peta dan tidak menghalangi pencarian jalan taksi); deretan gedung latar di barat kota (z < 40) dan satu pohon + satu lampu jalan yang menimpa jalan penghubung dibuang sebelum digambar (urutan acak pengisi lain tidak berubah); `tools/test-traffic.js` disesuaikan dengan baris RN/RE baru.
+- **Tidak diubah:** vocab.json, dialog.json, daftar 20 tempat, PLAN.md, level/misi/taksi tempat lama. Tidak ada interior, NPC, dialog, atau fast travel kampus.
+- **Teruji (port 5174):** jalan kaki dari Jalan Barat → jalan penghubung → gerbang → jalan melintang → plaza tanpa tersangkut; ke depan keenam pintu jurusan, E memunculkan toast, mode tetap `play`, tidak masuk interior; dinding batas barat, utara, dan timur kawasan menahan pemain; taksi dari stasiun, kantor, dan bank tiba di gerbang (115/187/143 m) tanpa keluar jalan; daftar tujuan 19 tempat + kampus; 19 pintu tempat lama masih bisa dimasuki; taksi ke klinik/FreshMart tetap tiba; `node tools/test-traffic.js` semua lolos; tanpa galat konsol.
+- **Belum/terbatas:** bayangan matahari tidak menjangkau kampus (kamera bayangan meliputi ± 90 m dari pusat kota), jadi gedung kampus tidak berbayang; tampilan belum dilihat di layar laptop penuh.
+
+## Kampus Tahap 2: interior, kosakata, dosen, papan penghormatan
+- **Kampus Tahap 2 (17 Nov 2026) selesai dibangun:** tujuh gedung (6 jurusan + Rektorat) bisa dimasuki dengan E, masing-masing 10 benda berlabel + papan 50 kata (350 kata kampus digabung ke vocab.json, total 1.350), papan penghormatan di luar dan di dalam, 8 NPC kampus dengan intro best/ok/rude + relasi_sapaan; `node tools/check-kampus.js` 0 galat, uji di game lolos (rincian di KAMPUS_TEST.md, keputusan di PLAN.md 2b/2c).

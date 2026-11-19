@@ -1,0 +1,122 @@
+{
+  "npc": "Bram",
+  "lokasi": "Blue Heron Cafe, Pasar District",
+  "format": "Bram bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Bram membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "D21", "bab": "Save Money", "judul": "Saving Without a Goal",
+      "giliran": [
+        {"bram": {"en": "You don't have a specific goal for your savings. What do you think about that?", "id": "Kamu belum punya tujuan khusus untuk tabunganmu. Menurutmu bagaimana?"},
+         "pilihan": [
+           {"en": "It gives me flexibility, but I'll give it a rough purpose.", "kualitas": "best", "balasan": {"en": "Good balance. Flexibility and purpose can work together.", "id": "Keseimbangan yang bagus. Fleksibilitas dan tujuan bisa berjalan bersama."}},
+           {"en": "It's fine, I'll spend it when I want.", "kualitas": "ok", "balasan": {"en": "Spending freely can empty savings fast. Keep a boundary.", "id": "Berbelanja bebas bisa menguras tabungan dengan cepat. Buat batasan."}},
+           {"en": "Savings are pointless.", "kualitas": "poor", "balasan": {"en": "Savings are your buffer when life surprises you.", "id": "Tabungan adalah penyangga saat hidup memberimu kejutan."}}
+         ]},
+        {"bram": {"en": "Why is cash helpful when life surprises you?", "id": "Kenapa uang tunai membantu saat hidup memberi kejutan?"},
+         "pilihan": [
+           {"en": "Because I don't have to borrow in an emergency.", "kualitas": "best", "balasan": {"en": "Right. Cash gives you options without debt.", "id": "Benar. Uang tunai memberimu pilihan tanpa utang."}},
+           {"en": "Because banks like it.", "kualitas": "ok", "balasan": {"en": "Banks may like it, but you benefit from it most.", "id": "Bank mungkin senang, tapi kamu yang paling diuntungkan."}},
+           {"en": "Because I can buy anything with it.", "kualitas": "poor", "balasan": {"en": "Emergency cash is for needs, not impulse buys.", "id": "Uang darurat itu untuk kebutuhan, bukan belanja impulsif."}}
+         ]},
+        {"bram": {"en": "Should you keep saving even without a goal?", "id": "Apakah kamu tetap harus menabung meski tanpa tujuan?"},
+         "pilihan": [
+           {"en": "Yes, I'll save consistently and review it regularly.", "kualitas": "best", "balasan": {"en": "Great. Consistency builds a strong base.", "id": "Bagus. Konsistensi membangun fondasi yang kuat."}},
+           {"en": "Only if I remember to.", "kualitas": "ok", "balasan": {"en": "Automate it, so you don't rely on memory.", "id": "Otomatiskan saja, supaya tidak bergantung pada ingatan."}},
+           {"en": "No, I'd rather spend now.", "kualitas": "poor", "balasan": {"en": "Spending now can leave you exposed later.", "id": "Menghabiskan sekarang bisa membuatmu rentan nanti."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D22", "bab": "Save Money", "judul": "Earn Well, Spend All",
+      "giliran": [
+        {"bram": {"en": "You earn well, but you spend everything. Why do you think that happens?", "id": "Penghasilanmu cukup besar, tapi kamu menghabiskan semuanya. Menurutmu kenapa?"},
+         "pilihan": [
+           {"en": "I spend as soon as I get paid.", "kualitas": "best", "balasan": {"en": "Right. Spending often happens before saving is planned.", "id": "Benar. Pengeluaran sering terjadi sebelum tabungan direncanakan."}},
+           {"en": "My income isn't high enough.", "kualitas": "ok", "balasan": {"en": "Income helps, but saving is a behavior, not only a number.", "id": "Penghasilan membantu, tapi menabung adalah perilaku, bukan sekadar angka."}},
+           {"en": "Money just disappears, nothing I can do.", "kualitas": "poor", "balasan": {"en": "There is something you can do. Start with one habit.", "id": "Ada yang bisa kamu lakukan. Mulailah dengan satu kebiasaan."}}
+         ]},
+        {"bram": {"en": "How can you start saving automatically?", "id": "Bagaimana caranya mulai menabung secara otomatis?"},
+         "pilihan": [
+           {"en": "Set a transfer to savings on payday.", "kualitas": "best", "balasan": {"en": "Exactly. Pay your future self first.", "id": "Tepat sekali. Bayar dirimu di masa depan lebih dulu."}},
+           {"en": "I'll save whatever is left.", "kualitas": "ok", "balasan": {"en": "What's left is often nothing. Save first.", "id": "Sisanya sering kali tidak ada. Tabung dulu."}},
+           {"en": "I'll stop using my bank card.", "kualitas": "poor", "balasan": {"en": "That's extreme. Automation is gentler and easier to keep.", "id": "Itu terlalu ekstrem. Otomatisasi lebih ringan dan lebih mudah dijalani."}}
+         ]},
+        {"bram": {"en": "What percentage should you save?", "id": "Berapa persen sebaiknya kamu tabung?"},
+         "pilihan": [
+           {"en": "Start with what I can keep without stress.", "kualitas": "best", "balasan": {"en": "Good. Consistency beats the perfect number.", "id": "Bagus. Konsistensi lebih penting daripada angka yang sempurna."}},
+           {"en": "Exactly 50%, starting today.", "kualitas": "ok", "balasan": {"en": "Big targets can feel hard. Start with a level you can keep.", "id": "Target besar bisa terasa berat. Mulai dari level yang bisa kamu jaga."}},
+           {"en": "Zero, I need to enjoy my money.", "kualitas": "poor", "balasan": {"en": "Enjoying money matters, but a little saving keeps your future safe.", "id": "Menikmati uang itu penting, tapi menabung sedikit menjaga masa depanmu tetap aman."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D23", "bab": "Reasonable > Rational", "judul": "The Scary Spreadsheet",
+      "giliran": [
+        {"bram": {"en": "Your spreadsheet says to invest everything in index funds, but you feel scared. What do you do?", "id": "Spreadsheet-mu menyarankan semua masuk ke reksa dana indeks, tapi kamu merasa takut. Apa yang kamu lakukan?"},
+         "pilihan": [
+           {"en": "I'll find a plan that feels sensible enough to keep.", "kualitas": "best", "balasan": {"en": "Yes. Reasonable plans are the ones we actually follow.", "id": "Ya. Rencana yang masuk akal adalah yang benar-benar bisa kita jalani."}},
+           {"en": "I'll follow the spreadsheet no matter what.", "kualitas": "ok", "balasan": {"en": "The spreadsheet is useful, but you have to live with the plan.", "id": "Spreadsheet itu berguna, tapi kamu harus bisa menjalani rencananya."}},
+           {"en": "I'll ignore the spreadsheet and guess.", "kualitas": "poor", "balasan": {"en": "Guessing is more emotional, not more logical.", "id": "Menebak justru lebih emosional, bukan lebih logis."}}
+         ]},
+        {"bram": {"en": "What happens when markets fall?", "id": "Apa yang terjadi saat pasar turun?"},
+         "pilihan": [
+           {"en": "I'd feel uncomfortable, so my plan should handle that.", "kualitas": "best", "balasan": {"en": "Right. A plan that survives bad days is a strong plan.", "id": "Benar. Rencana yang tetap bertahan di hari buruk adalah rencana yang kuat."}},
+           {"en": "I'd panic and sell.", "kualitas": "ok", "balasan": {"en": "Panic selling turns temporary losses into permanent ones.", "id": "Jual panik mengubah kerugian sementara menjadi kerugian permanen."}},
+           {"en": "Nothing, markets never fall.", "kualitas": "poor", "balasan": {"en": "Markets do fall. Plan for it.", "id": "Pasar memang bisa turun. Rencanakan untuk itu."}}
+         ]},
+        {"bram": {"en": "So what makes a reasonable plan?", "id": "Jadi, apa yang membuat sebuah rencana masuk akal?"},
+         "pilihan": [
+           {"en": "One that balances numbers and my emotions.", "kualitas": "best", "balasan": {"en": "Exactly. Good plans respect both math and humans.", "id": "Tepat sekali. Rencana yang baik menghormati matematika sekaligus manusia."}},
+           {"en": "One that's perfectly optimized.", "kualitas": "ok", "balasan": {"en": "Perfect plans often fail when you're scared.", "id": "Rencana yang sempurna sering gagal saat kamu sedang takut."}},
+           {"en": "One that I can't understand.", "kualitas": "poor", "balasan": {"en": "If you can't explain it, you'll struggle to keep it.", "id": "Kalau kamu tidak bisa menjelaskannya, kamu akan kesulitan mempertahankannya."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D24", "bab": "Reasonable > Rational", "judul": "Interest Rates and Sleep",
+      "giliran": [
+        {"bram": {"en": "You want to buy a house, but interest rates are high. What's your first thought?", "id": "Kamu ingin membeli rumah, tapi suku bunganya tinggi. Apa pikiran pertamamu?"},
+         "pilihan": [
+           {"en": "I should think about what I can live with for years.", "kualitas": "best", "balasan": {"en": "Right. Long-term comfort matters as much as the math.", "id": "Benar. Kenyamanan jangka panjang sama pentingnya dengan hitungan."}},
+           {"en": "I'll buy anyway, rates will drop later.", "kualitas": "ok", "balasan": {"en": "Maybe, but you can't control that. Plan for the current rate.", "id": "Mungkin, tapi kamu tidak bisa mengontrol itu. Rencanakan dengan bunga yang berlaku sekarang."}},
+           {"en": "I'll borrow the maximum amount.", "kualitas": "poor", "balasan": {"en": "Maximum loans can leave you stretched and stressed.", "id": "Pinjaman maksimal bisa membuatmu kewalahan dan penuh tekanan."}}
+         ]},
+        {"bram": {"en": "Does peace of mind matter in financial decisions?", "id": "Apakah ketenangan pikiran penting dalam keputusan keuangan?"},
+         "pilihan": [
+           {"en": "Yes, a plan that keeps me calm is valuable.", "kualitas": "best", "balasan": {"en": "Exactly. Peace of mind is an asset.", "id": "Tepat sekali. Ketenangan pikiran adalah aset."}},
+           {"en": "Not really, only numbers matter.", "kualitas": "ok", "balasan": {"en": "Numbers matter, but stress can cost you in real life.", "id": "Angka memang penting, tapi stres bisa merugikanmu dalam kehidupan nyata."}},
+           {"en": "No, feelings are a waste of time.", "kualitas": "poor", "balasan": {"en": "Feelings shape decisions, so they deserve attention.", "id": "Perasaan membentuk keputusan, jadi layak diperhatikan."}}
+         ]},
+        {"bram": {"en": "How should you plan the house purchase?", "id": "Bagaimana sebaiknya kamu merencanakan pembelian rumah ini?"},
+         "pilihan": [
+           {"en": "Calculate a payment I can handle even when money is tight.", "kualitas": "best", "balasan": {"en": "Great. Leave room for error in your budget.", "id": "Bagus. Sisakan ruang untuk kesalahan dalam anggaranmu."}},
+           {"en": "Borrow as much as the bank allows.", "kualitas": "ok", "balasan": {"en": "Banks approve more than you can comfortably handle.", "id": "Bank menyetujui lebih dari yang bisa kamu tangani dengan nyaman."}},
+           {"en": "Skip planning and see what happens.", "kualitas": "poor", "balasan": {"en": "Planning protects you from surprises.", "id": "Perencanaan melindungimu dari kejutan."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D25", "bab": "Surprise!", "judul": "The Layoff",
+      "giliran": [
+        {"bram": {"en": "Your company laid off people last year. Did you plan wrong?", "id": "Perusahaanmu melakukan PHK tahun lalu. Apakah kamu salah merencanakan?"},
+         "pilihan": [
+           {"en": "I didn't expect it, but I should build a buffer next time.", "kualitas": "best", "balasan": {"en": "Good. Learning from surprises is what matters.", "id": "Bagus. Yang penting adalah belajar dari kejutan."}},
+           {"en": "Yes, I planned wrong.", "kualitas": "ok", "balasan": {"en": "Nobody predicts everything. Focus on what's next.", "id": "Tidak ada yang bisa memprediksi semuanya. Fokus pada langkah berikutnya."}},
+           {"en": "It was the government's fault.", "kualitas": "poor", "balasan": {"en": "Blame doesn't build a buffer. Focus on your next step.", "id": "Menyalahkan tidak membangun penyangga. Fokus pada langkah berikutnya."}}
+         ]},
+        {"bram": {"en": "History is full of surprises. Were you ready?", "id": "Sejarah penuh kejutan. Apakah kamu siap?"},
+         "pilihan": [
+           {"en": "No, I had very little savings.", "kualitas": "best", "balasan": {"en": "Honesty helps. Now let's build a buffer step by step.", "id": "Kejujuran membantu. Sekarang mari bangun penyangga selangkah demi selangkah."}},
+           {"en": "I think so.", "kualitas": "ok", "balasan": {"en": "Good if you truly are. Check your savings to be sure.", "id": "Bagus kalau memang benar. Cek tabunganmu untuk memastikan."}},
+           {"en": "I didn't need savings.", "kualitas": "poor", "balasan": {"en": "Surprises don't ask permission. Savings help.", "id": "Kejutan tidak meminta izin. Tabungan membantu."}}
+         ]},
+        {"bram": {"en": "What should you build now?", "id": "Apa yang sebaiknya kamu bangun sekarang?"},
+         "pilihan": [
+           {"en": "An emergency fund for surprises.", "kualitas": "best", "balasan": {"en": "Yes. Surprises always come back, so be ready.", "id": "Ya. Kejutan selalu datang lagi, jadi bersiaplah."}},
+           {"en": "A new gadget to cheer me up.", "kualitas": "ok", "balasan": {"en": "Treat yourself a little, but protect your buffer first.", "id": "Boleh memanjakan diri sedikit, tapi lindungi penyanggamu dulu."}},
+           {"en": "Nothing, I'll just hope for the best.", "kualitas": "poor", "balasan": {"en": "Hope isn't a plan. Start with a small buffer.", "id": "Harapan bukan rencana. Mulai dengan penyangga kecil."}}
+         ]}
+      ]
+    }
+  ]
+}

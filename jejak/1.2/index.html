@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jejak English 1.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F4EB;
+  --paper-2:#EDEBDD;
+  --paper-3:#E3E3CF;
+  --ink:#332C1F;
+  --ink-2:#5B5641;
+  --muted:#8C886F;
+  --sage:#6F8F5B;
+  --sage-2:#A9BE92;
+  --sage-soft:#DCE3D0;
+  --turm:#C98A2E;
+  --turm-2:#E3B978;
+  --line:#D6D2B9;
+  --ok:#3F7449;
+  --bad:#AD4A2E;
+  --shadow:0 1px 2px rgba(50,40,15,.06),0 6px 18px rgba(50,40,15,.07);
+  --serif:'Lora',Georgia,serif;
+  --hand:'Caveat',cursive;
+  --mono:'Courier Prime',ui-monospace,monospace;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--serif);color:var(--ink);background:var(--paper);
+  background-image:radial-gradient(130% 90% at 50% -10%, rgba(255,255,255,.7), rgba(255,255,255,0) 60%);
+  min-height:100vh;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.6;
+}
+#app{max-width:680px;margin:0 auto;padding:0 18px 90px}
+
+.hd{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:26px 0 14px;border-bottom:1px solid var(--line)}
+.hd h1{font-size:20px;font-weight:600;margin:0;letter-spacing:-.01em;line-height:1.2}
+.hd .sub{font-family:var(--hand);font-size:17px;color:var(--sage);margin-top:1px}
+.bookbtn{
+  border:1px solid var(--line);background:rgba(255,255,255,.55);border-radius:10px;padding:7px 11px;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);
+  cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;flex-shrink:0
+}
+.bookbtn b{color:var(--turm);font-family:var(--serif);font-size:12px;letter-spacing:0}
+
+/* progress dots */
+.prog{display:flex;align-items:center;justify-content:space-between;padding:20px 4px 4px;position:relative}
+.prog .bar{position:absolute;left:16px;right:16px;top:27px;height:0;border-top:1.5px solid var(--line)}
+.prog .fill{position:absolute;left:16px;top:27px;height:0;border-top:1.5px solid var(--sage);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.pd{display:flex;flex-direction:column;align-items:center;gap:7px;width:19%;position:relative;z-index:1}
+.pd .mk{width:13px;height:13px;background:var(--paper);border:1.5px solid var(--line);transform:rotate(45deg);transition:.2s}
+.pd.on .mk{border-color:var(--turm);box-shadow:0 0 0 3px rgba(201,138,46,.14)}
+.pd.ok .mk{background:var(--sage);border-color:var(--sage)}
+.pd .nm{font-family:var(--mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+.pd.on .nm,.pd.ok .nm{color:var(--ink)}
+
+/* postcards list */
+.cards{display:flex;flex-direction:column;gap:13px;margin-top:18px}
+.pc{
+  position:relative;text-align:left;width:100%;border:1px solid var(--line);border-radius:4px;padding:0;
+  font-family:inherit;cursor:pointer;background:#FCFBF3;box-shadow:var(--shadow);overflow:hidden;
+  display:flex;align-items:stretch;transition:transform .16s;min-height:92px
+}
+.pc:active{transform:translateY(1px)}
+.pc.lock{cursor:default;opacity:.55;box-shadow:none}
+.pc .side{
+  width:46px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  border-right:1px dashed var(--line);color:var(--sage);background:var(--sage-soft)
+}
+.pc.lock .side{color:var(--muted);background:var(--paper-3)}
+.pc .side .no{font-family:var(--mono);font-size:11px;font-weight:700}
+.pc .side svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5}
+.pc .body{flex:1;min-width:0;padding:13px 15px 12px;display:block}
+.pc.done .body{padding-right:92px}
+.pc.lock .body{padding-right:98px}
+.pc .unit{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--turm)}
+.pc.lock .unit{color:var(--muted)}
+.pc .tt{display:block;font-size:16.5px;font-weight:600;margin-top:3px;letter-spacing:-.01em;line-height:1.3}
+.pc .tt i{font-weight:400;font-style:normal;color:var(--muted);font-size:13px;display:block;margin-top:1px}
+.pc .pips{display:flex;gap:5px;margin-top:9px;align-items:center}
+.pc .pip{width:7px;height:7px;border-radius:50%;border:1px solid var(--line);background:transparent}
+.pc .pip.f{background:var(--sage);border-color:var(--sage)}
+.pc .pips span{font-family:var(--hand);font-size:14px;color:var(--muted);margin-left:5px}
+.pc .lk{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--hand);font-size:14px;color:var(--muted);text-align:right;width:76px}
+
+/* postage stamp motif */
+.stamp{position:absolute;right:11px;top:50%;transform:translateY(-50%) rotate(4deg);width:66px;height:72px;
+  border:1.5px dashed var(--turm);border-radius:2px;background:#FDF6EA;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;color:var(--turm);padding:4px}
+.stamp .c{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-align:center;line-height:1.2}
+.stamp .d{font-family:var(--mono);font-size:7px;margin-top:3px;opacity:.8}
+.stamp .fl{width:20px;height:20px;margin-bottom:2px;stroke:currentColor;fill:none;stroke-width:1.4}
+
+.fin{text-align:center;padding:30px 8px 6px}
+.fin .stamp{position:static;transform:rotate(-3deg);margin:0 auto 18px;width:86px;height:94px}
+.fin .stamp .c{font-size:10px}
+.fin h2{font-size:24px;font-weight:600;margin:0 0 8px;letter-spacing:-.02em}
+.fin p{font-size:15.5px;color:var(--ink-2);margin:0 auto;max-width:400px;line-height:1.7}
+.fin .hand{font-family:var(--hand);font-size:20px;color:var(--turm);margin-top:16px}
+
+/* city/unit page */
+.back{background:none;border:0;padding:10px 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--muted);cursor:pointer;display:flex;align-items:center;gap:7px}
+.uhead{padding:4px 0 2px}
+.uhead .kick{font-family:var(--mono);font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--turm)}
+.uhead h2{font-size:26px;font-weight:600;margin:5px 0 0;letter-spacing:-.02em;line-height:1.15}
+.uhead .en{font-family:var(--hand);font-size:19px;color:var(--sage);margin-top:2px}
+
+.exs{display:flex;flex-direction:column;gap:11px;margin-top:18px}
+.ex{display:flex;align-items:center;gap:13px;text-align:left;width:100%;cursor:pointer;font-family:inherit;
+  background:#FCFBF3;border:1px solid var(--line);border-radius:12px;padding:14px 15px;box-shadow:var(--shadow);
+  transition:transform .16s}
+.ex:active{transform:translateY(1px)}
+.ex .ic{width:38px;height:38px;border-radius:10px;background:var(--sage-soft);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;color:var(--sage)}
+.ex .ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5}
+.ex.done .ic{background:rgba(63,116,73,.14);color:var(--ok)}
+.ex .tx{flex:1;min-width:0}
+.ex .tx b{display:block;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.ex .tx s{display:block;text-decoration:none;font-size:13px;color:var(--muted);margin-top:1px}
+.ex .ck{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);flex-shrink:0}
+.ex.done .ck{color:var(--ok)}
+.note-saved{margin-top:16px;padding:13px 15px;border-radius:11px;background:var(--sage-soft);font-size:14px;color:var(--ink-2)}
+
+/* exercise shell */
+.xh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.xh .t{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.xh .t b{display:block;font-family:var(--serif);font-size:17px;letter-spacing:-.01em;color:var(--ink);text-transform:none;margin-top:3px;font-weight:600}
+.xh .step{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--turm);white-space:nowrap}
+
+.card{background:#FCFBF3;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.card+.card{margin-top:13px}
+.btn{font-family:var(--serif);font-size:15px;font-weight:600;border:0;border-radius:11px;padding:13px 20px;
+  cursor:pointer;background:var(--ink);color:#FBF8ED;width:100%;transition:transform .14s,opacity .14s;letter-spacing:-.005em}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{padding:10px 15px;font-size:13.5px;width:auto}
+.btn.gold{background:var(--turm);color:#FEF8EC}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row .btn{width:auto;flex:1;min-width:130px}
+.speak{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);background:rgba(255,255,255,.6);
+  border-radius:9px;padding:8px 13px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink-2);cursor:pointer}
+.speak svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+/* story / dialog tape */
+.cap{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.tape{display:flex;flex-direction:column;gap:11px;margin-top:4px}
+.tl{opacity:.5;transition:opacity .3s}
+.tl.vis{opacity:1}
+.tl.cur{opacity:1}
+.tl.cur .txt{background:rgba(201,138,46,.14)}
+.tl .txt{border-radius:9px;padding:6px 9px;margin:-6px -9px}
+.tl .en{font-size:15.5px;line-height:1.5}
+.tl .tr{font-size:13px;color:var(--muted);font-style:italic;margin-top:2px}
+.hidetext .tl .en,.hidetext .tl .tr{filter:blur(5px);user-select:none}
+.glossbox{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.gchip{background:var(--sage-soft);border-radius:9px;padding:7px 11px;font-size:13.5px}
+.gchip b{font-weight:600;color:var(--ink)}
+.gchip i{font-style:normal;color:var(--ink-2)}
+
+/* questions */
+.q{font-size:16.5px;font-weight:600;line-height:1.45}
+.q i{display:block;font-style:normal;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:3px}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.opt{text-align:left;font-family:inherit;font-size:15px;background:rgba(255,255,255,.65);border:1.5px solid var(--line);
+  border-radius:11px;padding:12px 14px;cursor:pointer;color:var(--ink);transition:.15s;line-height:1.4}
+.opt:active{transform:translateY(1px)}
+.opt.good{border-color:var(--ok);background:rgba(63,116,73,.1)}
+.opt.bad{border-color:var(--bad);background:rgba(173,74,46,.08);opacity:.75}
+.opt[disabled]{cursor:default}
+.fb{margin-top:13px;padding:12px 14px;border-radius:11px;font-size:14px;line-height:1.55}
+.fb.good{background:rgba(63,116,73,.1);color:#2A5631}
+.fb.bad{background:rgba(173,74,46,.09);color:#7A3321}
+.fb b{font-family:var(--mono);font-size:10px;letter-spacing:.11em;text-transform:uppercase;display:block;margin-bottom:3px;opacity:.75}
+
+/* vocab learn + drill */
+.vcards{display:flex;flex-direction:column;gap:10px}
+.vc{background:rgba(255,255,255,.62);border:1px solid var(--line);border-radius:12px;padding:13px 15px;
+  display:flex;align-items:flex-start;gap:12px}
+.vc .m{flex:1;min-width:0}
+.vc .w{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.vc .t{font-size:13.5px;color:var(--turm);margin-top:1px}
+.vc .e{font-size:13.5px;color:var(--ink-2);margin-top:7px;font-style:italic;line-height:1.5}
+.vc .e span{display:block;font-style:normal;color:var(--muted);font-size:12.5px}
+.vc .sp{width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.7);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-2);flex-shrink:0}
+.vc .sp svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+.join{font-size:16px;line-height:1.75;padding:13px 15px;background:rgba(255,255,255,.5);border-radius:11px;border-left:2.5px solid var(--turm)}
+.join .tr{font-size:13px;color:var(--muted);font-style:italic;margin-top:3px}
+.join .bl{display:inline-block;min-width:66px;text-align:center;border-bottom:1.5px dashed var(--line);color:var(--turm);font-weight:600}
+.chipr{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chipr button{font-family:var(--serif);font-size:15px;background:#FCFBF3;border:1.5px solid var(--line);border-radius:9px;
+  padding:9px 16px;cursor:pointer;color:var(--ink);box-shadow:0 1px 2px rgba(50,40,15,.07)}
+.chipr button:active{transform:translateY(1px)}
+.chipr button.good{border-color:var(--ok);background:rgba(63,116,73,.12);color:#2A5631}
+.chipr button.bad{border-color:var(--bad);background:rgba(173,74,46,.08);color:#7A3321}
+.chipr button[disabled]{opacity:.55;cursor:default}
+
+/* speak / write: rule-based checklist */
+.frame{background:var(--sage-soft);border-radius:11px;padding:13px 15px;font-size:16px;line-height:1.5}
+.frame .tr{font-size:13px;color:var(--ink-2);font-style:italic;margin-top:3px}
+.hintline{font-family:var(--hand);font-size:17px;color:var(--ink-2);margin-top:12px;line-height:1.4}
+textarea{width:100%;font-family:var(--serif);font-size:15.5px;color:var(--ink);background:rgba(255,255,255,.72);
+  border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;resize:vertical;line-height:1.55;
+  margin-top:12px;outline:none}
+textarea:focus{border-color:var(--turm)}
+.mic{width:100%;border:1.5px solid var(--line);background:rgba(255,255,255,.6);border-radius:12px;padding:16px;
+  display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;font-family:var(--serif);
+  font-size:15px;font-weight:600;color:var(--ink);margin-top:12px}
+.mic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6}
+.mic.on{border-color:var(--turm);color:var(--turm);background:rgba(201,138,46,.07)}
+.mic.on svg{animation:pulse 1.1s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.wcount{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:6px;text-align:right}
+.chk-list{display:flex;flex-direction:column;gap:8px;margin-top:13px}
+.chk-item{display:flex;align-items:center;gap:9px;font-size:14.5px;padding:9px 12px;border-radius:9px;background:rgba(255,255,255,.5)}
+.chk-item .dot{width:20px;height:20px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--line);color:transparent}
+.chk-item.ok .dot{background:var(--ok);border-color:var(--ok);color:#fff}
+.chk-item.ok{color:#2A5631}
+.chk-item.no .dot{border-color:var(--bad);color:var(--bad)}
+.chk-item .dot svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2.4}
+.modelbox{margin-top:14px;padding:13px 15px;border-radius:11px;background:rgba(63,116,73,.09)}
+.modelbox b{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ok);display:block;margin-bottom:4px}
+.modelbox .en{font-size:15.5px;line-height:1.5}
+.modelbox .tr{font-size:13px;color:var(--muted);font-style:italic;margin-top:2px}
+.said{font-size:14.5px;color:var(--ink-2);margin-top:10px;font-style:italic}
+.said b{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+
+/* album sheet */
+.ov{position:fixed;inset:0;background:rgba(35,30,16,.42);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--paper);border-radius:18px 18px 0 0;
+  max-height:86vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 -8px 40px rgba(35,30,16,.2);padding:20px 18px calc(28px + env(safe-area-inset-bottom))}
+.sheet.on{transform:translateY(0)}
+.sheet .grip{width:40px;height:4px;border-radius:3px;background:var(--line);margin:0 auto 16px}
+.sheet h3{font-size:19px;font-weight:600;margin:0 0 3px;letter-spacing:-.01em}
+.sheet .sh-sub{font-family:var(--hand);font-size:17px;color:var(--sage);margin-bottom:16px}
+.sheet .inner{max-width:644px;margin:0 auto}
+.nt{background:#FCFBF3;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;position:relative}
+.nt .hdr{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.nt .cy{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--turm)}
+.nt .dt{font-family:var(--mono);font-size:9.5px;color:var(--muted)}
+.nt p{margin:8px 0 0;font-size:15px;line-height:1.7;font-style:italic}
+.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:14.5px;font-style:italic}
+
+/* stamp fx */
+#fx{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;pointer-events:none}
+#fx.on{display:flex}
+#fx .big{transform:scale(2.4) rotate(6deg);opacity:0;animation:thud .75s cubic-bezier(.3,1.5,.4,1) forwards}
+#fx .big .stamp{position:static;width:150px;height:164px;border-width:2.5px}
+#fx .big .stamp .c{font-size:15px}
+#fx .big .stamp .d{font-size:10px}
+#fx .big .stamp .fl{width:40px;height:40px}
+@keyframes thud{
+  0%{transform:scale(2.4) rotate(6deg);opacity:0}
+  45%{transform:scale(1) rotate(3deg);opacity:.97}
+  75%{transform:scale(1.03) rotate(3deg);opacity:.97}
+  100%{transform:scale(1) rotate(3deg);opacity:0}
+}
+.warn{font-size:13px;color:var(--muted);font-style:italic;margin-top:11px;line-height:1.55}
+.foot{text-align:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:30px 0 6px;opacity:.7}
+@media(max-width:400px){
+  .pd .nm{font-size:8px}
+  .uhead h2{font-size:23px}
+}
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="hd">
+    <div><h1>Jejak English 1.2</h1><div class="sub">Mulai bicara sendiri</div></div>
+    <button class="bookbtn" id="openNotes">Album <b id="ntCount">0</b></button>
+  </div>
+  <div id="main"></div>
+  <div class="foot">Rutinitas &middot; Teman &middot; Tempat &middot; Pekerjaan &middot; Rencana</div>
+</div>
+
+<div class="ov" id="ov"></div>
+<div class="sheet" id="sheet"><div class="inner"><div class="grip"></div><div id="sheetBody"></div></div></div>
+<div id="fx"></div>
+
+<script src="content.js"></script>
+<script>
+(function(){
+"use strict";
+
+var U = window.UNITS || [];
+var LS = 'jejak_l12_v1';
+var PRACTICE = /[?&]mode=latihan\b/.test(location.search);
+var LEVEL_ID = '1.2';
+/* laporan ke game: hanya saat dibuka di iframe dan bukan mode latihan. Level ini belum mencatat skor, jadi hanya jumlah latihan yang dilaporkan. */
+function reportLevel(){
+  if(PRACTICE||!window.parent||window.parent===window) return;
+  var n=U.length*4, done=0;
+  U.forEach(function(u){ done+=unitCount(u.id); });
+  window.parent.postMessage({type:'jejak-progress', level:LEVEL_ID, done:done, total:n, score:null, passed:done===n},'*');
+}
+var tts=null, dict=null, db=null, uid=null;
+
+var state = { done:{}, notes:{} };
+try{ var raw=localStorage.getItem(LS); if(raw){ var p=JSON.parse(raw); if(p&&typeof p==='object'){ state.done=p.done||{}; state.notes=p.notes||{}; } } }catch(e){}
+
+var saveT=null;
+function save(){
+  if(PRACTICE) return;
+  reportLevel();
+  try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){}
+  if(db&&uid){
+    clearTimeout(saveT);
+    saveT=setTimeout(function(){
+      try{ db.collection('data/users/'+uid).doc('l12progress').set({done:state.done,notes:state.notes,at:Date.now()}).catch(function(){}); }catch(e){}
+    },700);
+  }
+}
+function exDone(uid_,k){ return !!(state.done[uid_]&&state.done[uid_][k]); }
+function markDone(uid_,k){ if(!state.done[uid_]) state.done[uid_]={}; state.done[uid_][k]=true; save(); }
+var KEYS=['listen','vocab','speak','write'];
+function unitCount(id){ var n=0; for(var i=0;i<4;i++) if(exDone(id,KEYS[i])) n++; return n; }
+function unitDone(id){ return unitCount(id)===4; }
+function unlocked(i){ return i===0 || unitDone(U[i-1].id); }
+function noteCount(){ var n=0; for(var k in state.notes) if(state.notes[k]) n++; return n; }
+
+var IC={
+  sun:'<circle cx="12" cy="12" r="4.3"/><path d="M12 2.6v3M12 18.4v3M4.3 4.3l2.1 2.1M17.6 17.6l2.1 2.1M2.6 12h3M18.4 12h3M4.3 19.7l2.1-2.1M17.6 6.4l2.1-2.1"/>',
+  people:'<circle cx="9" cy="8" r="3"/><path d="M3.5 20c0-3.5 2.8-6 5.5-6s5.5 2.5 5.5 6"/><circle cx="17" cy="9" r="2.3"/><path d="M14.8 14.2c2-.3 4 1 4.7 3.3"/>',
+  map:'<path d="M4 6.5 9 4l6 2 5-2.5v15L14 21l-6-2-5 2.5Z"/><path d="M9 4v15"/><path d="M15 6v15"/>',
+  case:'<rect x="3.5" y="8" width="17" height="11" rx="2"/><path d="M8.5 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M3.5 13h17"/>',
+  compass:'<circle cx="12" cy="12" r="9.3"/><path d="m14.6 9.4-2 5.2-5.2 2 2-5.2Z"/>',
+  ear:'<path d="M9 6a3.5 3.5 0 0 1 7 0c0 2-1.5 3-2.5 4S12 11.5 12 13"/><path d="M12 17v.01"/><circle cx="12" cy="12" r="9.5"/>',
+  book:'<path d="M4 5.5A2 2 0 0 1 6 3.5h13v17H6a2 2 0 0 0-2 2Z"/><path d="M8 8h7"/><path d="M8 12h7"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/><path d="M12 18v3"/>',
+  pen:'<path d="M4 20h4L19 9a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5Z"/><path d="M14.5 6.5 17.5 9.5"/>',
+  snd:'<path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4Z"/><path d="M16 9a4.5 4.5 0 0 1 0 6"/>',
+  arrow:'<path d="M15 5l-7 7 7 7"/>',
+  chk:'<path d="M4.5 12.5 9 17l10.5-10.5"/>',
+  stampfl:'<path d="M4 6.5 20 6.5"/><path d="M4 11h16"/><path d="M4 15.5h10"/>'
+};
+function svg(k,cls){ return '<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="'+(cls||'')+'">'+IC[k]+'</svg>'; }
+
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function el(id){ return document.getElementById(id); }
+var main=el('main');
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; } return a; }
+function wordCount(t){ return (t||'').trim().split(/\s+/).filter(Boolean).length; }
+function hasWord(text,w){
+  var re = new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
+  return re.test(text||'');
+}
+function dateStr(ts){
+  var d=new Date(ts||Date.now());
+  var m=['JAN','FEB','MAR','APR','MEI','JUN','JUL','AGU','SEP','OKT','NOV','DES'];
+  return (d.getDate()<10?'0':'')+d.getDate()+' '+m[d.getMonth()]+' '+d.getFullYear();
+}
+function speakText(t,opts){
+  if(!tts) return Promise.resolve();
+  try{ return tts.speak(t,opts||{language:'en'}).catch(function(){}); }catch(e){ return Promise.resolve(); }
+}
+var lineH=null, ttsWired=false;
+function wireTts(){ if(ttsWired||!tts) return; ttsWired=true; try{ if(tts.onLine) tts.onLine(function(ev){ if(lineH) lineH(ev); }); }catch(e){} }
+function onLines(fn){ wireTts(); lineH=fn; }
+var dictH={}, dictWired=false;
+function wireDict(){
+  if(dictWired||!dict) return; dictWired=true;
+  try{
+    if(dict.onState) dict.onState(function(ev){ if(dictH.state) dictH.state(ev); });
+    if(dict.onFinal) dict.onFinal(function(ev){ if(dictH.final) dictH.final(ev); });
+    if(dict.onPartial) dict.onPartial(function(ev){ if(dictH.partial) dictH.partial(ev); });
+  }catch(e){}
+}
+function dictListen(h){ wireDict(); dictH=h||{}; }
+
+function stampHTML(label,ts){
+  return '<div class="stamp">'+svg('stampfl','fl')+'<div class="c">'+esc(label)+'</div><div class="d">'+dateStr(ts)+'</div></div>';
+}
+function playStamp(label,cb){
+  var fx=el('fx');
+  fx.innerHTML='<div class="big">'+stampHTML(label)+'</div>';
+  fx.classList.add('on');
+  setTimeout(function(){ fx.classList.remove('on'); fx.innerHTML=''; if(cb)cb(); },840);
+}
+
+var view={name:'map'};
+
+function renderMap(){
+  view={name:'map'};
+  var lastOpen=0;
+  for(var i=0;i<U.length;i++){ if(unlocked(i)) lastOpen=i; }
+  var frac = U.length>1 ? (lastOpen/(U.length-1)) : 0;
+  var doneAll=U.every(function(u){ return unitDone(u.id); });
+
+  var h='<div class="prog"><div class="bar"></div><div class="fill" style="width:'+(81*frac).toFixed(2)+'%"></div>';
+  U.forEach(function(u,i){
+    var cls = unitDone(u.id)?'ok' : (unlocked(i)?'on':'');
+    h+='<div class="pd '+cls+'"><span class="mk"></span><span class="nm">'+esc(u.label)+'</span></div>';
+  });
+  h+='</div>';
+
+  if(doneAll){
+    h+='<div class="fin">'+stampHTML('Lengkap')+
+       '<h2>Album kartu posmu lengkap</h2>'+
+       '<p>Lima unit, dan di tiap unit kamu sudah menulis dan bicara dengan kata-katamu sendiri - bukan sekadar mengisi kalimat yang disiapkan. Itu lompatan besar.</p>'+
+       '<div class="hand">Siap untuk roleplay bebas di Level 2.</div></div>';
+  }
+
+  h+='<div class="cards">';
+  U.forEach(function(u,i){
+    var n=unitCount(u.id), open=unlocked(i), full=unitDone(u.id);
+    h+='<button class="pc'+(open?'':' lock')+(full?' done':'')+'" data-go="'+i+'"'+(open?'':' disabled')+'>'+
+       '<span class="side"><span class="no">'+(i<9?'0':'')+(i+1)+'</span>'+svg(u.glyph)+'</span>'+
+       '<span class="body"><span class="unit">'+esc(u.label)+'</span>'+
+       '<span class="tt">'+esc(u.title)+'<i>'+esc(u.titleId)+'</i></span>'+
+       '<span class="pips">';
+    for(var k=0;k<4;k++) h+='<span class="pip'+(exDone(u.id,KEYS[k])?' f':'')+'"></span>';
+    h+='<span>'+(full?'selesai':(open?n+' dari 4':'terkunci'))+'</span></span></span>';
+    if(full) h+=stampHTML(u.label,(state.notes[u.id]||{}).at);
+    else if(!open) h+='<span class="lk">belum terbuka</span>';
+    h+='</button>';
+  });
+  h+='</div>';
+
+  main.innerHTML=h;
+  main.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click',function(){ renderUnit(+b.getAttribute('data-go')); });
+  });
+  el('ntCount').textContent=noteCount();
+  window.scrollTo(0,0);
+}
+
+function backBtn(fn,label){
+  var b=document.createElement('button');
+  b.className='back'; b.innerHTML=svg('arrow')+(label||'Album');
+  b.querySelector('svg').style.cssText='width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2';
+  b.addEventListener('click',fn);
+  return b;
+}
+
+var EXMETA=[
+  {k:'listen',ic:'ear', nm:'Dengar Cerita', s:'Dengar cerita pendek, lalu rangkum isinya'},
+  {k:'vocab', ic:'book',nm:'Sambung Kata',  s:'Kata baru, lalu pilih kata sambung yang tepat'},
+  {k:'speak', ic:'mic', nm:'Bicara Terpandu', s:'Jawab dengan kerangka, dicek otomatis'},
+  {k:'write', ic:'pen', nm:'Jurnal Terpandu', s:'Tulis sendiri dari starter, simpan ke album'}
+];
+
+function openEx(i,k){
+  if(k==='listen') exListen(i);
+  if(k==='vocab') exVocab(i);
+  if(k==='speak') exSpeak(i);
+  if(k==='write') exWrite(i);
+}
+/* Tombol "lanjut" di bawah unit: latihan berikutnya yang belum selesai,
+   lalu unit berikutnya setelah semua latihan selesai. */
+function nextTarget(i){
+  var u=U[i], k;
+  for(k=0;k<KEYS.length;k++){
+    if(!exDone(u.id,KEYS[k])) return {label:'Lanjut: '+EXMETA[k].nm, key:KEYS[k]};
+  }
+  if(i<U.length-1) return {label:'Unit berikutnya: '+U[i+1].label, nav:i+1};
+  return {label:'Kembali ke album', nav:'map'};
+}
+
+function renderUnit(i){
+  view={name:'unit',i:i};
+  var u=U[i];
+  main.innerHTML='';
+  main.appendChild(backBtn(renderMap));
+  var h='<div class="uhead"><div class="kick">Unit '+(i<9?'0':'')+(i+1)+' &middot; '+esc(u.label)+'</div>'+
+    '<h2>'+esc(u.title)+'</h2><div class="en">'+esc(u.titleId)+'</div></div><div class="exs">';
+  EXMETA.forEach(function(m){
+    var d=exDone(u.id,m.k);
+    h+='<button class="ex'+(d?' done':'')+'" data-ex="'+m.k+'">'+
+       '<span class="ic">'+svg(d?'chk':m.ic)+'</span>'+
+       '<span class="tx"><b>'+m.nm+'</b><s>'+m.s+'</s></span>'+
+       '<span class="ck">'+(d?'selesai':'mulai')+'</span></button>';
+  });
+  h+='</div>';
+  if(unitDone(u.id)) h+='<div class="note-saved">Unit ini sudah dicap. Kamu boleh mengulang latihan mana pun kapan saja.</div>';
+  var nxt=nextTarget(i);
+  h+='<div class="nextbar" style="margin-top:18px"><button class="btn gold" id="nextgo">'+esc(nxt.label)+'</button></div>';
+  var w=document.createElement('div'); w.innerHTML=h; main.appendChild(w);
+  w.querySelectorAll('[data-ex]').forEach(function(b){
+    b.addEventListener('click',function(){ openEx(i,b.getAttribute('data-ex')); });
+  });
+  w.querySelector('#nextgo').addEventListener('click',function(){
+    if(nxt.key) openEx(i,nxt.key);
+    else if(nxt.nav==='map') renderMap();
+    else renderUnit(nxt.nav);
+  });
+  window.scrollTo(0,0);
+}
+
+function finishEx(i,k){
+  try{
+    var u=U[i];
+    var was=unitDone(u.id);
+    markDone(u.id,k);
+    if(!was && unitDone(u.id)) playStamp(u.label,function(){ renderUnit(i); });
+    else renderUnit(i);
+  }catch(err){
+    /* Diagnosis: tampilkan error di layar agar penyebab terlihat tanpa DevTools. */
+    var box=el('fbz')||main;
+    var d=document.createElement('div');
+    d.className='warn';
+    d.style.marginTop='12px';
+    d.textContent='Gagal menyimpan: '+(err&&err.message?err.message:String(err));
+    box.appendChild(d);
+  }
+}
+
+function shell(i,title,step){
+  var u=U[i];
+  main.innerHTML='';
+  main.appendChild(backBtn(function(){ renderUnit(i); },esc(u.label)));
+  var w=document.createElement('div');
+  w.innerHTML='<div class="xh"><div class="t">'+esc(u.label)+'<b>'+title+'</b></div><div class="step" id="stepLbl">'+(step||'')+'</div></div><div id="xb"></div>';
+  main.appendChild(w);
+  window.scrollTo(0,0);
+  return el('xb');
+}
+function setStep(s){ var e=el('stepLbl'); if(e) e.innerHTML=s; }
+
+/* ---------------- 1. Dengar Cerita ---------------- */
+function exListen(i){
+  var u=U[i], st=u.story, qi=0, played=false, shown=!tts;
+  var box=shell(i,'Dengar Cerita','Cerita');
+
+  function storyView(){
+    setStep('Cerita');
+    var h='<div class="card"><div class="cap">Cerita pendek</div>';
+    if(tts){
+      h+='<button class="btn" id="play">Putar cerita</button>'+
+         '<div class="row" style="margin-top:11px"><button class="speak" id="tog">'+svg('book')+'<span>'+(shown?'Sembunyikan teks':'Lihat teks')+'</span></button></div>';
+    }else{
+      h+='<div class="warn" style="margin-top:0">Pemutar suara tidak tersedia di tampilan ini, jadi bacalah ceritanya dengan suara keras.</div>';
+    }
+    h+='<div class="tape'+(shown?'':' hidetext')+'" id="tape">';
+    st.lines.forEach(function(l,n){
+      h+='<div class="tl'+(shown?' vis':'')+'" data-n="'+n+'"><div class="txt"><div class="en">'+esc(l.en)+'</div><div class="tr">'+esc(l.tr)+'</div></div></div>';
+    });
+    h+='</div>';
+    var gk=Object.keys(st.gloss||{});
+    if(gk.length){
+      h+='<div class="cap" style="margin-top:16px">Kata sulit</div><div class="glossbox">';
+      gk.forEach(function(w){ h+='<div class="gchip"><b>'+esc(w)+'</b> &middot; <i>'+esc(st.gloss[w])+'</i></div>'; });
+      h+='</div>';
+    }
+    h+='</div><div class="row" style="margin-top:14px"><button class="btn" id="toq"'+((played||!tts)?'':' disabled')+'>Lanjut ke pertanyaan</button></div>';
+    if(tts) h+='<div class="warn" id="pw">Putar ceritanya dulu minimal sekali sebelum lanjut.</div>';
+    box.innerHTML=h;
+
+    if(tts){
+      var pb=el('play');
+      pb.addEventListener('click',function(){
+        pb.textContent='Memutar...'; pb.disabled=true;
+        /* Lanjut langsung aktif saat pemutaran dimulai, tidak menunggu promise suara. */
+        played=true; var tq0=el('toq'); if(tq0) tq0.disabled=false;
+        var lines=st.lines.map(function(l,n){ return {text:l.en, id:'L'+n, language:'en'}; });
+        onLines(function(ev){
+          box.querySelectorAll('.tl').forEach(function(x){ x.classList.remove('cur'); });
+          var m=/^L(\d+)$/.exec(ev.id||'');
+          if(m){ var t=box.querySelector('.tl[data-n="'+m[1]+'"]'); if(t) t.classList.add('cur'); }
+        });
+        tts.speak(lines).then(after).catch(after);
+        function after(){
+          pb.textContent='Putar sekali lagi'; pb.disabled=false;
+          box.querySelectorAll('.tl').forEach(function(x){ x.classList.remove('cur'); });
+          played=true;
+          var t=el('toq'); if(t) t.disabled=false;
+          var pw=el('pw'); if(pw) pw.remove();
+        }
+      });
+      el('tog').addEventListener('click',function(){
+        shown=!shown;
+        el('tape').classList.toggle('hidetext',!shown);
+        box.querySelectorAll('.tl').forEach(function(x){ x.classList.toggle('vis',shown); });
+        this.querySelector('span').textContent=shown?'Sembunyikan teks':'Lihat teks';
+      });
+    }
+    el('toq').addEventListener('click',function(){ qi=0; qView(); });
+  }
+
+  var order=null;
+  function qView(){
+    if(qi>=u.listen.length){
+      box.innerHTML='<div class="card"><div class="cap">Selesai</div>'+
+        '<div style="font-size:16px;line-height:1.6">Kamu menangkap inti cerita ini dengan baik - bukan hanya kata per kata, tapi gambaran keseluruhannya.</div></div>'+
+        '<div class="row" style="margin-top:14px"><button class="btn gold" id="fin">Tandai selesai</button>'+
+        '<button class="btn sec" id="again">Dengar lagi</button></div>';
+      el('fin').addEventListener('click',function(){ finishEx(i,'listen'); });
+      el('again').addEventListener('click',function(){ played=true; storyView(); });
+      return;
+    }
+    setStep('Soal '+(qi+1)+'/'+u.listen.length);
+    var q=u.listen[qi];
+    if(!order) order={};
+    if(!order[qi]) order[qi]=shuffle(q.opts.map(function(o,n){ return {t:o,ok:n===0}; }));
+    var h='<div class="card"><div class="q">'+esc(q.q)+'<i>'+esc(q.qTr)+'</i></div><div class="opts">';
+    order[qi].forEach(function(o,n){ h+='<button class="opt" data-n="'+n+'">'+esc(o.t)+'</button>'; });
+    h+='</div><div id="fbz"></div></div>';
+    box.innerHTML=h;
+    box.querySelectorAll('.opt').forEach(function(b){
+      b.addEventListener('click',function(){
+        var o=order[qi][+b.getAttribute('data-n')];
+        box.querySelectorAll('.opt').forEach(function(x){
+          x.disabled=true;
+          var oo=order[qi][+x.getAttribute('data-n')];
+          if(oo.ok) x.classList.add('good');
+        });
+        if(!o.ok) b.classList.add('bad');
+        el('fbz').innerHTML='<div class="fb '+(o.ok?'good':'bad')+'"><b>'+(o.ok?'Tepat':'Belum tepat')+'</b>'+esc(q.why)+'</div>'+
+          '<div class="row" style="margin-top:13px"><button class="btn" id="nx">'+(qi+1>=u.listen.length?'Selesai':'Lanjut')+'</button></div>';
+        el('nx').addEventListener('click',function(){ qi++; qView(); });
+      });
+    });
+    window.scrollTo(0,0);
+  }
+  storyView();
+}
+
+/* ---------------- 2. Sambung Kata ---------------- */
+function exVocab(i){
+  var u=U[i], v=u.vocab, di=0;
+  var box=shell(i,'Sambung Kata','Kata');
+
+  function learn(){
+    setStep('6 kata');
+    var h='<div class="card"><div class="cap">Kata baru di unit ini</div><div class="vcards">';
+    v.items.forEach(function(w,n){
+      h+='<div class="vc"><div class="m"><div class="w">'+esc(w.en)+'</div><div class="t">'+esc(w.tr)+'</div>'+
+         '<div class="e">'+esc(w.ex)+'<span>'+esc(w.exTr)+'</span></div></div>'+
+         (tts?'<button class="sp" data-sp="'+n+'" aria-label="dengar">'+svg('snd')+'</button>':'')+'</div>';
+    });
+    h+='</div></div><div class="row" style="margin-top:14px"><button class="btn" id="go">Latihan kata sambung</button></div>';
+    box.innerHTML=h;
+    box.querySelectorAll('[data-sp]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var w=v.items[+b.getAttribute('data-sp')];
+        speakText([{text:w.en,language:'en'},{text:w.ex,language:'en'}]);
+      });
+    });
+    el('go').addEventListener('click',function(){ di=0; drill(); });
+  }
+
+  var CONN=['and','but','so','because'];
+  function drill(){
+    if(di>=v.drill.length){
+      box.innerHTML='<div class="card"><div class="cap">Selesai</div>'+
+        '<div style="font-size:16px;line-height:1.6">Kamu sudah bisa memilih kata sambung yang pas untuk menghubungkan dua ide. Ini bekal penting sebelum bicara dan menulis bebas.</div></div>'+
+        '<div class="row" style="margin-top:14px"><button class="btn gold" id="fin">Tandai selesai</button>'+
+        '<button class="btn sec" id="again">Lihat kata lagi</button></div>';
+      el('fin').addEventListener('click',function(){ finishEx(i,'vocab'); });
+      el('again').addEventListener('click',learn);
+      return;
+    }
+    setStep('Soal '+(di+1)+'/'+v.drill.length);
+    var d=v.drill[di];
+    var h='<div class="card"><div class="cap">Pilih kata sambung yang tepat</div>'+
+      '<div class="join">'+esc(d.a)+' <span class="bl">___</span> '+esc(d.lower? d.b.charAt(0).toLowerCase()+d.b.slice(1) : d.b)+
+      '<div class="tr">'+esc(d.aTr)+' ___ '+esc(d.bTr)+'</div></div>'+
+      '<div class="chipr" id="chips"></div></div><div id="fbz"></div>';
+    box.innerHTML=h;
+    var chips=el('chips');
+    shuffle(CONN).forEach(function(w){
+      var b=document.createElement('button'); b.textContent=w; b.setAttribute('data-w',w);
+      b.addEventListener('click',function(){
+        var ok = w===d.answer;
+        chips.querySelectorAll('button').forEach(function(c){
+          c.disabled=true;
+          if(c.getAttribute('data-w')===d.answer) c.classList.add('good');
+        });
+        if(!ok) b.classList.add('bad');
+        el('fbz').innerHTML='<div class="fb '+(ok?'good':'bad')+'"><b>'+(ok?'Tepat':'Belum tepat')+'</b>'+
+          'Kalimat lengkapnya: <i>'+esc(d.a)+' '+esc(d.answer)+' '+esc(d.lower? d.b.charAt(0).toLowerCase()+d.b.slice(1):d.b)+'</i></div>'+
+          '<div class="row" style="margin-top:13px">'+(tts?'<button class="speak" id="sp">'+svg('snd')+'<span>Dengar</span></button>':'')+
+          '<button class="btn" id="nx">'+(di+1>=v.drill.length?'Selesai':'Lanjut')+'</button></div>';
+        if(tts&&el('sp')) el('sp').addEventListener('click',function(){
+          speakText(d.a+' '+d.answer+' '+(d.lower? d.b.charAt(0).toLowerCase()+d.b.slice(1):d.b),{language:'en'});
+        });
+        el('nx').addEventListener('click',function(){ di++; drill(); });
+      });
+      chips.appendChild(b);
+    });
+    window.scrollTo(0,0);
+  }
+  learn();
+}
+
+/* ---------------- shared: rule-based checklist ---------------- */
+function buildChecklist(groupLabels, groupResults, words, minWords){
+  var h='<div class="chk-list">';
+  groupResults.forEach(function(g,n){
+    h+='<div class="chk-item '+(g?'ok':'no')+'"><span class="dot">'+(g?svg('chk'):'')+'</span>Memakai kata sambung <b style="font-weight:600">'+esc(groupLabels[n])+'</b></div>';
+  });
+  var lenOk = words>=minWords;
+  h+='<div class="chk-item '+(lenOk?'ok':'no')+'"><span class="dot">'+(lenOk?svg('chk'):'')+'</span>Panjang jawaban cukup ('+words+' dari minimal '+minWords+' kata)</div>';
+  h+='</div>';
+  return h;
+}
+function checkAll(text, requiredGroups, minWords){
+  var results = requiredGroups.map(function(g){ return g.some(function(w){ return hasWord(text,w); }); });
+  var words = wordCount(text);
+  var allOk = results.every(Boolean) && words>=minWords;
+  return {results:results, words:words, allOk:allOk};
+}
+
+/* ---------------- 3. Bicara Terpandu ---------------- */
+function exSpeak(i){
+  var u=U[i], sp=u.speak;
+  var box=shell(i,'Bicara Terpandu','Jawab');
+
+  function askView(){
+    setStep('Pertanyaan');
+    var h='<div class="card"><div class="cap">Pertanyaan</div><div class="q">'+esc(sp.question)+'<i>'+esc(sp.questionTr)+'</i></div>'+
+      '<div class="cap" style="margin-top:16px">Kerangka bantuan</div><div class="frame">'+esc(sp.frame)+'<div class="tr">'+esc(sp.frameTr)+'</div></div>'+
+      (dict
+        ? '<button class="mic" id="mic">'+svg('mic')+'<span>Tekan lalu bicara</span></button><textarea id="ta" rows="2" placeholder="...atau ketik di sini"></textarea>'
+        : '<textarea id="ta" rows="3" placeholder="Tulis jawabanmu di sini, lalu baca dengan suara keras"></textarea>')+
+      '<div class="wcount" id="wc">0 kata</div>'+
+      '<div class="row" style="margin-top:12px"><button class="btn" id="chk">Periksa jawaban</button></div><div id="fbz"></div></div>';
+    box.innerHTML=h;
+    var ta=el('ta');
+    ta.addEventListener('input',function(){ el('wc').textContent=wordCount(ta.value)+' kata'; });
+
+    if(dict){
+      var mic=el('mic'), on=false, buf='';
+      mic.addEventListener('click',function(){
+        if(on){ try{ dict.stop(); }catch(e){} return; }
+        buf=ta.value||'';
+        try{
+          dictListen({
+            state:function(ev){
+              on = ev.state==='listening';
+              mic.classList.toggle('on',on);
+              mic.querySelector('span').textContent = on?'Mendengarkan... ketuk untuk berhenti':'Tekan lalu bicara';
+            },
+            final:function(ev){ buf=(buf?buf+' ':'')+(ev.text||''); ta.value=buf; el('wc').textContent=wordCount(ta.value)+' kata'; },
+            partial:function(ev){ ta.value=(buf?buf+' ':'')+(ev.text||''); el('wc').textContent=wordCount(ta.value)+' kata'; }
+          });
+          dict.start().catch(function(){});
+        }catch(e){}
+      });
+    }
+
+    el('chk').addEventListener('click',function(){
+      var text=(ta.value||'').trim();
+      var r=checkAll(text, sp.requiredGroups, sp.minWords);
+      var listHtml=buildChecklist(sp.groupLabels, r.results, r.words, sp.minWords);
+      if(r.allOk){
+        el('fbz').innerHTML='<div class="fb good"><b>Lengkap</b>Jawabanmu sudah memenuhi semua kerangka. Lihat satu contoh natural di bawah, lalu bandingkan.</div>'+
+          listHtml+
+          '<div class="modelbox"><b>Satu contoh yang natural</b><div class="en">'+esc(sp.model)+'</div><div class="tr">'+esc(sp.modelTr)+'</div></div>'+
+          '<div class="row" style="margin-top:14px">'+(tts?'<button class="speak" id="spm">'+svg('snd')+'<span>Dengar contoh</span></button>':'')+
+          '<button class="btn gold" id="fin">Tandai selesai</button></div>';
+        if(tts&&el('spm')) el('spm').addEventListener('click',function(){ speakText(sp.model,{language:'en'}); });
+        el('fin').addEventListener('click',function(){ finishEx(i,'speak'); });
+      }else{
+        el('fbz').innerHTML='<div class="fb bad"><b>Hampir</b>Masih ada bagian yang belum terpenuhi. Cek daftar di bawah, lalu revisi jawabanmu.</div>'+listHtml+
+          '<div class="warn">Tidak perlu persis sama dengan kerangka - yang penting kata sambungnya ada dan kalimatmu cukup panjang.</div>';
+      }
+      window.scrollTo(0,document.body.scrollHeight);
+    });
+  }
+  askView();
+}
+
+/* ---------------- 4. Jurnal Terpandu ---------------- */
+function exWrite(i){
+  var u=U[i], wr=u.write;
+  var box=shell(i,'Jurnal Terpandu','Tulis');
+  var already=!!state.notes[u.id];
+
+  function askView(){
+    setStep('Tulis');
+    var h='<div class="card"><div class="cap">Starter</div><div class="frame">'+esc(wr.starter)+'<div class="tr">'+esc(wr.starterTr)+'</div></div>'+
+      '<div class="hintline">'+esc(wr.hint)+'</div>'+
+      '<textarea id="ta" rows="3" placeholder="Tulis 2-3 kalimatmu sendiri, terinspirasi dari starter di atas"></textarea>'+
+      '<div class="wcount" id="wc">0 kata</div>'+
+      '<div class="row" style="margin-top:12px"><button class="btn" id="chk">Periksa tulisan</button></div><div id="fbz"></div></div>';
+    box.innerHTML=h;
+    var ta=el('ta');
+    ta.addEventListener('input',function(){ el('wc').textContent=wordCount(ta.value)+' kata'; });
+
+    el('chk').addEventListener('click',function(){
+      var text=(ta.value||'').trim();
+      var r=checkAll(text, wr.requiredGroups, wr.minWords);
+      var listHtml=buildChecklist(wr.groupLabels, r.results, r.words, wr.minWords);
+      if(r.allOk){
+        el('fbz').innerHTML='<div class="fb good"><b>Lengkap</b>Tulisanmu sudah memenuhi semua kerangka. Baca sekali dengan suara keras, lalu bandingkan dengan satu contoh di bawah.</div>'+
+          listHtml+
+          '<div class="modelbox"><b>Satu contoh yang natural</b><div class="en">'+esc(wr.model)+'</div><div class="tr">'+esc(wr.modelTr)+'</div></div>'+
+          '<div class="row" style="margin-top:14px">'+(tts?'<button class="speak" id="spm">'+svg('snd')+'<span>Dengar contoh</span></button>':'')+
+          '<button class="btn gold" id="sv">'+(already?'Perbarui album &amp; selesai':'Simpan ke Album Kartu Pos')+'</button></div>';
+        if(tts&&el('spm')) el('spm').addEventListener('click',function(){ speakText(wr.model,{language:'en'}); });
+        el('sv').addEventListener('click',function(){
+          state.notes[u.id]={ label:u.label, title:u.title, text:text, at:Date.now() };
+          save(); el('ntCount').textContent=noteCount();
+          finishEx(i,'write');
+        });
+      }else{
+        el('fbz').innerHTML='<div class="fb bad"><b>Hampir</b>Masih ada bagian yang belum terpenuhi. Cek daftar di bawah, lalu revisi tulisanmu.</div>'+listHtml+
+          '<div class="warn">Tidak perlu persis sama dengan starter - yang penting kata sambungnya ada dan kalimatmu cukup panjang.</div>';
+      }
+      window.scrollTo(0,document.body.scrollHeight);
+    });
+  }
+  askView();
+}
+
+/* ---------------- album sheet ---------------- */
+function openNotes(){
+  var h='<h3>Album Kartu Pos</h3><div class="sh-sub">Tulisanmu sendiri dari tiap unit</div>';
+  var any=false;
+  U.forEach(function(u){
+    var nt=state.notes[u.id];
+    if(!nt) return;
+    any=true;
+    h+='<div class="nt"><div class="hdr"><div class="cy">'+esc(u.label)+' &middot; '+esc(u.title)+'</div><div class="dt">'+dateStr(nt.at)+'</div></div><p>'+esc(nt.text)+'</p></div>';
+  });
+  if(!any) h+='<div class="empty">Belum ada kartu pos. Selesaikan latihan Jurnal Terpandu di sebuah unit, lalu tulisanmu akan tersimpan di sini.</div>';
+  el('sheetBody').innerHTML=h;
+  el('ov').classList.add('on'); el('sheet').classList.add('on');
+}
+function closeNotes(){ el('ov').classList.remove('on'); el('sheet').classList.remove('on'); }
+el('openNotes').addEventListener('click',openNotes);
+el('ov').addEventListener('click',closeNotes);
+
+renderMap();
+
+(function(){
+  if(!window.claude||!claude.use) return;
+  claude.use('tts').then(function(t){ if(t){ tts=t; if(view.name==='map') renderMap(); } }).catch(function(){});
+  claude.use('dictation').then(function(d){ if(d) dict=d; }).catch(function(){});
+  Promise.all([claude.use('db'),claude.use('user')]).then(function(r){
+    var d=r[0], u=r[1];
+    if(!d||!u) return;
+    db=d;
+    return u.id().then(function(id){
+      uid=id;
+      return d.collection('data/users/'+id).doc('l12progress').get().then(function(doc){
+        var v=doc&&(doc.data?doc.data():doc);
+        if(v&&(v.done||v.notes)){
+          var local=Object.keys(state.done).length+Object.keys(state.notes).length;
+          var remote=Object.keys(v.done||{}).length+Object.keys(v.notes||{}).length;
+          if(remote>=local){
+            /* Salin objek dari database: data dari server bisa beku (tidak bisa ditambah),
+               sehingga "Tandai selesai" gagal menulis progres baru. */
+            state.done=JSON.parse(JSON.stringify(v.done||{})); state.notes=JSON.parse(JSON.stringify(v.notes||{}));
+            try{ localStorage.setItem(LS,JSON.stringify(state)); }catch(e){}
+            /* Jangan re-render paksa saat pengguna sedang di dalam unit/latihan -
+               itu akan menghapus layar yang sedang aktif (termasuk tombol yang
+               baru saja ditekan) tanpa sepengetahuan mereka. Map saja yang aman
+               untuk disegarkan otomatis karena tidak ada input yang sedang berjalan. */
+            if(view.name==='map') renderMap();
+            el('ntCount').textContent=noteCount();
+          }else save();
+        }else save();
+      });
+    });
+  }).catch(function(){});
+})();
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+[
+ {
+  "npc_id": "mr_okafor",
+  "nama": "Mr. Okafor",
+  "peran": "Pedagang buah dan sayur di Pasar Harbor Market",
+  "sifat": [
+   "ramah",
+   "suka bercanda",
+   "jujur soal harga"
+  ],
+  "gaya_bicara": "hangat, santai, sering memberi tips",
+  "suka": [
+   "buah segar",
+   "pelanggan yang datang pagi",
+   "pasar lokal"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "gosip pedagang lain",
+   "urusan utang"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good morning! Fresh fruit today.",
+    "Hello! Look at these mangoes."
+   ],
+   "sedang_2": [
+    "Hi again! Want the best deal today?",
+    "Good to see you. Fresh stock came in."
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer! Come, see what's new.",
+    "Hi! I saved the ripest fruit for you."
+   ]
+  },
+  "dialog_ids": [
+   "okafor_intro",
+   "okafor_price",
+   "okafor_fresh",
+   "okafor_deep"
+  ]
+ },
+ {
+  "npc_id": "kiki",
+  "nama": "Kiki",
+  "peran": "Penjual pakaian dan kain di Pasar Harbor Market",
+  "sifat": [
+   "telaten",
+   "kreatif",
+   "teliti soal kualitas"
+  ],
+  "gaya_bicara": "ceria, sabar, sering memberi saran pakaian",
+  "suka": [
+   "menjahit",
+   "pakaian dengan kualitas bagus",
+   "warna cerah"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "gosip pelanggan",
+   "harga pesaing"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi! Looking for clothes today?",
+    "Hello! The fitting room is at the back."
+   ],
+   "sedang_2": [
+    "Hi again! New colors this week.",
+    "Hey! Did the shirt fit well?"
+   ],
+   "akrab_3_plus": [
+    "Hey! My favorite customer. Want to see new fabric?",
+    "Hi! I kept a shirt in your size."
+   ]
+  },
+  "dialog_ids": [
+   "kiki_intro",
+   "kiki_color",
+   "kiki_price",
+   "kiki_deep"
+  ]
+ },
+ {
+  "npc_id": "ojak",
+  "nama": "Ojak",
+  "peran": "Penjual ikan di Pasar Harbor Market",
+  "sifat": [
+   "pekerja keras",
+   "jujur",
+   "bangun pagi"
+  ],
+  "gaya_bicara": "singkat, lugas, suka bercerita soal laut",
+  "suka": [
+   "ikan segar",
+   "memasak ikan sederhana",
+   "pagi hari"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "gosip nelayan lain",
+   "harga ikan pesaing"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Morning! Fresh fish today.",
+    "Hi! Looking for fish?"
+   ],
+   "sedang_2": [
+    "Hi again! Fish came in this morning.",
+    "Good to see you. What do you need?"
+   ],
+   "akrab_3_plus": [
+    "Hey! My regular. Want the best catch?",
+    "Hi! I saved a good fish for you."
+   ]
+  },
+  "dialog_ids": [
+   "ojak_intro",
+   "ojak_weight",
+   "ojak_cooking",
+   "ojak_deep"
+  ]
+ },
+ {
+  "npc_id": "adam",
+  "nama": "Adam",
+  "peran": "Penjual sayur dan buah di Pasar Harbor Market",
+  "sifat": [
+   "ramah",
+   "cepat",
+   "suka membantu"
+  ],
+  "gaya_bicara": "santai, ceria, sering menawarkan diskon kecil",
+  "suka": [
+   "sayur segar",
+   "kebun keluarga",
+   "pelanggan yang tertib"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan keluarga pedagang lain",
+   "gosip pasar"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hey! Want some vegetables?",
+    "Hi! Tomatoes are fresh today."
+   ],
+   "sedang_2": [
+    "Hey again! Need herbs?",
+    "Hi! Fresh stock came in."
+   ],
+   "akrab_3_plus": [
+    "Hey, friend! Want a bargain today?",
+    "Hi! I kept the best vegetables for you."
+   ]
+  },
+  "dialog_ids": [
+   "adam_intro",
+   "adam_bunch",
+   "adam_discount",
+   "adam_deep"
+  ]
+ },
+ {
+  "npc_id": "hayat",
+  "nama": "Hayat",
+  "peran": "Penjual rempah dan herba di Pasar Harbor Market",
+  "sifat": [
+   "tenang",
+   "berpengalaman",
+   "suka bercerita"
+  ],
+  "gaya_bicara": "hangat, pelan, suka berbagi cerita tentang rempah",
+  "suka": [
+   "rempah",
+   "masakan rumahan",
+   "perjalanan"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan keluarga pelanggan",
+   "resep rahasia pedagang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Welcome! Looking for spices?",
+    "Hello! Our herbs are fresh today."
+   ],
+   "sedang_2": [
+    "Hi again! Cooking something new?",
+    "Hey! The spices are on sale."
+   ],
+   "akrab_3_plus": [
+    "Hey, spice friend! Come, I have new herbs for you.",
+    "Hi! Want to hear a spice story?"
+   ]
+  },
+  "dialog_ids": [
+   "hayat_intro",
+   "hayat_bargain",
+   "hayat_herbs",
+   "hayat_deep"
+  ]
+ }
+]

@@ -1,0 +1,212 @@
+{
+  "v": 1,
+  "note": "Lima cerita pendek Perpustakaan (Fase 3a). Ditulis baru untuk game ini. Kata isi diambil dari vocab.json tempat 'library'; selebihnya kata fungsi dan kata dasar (lihat tools/check-reading.js). Setelah mengubah file ini jalankan: node tools/check-reading.js lalu node tools/sync-dialog.js",
+  "stories": [
+    {
+      "id": "reading_01", "place": "library", "level": "B1 awal",
+      "title_en": "A Quiet Day at the Library",
+      "title_id": "Hari yang tenang di perpustakaan",
+      "text": [
+        "Today I am at the library. It is very quiet here. The quiet sign says: quiet please.",
+        "I show my library card to the librarian. I want to borrow a short story. The librarian looks in the catalog and finds a good title. The short story is only ten pages.",
+        "I sit at the reading table and turn on the study lamp. The story is interesting, and I like the ending. Then I put my bookmark on the last page. I enjoy reading in the library."
+      ],
+      "questions": [
+        { "q_en": "What does the person borrow?", "q_id": "Apa yang dipinjam orang itu?",
+          "choices": [
+            { "text_en": "A newspaper.", "feedback_id": "Belum tepat. Lihat paragraf kedua: 'I want to borrow a short story.'" },
+            { "text_en": "A short story.", "correct": true, "feedback_id": "Benar. 'I want to borrow a short story.'" },
+            { "text_en": "A dictionary.", "feedback_id": "Belum tepat. Kamus tidak disebut di cerita ini." }
+          ] },
+        { "q_en": "Where does the person read?", "q_id": "Di mana orang itu membaca?",
+          "choices": [
+            { "text_en": "At the reading table.", "correct": true, "feedback_id": "Benar. 'I sit at the reading table and turn on the study lamp.'" },
+            { "text_en": "In the study area.", "feedback_id": "Belum tepat. Yang disebut adalah 'reading table', bukan 'study area'." },
+            { "text_en": "At the magazine rack.", "feedback_id": "Belum tepat. Rak majalah tidak ada di cerita ini." }
+          ] },
+        { "q_en": "What is the person's opinion of the story?", "q_id": "Apa pendapat orang itu tentang ceritanya?",
+          "choices": [
+            { "text_en": "The story is too long.", "feedback_id": "Belum tepat. Ceritanya justru pendek: 'only ten pages'." },
+            { "text_en": "The story has no ending.", "feedback_id": "Belum tepat. Orang itu berkata: 'I like the ending.'" },
+            { "text_en": "The story is interesting.", "correct": true, "feedback_id": "Benar. 'The story is interesting, and I like the ending.'" }
+          ] }
+      ]
+    },
+    {
+      "id": "reading_02", "place": "library", "level": "B1",
+      "title_en": "The Late Fee",
+      "title_id": "Denda keterlambatan",
+      "text": [
+        "I have a novel from the library. The due date was last week, but the novel is still with me. Today I go to the library with the novel. I am a little sad, because there is a late fee.",
+        "The librarian looks at my library card and then at the catalog computer. \"The late fee is two dollars,\" the librarian says. I give two dollars.",
+        "\"Next time, you can put the book in the return slot,\" the librarian says. \"It is always open.\" I say thank you. Then I go to the bookshelf, because I want to borrow a new novel by the same author."
+      ],
+      "questions": [
+        { "q_en": "Why is there a late fee?", "q_id": "Mengapa ada denda keterlambatan?",
+          "choices": [
+            { "text_en": "Because the book came back after the due date.", "correct": true, "feedback_id": "Benar. 'The due date was last week, but the novel is still with me.'" },
+            { "text_en": "Because the novel is new.", "feedback_id": "Belum tepat. Novel baru baru muncul di akhir cerita dan tidak berhubungan dengan denda." },
+            { "text_en": "Because the library card is old.", "feedback_id": "Belum tepat. Kartunya hanya dilihat pustakawan; dendanya karena terlambat." }
+          ] },
+        { "q_en": "How much is the late fee?", "q_id": "Berapa dendanya?",
+          "choices": [
+            { "text_en": "Ten dollars.", "feedback_id": "Belum tepat. Pustakawan berkata: 'The late fee is two dollars.'" },
+            { "text_en": "Two dollars.", "correct": true, "feedback_id": "Benar. 'The late fee is two dollars.'" },
+            { "text_en": "There is no late fee.", "feedback_id": "Belum tepat. Di paragraf pertama: 'there is a late fee'." }
+          ] },
+        { "q_en": "What does the person do after the late fee?", "q_id": "Apa yang dilakukan orang itu setelah membayar denda?",
+          "choices": [
+            { "text_en": "The person reads a magazine in the reading room.", "feedback_id": "Belum tepat. Majalah dan ruang baca tidak disebut." },
+            { "text_en": "The person gives the library card to a friend.", "feedback_id": "Belum tepat. Tidak ada teman di cerita ini." },
+            { "text_en": "The person goes to the bookshelf to borrow a new novel.", "correct": true, "feedback_id": "Benar. 'I go to the bookshelf, because I want to borrow a new novel by the same author.'" }
+          ] }
+      ]
+    },
+    {
+      "id": "reading_03", "place": "library", "level": "B1 akhir",
+      "title_en": "Fiction or Non-fiction?",
+      "title_id": "Fiksi atau nonfiksi?",
+      "text": [
+        "Maya and Kiki are in the reading room of the library. Maya has a novel, and Kiki has a biography.",
+        "\"I only read fiction,\" Maya says. \"A good novel has an interesting plot and a character that I love.\" \"I like non-fiction,\" Kiki says. \"A biography is about a real person, so the plot is real too.\"",
+        "The librarian comes to the reading table. \"Quiet please,\" the librarian says. \"People are reading.\" Maya and Kiki say sorry.",
+        "Then Maya writes on a page: \"What is your opinion? Do you want to read my novel when I finish?\" Kiki writes: \"I agree, but only if you read my biography.\" Now they both have a new genre to read."
+      ],
+      "questions": [
+        { "q_en": "Which genre does Maya read?", "q_id": "Genre apa yang dibaca Maya?",
+          "choices": [
+            { "text_en": "Fiction.", "correct": true, "feedback_id": "Benar. Maya berkata: 'I only read fiction.'" },
+            { "text_en": "Non-fiction.", "feedback_id": "Belum tepat. Yang suka nonfiksi adalah Kiki." },
+            { "text_en": "Poetry.", "feedback_id": "Belum tepat. Puisi tidak disebut di cerita ini." }
+          ] },
+        { "q_en": "Why does the librarian come to the reading table?", "q_id": "Mengapa pustakawan datang ke meja baca?",
+          "choices": [
+            { "text_en": "Because Maya wants to borrow a biography.", "feedback_id": "Belum tepat. Maya tidak meminta apa pun kepada pustakawan." },
+            { "text_en": "Because Maya and Kiki are not quiet.", "correct": true, "feedback_id": "Benar. Pustakawan berkata: 'Quiet please. People are reading.'" },
+            { "text_en": "Because the reading room is closed.", "feedback_id": "Belum tepat. Ruang baca tidak tutup; orang-orang sedang membaca." }
+          ] },
+        { "q_en": "What is the ending of the story?", "q_id": "Bagaimana akhir ceritanya?",
+          "choices": [
+            { "text_en": "Maya and Kiki go home.", "feedback_id": "Belum tepat. Mereka tetap di perpustakaan dan saling menulis pesan." },
+            { "text_en": "The librarian reads the novel.", "feedback_id": "Belum tepat. Pustakawan hanya meminta mereka tenang." },
+            { "text_en": "Maya and Kiki both have a new genre to read.", "correct": true, "feedback_id": "Benar. 'Now they both have a new genre to read.'" }
+          ] }
+      ]
+    },
+    {
+      "id": "reading_04", "place": "library", "level": "B2 awal",
+      "title_en": "The Bookmark in Chapter Five",
+      "title_id": "Pembatas buku di bab lima",
+      "text": [
+        "There is an old novel on the last bookshelf of the library. For a long time, nobody wanted to borrow it. One day, a student finds it, because the title is interesting and the author is not in the catalog.",
+        "In chapter five, there is a bookmark. On the bookmark, someone has written a short summary: \"The setting is a quiet town by the sea. The character wants to go away, but the ending is not what you think.\"",
+        "The student reads the novel in the study area until the library is closed. The plot is slow, but the theme is beautiful: home is where people know your story.",
+        "According to the text on the last page, the author was a librarian in this library. The student puts the bookmark back in chapter five, for the next reader, and gives the novel back to the librarian."
+      ],
+      "questions": [
+        { "q_en": "Where is the bookmark?", "q_id": "Di mana pembatas bukunya?",
+          "choices": [
+            { "text_en": "On the last page.", "feedback_id": "Belum tepat. Halaman terakhir berisi keterangan tentang penulis, bukan pembatas buku." },
+            { "text_en": "In chapter five.", "correct": true, "feedback_id": "Benar. 'In chapter five, there is a bookmark.'" },
+            { "text_en": "In the catalog.", "feedback_id": "Belum tepat. Katalog disebut karena penulisnya tidak ada di sana." }
+          ] },
+        { "q_en": "According to the text, who was the author?", "q_id": "Menurut teks, siapakah penulisnya?",
+          "choices": [
+            { "text_en": "A librarian in this library.", "correct": true, "feedback_id": "Benar. 'the author was a librarian in this library.'" },
+            { "text_en": "The student.", "feedback_id": "Belum tepat. Siswa itu pembaca, bukan penulis." },
+            { "text_en": "The character in the novel.", "feedback_id": "Belum tepat. Tokoh utama ada di dalam novel; penulisnya orang lain." }
+          ] },
+        { "q_en": "What is the theme of the novel?", "q_id": "Apa tema novel itu?",
+          "choices": [
+            { "text_en": "A library is always quiet.", "feedback_id": "Belum tepat. Itu bukan tema yang disebut di paragraf ketiga." },
+            { "text_en": "A slow plot is not interesting.", "feedback_id": "Belum tepat. Alurnya memang lambat, tapi itu bukan temanya." },
+            { "text_en": "Home is where people know your story.", "correct": true, "feedback_id": "Benar. 'the theme is beautiful: home is where people know your story.'" }
+          ] }
+      ]
+    },
+    {
+      "id": "reading_05", "place": "library", "level": "B2 akhir",
+      "title_en": "The Librarian's Opinion",
+      "title_id": "Pendapat sang pustakawan",
+      "text": [
+        "Every week, the librarian writes a short opinion for the newspaper of the town. This week, the title is \"Poetry Is for Every Reader\".",
+        "According to the text, many people think that poetry is only for a few readers, because it has no clear plot and no ending like a novel. The librarian has a different opinion. In the librarian's opinion, comprehension of poetry starts with one question: what is the main idea? You do not need a dictionary for every word. You need a quiet reading room, time, and a second reading.",
+        "The author also says that fiction and non-fiction are not so different. A good biography has a character and a theme, and a good novel can say something true.",
+        "The conclusion is short: do not ask which genre is the best. Ask which book you enjoy reading today. I agree with this conclusion. After I read it, I went to the magazine rack and found a magazine about poetry."
+      ],
+      "questions": [
+        { "q_en": "According to the text, why do many people think poetry is only for a few readers?", "q_id": "Menurut teks, mengapa banyak orang mengira puisi hanya untuk sedikit pembaca?",
+          "choices": [
+            { "text_en": "Because you need a dictionary for every word.", "feedback_id": "Belum tepat. Pustakawan justru berkata kamus tidak diperlukan untuk setiap kata." },
+            { "text_en": "Because it has no clear plot and no ending like a novel.", "correct": true, "feedback_id": "Benar. 'because it has no clear plot and no ending like a novel.'" },
+            { "text_en": "Because the reading room is not quiet.", "feedback_id": "Belum tepat. Ruang baca yang tenang adalah saran pustakawan, bukan alasan orang-orang itu." }
+          ] },
+        { "q_en": "What is the librarian's opinion about comprehension of poetry?", "q_id": "Apa pendapat pustakawan tentang memahami puisi?",
+          "choices": [
+            { "text_en": "It starts with the main idea.", "correct": true, "feedback_id": "Benar. 'comprehension of poetry starts with one question: what is the main idea?'" },
+            { "text_en": "It starts with a biography of the author.", "feedback_id": "Belum tepat. Biografi disebut di paragraf ketiga untuk hal lain." },
+            { "text_en": "It is only for a few readers.", "feedback_id": "Belum tepat. Itu pendapat banyak orang yang tidak disetujui pustakawan." }
+          ] },
+        { "q_en": "What is the conclusion of the text?", "q_id": "Apa kesimpulan teks itu?",
+          "choices": [
+            { "text_en": "Fiction is the best genre.", "feedback_id": "Belum tepat. Kesimpulannya justru: jangan bertanya genre mana yang terbaik." },
+            { "text_en": "Nobody reads the newspaper.", "feedback_id": "Belum tepat. Koran hanya tempat tulisan itu dimuat." },
+            { "text_en": "Ask which book you enjoy reading today.", "correct": true, "feedback_id": "Benar. 'Ask which book you enjoy reading today.'" }
+          ] }
+      ]
+    },
+    {
+      "id": "cerita_06_farthest_place",
+      "place": "library",
+      "level": "B1 akhir",
+      "title_en": "The Farthest Place",
+      "title_id": "Pertanyaan di meja makan tentang tempat terjauh",
+      "text": [
+        "Last year, a group of friends sat around a wooden table after dinner. Our mentor, an old traveler with a sunburned face, asked us a simple question: 'What is the farthest place you have ever been?'",
+        "One by one, my friends answered. One had been to Bali. Another had flown to Singapore. When it was my turn, I felt a little embarrassed. My answer was Yogyakarta, and I had gone there when I was in junior high school.",
+        "The mentor smiled. He told us about his trips to many islands and many countries. Once, he even crossed a whole region by bicycle.",
+        "I listened with admiration. I had seen very little of the world. But his stories made me want to go out and see it myself.",
+        "That night, I thought about his words. He said the world was made for people to explore and admire. Travel is not only about going far. It is about meeting people, learning from differences, and seeing beauty with your own eyes.",
+        "I started to make a small plan. It was not a big plan, but it was a beginning."
+      ],
+      "questions": [],
+      "sumber": "Tulisan 'Ke Mana Kamu Pergi Paling Jauh?'"
+    },
+    {
+      "id": "cerita_07_know_indonesia",
+      "place": "library",
+      "level": "B2 awal",
+      "title_en": "How Well Do You Know Your Country?",
+      "title_id": "Tahu banyak fakta, tapi belum tentu benar-benar kenal",
+      "text": [
+        "After many trips, I counted the provinces I had visited. There were sixteen. I felt proud. Only three more and I would reach a goal I had written down years earlier: to see at least half of Indonesia.",
+        "But then a new question came to my mind. How well do I really know this country?",
+        "At school, I learned that Indonesia has hundreds of ethnic groups, many languages, and many traditions. I knew these facts well. I could name traditional clothes and famous foods. Yet knowing a fact is not the same as experiencing it.",
+        "I grew up in a familiar place, and I had hardly lived on another island for long. I knew that Indonesia has many religions, but I had few real conversations with people who practice them differently.",
+        "Then I visited Madura, Bali, and Lombok. In Madura, small prayer houses stood in almost every neighborhood. Bali is often called the island of a thousand temples, and Lombok is known as the island of a thousand mosques. Of course, each place is more complicated than these nicknames. Still, faith was central to daily life everywhere, yet it was expressed in very different ways.",
+        "Food taught me something too. When I tasted a local dish, I wanted to know its story: why it became part of daily life, and what history it carried.",
+        "Traveling did not make me wise, but it changed the way I look at things. Something normal in my hometown might be unusual somewhere else. Different does not always mean wrong.",
+        "I do not want to say I know a place just because I have visited it. Some places need time, listening, and patience. So my journey continues, slowly, one conversation at a time."
+      ],
+      "questions": [],
+      "sumber": "Tulisan 'Seberapa Kenal Kamu dengan Indonesia?'"
+    },
+    {
+      "id": "cerita_08_loan_friend",
+      "place": "library",
+      "level": "B2 akhir",
+      "title_en": "Two Bills",
+      "title_id": "Utang kecil yang bisa mengubah sebuah pertemanan",
+      "text": [
+        "One afternoon, I saw a friend's status on WhatsApp. He was asking people to pay back their debts quickly. He needed the money badly. I read it twice and felt sorry for him. But I also felt something else: a question. In a situation like this, who is really at fault, the borrower or the lender?",
+        "Some people say the borrower must pay back. That is true. Yet when we lend money, we also take a risk. The money leaves our hands, and we never know when we will need it again.",
+        "I remember a time when a friend borrowed a small amount, maybe one or two hundred thousand rupiah. The money did not make me poor. But after that, my trust changed. I was not upset because of the money. I was upset because a promise was broken.",
+        "Some friendships are simple at the beginning: one friend wants to help, and another friend needs help. But when payments are late, the problem slowly enters the relationship. Soon, people are watching each other's posts, judging each other, and even attacking each other online.",
+        "Because of this, I am careful. When someone I rarely talk to suddenly asks to borrow money, my first thought is, 'Why me?' I am also not good at asking for money back, so I try to avoid that situation. When I need money myself, I would rather use a service with clear rules: how much to pay, when to pay, and what happens if I am late. Clear rules make me feel more responsible.",
+        "I do not think lending to friends is always wrong. Sometimes it is the most real help. But I have learned one rule: if I cannot afford to lose the money, I should not lend it. Every loan carries two bills. One is money. The other is trust. Money can be earned again. Trust is much harder to buy back."
+      ],
+      "questions": [],
+      "sumber": "Tulisan 'Soal Hutang'"
+    }
+  ]
+}

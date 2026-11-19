@@ -1,0 +1,122 @@
+{
+  "npc": "Bram",
+  "lokasi": "Blue Heron Cafe, Pasar District",
+  "format": "Bram bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Bram membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "D46", "bab": "Pembuka", "judul": "Emergency Fund (Klinik)",
+      "giliran": [
+        {"bram": {"en": "Your cousin got sick, and the hospital bill was big. What do you think you need in a situation like that?", "id": "Sepupumu sakit, dan tagihan rumah sakitnya besar. Menurutmu apa yang dibutuhkan dalam situasi seperti itu?"},
+         "pilihan": [
+           {"en": "An emergency fund for surprises like this.", "kualitas": "best", "balasan": {"en": "Exactly. An emergency fund is room for error in real life.", "id": "Tepat sekali. Dana darurat adalah ruang untuk kesalahan dalam kehidupan nyata."}},
+           {"en": "Better insurance.", "kualitas": "ok", "balasan": {"en": "Insurance helps, but a fund gives you flexibility too.", "id": "Asuransi membantu, tapi dana darurat juga memberimu fleksibilitas."}},
+           {"en": "Nothing, families always help.", "kualitas": "poor", "balasan": {"en": "Family help is valuable, but planning protects everyone.", "id": "Bantuan keluarga itu berharga, tapi perencanaan melindungi semua orang."}}
+         ]},
+        {"bram": {"en": "How many months of savings should you aim for?", "id": "Berapa bulan tabungan yang sebaiknya kamu targetkan?"},
+         "pilihan": [
+           {"en": "A few months of basic costs.", "kualitas": "best", "balasan": {"en": "Right. Start with what keeps your life running.", "id": "Benar. Mulailah dari apa yang menjaga hidupmu tetap berjalan."}},
+           {"en": "Ten years of salary.", "kualitas": "ok", "balasan": {"en": "That's far more than most people need at first. Start smaller.", "id": "Itu jauh lebih banyak dari yang dibutuhkan kebanyakan orang di awal. Mulailah lebih kecil."}},
+           {"en": "None, I'll just borrow.", "kualitas": "poor", "balasan": {"en": "Borrowing in an emergency can be expensive and stressful.", "id": "Berutang saat darurat bisa mahal dan membuat stres."}}
+         ]},
+        {"bram": {"en": "What if you can only save a little?", "id": "Bagaimana jika kamu hanya bisa menabung sedikit?"},
+         "pilihan": [
+           {"en": "Start with a little. Even one month is better than zero.", "kualitas": "best", "balasan": {"en": "Yes. Every step helps build your safety net.", "id": "Ya. Setiap langkah membantu membangun jaring pengamanmu."}},
+           {"en": "Then I shouldn't save at all.", "kualitas": "ok", "balasan": {"en": "Even small savings build the habit and the buffer.", "id": "Tabungan kecil pun membangun kebiasaan dan penyangga."}},
+           {"en": "Then I'll wait for a rich year.", "kualitas": "poor", "balasan": {"en": "Waiting leaves you exposed. Start small now.", "id": "Menunggu membuatmu rentan. Mulai kecil sekarang."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D47", "bab": "Pembuka", "judul": "Quitting to Start Something (Stasiun)",
+      "giliran": [
+        {"bram": {"en": "You want to quit your job and start your own business. How do you feel about that?", "id": "Kamu ingin berhenti dari pekerjaan dan memulai usaha sendiri. Bagaimana perasaanmu?"},
+         "pilihan": [
+           {"en": "Excited, but I also need a safety net.", "kualitas": "best", "balasan": {"en": "Both feelings are normal. A buffer helps you jump safely.", "id": "Dua perasaan itu wajar. Penyangga membantumu melompat dengan aman."}},
+           {"en": "Ready, let's go!", "kualitas": "ok", "balasan": {"en": "Energy is great, but check your buffer before you jump.", "id": "Semangat itu bagus, tapi cek penyanggamu sebelum melompat."}},
+           {"en": "Scared, so I'll never try.", "kualitas": "poor", "balasan": {"en": "Fear is normal. Preparation can reduce it.", "id": "Takut itu wajar. Persiapan bisa mengurangi rasa takut itu."}}
+         ]},
+        {"bram": {"en": "How many months of living costs should you save first?", "id": "Berapa bulan biaya hidup yang sebaiknya kamu tabung dulu?"},
+         "pilihan": [
+           {"en": "Three to six months, if I can.", "kualitas": "best", "balasan": {"en": "Good target. It helps you sleep at night.", "id": "Target yang bagus. Ini membantumu tidur nyenyak."}},
+           {"en": "One week.", "kualitas": "ok", "balasan": {"en": "A week is very thin. Aim for more before quitting.", "id": "Seminggu itu sangat tipis. Targetkan lebih banyak sebelum berhenti."}},
+           {"en": "None, business will pay me quickly.", "kualitas": "poor", "balasan": {"en": "Business income can be slow at first. A buffer protects you.", "id": "Pendapatan bisnis sering lambat di awal. Penyangga akan melindungimu."}}
+         ]},
+        {"bram": {"en": "What's the first step before you jump?", "id": "Apa langkah pertama sebelum kamu melompat?"},
+         "pilihan": [
+           {"en": "Build the buffer and test the business on the side.", "kualitas": "best", "balasan": {"en": "Excellent. Testing on the side reduces the risk.", "id": "Bagus sekali. Menguji bisnis sambil bekerja mengurangi risikonya."}},
+           {"en": "Quit now and figure it out later.", "kualitas": "ok", "balasan": {"en": "Figuring it out later is harder without a buffer.", "id": "Mencari jalan keluar nanti jauh lebih sulit tanpa penyangga."}},
+           {"en": "Borrow money from friends.", "kualitas": "poor", "balasan": {"en": "Borrowing from friends can strain relationships and your budget.", "id": "Meminjam dari teman bisa merusak hubungan dan anggaranmu."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D48", "bab": "Pembuka", "judul": "Arisan and Gold",
+      "giliran": [
+        {"bram": {"en": "Your family asks you to join an arisan and buy gold every month. What do you think?", "id": "Keluargamu meminta kamu ikut arisan dan membeli emas setiap bulan. Menurutmu bagaimana?"},
+         "pilihan": [
+           {"en": "Arisan builds community, but I want to understand the plan.", "kualitas": "best", "balasan": {"en": "Good question. Understanding is the first protection.", "id": "Pertanyaan yang bagus. Memahami adalah perlindungan pertama."}},
+           {"en": "Sure, it's a family thing.", "kualitas": "ok", "balasan": {"en": "Family can be a good reason, but check the cost and timing too.", "id": "Keluarga bisa menjadi alasan yang baik, tapi cek juga biaya dan waktunya."}},
+           {"en": "No, gold is outdated.", "kualitas": "poor", "balasan": {"en": "Gold can protect value in some situations. Judge the plan, not the trend.", "id": "Emas bisa menjaga nilai dalam beberapa situasi. Nilai rencananya, bukan tren."}}
+         ]},
+        {"bram": {"en": "Gold can protect value over time. What should you check?", "id": "Emas bisa menjaga nilai dalam jangka panjang. Apa yang sebaiknya kamu periksa?"},
+         "pilihan": [
+           {"en": "The cost, the timing, and whether I can keep paying.", "kualitas": "best", "balasan": {"en": "Yes. Check the cost, the timing, and your consistency.", "id": "Ya. Cek biayanya, waktunya, dan kemampuanmu untuk konsisten."}},
+           {"en": "Whether the price is going up today.", "kualitas": "ok", "balasan": {"en": "Today's price matters less than your long-term plan.", "id": "Harga hari ini kurang penting dibanding rencana jangka panjangmu."}},
+           {"en": "Nothing, I'll just follow my family.", "kualitas": "poor", "balasan": {"en": "Following family blindly can still lead to problems.", "id": "Mengikuti keluarga tanpa berpikir tetap bisa menimbulkan masalah."}}
+         ]},
+        {"bram": {"en": "Can even a good habit become risky?", "id": "Apakah kebiasaan yang baik pun bisa menjadi berisiko?"},
+         "pilihan": [
+           {"en": "Yes, if I do it without thinking.", "kualitas": "best", "balasan": {"en": "Exactly. Thinking keeps good habits healthy.", "id": "Tepat sekali. Berpikir menjaga kebiasaan baik tetap sehat."}},
+           {"en": "No, good habits are always safe.", "kualitas": "ok", "balasan": {"en": "Mostly safe, but any habit can become a risk if done carelessly.", "id": "Umumnya aman, tapi kebiasaan apa pun bisa berisiko jika dilakukan sembarangan."}},
+           {"en": "Yes, so I'll avoid all habits.", "kualitas": "poor", "balasan": {"en": "Avoiding every habit is extreme. Be thoughtful instead.", "id": "Menghindari semua kebiasaan itu ekstrem. Lebih baik bersikap bijaksana."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D49", "bab": "Pembuka", "judul": "Teaching Kids",
+      "giliran": [
+        {"bram": {"en": "I teach my kids about money. Do you think kids should learn it early?", "id": "Saya mengajari anak-anak saya soal uang. Menurutmu anak-anak sebaiknya belajar sejak dini?"},
+         "pilihan": [
+           {"en": "Yes, small lessons early can build good habits.", "kualitas": "best", "balasan": {"en": "Right. Small mistakes early are cheap lessons.", "id": "Benar. Kesalahan kecil di awal adalah pelajaran yang murah."}},
+           {"en": "Not until they are adults.", "kualitas": "ok", "balasan": {"en": "Habits formed early make learning easier later. Start small.", "id": "Kebiasaan yang dibentuk sejak dini membuat belajar lebih mudah nanti. Mulailah kecil."}},
+           {"en": "Kids shouldn't know about money.", "kualitas": "poor", "balasan": {"en": "Kids notice money everywhere. It's better they learn with guidance.", "id": "Anak-anak memperhatikan uang di mana-mana. Lebih baik mereka belajar dengan bimbingan."}}
+         ]},
+        {"bram": {"en": "I give them a small allowance. What do you think of that?", "id": "Saya memberi mereka uang saku kecil. Menurutmu bagaimana?"},
+         "pilihan": [
+           {"en": "Good idea, they can make small mistakes safely.", "kualitas": "best", "balasan": {"en": "Yes. A small allowance is a safe training ground.", "id": "Ya. Uang saku kecil adalah tempat latihan yang aman."}},
+           {"en": "It's too little money to matter.", "kualitas": "ok", "balasan": {"en": "Small amounts matter because they teach habits.", "id": "Jumlah kecil tetap penting karena mengajarkan kebiasaan."}},
+           {"en": "Give them whatever they ask for.", "kualitas": "poor", "balasan": {"en": "Unlimited money teaches very little about choices.", "id": "Uang tanpa batas mengajarkan sangat sedikit tentang pilihan."}}
+         ]},
+        {"bram": {"en": "Should kids keep the money they save?", "id": "Apakah anak-anak boleh menyimpan uang yang mereka tabung?"},
+         "pilihan": [
+           {"en": "Yes, saving teaches that waiting can bring something bigger.", "kualitas": "best", "balasan": {"en": "Exactly. Patience becomes a visible reward.", "id": "Tepat sekali. Kesabaran menjadi hadiah yang bisa mereka lihat."}},
+           {"en": "No, parents should take it back.", "kualitas": "ok", "balasan": {"en": "Taking savings away can teach distrust. Let them keep it.", "id": "Mengambil tabungan mereka bisa mengajarkan ketidakpercayaan. Biarkan mereka menyimpannya."}},
+           {"en": "No, they should spend it all.", "kualitas": "poor", "balasan": {"en": "Spending everything teaches only impulse.", "id": "Menghabiskan semuanya hanya mengajarkan impuls."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D50", "bab": "Pembuka", "judul": "Closing",
+      "giliran": [
+        {"bram": {"en": "You've learned a lot today. What's your main takeaway about money?", "id": "Hari ini kamu sudah banyak belajar. Apa inti yang kamu ambil tentang uang?"},
+         "pilihan": [
+           {"en": "Money is more about behavior than numbers.", "kualitas": "best", "balasan": {"en": "Yes. Behavior shapes results more than calculations.", "id": "Ya. Perilaku lebih membentuk hasil daripada perhitungan."}},
+           {"en": "Money is about having more.", "kualitas": "ok", "balasan": {"en": "More helps, but ask what more is for.", "id": "Lebih banyak memang membantu, tapi tanyakan untuk apa 'lebih' itu."}},
+           {"en": "Money is not important.", "kualitas": "poor", "balasan": {"en": "Money matters because it shapes your life choices.", "id": "Uang penting karena ia membentuk pilihan hidupmu."}}
+         ]},
+        {"bram": {"en": "What's a simple plan you can keep?", "id": "Apa rencana sederhana yang bisa kamu jalani terus?"},
+         "pilihan": [
+           {"en": "Keep it simple, leave room for error, and review often.", "kualitas": "best", "balasan": {"en": "Excellent. Simple plans survive real life.", "id": "Bagus sekali. Rencana yang sederhana bertahan dalam kehidupan nyata."}},
+           {"en": "Complicated plans with many products.", "kualitas": "ok", "balasan": {"en": "Complexity is hard to maintain. Keep it simple.", "id": "Kerumitan sulit dijaga. Buat tetap sederhana."}},
+           {"en": "No plan, I'll improvise.", "kualitas": "poor", "balasan": {"en": "Improvising every month often leads to regret.", "id": "Mengandalkan improvisasi setiap bulan sering berujung penyesalan."}}
+         ]},
+        {"bram": {"en": "Money is a tool. For what kind of life?", "id": "Uang adalah alat. Untuk hidup yang seperti apa?"},
+         "pilihan": [
+           {"en": "A life I love, with freedom and peace.", "kualitas": "best", "balasan": {"en": "Beautiful. Keep that in front of you as you go.", "id": "Indah sekali. Simpan itu di depanmu selama perjalanan."}},
+           {"en": "A comfortable life.", "kualitas": "ok", "balasan": {"en": "Comfort is good. Freedom and purpose can make it richer.", "id": "Kenyamanan itu baik. Kebebasan dan tujuan bisa membuatnya lebih kaya."}},
+           {"en": "A life that impresses others.", "kualitas": "poor", "balasan": {"en": "Impressing others fades quickly. Choose what matters to you.", "id": "Mengesankan orang lain cepat memudar. Pilih yang penting bagimu."}}
+         ]}
+      ]
+    }
+  ]
+}

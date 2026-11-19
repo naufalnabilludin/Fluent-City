@@ -1,0 +1,5152 @@
+[
+  {
+    "id": "D01",
+    "bab": "No One's Crazy",
+    "judul": "Meeting Bram",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Hello, I'm Bram. Pull up a chair. You look a little nervous about money. What's on your mind?",
+          "id": "Halo, saya Bram. Silakan duduk. Kamu terlihat agak gugup soal uang. Apa yang ada di pikiranmu?"
+        },
+        "pilihan": [
+          {
+            "en": "I'm nervous because my friend bought a car, and I'm still renting.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Thanks for being honest. You and your friend started from different places, so let's not compare starting lines.",
+              "id": "Terima kasih sudah jujur. Kamu dan temanmu mulai dari tempat yang berbeda, jadi jangan membandingkan titik awal."
+            }
+          },
+          {
+            "en": "Hi Bram, I need some help with my money.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Good. Asking for help is a strong first step. Tell me more when you're ready.",
+              "id": "Bagus. Meminta bantuan adalah langkah pertama yang kuat. Ceritakan lebih banyak saat kamu siap."
+            }
+          },
+          {
+            "en": "Money is boring. Can we talk about something else?",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Fair enough. But money touches almost everything. Come back when you feel curious.",
+              "id": "Baik. Tapi uang menyentuh hampir semua hal. Kembalilah saat kamu mulai penasaran."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Many people feel behind at some point. When you say 'behind', what do you mean?",
+          "id": "Banyak orang merasa tertinggal di suatu titik. Saat kamu bilang 'tertinggal', maksudmu apa?"
+        },
+        "pilihan": [
+          {
+            "en": "I compare myself with others, and that makes me feel small.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Comparison is the fastest way to feel poor, even with a good income. Let's define your own finish line.",
+              "id": "Membandingkan diri adalah cara tercepat merasa miskin, meski penghasilanmu baik. Mari tentukan garis finis versimu sendiri."
+            }
+          },
+          {
+            "en": "I think my salary is too low.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Income matters, but it isn't the whole story. Your habits matter just as much.",
+              "id": "Penghasilan memang penting, tapi bukan keseluruhan cerita. Kebiasaanmu sama pentingnya."
+            }
+          },
+          {
+            "en": "Nothing. I'm totally fine.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Maybe. But if you came here, part of you wants change. Let's start there.",
+              "id": "Mungkin. Tapi kalau kamu datang ke sini, sebagian dirimu ingin berubah. Kita mulai dari situ."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Here's a simple truth: everyone's money choices make sense from their own life. What will you do first?",
+          "id": "Ini kebenaran sederhana: setiap pilihan uang orang masuk akal menurut hidupnya. Apa yang akan kamu lakukan pertama?"
+        },
+        "pilihan": [
+          {
+            "en": "I'll write down what 'enough' means for me this week.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Excellent. A written goal turns a feeling into a plan.",
+              "id": "Bagus sekali. Tujuan yang tertulis mengubah perasaan menjadi rencana."
+            }
+          },
+          {
+            "en": "I'll think about it someday.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Someday is fine, but pick a date. Your future self needs one.",
+              "id": "Boleh saja, tapi pilih tanggalnya. Dirimu di masa depan butuh tanggal."
+            }
+          },
+          {
+            "en": "I'll buy a car to catch up.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That's the goalpost moving. Pause before you buy anything big.",
+              "id": "Itu target yang terus bergeser. Berhenti dulu sebelum membeli barang besar."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "bab": "No One's Crazy",
+    "judul": "Judging Dad",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your dad keeps everything in cash, and you think he's strange. How do you see it?",
+          "id": "Ayahmu menyimpan semuanya dalam bentuk tunai, dan kamu menganggapnya aneh. Menurutmu bagaimana?"
+        },
+        "pilihan": [
+          {
+            "en": "Maybe he saw money disappear once. Cash feels safe to him.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Judge the result, not the person. What experience shaped his choice?",
+              "id": "Tepat sekali. Nilai hasilnya, bukan orangnya. Pengalaman apa yang membentuk pilihannya?"
+            }
+          },
+          {
+            "en": "He's just old-fashioned.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Old-fashioned is one word. Ask what experience shaped his choice.",
+              "id": "Kuno itu hanya satu kata. Coba tanya pengalaman apa yang membentuk pilihannya."
+            }
+          },
+          {
+            "en": "He's crazy and doesn't understand money.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Careful. Nobody's money habits come from nowhere. Each one has a history.",
+              "id": "Hati-hati. Kebiasaan uang seseorang tidak muncul begitu saja. Setiap kebiasaan punya sejarah."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So what might have shaped his choice?",
+          "id": "Jadi apa kira-kira yang membentuk pilihannya?"
+        },
+        "pilihan": [
+          {
+            "en": "A tough time when he lost money, so he values safety.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Cash feels safe to someone who felt that loss.",
+              "id": "Ya. Uang tunai terasa aman bagi orang yang pernah merasakan kerugian itu."
+            }
+          },
+          {
+            "en": "Maybe he just likes keeping cash at home.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "That's a fact, not a reason. Dig a little deeper.",
+              "id": "Itu fakta, bukan alasan. Coba gali lebih dalam."
+            }
+          },
+          {
+            "en": "He's just bad with money.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That's a judgment, not a reason. Look for the history behind the habit.",
+              "id": "Itu penilaian, bukan alasan. Cari sejarah di balik kebiasaannya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What can you learn from him?",
+          "id": "Apa yang bisa kamu pelajari darinya?"
+        },
+        "pilihan": [
+          {
+            "en": "Safety matters, but I should also make my money grow.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Balanced thinking. Safety and growth can work together.",
+              "id": "Cara berpikir yang seimbang. Keamanan dan pertumbuhan bisa berjalan bersama."
+            }
+          },
+          {
+            "en": "Nothing, he's just different.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Different is fine, but you can still learn from it.",
+              "id": "Berbeda itu wajar, tapi kamu tetap bisa belajar darinya."
+            }
+          },
+          {
+            "en": "Never save in cash.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Too absolute. Every choice fits a situation.",
+              "id": "Terlalu mutlak. Setiap pilihan cocok untuk situasi tertentu."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D03",
+    "bab": "No One's Crazy",
+    "judul": "Three Generations",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your grandmother saves in gold, your parents use credit cards, and you use an app. Which way seems best to you?",
+          "id": "Nenekmu menabung emas, orang tuamu memakai kartu kredit, dan kamu memakai aplikasi. Menurutmu mana yang terbaik?"
+        },
+        "pilihan": [
+          {
+            "en": "Each generation faced different prices and jobs, so each method made sense then.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Nobody is simply wrong. Each one responds to their own world.",
+              "id": "Tepat sekali. Tidak ada yang sepenuhnya salah. Setiap generasi merespons dunianya sendiri."
+            }
+          },
+          {
+            "en": "My way, of course.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Confidence is good, but the others had different worlds too.",
+              "id": "Percaya diri itu bagus, tapi generasi lain juga punya dunia yang berbeda."
+            }
+          },
+          {
+            "en": "Grandma's way is outdated.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Maybe in parts, but she lived through things you haven't. Respect her history.",
+              "id": "Mungkin sebagian, tapi dia pernah melewati hal yang belum kamu alami. Hargai sejarahnya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What works best for your world today?",
+          "id": "Apa yang paling cocok untuk duniamu sekarang?"
+        },
+        "pilihan": [
+          {
+            "en": "The method I can keep doing consistently.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. The better method is the one you can sustain.",
+              "id": "Benar. Cara yang lebih baik adalah cara yang bisa kamu jalani terus."
+            }
+          },
+          {
+            "en": "Whatever is trendy right now.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Trends change fast. Build habits that outlast trends.",
+              "id": "Tren cepat berubah. Bangun kebiasaan yang bertahan lebih lama dari tren."
+            }
+          },
+          {
+            "en": "Credit cards, because everyone uses them.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Careful. Credit costs money if you don't pay it off in full.",
+              "id": "Hati-hati. Kredit membuat uangmu habis jika tidak dilunasi penuh."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Would you like to learn from each generation?",
+          "id": "Apakah kamu ingin belajar dari setiap generasi?"
+        },
+        "pilihan": [
+          {
+            "en": "Yes, I'll keep their discipline and add my own tools.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Great. Blend the wisdom of the past with today's tools.",
+              "id": "Bagus. Padukan kebijaksanaan masa lalu dengan alat masa kini."
+            }
+          },
+          {
+            "en": "Maybe, if it's convenient.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Convenience is fine, but learning takes some effort.",
+              "id": "Kemudahan itu boleh, tapi belajar butuh usaha."
+            }
+          },
+          {
+            "en": "No, I don't need old advice.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Old advice isn't always right, but it often holds lessons worth hearing.",
+              "id": "Nasihat lama tidak selalu benar, tapi sering menyimpan pelajaran yang layak didengar."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D04",
+    "bab": "Luck & Risk",
+    "judul": "The Crypto Hero",
+    "giliran": [
+      {
+        "bram": {
+          "en": "A young man made a fortune in crypto. Is he simply a genius?",
+          "id": "Ada anak muda yang kaya raya dari kripto. Apakah dia sekadar jenius?"
+        },
+        "pilihan": [
+          {
+            "en": "Probably not only that. Luck must have played a role.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Luck and skill mix together, and we rarely hear about the losers.",
+              "id": "Benar. Keberuntungan dan kemampuan bercampur, dan kita jarang mendengar cerita orang yang kalah."
+            }
+          },
+          {
+            "en": "Yes, he must be very smart.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "He might be smart, but many people made the same bet and lost.",
+              "id": "Mungkin dia pintar, tapi banyak orang membuat taruhan yang sama dan kalah."
+            }
+          },
+          {
+            "en": "Yes, and I'll copy him right now.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Slow down. Copying a lucky result is risky.",
+              "id": "Pelan-pelan. Meniru hasil yang beruntung itu berisiko."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So how do you judge a success story?",
+          "id": "Lalu bagaimana kamu menilai sebuah kisah sukses?"
+        },
+        "pilihan": [
+          {
+            "en": "I ask how many people tried the same thing and failed.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Excellent. Stories of winners hide the losers.",
+              "id": "Bagus sekali. Cerita pemenang menyembunyikan mereka yang kalah."
+            }
+          },
+          {
+            "en": "I look at how much money he made.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "The amount is only half the story. Ask about the risk he took.",
+              "id": "Jumlahnya hanya separuh cerita. Tanyakan juga risiko yang dia ambil."
+            }
+          },
+          {
+            "en": "If it worked for him, it'll work for me.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That's the trap. Results without context can mislead.",
+              "id": "Itulah jebakannya. Hasil tanpa konteks bisa menyesatkan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's the right attitude after a win or a loss?",
+          "id": "Sikap seperti apa yang tepat setelah menang atau kalah?"
+        },
+        "pilihan": [
+          {
+            "en": "Stay humble after wins and kind to myself after losses.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Well said. That attitude protects you in both directions.",
+              "id": "Tepat. Sikap itu melindungimu dalam dua keadaan."
+            }
+          },
+          {
+            "en": "Be as confident as possible.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Confidence helps, but overconfidence after a win often costs more.",
+              "id": "Percaya diri membantu, tapi terlalu percaya diri setelah menang sering lebih mahal."
+            }
+          },
+          {
+            "en": "Blame myself for every loss.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Own your mistakes, but don't be cruel to yourself. Learn and continue.",
+              "id": "Akui kesalahanmu, tapi jangan kejam pada diri sendiri. Belajar lalu lanjut."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D05",
+    "bab": "Luck & Risk",
+    "judul": "The Bonus Investment",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your coworker's stock doubled after his bonus. What's your reaction?",
+          "id": "Saham rekan kerjamu naik dua kali lipat setelah dia dapat bonus. Reaksimu apa?"
+        },
+        "pilihan": [
+          {
+            "en": "I'm happy for him, but I want to check my own risk first.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. Keep your own plan separate from someone else's win.",
+              "id": "Bagus. Jaga rencanamu sendiri terpisah dari kemenangan orang lain."
+            }
+          },
+          {
+            "en": "I want to buy the same stock right now!",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Hold on. Let's check whether it fits you first.",
+              "id": "Tunggu dulu. Kita cek dulu apakah ini cocok untukmu."
+            }
+          },
+          {
+            "en": "Let me borrow money to invest.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Borrowing to invest is dangerous. Please don't.",
+              "id": "Meminjam untuk berinvestasi itu berbahaya. Tolong jangan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Suppose the stock dropped by half next month. How would you feel?",
+          "id": "Bayangkan bulan depan harga sahamnya turun separuh. Bagaimana perasaanmu?"
+        },
+        "pilihan": [
+          {
+            "en": "I'd be scared and probably want to sell everything.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Honest answer. That tells us the plan doesn't fit you yet.",
+              "id": "Jawaban yang jujur. Itu artinya rencananya belum cocok untukmu."
+            }
+          },
+          {
+            "en": "I'd wait and see what happens.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Waiting is fine if you know your limit in advance.",
+              "id": "Menunggu boleh saja, asal kamu tahu batasmu sejak awal."
+            }
+          },
+          {
+            "en": "I'd buy even more immediately.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Some people do, but only with money they can truly afford to lose.",
+              "id": "Sebagian orang memang begitu, tapi hanya dengan uang yang benar-benar sanggup mereka rugikan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What should a good plan match?",
+          "id": "Rencana yang baik harus sesuai dengan apa?"
+        },
+        "pilihan": [
+          {
+            "en": "My stomach, my goals, and my time horizon.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. A plan must fit you, not just the market.",
+              "id": "Tepat sekali. Rencana harus cocok denganmu, bukan hanya dengan pasar."
+            }
+          },
+          {
+            "en": "The highest returns I can find.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Returns matter, but if you can't handle the ride, you'll quit.",
+              "id": "Imbal hasil penting, tapi kalau kamu tidak sanggup menjalaninya, kamu akan menyerah."
+            }
+          },
+          {
+            "en": "Whatever my friends are doing.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Friends' choices may not match your life.",
+              "id": "Pilihan teman belum tentu cocok dengan hidupmu."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D06",
+    "bab": "Never Enough",
+    "judul": "Earning More, Feeling Less",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your income rose this year. Do you feel richer?",
+          "id": "Penghasilanmu naik tahun ini. Apakah kamu merasa lebih kaya?"
+        },
+        "pilihan": [
+          {
+            "en": "Not really. My wants grew at the same speed.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "That's the goalpost moving. Good that you noticed it early.",
+              "id": "Itulah target yang terus bergeser. Bagus kamu menyadarinya sejak awal."
+            }
+          },
+          {
+            "en": "Yes, a little bit.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Good. Now let's make that feeling last.",
+              "id": "Bagus. Sekarang kita buat perasaan itu bertahan."
+            }
+          },
+          {
+            "en": "Income doesn't matter at all.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "It matters, but wants can quietly eat it.",
+              "id": "Penghasilan memang penting, tapi keinginan bisa diam-diam menghabiskannya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How can you stop the goalpost from moving?",
+          "id": "Bagaimana caranya agar target itu berhenti bergeser?"
+        },
+        "pilihan": [
+          {
+            "en": "Decide what 'enough' looks like before I earn more.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Define enough first, then let extra income work for you.",
+              "id": "Ya. Tentukan dulu apa itu cukup, lalu biarkan penghasilan tambahan bekerja untukmu."
+            }
+          },
+          {
+            "en": "Spend less.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Spending less helps, but you also need a clear finish line.",
+              "id": "Mengeluarkan lebih sedikit membantu, tapi kamu tetap butuh garis finis yang jelas."
+            }
+          },
+          {
+            "en": "Earn more and more.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Without a finish line, the goalpost will keep moving even as you earn more.",
+              "id": "Tanpa garis finis, target akan terus bergeser walau penghasilanmu naik."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Where should you start writing down your 'enough'?",
+          "id": "Dari mana sebaiknya kamu mulai menuliskan 'cukup' versimu?"
+        },
+        "pilihan": [
+          {
+            "en": "A list of what I truly need and what I truly value.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Excellent. Needs and values define your enough.",
+              "id": "Bagus sekali. Kebutuhan dan nilai hidupmu yang menentukan apa itu cukup."
+            }
+          },
+          {
+            "en": "A number I saw online.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "A number from someone else may not fit your life.",
+              "id": "Angka dari orang lain belum tentu cocok dengan hidupmu."
+            }
+          },
+          {
+            "en": "The car my neighbor has.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That's comparison again. Choose your own picture.",
+              "id": "Itu membandingkan lagi. Pilih gambaranmu sendiri."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D07",
+    "bab": "Never Enough",
+    "judul": "The Neighbor's SUV",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your neighbor has a bigger house and a new SUV. How does that make you feel?",
+          "id": "Tetanggamu punya rumah lebih besar dan SUV baru. Bagaimana perasaanmu?"
+        },
+        "pilihan": [
+          {
+            "en": "Left behind, honestly. I'm trying not to compare.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Naming the feeling is the first step.",
+              "id": "Menyebut perasaanmu adalah langkah pertama."
+            }
+          },
+          {
+            "en": "Jealous, I guess.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Jealousy is normal. Notice it, then decide what to do with it.",
+              "id": "Iri itu wajar. Sadari, lalu putuskan apa yang akan kamu lakukan dengannya."
+            }
+          },
+          {
+            "en": "Angry. He doesn't deserve it.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Anger won't change your budget. Focus on your own path.",
+              "id": "Marah tidak akan mengubah anggaranmu. Fokus pada jalanmu sendiri."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Who are you trying to impress with your money?",
+          "id": "Kamu ingin mengesankan siapa dengan uangmu?"
+        },
+        "pilihan": [
+          {
+            "en": "Honestly, I'm not sure. Maybe people I barely know.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "That's common. Respect from strangers costs a lot and lasts very little.",
+              "id": "Itu sangat umum. Rasa hormat dari orang asing mahal dan hanya bertahan sebentar."
+            }
+          },
+          {
+            "en": "Everyone, I guess.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Trying to impress everyone is an endless race.",
+              "id": "Berusaha mengesankan semua orang adalah perlombaan tanpa akhir."
+            }
+          },
+          {
+            "en": "The people on social media.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Those feeds show highlights, not real finances.",
+              "id": "Feed media sosial hanya menampilkan sorotan, bukan keuangan yang sebenarnya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's worth more than any new car?",
+          "id": "Apa yang lebih berharga daripada mobil baru mana pun?"
+        },
+        "pilihan": [
+          {
+            "en": "Knowing what I truly want from money.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Clarity protects you from endless comparison.",
+              "id": "Ya. Kejelasan melindungimu dari perbandingan tanpa henti."
+            }
+          },
+          {
+            "en": "A bigger house.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "A house can be wonderful, but make sure it fits your plan.",
+              "id": "Rumah bisa menyenangkan, tapi pastikan cocok dengan rencanamu."
+            }
+          },
+          {
+            "en": "A new SUV, of course.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Maybe later. Clarity first, purchases second.",
+              "id": "Mungkin nanti. Kejelasan dulu, pembelian belakangan."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D08",
+    "bab": "Confounding Compounding",
+    "judul": "Boring Compounding?",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Compounding sounds boring, but it's powerful. Why do you think people talk about it so much?",
+          "id": "Bunga majemuk kedengarannya membosankan, tapi sangat kuat. Menurutmu kenapa orang sering membicarakannya?"
+        },
+        "pilihan": [
+          {
+            "en": "Because time makes growth earn its own growth.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Time does most of the heavy lifting.",
+              "id": "Tepat sekali. Waktulah yang paling banyak bekerja."
+            }
+          },
+          {
+            "en": "Because it makes money.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "True, but the secret is how time multiplies it.",
+              "id": "Benar, tapi rahasianya ada pada bagaimana waktu melipatgandakannya."
+            }
+          },
+          {
+            "en": "It's a math trick for rich people.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "It's math anyone can use. Time is the key ingredient.",
+              "id": "Itu matematika yang bisa dipakai siapa saja. Waktu adalah bahan kuncinya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Imagine Rp1 million a month at 8% a year for 30 years. What do you think the total would be?",
+          "id": "Bayangkan Rp1 juta per bulan dengan imbal hasil 8% per tahun selama 30 tahun. Kira-kira totalnya berapa?"
+        },
+        "pilihan": [
+          {
+            "en": "Around Rp1.49 billion, from Rp360 million I put in.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right! Most of that growth comes from the last decade.",
+              "id": "Benar! Sebagian besar pertumbuhan itu datang dari dekade terakhir."
+            }
+          },
+          {
+            "en": "Around Rp500 million.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Close to the idea, but compounding grows much faster over time.",
+              "id": "Mendekati, tapi bunga majemuk tumbuh jauh lebih cepat seiring waktu."
+            }
+          },
+          {
+            "en": "Rp360 million, the same as what I put in.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Compounding adds growth on top of growth. Look again.",
+              "id": "Bunga majemuk menambah pertumbuhan di atas pertumbuhan. Coba hitung lagi."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What matters most when you start early?",
+          "id": "Apa yang paling penting saat kamu mulai lebih awal?"
+        },
+        "pilihan": [
+          {
+            "en": "Starting early matters more than starting big.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Time is your strongest partner.",
+              "id": "Tepat sekali. Waktu adalah sekutumu yang paling kuat."
+            }
+          },
+          {
+            "en": "Starting with a big amount.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Big helps, but time usually beats size.",
+              "id": "Jumlah besar membantu, tapi waktu biasanya lebih menentukan."
+            }
+          },
+          {
+            "en": "Waiting until I have more money.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Waiting shrinks the time that compounding needs.",
+              "id": "Menunggu memperpendek waktu yang dibutuhkan bunga majemuk."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D09",
+    "bab": "Confounding Compounding",
+    "judul": "Buffett's Secret",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Warren Buffett is one of the most famous investors. What do you think his secret is?",
+          "id": "Warren Buffett adalah salah satu investor paling terkenal. Menurutmu apa rahasianya?"
+        },
+        "pilihan": [
+          {
+            "en": "Patience and decades of compounding.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Much of his wealth came later in life, after many years.",
+              "id": "Benar. Sebagian besar kekayaannya datang di usia lanjut, setelah bertahun-tahun."
+            }
+          },
+          {
+            "en": "Being very smart with stocks.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Skill helps, but time and patience did much of the work.",
+              "id": "Kemampuan membantu, tapi waktu dan kesabaran mengerjakan sebagian besar."
+            }
+          },
+          {
+            "en": "Luck, only luck.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Luck plays a role, but he kept investing for decades.",
+              "id": "Keberuntungan berperan, tapi dia terus berinvestasi selama puluhan tahun."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Where should you focus: time or returns?",
+          "id": "Kamu sebaiknya fokus ke mana: waktu atau imbal hasil?"
+        },
+        "pilihan": [
+          {
+            "en": "Both, but I shouldn't break the chain by quitting.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Well said. Consistency keeps compounding alive.",
+              "id": "Tepat. Konsistensi membuat bunga majemuk tetap hidup."
+            }
+          },
+          {
+            "en": "Returns, always the highest returns.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Chasing the highest returns often leads to risky choices.",
+              "id": "Mengejar imbal hasil tertinggi sering membawa pilihan yang berisiko."
+            }
+          },
+          {
+            "en": "Time only.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Time matters most, but returns still count.",
+              "id": "Waktu paling penting, tapi imbal hasil tetap berarti."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's the biggest mistake in compounding?",
+          "id": "Apa kesalahan terbesar dalam bunga majemuk?"
+        },
+        "pilihan": [
+          {
+            "en": "Quitting after a bad year.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. A bad year is normal. Quitting is the real mistake.",
+              "id": "Ya. Tahun yang buruk itu wajar. Berhenti adalah kesalahan yang sebenarnya."
+            }
+          },
+          {
+            "en": "Not investing early enough.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "True, but quitting in the middle is equally costly.",
+              "id": "Benar, tapi berhenti di tengah jalan sama mahalnya."
+            }
+          },
+          {
+            "en": "Investing too much money.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Too much can be risky, but the bigger mistake is stopping.",
+              "id": "Terlalu banyak memang berisiko, tapi kesalahan yang lebih besar adalah berhenti."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D10",
+    "bab": "Confounding Compounding",
+    "judul": "Down 20%",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You invested for two years and you're down 20%. How do you feel?",
+          "id": "Kamu sudah berinvestasi dua tahun dan rugi 20%. Bagaimana perasaanmu?"
+        },
+        "pilihan": [
+          {
+            "en": "Worried, but I'll check my time horizon first.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. Your time horizon tells us whether this dip really matters.",
+              "id": "Bagus. Jangka waktumu menentukan apakah penurunan ini benar-benar penting."
+            }
+          },
+          {
+            "en": "I want to sell everything now.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Let's pause. Check your plan before selling in panic.",
+              "id": "Kita tahan dulu. Cek rencanamu sebelum menjual karena panik."
+            }
+          },
+          {
+            "en": "I'll put in even more money now.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Be careful. Adding money in panic can be risky too.",
+              "id": "Hati-hati. Menambah uang karena panik juga bisa berisiko."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Do you need this money within two years?",
+          "id": "Apakah kamu membutuhkan uang ini dalam dua tahun?"
+        },
+        "pilihan": [
+          {
+            "en": "No, it's for retirement.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Then a 20% dip on a long road is noise.",
+              "id": "Kalau begitu, penurunan 20% di jalan yang panjang hanyalah kebisingan."
+            }
+          },
+          {
+            "en": "Maybe, I'm not sure.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Then write down when you'll need it. Clarity helps.",
+              "id": "Kalau begitu, tulis kapan kamu membutuhkannya. Kejelasan membantu."
+            }
+          },
+          {
+            "en": "Yes, I need it tomorrow.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Then this money shouldn't be in risky investments.",
+              "id": "Kalau begitu, uang ini tidak seharusnya ada di investasi berisiko."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What should you do during a dip?",
+          "id": "Apa yang sebaiknya kamu lakukan saat harga turun?"
+        },
+        "pilihan": [
+          {
+            "en": "Stay on the road and review the plan calmly.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Review calmly, not emotionally.",
+              "id": "Ya. Tinjau dengan tenang, bukan dengan emosi."
+            }
+          },
+          {
+            "en": "Wait and see.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Waiting is okay if you have a clear plan.",
+              "id": "Menunggu tidak apa-apa asal kamu punya rencana yang jelas."
+            }
+          },
+          {
+            "en": "Sell and never invest again.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "One dip shouldn't end your journey.",
+              "id": "Satu penurunan tidak seharusnya mengakhiri perjalananmu."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D11",
+    "bab": "Getting Wealthy vs. Staying Wealthy",
+    "judul": "Offense and Defense",
+    "giliran": [
+      {
+        "bram": {
+          "en": "How do people become rich?",
+          "id": "Bagaimana orang bisa menjadi kaya?"
+        },
+        "pilihan": [
+          {
+            "en": "They take smart risks, work hard, and say yes to chances.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. That's the offense side of money.",
+              "id": "Benar. Itulah sisi menyerang dalam urusan uang."
+            }
+          },
+          {
+            "en": "They already have lots of money.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Starting capital helps, but people still have to act.",
+              "id": "Modal awal membantu, tapi orang tetap harus bertindak."
+            }
+          },
+          {
+            "en": "They're just lucky.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Luck plays a part, but action matters too.",
+              "id": "Keberuntungan berperan, tapi tindakan juga penting."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "And how do people stay rich?",
+          "id": "Lalu bagaimana orang bisa tetap kaya?"
+        },
+        "pilihan": [
+          {
+            "en": "With humility, caution, and avoiding big mistakes.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Keeping wealth is the defense side.",
+              "id": "Tepat sekali. Menjaga kekayaan adalah sisi bertahan."
+            }
+          },
+          {
+            "en": "By spending less.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Spending less helps, but there's more to defense.",
+              "id": "Mengeluarkan lebih sedikit membantu, tapi bertahan punya lebih banyak aspek."
+            }
+          },
+          {
+            "en": "By taking even bigger risks.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That's usually how wealth disappears.",
+              "id": "Biasanya begitulah kekayaan justru hilang."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Which skill do you need more right now?",
+          "id": "Kemampuan mana yang lebih kamu butuhkan sekarang?"
+        },
+        "pilihan": [
+          {
+            "en": "Defense, because I'm just starting to build.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. Protect what you build before you attack.",
+              "id": "Bagus. Lindungi apa yang kamu bangun sebelum menyerang."
+            }
+          },
+          {
+            "en": "Offense, because I want to grow fast.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Growth matters, but protect your base first.",
+              "id": "Pertumbuhan penting, tapi lindungi fondasimu dulu."
+            }
+          },
+          {
+            "en": "Neither, I'll figure it out later.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Later often becomes never. Choose one focus now.",
+              "id": "Nanti sering berarti tidak pernah. Pilih satu fokus sekarang."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D12",
+    "bab": "Getting Wealthy vs. Staying Wealthy",
+    "judul": "Only Bet What You Can Lose",
+    "giliran": [
+      {
+        "bram": {
+          "en": "A friend calls a business opportunity a sure thing. What do you say?",
+          "id": "Temanmu bilang peluang bisnis ini pasti untung. Apa katamu?"
+        },
+        "pilihan": [
+          {
+            "en": "Nothing is sure. Let me check the risks first.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Sure things are rare in money.",
+              "id": "Ya. Hal yang benar-benar pasti itu jarang dalam urusan uang."
+            }
+          },
+          {
+            "en": "Great, let's invest everything!",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Slow down. Surprises love people who bet everything.",
+              "id": "Pelan-pelan. Kejutan paling suka pada orang yang bertaruh semuanya."
+            }
+          },
+          {
+            "en": "Okay, I'll ask for a loan.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Borrowing for a risky bet is a dangerous path.",
+              "id": "Meminjam untuk taruhan berisiko adalah jalan yang berbahaya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Suppose it works. Why does surviving still matter?",
+          "id": "Andaikan usahanya berhasil. Kenapa bertahan tetap penting?"
+        },
+        "pilihan": [
+          {
+            "en": "Because I need to be around to enjoy the gains.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Survival keeps you in the game.",
+              "id": "Tepat sekali. Bertahan membuatmu tetap ada di permainan."
+            }
+          },
+          {
+            "en": "Because it's the rule.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "There's a reason behind the rule. Keep thinking about it.",
+              "id": "Ada alasan di balik aturan itu. Terus pikirkan."
+            }
+          },
+          {
+            "en": "Survival doesn't matter if I'm rich.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Without survival, there's no future gain to enjoy.",
+              "id": "Tanpa bertahan, tidak ada keuntungan masa depan yang bisa dinikmati."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How much should you bet?",
+          "id": "Berapa yang sebaiknya kamu pertaruhkan?"
+        },
+        "pilihan": [
+          {
+            "en": "Only what I can afford to lose.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Protect your base before chasing upside.",
+              "id": "Ya. Lindungi fondasimu sebelum mengejar keuntungan."
+            }
+          },
+          {
+            "en": "Half of my savings.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Half is still a big bet. Think smaller.",
+              "id": "Separuh tetap taruhan yang besar. Pikirkan lebih kecil."
+            }
+          },
+          {
+            "en": "Everything, my future depends on it.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Your future depends on not losing everything.",
+              "id": "Masa depanmu justru bergantung pada tidak kehilangan semuanya."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D13",
+    "bab": "Tails, You Win",
+    "judul": "Why Is My Portfolio Boring?",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your small gains look dull next to your friend's portfolio. Why do you think that is?",
+          "id": "Untung kecilmu terlihat membosankan dibanding portofolio temanmu. Menurutmu kenapa?"
+        },
+        "pilihan": [
+          {
+            "en": "Maybe he has a few big winners I don't have.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. A few big winners can drive the results.",
+              "id": "Benar. Beberapa pemenang besar bisa menentukan hasil keseluruhan."
+            }
+          },
+          {
+            "en": "He just got lucky.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Luck may be part of it, but diversification and patience matter too.",
+              "id": "Keberuntungan mungkin ada, tapi diversifikasi dan kesabaran juga penting."
+            }
+          },
+          {
+            "en": "He's cheating somehow.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "No need to suspect him. Look at how he invests.",
+              "id": "Tidak perlu curiga padanya. Lihat saja cara dia berinvestasi."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So should you buy only risky stocks?",
+          "id": "Jadi, apakah kamu sebaiknya hanya membeli saham berisiko?"
+        },
+        "pilihan": [
+          {
+            "en": "No. I'll spread my risk and stay invested long enough.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Diversification plus patience lets big winners arrive.",
+              "id": "Ya. Diversifikasi dan kesabaran memberi waktu bagi pemenang besar untuk datang."
+            }
+          },
+          {
+            "en": "Yes, all of them.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Too risky. Balance is essential.",
+              "id": "Terlalu berisiko. Keseimbangan itu penting."
+            }
+          },
+          {
+            "en": "No, I'll keep everything in cash.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Cash feels safe, but it can miss the big winners.",
+              "id": "Uang tunai terasa aman, tapi bisa melewatkan pemenang besar."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's the key to catching a big winner?",
+          "id": "Apa kuncinya agar bisa menangkap pemenang besar?"
+        },
+        "pilihan": [
+          {
+            "en": "Staying in the game long enough.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Patience gives big winners time to arrive.",
+              "id": "Tepat sekali. Kesabaran memberi waktu bagi pemenang besar untuk datang."
+            }
+          },
+          {
+            "en": "Predicting which one will win.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Prediction is hard. Time in the market is more reliable.",
+              "id": "Memprediksi itu sulit. Waktu di pasar lebih bisa diandalkan."
+            }
+          },
+          {
+            "en": "Checking prices every hour.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Checking constantly often leads to panic selling.",
+              "id": "Mengecek terus sering berujung pada jual panik."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D14",
+    "bab": "Tails, You Win",
+    "judul": "I Sold Too Early",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You sold a stock too early and it doubled. How do you feel?",
+          "id": "Kamu menjual saham terlalu cepat dan harganya naik dua kali lipat. Bagaimana perasaanmu?"
+        },
+        "pilihan": [
+          {
+            "en": "Regret, but it tells me I care about long-term plans.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Regret can teach us to hold good plans longer.",
+              "id": "Ya. Penyesalan bisa mengajarkan kita untuk memegang rencana yang baik lebih lama."
+            }
+          },
+          {
+            "en": "Angry at myself.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Be kind to yourself. The lesson matters more than the anger.",
+              "id": "Bersikap baiklah pada dirimu. Pelajarannya lebih penting daripada amarahnya."
+            }
+          },
+          {
+            "en": "I'll never buy stocks again.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "One sale shouldn't end your investing journey.",
+              "id": "Satu kali penjualan tidak seharusnya mengakhiri perjalanan investasimu."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Great long-term winners often look boring for years. What does that tell you?",
+          "id": "Pemenang jangka panjang yang hebat sering terlihat membosankan selama bertahun-tahun. Apa artinya bagimu?"
+        },
+        "pilihan": [
+          {
+            "en": "I need patience with good companies.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Winners often look slow before they take off.",
+              "id": "Ya. Pemenang sering terlihat lambat sebelum melesat."
+            }
+          },
+          {
+            "en": "I should sell faster next time.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Selling faster may repeat the same mistake.",
+              "id": "Menjual lebih cepat bisa mengulang kesalahan yang sama."
+            }
+          },
+          {
+            "en": "Long-term investing is a waste.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "For many people, long-term investing is one of the most reliable paths.",
+              "id": "Bagi banyak orang, investasi jangka panjang justru salah satu jalur yang paling dapat diandalkan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's your lesson from this?",
+          "id": "Apa pelajaranmu dari kejadian ini?"
+        },
+        "pilihan": [
+          {
+            "en": "Judge my plan, not just one sale.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Well said. One decision doesn't define the whole plan.",
+              "id": "Tepat. Satu keputusan tidak mendefinisikan seluruh rencana."
+            }
+          },
+          {
+            "en": "Don't sell early again.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Good, though specific rules help too.",
+              "id": "Bagus, meski aturan yang spesifik juga membantu."
+            }
+          },
+          {
+            "en": "It was just bad luck.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Luck played a part, but your plan can still improve.",
+              "id": "Keberuntungan memang berperan, tapi rencanamu masih bisa diperbaiki."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D15",
+    "bab": "Freedom",
+    "judul": "What Money Really Buys",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Some people think money is about cars and watches. What do you think it's really about?",
+          "id": "Ada yang mengira uang itu soal mobil dan jam tangan. Menurutmu sebenarnya soal apa?"
+        },
+        "pilihan": [
+          {
+            "en": "Control over my time.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Control over time often brings the most happiness.",
+              "id": "Tepat sekali. Kendali atas waktu sering membawa kebahagiaan paling besar."
+            }
+          },
+          {
+            "en": "Being able to buy what I like.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Buying helps, but freedom is often the deeper value.",
+              "id": "Membeli memang membantu, tapi kebebasan sering menjadi nilai yang lebih dalam."
+            }
+          },
+          {
+            "en": "Being respected by others.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Respect from others fades fast. Freedom lasts longer.",
+              "id": "Rasa hormat dari orang lain cepat memudar. Kebebasan lebih awet."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "If you had a free Tuesday, what would you do?",
+          "id": "Kalau kamu punya hari Selasa yang bebas, apa yang akan kamu lakukan?"
+        },
+        "pilihan": [
+          {
+            "en": "Rest, learn something new, and spend time with family.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Lovely. That's exactly what money can protect.",
+              "id": "Indah sekali. Itulah yang bisa dilindungi oleh uang."
+            }
+          },
+          {
+            "en": "Shopping.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Shopping is fun for a moment, but freedom feels richer.",
+              "id": "Belanja menyenangkan sebentar, tapi kebebasan terasa lebih kaya."
+            }
+          },
+          {
+            "en": "Work overtime to earn more.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That's the opposite of freedom. Find balance.",
+              "id": "Itu kebalikan dari kebebasan. Cari keseimbangan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How can you start buying more freedom?",
+          "id": "Bagaimana kamu bisa mulai membeli lebih banyak kebebasan?"
+        },
+        "pilihan": [
+          {
+            "en": "Save a little every month.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Small savings build freedom step by step.",
+              "id": "Ya. Tabungan kecil membangun kebebasan selangkah demi selangkah."
+            }
+          },
+          {
+            "en": "Wait until I earn a big salary.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Waiting delays your freedom. Start small now.",
+              "id": "Menunggu hanya menunda kebebasanmu. Mulai kecil sekarang."
+            }
+          },
+          {
+            "en": "Borrow to look free.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Debt takes freedom away, it doesn't give it.",
+              "id": "Utang mengambil kebebasan, bukan memberikannya."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D16",
+    "bab": "Freedom",
+    "judul": "The Power to Say No",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your boss wants you to work every weekend. What do you do?",
+          "id": "Atasanmu ingin kamu bekerja setiap akhir pekan. Apa yang kamu lakukan?"
+        },
+        "pilihan": [
+          {
+            "en": "I'll talk to him calmly about my limits.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. Clear boundaries protect your time and your health.",
+              "id": "Bagus. Batasan yang jelas melindungi waktu dan kesehatanmu."
+            }
+          },
+          {
+            "en": "I'll just say yes, even though I'm scared.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Fear is real, but saying yes every time can wear you out.",
+              "id": "Rasa takut itu nyata, tapi selalu mengiyakan bisa menguras tenagamu."
+            }
+          },
+          {
+            "en": "I'll quit immediately without a plan.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Quitting without a buffer can be risky. Plan first.",
+              "id": "Berhenti tanpa penyangga bisa berisiko. Rencanakan dulu."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Savings give you the power to say no. Do you have any savings right now?",
+          "id": "Tabungan memberimu kekuatan untuk menolak. Apakah kamu punya tabungan sekarang?"
+        },
+        "pilihan": [
+          {
+            "en": "A small amount, and I want to grow it.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. Every month you save buys a little freedom.",
+              "id": "Bagus. Setiap bulan kamu menabung, kamu membeli sedikit kebebasan."
+            }
+          },
+          {
+            "en": "No, I spend everything.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Start with one small habit this month.",
+              "id": "Mulailah dengan satu kebiasaan kecil bulan ini."
+            }
+          },
+          {
+            "en": "Savings are for old people.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Young people benefit most from time. Start now.",
+              "id": "Anak muda justru paling diuntungkan oleh waktu. Mulai sekarang."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Does even a small amount really matter?",
+          "id": "Apakah jumlah kecil benar-benar berarti?"
+        },
+        "pilihan": [
+          {
+            "en": "Yes. Freedom starts small and grows.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Small amounts build big options.",
+              "id": "Tepat sekali. Jumlah kecil membangun banyak pilihan besar."
+            }
+          },
+          {
+            "en": "Not really.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Small savings still give you options in emergencies.",
+              "id": "Tabungan kecil tetap memberimu pilihan saat darurat."
+            }
+          },
+          {
+            "en": "Only big amounts count.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Small amounts build habits, and habits build big results.",
+              "id": "Jumlah kecil membangun kebiasaan, dan kebiasaan membangun hasil besar."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D17",
+    "bab": "The Man in the Car Paradox",
+    "judul": "Luxury for Respect",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You want a luxury car so people respect you. Who do you think notices?",
+          "id": "Kamu ingin mobil mewah supaya orang menghormatimu. Menurutmu siapa yang memperhatikan?"
+        },
+        "pilihan": [
+          {
+            "en": "Probably fewer people than I think.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Most people are busy thinking about themselves.",
+              "id": "Ya. Kebanyakan orang sibuk memikirkan dirinya sendiri."
+            }
+          },
+          {
+            "en": "Everyone notices my car.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "People notice for a moment, then they forget.",
+              "id": "Orang memperhatikan sebentar, lalu mereka lupa."
+            }
+          },
+          {
+            "en": "My boss will respect me more.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Respect built on a car often fades. Skills earn lasting respect.",
+              "id": "Rasa hormat yang dibangun dari mobil sering memudar. Kemampuan yang membuat rasa hormat bertahan lama."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How long does a car stay in your budget?",
+          "id": "Berapa lama mobil itu tetap ada di anggaranmu?"
+        },
+        "pilihan": [
+          {
+            "en": "For years, through payments and maintenance.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. The car stays in your budget long after the excitement fades.",
+              "id": "Benar. Mobil itu tetap ada di anggaranmu jauh setelah kegembiraannya hilang."
+            }
+          },
+          {
+            "en": "Only a few months.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Maybe, but the costs keep coming for years.",
+              "id": "Mungkin, tapi biayanya terus datang selama bertahun-tahun."
+            }
+          },
+          {
+            "en": "Forever, it's a smart investment.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Cars usually lose value. Compare that to what the money could do.",
+              "id": "Mobil biasanya kehilangan nilai. Bandingkan dengan apa yang bisa dilakukan uang itu."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What should you value instead?",
+          "id": "Lalu apa yang sebaiknya kamu hargai?"
+        },
+        "pilihan": [
+          {
+            "en": "Quiet wealth, like savings and freedom.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Real wealth is often invisible.",
+              "id": "Ya. Kekayaan yang sebenarnya sering tidak terlihat."
+            }
+          },
+          {
+            "en": "A nicer house.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "A house can be wonderful, but check that it fits your plan.",
+              "id": "Rumah bisa menyenangkan, tapi pastikan cocok dengan rencanamu."
+            }
+          },
+          {
+            "en": "A bigger logo on my shirt.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Branding yourself won't build your savings.",
+              "id": "Memamerkan merek tidak akan membangun tabunganmu."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D18",
+    "bab": "The Man in the Car Paradox",
+    "judul": "Quiet Wealth",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Some rich people look ordinary, even poor. Why do you think that is?",
+          "id": "Ada orang kaya yang terlihat biasa saja, bahkan miskin. Menurutmu kenapa?"
+        },
+        "pilihan": [
+          {
+            "en": "They aren't showing off, and wealth is often quiet.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Quiet wealth rarely shows in appearances.",
+              "id": "Tepat sekali. Kekayaan yang tenang jarang terlihat dari penampilan."
+            }
+          },
+          {
+            "en": "They're hiding money from the tax office.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Not necessarily. Many simply choose not to show off.",
+              "id": "Belum tentu. Banyak yang memang memilih untuk tidak pamer."
+            }
+          },
+          {
+            "en": "They're pretending to be poor.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Not always. Often they simply don't need to show off.",
+              "id": "Tidak selalu. Sering kali mereka memang tidak perlu pamer."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So how do you judge someone's wealth?",
+          "id": "Lalu bagaimana kamu menilai kekayaan seseorang?"
+        },
+        "pilihan": [
+          {
+            "en": "I shouldn't judge by what they show.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Appearances can mislead us.",
+              "id": "Benar. Penampilan bisa menyesatkan kita."
+            }
+          },
+          {
+            "en": "By their car and clothes.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "That's the trap. Those things can be rented or borrowed.",
+              "id": "Itulah jebakannya. Barang-barang itu bisa disewa atau dipinjam."
+            }
+          },
+          {
+            "en": "By how loudly they talk.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Loudness isn't wealth. Look for stability.",
+              "id": "Keras suara bukan kekayaan. Lihat stabilitasnya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's the paradox here?",
+          "id": "Apa paradoksnya di sini?"
+        },
+        "pilihan": [
+          {
+            "en": "Showing off often works against real wealth.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Spending for show can drain the money that builds wealth.",
+              "id": "Ya. Belanja demi pamer bisa menguras uang yang seharusnya membangun kekayaan."
+            }
+          },
+          {
+            "en": "Rich people should always show it.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Not always. Many keep it quiet on purpose.",
+              "id": "Tidak selalu. Banyak yang sengaja menjaganya tetap tenang."
+            }
+          },
+          {
+            "en": "Being poor is cool.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Being poor isn't the goal. Being stable and free is.",
+              "id": "Miskin bukan tujuannya. Yang penting adalah stabil dan bebas."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D19",
+    "bab": "Wealth Is What You Don't See",
+    "judul": "The Uncle with the Old Car",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your uncle drives an old car and lives simply. Do you think he has money?",
+          "id": "Pamanmu naik mobil tua dan hidup sederhana. Menurutmu dia punya uang?"
+        },
+        "pilihan": [
+          {
+            "en": "Maybe. Wealth is what you don't see.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Savings and unspent money are often invisible.",
+              "id": "Benar. Tabungan dan uang yang tidak dibelanjakan sering tidak terlihat."
+            }
+          },
+          {
+            "en": "Probably not, if he drives an old car.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Don't judge by the car. The money might be in savings.",
+              "id": "Jangan menilai dari mobilnya. Uangnya mungkin ada di tabungan."
+            }
+          },
+          {
+            "en": "No, he's clearly broke.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That's a quick judgment. Look at habits, not only appearances.",
+              "id": "Itu penilaian yang terburu-buru. Lihat kebiasaannya, bukan hanya penampilannya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Do you know the story of Ronald Read?",
+          "id": "Apakah kamu tahu kisah Ronald Read?"
+        },
+        "pilihan": [
+          {
+            "en": "Yes, he quietly saved about 8 million dollars while working modest jobs.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Quiet savings can become remarkable wealth.",
+              "id": "Tepat sekali. Tabungan yang diam-diam dikumpulkan bisa menjadi kekayaan yang luar biasa."
+            }
+          },
+          {
+            "en": "No, who is he?",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "He was a modest worker who built large savings quietly over many years.",
+              "id": "Dia pekerja sederhana yang diam-diam membangun tabungan besar selama bertahun-tahun."
+            }
+          },
+          {
+            "en": "No, and I don't care.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Fair. But his story shows how quiet habits can grow.",
+              "id": "Wajar. Tapi kisahnya menunjukkan bagaimana kebiasaan yang tenang bisa tumbuh besar."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What lesson does this teach you?",
+          "id": "Pelajaran apa yang bisa kamu ambil dari sini?"
+        },
+        "pilihan": [
+          {
+            "en": "Saving quietly over time can build real wealth.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Consistency beats showing off.",
+              "id": "Ya. Konsistensi lebih kuat daripada pamer."
+            }
+          },
+          {
+            "en": "Modest people are just lucky.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Luck plays a role, but habits made the real difference.",
+              "id": "Keberuntungan berperan, tapi kebiasaanlah yang membuat perbedaan nyata."
+            }
+          },
+          {
+            "en": "Save only if people can see it.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Saving is for you, not for others to see.",
+              "id": "Menabung itu untuk dirimu, bukan untuk dilihat orang lain."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D20",
+    "bab": "Wealth Is What You Don't See",
+    "judul": "Success Is Not Showing",
+    "giliran": [
+      {
+        "bram": {
+          "en": "People say you should buy nice things to look successful. What do you think?",
+          "id": "Orang bilang kamu harus membeli barang bagus supaya terlihat sukses. Menurutmu bagaimana?"
+        },
+        "pilihan": [
+          {
+            "en": "Looking successful and being wealthy are different things.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Appearance and reality often differ.",
+              "id": "Benar. Penampilan dan kenyataan sering berbeda."
+            }
+          },
+          {
+            "en": "They're right, I should look the part.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Looking the part can cost a lot. Check what it does to your savings.",
+              "id": "Tampil sesuai citra bisa sangat mahal. Cek dampaknya pada tabunganmu."
+            }
+          },
+          {
+            "en": "Yes, buy everything on credit.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Credit for appearances can ruin real wealth.",
+              "id": "Kredit demi penampilan bisa merusak kekayaan yang sebenarnya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So what's your real measure of success?",
+          "id": "Jadi, apa ukuran kesuksesan yang sebenarnya menurutmu?"
+        },
+        "pilihan": [
+          {
+            "en": "How much I save and how free I become.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Excellent. Savings and freedom are real signs.",
+              "id": "Bagus sekali. Tabungan dan kebebasan adalah tanda yang nyata."
+            }
+          },
+          {
+            "en": "How many followers I have.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Followers don't pay bills. Savings do.",
+              "id": "Pengikut tidak membayar tagihan. Tabungan yang melakukannya."
+            }
+          },
+          {
+            "en": "How new my phone is.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "A new phone is nice, but it doesn't measure wealth.",
+              "id": "Ponsel baru memang menyenangkan, tapi tidak mengukur kekayaan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What does savings really prove?",
+          "id": "Sebenarnya apa yang dibuktikan oleh tabungan?"
+        },
+        "pilihan": [
+          {
+            "en": "That I don't depend on anyone.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Savings give you independence.",
+              "id": "Tepat sekali. Tabungan memberimu kemandirian."
+            }
+          },
+          {
+            "en": "That I earn well.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Earning helps, but savings show how well you keep money.",
+              "id": "Penghasilan membantu, tapi tabungan menunjukkan seberapa baik kamu menjaga uang."
+            }
+          },
+          {
+            "en": "That I can spend freely.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Spending is easy. Keeping is the real skill.",
+              "id": "Berbelanja itu mudah. Menjaga uang itulah keterampilan yang sebenarnya."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D21",
+    "bab": "Save Money",
+    "judul": "Saving Without a Goal",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You don't have a specific goal for your savings. What do you think about that?",
+          "id": "Kamu belum punya tujuan khusus untuk tabunganmu. Menurutmu bagaimana?"
+        },
+        "pilihan": [
+          {
+            "en": "It gives me flexibility, but I'll give it a rough purpose.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good balance. Flexibility and purpose can work together.",
+              "id": "Keseimbangan yang bagus. Fleksibilitas dan tujuan bisa berjalan bersama."
+            }
+          },
+          {
+            "en": "It's fine, I'll spend it when I want.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Spending freely can empty savings fast. Keep a boundary.",
+              "id": "Berbelanja bebas bisa menguras tabungan dengan cepat. Buat batasan."
+            }
+          },
+          {
+            "en": "Savings are pointless.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Savings are your buffer when life surprises you.",
+              "id": "Tabungan adalah penyangga saat hidup memberimu kejutan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Why is cash helpful when life surprises you?",
+          "id": "Kenapa uang tunai membantu saat hidup memberi kejutan?"
+        },
+        "pilihan": [
+          {
+            "en": "Because I don't have to borrow in an emergency.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Cash gives you options without debt.",
+              "id": "Benar. Uang tunai memberimu pilihan tanpa utang."
+            }
+          },
+          {
+            "en": "Because banks like it.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Banks may like it, but you benefit from it most.",
+              "id": "Bank mungkin senang, tapi kamu yang paling diuntungkan."
+            }
+          },
+          {
+            "en": "Because I can buy anything with it.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Emergency cash is for needs, not impulse buys.",
+              "id": "Uang darurat itu untuk kebutuhan, bukan belanja impulsif."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Should you keep saving even without a goal?",
+          "id": "Apakah kamu tetap harus menabung meski tanpa tujuan?"
+        },
+        "pilihan": [
+          {
+            "en": "Yes, I'll save consistently and review it regularly.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Great. Consistency builds a strong base.",
+              "id": "Bagus. Konsistensi membangun fondasi yang kuat."
+            }
+          },
+          {
+            "en": "Only if I remember to.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Automate it, so you don't rely on memory.",
+              "id": "Otomatiskan saja, supaya tidak bergantung pada ingatan."
+            }
+          },
+          {
+            "en": "No, I'd rather spend now.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Spending now can leave you exposed later.",
+              "id": "Menghabiskan sekarang bisa membuatmu rentan nanti."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D22",
+    "bab": "Save Money",
+    "judul": "Earn Well, Spend All",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You earn well, but you spend everything. Why do you think that happens?",
+          "id": "Penghasilanmu cukup besar, tapi kamu menghabiskan semuanya. Menurutmu kenapa?"
+        },
+        "pilihan": [
+          {
+            "en": "I spend as soon as I get paid.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Spending often happens before saving is planned.",
+              "id": "Benar. Pengeluaran sering terjadi sebelum tabungan direncanakan."
+            }
+          },
+          {
+            "en": "My income isn't high enough.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Income helps, but saving is a behavior, not only a number.",
+              "id": "Penghasilan membantu, tapi menabung adalah perilaku, bukan sekadar angka."
+            }
+          },
+          {
+            "en": "Money just disappears, nothing I can do.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "There is something you can do. Start with one habit.",
+              "id": "Ada yang bisa kamu lakukan. Mulailah dengan satu kebiasaan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How can you start saving automatically?",
+          "id": "Bagaimana caranya mulai menabung secara otomatis?"
+        },
+        "pilihan": [
+          {
+            "en": "Set a transfer to savings on payday.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Pay your future self first.",
+              "id": "Tepat sekali. Bayar dirimu di masa depan lebih dulu."
+            }
+          },
+          {
+            "en": "I'll save whatever is left.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "What's left is often nothing. Save first.",
+              "id": "Sisanya sering kali tidak ada. Tabung dulu."
+            }
+          },
+          {
+            "en": "I'll stop using my bank card.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That's extreme. Automation is gentler and easier to keep.",
+              "id": "Itu terlalu ekstrem. Otomatisasi lebih ringan dan lebih mudah dijalani."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What percentage should you save?",
+          "id": "Berapa persen sebaiknya kamu tabung?"
+        },
+        "pilihan": [
+          {
+            "en": "Start with what I can keep without stress.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. Consistency beats the perfect number.",
+              "id": "Bagus. Konsistensi lebih penting daripada angka yang sempurna."
+            }
+          },
+          {
+            "en": "Exactly 50%, starting today.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Big targets can feel hard. Start with a level you can keep.",
+              "id": "Target besar bisa terasa berat. Mulai dari level yang bisa kamu jaga."
+            }
+          },
+          {
+            "en": "Zero, I need to enjoy my money.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Enjoying money matters, but a little saving keeps your future safe.",
+              "id": "Menikmati uang itu penting, tapi menabung sedikit menjaga masa depanmu tetap aman."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D23",
+    "bab": "Reasonable > Rational",
+    "judul": "The Scary Spreadsheet",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your spreadsheet says to invest everything in index funds, but you feel scared. What do you do?",
+          "id": "Spreadsheet-mu menyarankan semua masuk ke reksa dana indeks, tapi kamu merasa takut. Apa yang kamu lakukan?"
+        },
+        "pilihan": [
+          {
+            "en": "I'll find a plan that feels sensible enough to keep.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Reasonable plans are the ones we actually follow.",
+              "id": "Ya. Rencana yang masuk akal adalah yang benar-benar bisa kita jalani."
+            }
+          },
+          {
+            "en": "I'll follow the spreadsheet no matter what.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "The spreadsheet is useful, but you have to live with the plan.",
+              "id": "Spreadsheet itu berguna, tapi kamu harus bisa menjalani rencananya."
+            }
+          },
+          {
+            "en": "I'll ignore the spreadsheet and guess.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Guessing is more emotional, not more logical.",
+              "id": "Menebak justru lebih emosional, bukan lebih logis."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What happens when markets fall?",
+          "id": "Apa yang terjadi saat pasar turun?"
+        },
+        "pilihan": [
+          {
+            "en": "I'd feel uncomfortable, so my plan should handle that.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. A plan that survives bad days is a strong plan.",
+              "id": "Benar. Rencana yang tetap bertahan di hari buruk adalah rencana yang kuat."
+            }
+          },
+          {
+            "en": "I'd panic and sell.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Panic selling turns temporary losses into permanent ones.",
+              "id": "Jual panik mengubah kerugian sementara menjadi kerugian permanen."
+            }
+          },
+          {
+            "en": "Nothing, markets never fall.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Markets do fall. Plan for it.",
+              "id": "Pasar memang bisa turun. Rencanakan untuk itu."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So what makes a reasonable plan?",
+          "id": "Jadi, apa yang membuat sebuah rencana masuk akal?"
+        },
+        "pilihan": [
+          {
+            "en": "One that balances numbers and my emotions.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Good plans respect both math and humans.",
+              "id": "Tepat sekali. Rencana yang baik menghormati matematika sekaligus manusia."
+            }
+          },
+          {
+            "en": "One that's perfectly optimized.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Perfect plans often fail when you're scared.",
+              "id": "Rencana yang sempurna sering gagal saat kamu sedang takut."
+            }
+          },
+          {
+            "en": "One that I can't understand.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "If you can't explain it, you'll struggle to keep it.",
+              "id": "Kalau kamu tidak bisa menjelaskannya, kamu akan kesulitan mempertahankannya."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D24",
+    "bab": "Reasonable > Rational",
+    "judul": "Interest Rates and Sleep",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You want to buy a house, but interest rates are high. What's your first thought?",
+          "id": "Kamu ingin membeli rumah, tapi suku bunganya tinggi. Apa pikiran pertamamu?"
+        },
+        "pilihan": [
+          {
+            "en": "I should think about what I can live with for years.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Long-term comfort matters as much as the math.",
+              "id": "Benar. Kenyamanan jangka panjang sama pentingnya dengan hitungan."
+            }
+          },
+          {
+            "en": "I'll buy anyway, rates will drop later.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Maybe, but you can't control that. Plan for the current rate.",
+              "id": "Mungkin, tapi kamu tidak bisa mengontrol itu. Rencanakan dengan bunga yang berlaku sekarang."
+            }
+          },
+          {
+            "en": "I'll borrow the maximum amount.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Maximum loans can leave you stretched and stressed.",
+              "id": "Pinjaman maksimal bisa membuatmu kewalahan dan penuh tekanan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Does peace of mind matter in financial decisions?",
+          "id": "Apakah ketenangan pikiran penting dalam keputusan keuangan?"
+        },
+        "pilihan": [
+          {
+            "en": "Yes, a plan that keeps me calm is valuable.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Peace of mind is an asset.",
+              "id": "Tepat sekali. Ketenangan pikiran adalah aset."
+            }
+          },
+          {
+            "en": "Not really, only numbers matter.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Numbers matter, but stress can cost you in real life.",
+              "id": "Angka memang penting, tapi stres bisa merugikanmu dalam kehidupan nyata."
+            }
+          },
+          {
+            "en": "No, feelings are a waste of time.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Feelings shape decisions, so they deserve attention.",
+              "id": "Perasaan membentuk keputusan, jadi layak diperhatikan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How should you plan the house purchase?",
+          "id": "Bagaimana sebaiknya kamu merencanakan pembelian rumah ini?"
+        },
+        "pilihan": [
+          {
+            "en": "Calculate a payment I can handle even when money is tight.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Great. Leave room for error in your budget.",
+              "id": "Bagus. Sisakan ruang untuk kesalahan dalam anggaranmu."
+            }
+          },
+          {
+            "en": "Borrow as much as the bank allows.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Banks approve more than you can comfortably handle.",
+              "id": "Bank menyetujui lebih dari yang bisa kamu tangani dengan nyaman."
+            }
+          },
+          {
+            "en": "Skip planning and see what happens.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Planning protects you from surprises.",
+              "id": "Perencanaan melindungimu dari kejutan."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D25",
+    "bab": "Surprise!",
+    "judul": "The Layoff",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your company laid off people last year. Did you plan wrong?",
+          "id": "Perusahaanmu melakukan PHK tahun lalu. Apakah kamu salah merencanakan?"
+        },
+        "pilihan": [
+          {
+            "en": "I didn't expect it, but I should build a buffer next time.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. Learning from surprises is what matters.",
+              "id": "Bagus. Yang penting adalah belajar dari kejutan."
+            }
+          },
+          {
+            "en": "Yes, I planned wrong.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Nobody predicts everything. Focus on what's next.",
+              "id": "Tidak ada yang bisa memprediksi semuanya. Fokus pada langkah berikutnya."
+            }
+          },
+          {
+            "en": "It was the government's fault.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Blame doesn't build a buffer. Focus on your next step.",
+              "id": "Menyalahkan tidak membangun penyangga. Fokus pada langkah berikutnya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "History is full of surprises. Were you ready?",
+          "id": "Sejarah penuh kejutan. Apakah kamu siap?"
+        },
+        "pilihan": [
+          {
+            "en": "No, I had very little savings.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Honesty helps. Now let's build a buffer step by step.",
+              "id": "Kejujuran membantu. Sekarang mari bangun penyangga selangkah demi selangkah."
+            }
+          },
+          {
+            "en": "I think so.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Good if you truly are. Check your savings to be sure.",
+              "id": "Bagus kalau memang benar. Cek tabunganmu untuk memastikan."
+            }
+          },
+          {
+            "en": "I didn't need savings.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Surprises don't ask permission. Savings help.",
+              "id": "Kejutan tidak meminta izin. Tabungan membantu."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What should you build now?",
+          "id": "Apa yang sebaiknya kamu bangun sekarang?"
+        },
+        "pilihan": [
+          {
+            "en": "An emergency fund for surprises.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Surprises always come back, so be ready.",
+              "id": "Ya. Kejutan selalu datang lagi, jadi bersiaplah."
+            }
+          },
+          {
+            "en": "A new gadget to cheer me up.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Treat yourself a little, but protect your buffer first.",
+              "id": "Boleh memanjakan diri sedikit, tapi lindungi penyanggamu dulu."
+            }
+          },
+          {
+            "en": "Nothing, I'll just hope for the best.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Hope isn't a plan. Start with a small buffer.",
+              "id": "Harapan bukan rencana. Mulai dengan penyangga kecil."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D26",
+    "bab": "Surprise!",
+    "judul": "Forecasts Fail",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Everyone thought the pandemic would last forever. What did we learn from that?",
+          "id": "Semua orang mengira pandemi akan berlangsung selamanya. Apa yang kita pelajari?"
+        },
+        "pilihan": [
+          {
+            "en": "Forecasts often miss big events, so I should plan for surprises.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Plan for the unexpected, not only the expected.",
+              "id": "Tepat sekali. Rencanakan untuk yang tak terduga, bukan hanya yang sudah diperkirakan."
+            }
+          },
+          {
+            "en": "Experts are never right.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Experts can help, but plans should handle wrong forecasts too.",
+              "id": "Para ahli bisa membantu, tapi rencana juga harus siap jika perkiraannya meleset."
+            }
+          },
+          {
+            "en": "Only conspiracy theories are ever right.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Be careful. Many forecasts fail for ordinary reasons.",
+              "id": "Hati-hati. Banyak perkiraan meleset karena alasan yang biasa saja."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So what should we plan for?",
+          "id": "Jadi, apa yang sebaiknya kita rencanakan?"
+        },
+        "pilihan": [
+          {
+            "en": "Several possible futures, not just one.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Flexible plans handle many outcomes.",
+              "id": "Benar. Rencana yang fleksibel bisa menghadapi banyak kemungkinan."
+            }
+          },
+          {
+            "en": "The best-case scenario.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Best cases are nice, but planning for them alone is risky.",
+              "id": "Skenario terbaik memang menyenangkan, tapi hanya merencanakan itu berisiko."
+            }
+          },
+          {
+            "en": "The worst case only.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Extreme planning can be paralyzing. Balance is key.",
+              "id": "Perencanaan yang ekstrem bisa melumpuhkan. Keseimbangan itu kunci."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How can you stay calm when the future is unclear?",
+          "id": "Bagaimana caranya tetap tenang saat masa depan tidak jelas?"
+        },
+        "pilihan": [
+          {
+            "en": "Keep a buffer and review my plan regularly.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good habit. Steady routines beat panic.",
+              "id": "Kebiasaan yang bagus. Rutinitas yang stabil lebih baik daripada panik."
+            }
+          },
+          {
+            "en": "Stop thinking about money.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Ignoring money makes surprises harder to handle.",
+              "id": "Mengabaikan uang membuat kejutan lebih sulit dihadapi."
+            }
+          },
+          {
+            "en": "Buy gold and forget everything else.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Gold can be part of a plan, but it isn't a shortcut for everything.",
+              "id": "Emas bisa menjadi bagian dari rencana, tapi bukan jalan pintas untuk segalanya."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D27",
+    "bab": "Room for Error",
+    "judul": "All In",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You want to put all your savings into one project. Are you sure about that?",
+          "id": "Kamu ingin memasukkan semua tabunganmu ke satu proyek. Yakin?"
+        },
+        "pilihan": [
+          {
+            "en": "No, I'd like to keep part of it safe.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. Leaving room for error is the smart move.",
+              "id": "Bagus. Menyisakan ruang untuk kesalahan adalah langkah yang cerdas."
+            }
+          },
+          {
+            "en": "Yes, I'm very sure.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Being sure is the most dangerous feeling in money.",
+              "id": "Merasa yakin adalah perasaan paling berbahaya dalam urusan uang."
+            }
+          },
+          {
+            "en": "Yes, and I'll borrow more too.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That adds even more risk. Let's slow down.",
+              "id": "Itu menambah risiko. Mari melambat."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What does 'room for error' mean?",
+          "id": "Apa artinya 'ruang untuk kesalahan'?"
+        },
+        "pilihan": [
+          {
+            "en": "Keeping a safe part of my money and not betting everything.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Protect part of your base.",
+              "id": "Tepat sekali. Lindungi sebagian fondasimu."
+            }
+          },
+          {
+            "en": "Being careful with money.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Right, but make it specific, like a buffer and diversification.",
+              "id": "Benar, tapi buat lebih spesifik, misalnya dengan penyangga dan diversifikasi."
+            }
+          },
+          {
+            "en": "Making mistakes on purpose.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "No, it means planning so mistakes don't destroy you.",
+              "id": "Bukan. Artinya merencanakan supaya kesalahan tidak menghancurkanmu."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How big should the safe part be?",
+          "id": "Seberapa besar sebaiknya bagian yang aman itu?"
+        },
+        "pilihan": [
+          {
+            "en": "Enough that one failure won't wipe me out.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. The goal is to survive mistakes.",
+              "id": "Ya. Tujuannya adalah bertahan dari kesalahan."
+            }
+          },
+          {
+            "en": "Just a little bit, like 5%.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Maybe too small. Think about what protects your life.",
+              "id": "Mungkin terlalu kecil. Pikirkan apa yang benar-benar melindungi hidupmu."
+            }
+          },
+          {
+            "en": "None, I'll never fail.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Everyone fails sometimes. Plan for it.",
+              "id": "Semua orang pernah gagal. Rencanakan untuk itu."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D28",
+    "bab": "Room for Error",
+    "judul": "Distance on the Road",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Why do people drive too fast on rainy roads?",
+          "id": "Kenapa orang mengebut di jalan saat hujan?"
+        },
+        "pilihan": [
+          {
+            "en": "They think nothing will go wrong.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Overconfidence shows up on the road and in money.",
+              "id": "Benar. Terlalu percaya diri muncul di jalan raya dan juga dalam urusan uang."
+            }
+          },
+          {
+            "en": "They're in a hurry.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Hurry is common, and the same thing happens with money decisions.",
+              "id": "Terburu-buru itu biasa, dan hal yang sama terjadi pada keputusan uang."
+            }
+          },
+          {
+            "en": "Rain is fun.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Maybe, but rain makes roads slippery, just like markets.",
+              "id": "Mungkin, tapi hujan membuat jalan licin, seperti pasar."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's the money version of keeping distance?",
+          "id": "Apa versi uang dari menjaga jarak?"
+        },
+        "pilihan": [
+          {
+            "en": "A buffer between my plan and the cliff.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Extra distance protects you from sudden stops.",
+              "id": "Tepat sekali. Jarak ekstra melindungimu dari pengereman mendadak."
+            }
+          },
+          {
+            "en": "Saving more.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Saving is part of it, but keep the distance in your plan too.",
+              "id": "Menabung memang bagian dari itu, tapi jaga jarak itu di dalam rencanamu juga."
+            }
+          },
+          {
+            "en": "Driving slower only.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Slowing down helps, but money needs a real buffer.",
+              "id": "Melambat membantu, tapi uang butuh penyangga yang nyata."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What does a good buffer protect you from?",
+          "id": "Dari apa penyangga yang baik melindungimu?"
+        },
+        "pilihan": [
+          {
+            "en": "Sudden surprises that could ruin my plan.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. A buffer helps you survive surprises.",
+              "id": "Ya. Penyangga membantumu bertahan dari kejutan."
+            }
+          },
+          {
+            "en": "Boredom.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Ha, maybe. But its real job is protecting you from surprises.",
+              "id": "Ha, mungkin. Tapi tugas utamanya melindungimu dari kejutan."
+            }
+          },
+          {
+            "en": "Missing out on everything.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "A buffer protects you from disaster, not from fun.",
+              "id": "Penyangga melindungimu dari bencana, bukan dari kesenangan."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D29",
+    "bab": "You'll Change",
+    "judul": "Retire at 35?",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You want to retire at 35 and live by the beach. Will you always want this?",
+          "id": "Kamu ingin pensiun di usia 35 dan tinggal di pantai. Apakah kamu akan selalu menginginkannya?"
+        },
+        "pilihan": [
+          {
+            "en": "Maybe not. My goals may change.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Many people change their minds over time.",
+              "id": "Ya. Banyak orang berubah pikiran seiring waktu."
+            }
+          },
+          {
+            "en": "Yes, I'll always want this.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Dreams can last, but life changes. Stay open.",
+              "id": "Impian bisa bertahan, tapi hidup berubah. Tetaplah terbuka."
+            }
+          },
+          {
+            "en": "I don't care what I want later.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Your future self deserves a say too.",
+              "id": "Dirimu di masa depan juga berhak punya suara."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So should you plan or not?",
+          "id": "Jadi, sebaiknya kamu merencanakan atau tidak?"
+        },
+        "pilihan": [
+          {
+            "en": "Plan, but keep flexibility.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Flexible plans survive changing dreams.",
+              "id": "Tepat sekali. Rencana yang fleksibel bisa bertahan dari impian yang berubah."
+            }
+          },
+          {
+            "en": "No plan, I'll see what happens.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Without any plan, flexibility can turn into drifting.",
+              "id": "Tanpa rencana, fleksibilitas bisa berubah menjadi hanyut."
+            }
+          },
+          {
+            "en": "Plan rigidly for one dream only.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "One rigid dream can trap you if you change.",
+              "id": "Satu impian yang kaku bisa menjebakmu jika kamu berubah."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's a smart way to plan for changing goals?",
+          "id": "Apa cara cerdas untuk merencanakan tujuan yang bisa berubah?"
+        },
+        "pilihan": [
+          {
+            "en": "Build savings and skills that many paths can use.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Great. Useful assets keep your options open.",
+              "id": "Bagus. Aset yang berguna membuat pilihanmu tetap terbuka."
+            }
+          },
+          {
+            "en": "Pick one dream and never change it.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Locking in one dream can limit you later.",
+              "id": "Mengunci satu impian bisa membatasimu nanti."
+            }
+          },
+          {
+            "en": "Ignore planning entirely.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Ignoring planning limits your choices the most.",
+              "id": "Mengabaikan perencanaan paling membatasi pilihanmu."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D30",
+    "bab": "You'll Change",
+    "judul": "The Job I Hated",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You used to hate your job, and now you love it. How do you feel about that?",
+          "id": "Dulu kamu membenci pekerjaanmu, sekarang kamu menyukainya. Bagaimana perasaanmu?"
+        },
+        "pilihan": [
+          {
+            "en": "Confused, but I see that my preferences change.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "That's normal. Our future self keeps changing.",
+              "id": "Itu wajar. Diri kita di masa depan terus berubah."
+            }
+          },
+          {
+            "en": "I'm just lucky.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Luck helps, but change is often part of growing.",
+              "id": "Keberuntungan membantu, tapi perubahan sering menjadi bagian dari bertumbuh."
+            }
+          },
+          {
+            "en": "I was never sincere before.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Feelings often change. Both versions of you were real.",
+              "id": "Perasaan sering berubah. Kedua versi dirimu sama-sama nyata."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How should you plan for future versions of yourself?",
+          "id": "Bagaimana sebaiknya kamu merencanakan untuk versi dirimu di masa depan?"
+        },
+        "pilihan": [
+          {
+            "en": "Build a plan that works for many versions of me.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Flexible plans respect changing needs.",
+              "id": "Ya. Rencana yang fleksibel menghargai kebutuhan yang berubah."
+            }
+          },
+          {
+            "en": "Plan only for my current self.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Your current self won't always be the one deciding.",
+              "id": "Dirimu yang sekarang tidak selalu menjadi orang yang memutuskan."
+            }
+          },
+          {
+            "en": "Plan for what my parents want.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Family matters, but your life also needs your own goals.",
+              "id": "Keluarga memang penting, tapi hidupmu juga butuh tujuanmu sendiri."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's one practical step you can take?",
+          "id": "Apa satu langkah praktis yang bisa kamu ambil?"
+        },
+        "pilihan": [
+          {
+            "en": "Review my plan once a year, as my goals change.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good habit. Yearly reviews keep plans fresh.",
+              "id": "Kebiasaan yang bagus. Tinjauan tahunan membuat rencana tetap relevan."
+            }
+          },
+          {
+            "en": "Change my plan whenever I feel like it.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Frequent changes can be confusing. Review on a schedule.",
+              "id": "Perubahan yang sering bisa membingungkan. Tinjau sesuai jadwal."
+            }
+          },
+          {
+            "en": "Never review, it's a waste of time.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "A simple yearly check can save you big trouble.",
+              "id": "Pengecekan tahunan yang sederhana bisa menyelamatkanmu dari masalah besar."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D31",
+    "bab": "Nothing's Free",
+    "judul": "The Price of Returns",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Stocks give good returns, but people call them risky. Why do you think that is?",
+          "id": "Saham memberi imbal hasil yang bagus, tapi orang menyebutnya berisiko. Menurutmu kenapa?"
+        },
+        "pilihan": [
+          {
+            "en": "Good returns come with volatility and bad years.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Nothing is free. The ups and downs are part of the price.",
+              "id": "Benar. Tidak ada yang gratis. Naik-turunnya adalah bagian dari harga."
+            }
+          },
+          {
+            "en": "Because the market is unpredictable.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "True, but the deeper point is that returns come with a price.",
+              "id": "Benar, tapi intinya adalah imbal hasil selalu datang dengan harga."
+            }
+          },
+          {
+            "en": "Because stocks are a scam.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Stocks aren't a scam, but they do carry real risks.",
+              "id": "Saham bukan penipuan, tapi memang punya risiko yang nyata."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So what if you can't handle the ups and downs?",
+          "id": "Lalu bagaimana jika kamu tidak sanggup menghadapi naik-turunnya?"
+        },
+        "pilihan": [
+          {
+            "en": "I won't collect the return, because I'll sell too early.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Being able to hold is part of the return.",
+              "id": "Tepat sekali. Kemampuan untuk bertahan adalah bagian dari imbal hasil."
+            }
+          },
+          {
+            "en": "I'll find a safer way.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Safer usually means lower returns, and that's a trade-off.",
+              "id": "Lebih aman biasanya berarti imbal hasil lebih rendah, dan itu sebuah pertukaran."
+            }
+          },
+          {
+            "en": "Then I'll just gamble on luck.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Luck isn't a plan. Know your tolerance first.",
+              "id": "Keberuntungan bukan rencana. Ketahui dulu seberapa besar yang sanggup kamu tanggung."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How do you know if you can handle the price?",
+          "id": "Bagaimana kamu tahu apakah kamu sanggup membayar harganya?"
+        },
+        "pilihan": [
+          {
+            "en": "I imagine a big drop and test myself before I invest.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Smart. Know your limits before the storm.",
+              "id": "Cerdas. Ketahui batasmu sebelum badai datang."
+            }
+          },
+          {
+            "en": "I'll find out when it happens.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Finding out during a crash is expensive. Test yourself first.",
+              "id": "Mengetahuinya saat pasar anjlok itu mahal. Uji dirimu dulu."
+            }
+          },
+          {
+            "en": "I'm sure I can handle anything.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Overconfidence is often the first step to panic.",
+              "id": "Terlalu percaya diri sering menjadi langkah pertama menuju panik."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D32",
+    "bab": "Nothing's Free",
+    "judul": "Why Savings Earn Less",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your savings account pays very little. Why do you think that is?",
+          "id": "Rekening tabunganmu membayar sangat sedikit. Menurutmu kenapa?"
+        },
+        "pilihan": [
+          {
+            "en": "Safety and easy access have a price.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Stable money that's always available earns less.",
+              "id": "Ya. Uang yang stabil dan selalu bisa diambil memang menghasilkan lebih sedikit."
+            }
+          },
+          {
+            "en": "The bank is greedy.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Banks have costs, but low returns often reflect safety.",
+              "id": "Bank memang punya biaya, tapi imbal hasil yang rendah sering mencerminkan keamanan."
+            }
+          },
+          {
+            "en": "Savings are useless.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Savings are useful for safety, even if returns are small.",
+              "id": "Tabungan berguna untuk keamanan, meski imbalannya kecil."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So what's the trade-off with savings?",
+          "id": "Jadi apa pertukaran yang terjadi pada tabungan?"
+        },
+        "pilihan": [
+          {
+            "en": "I pay for peace of mind with lower returns.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Peace of mind is worth something real.",
+              "id": "Benar. Ketenangan pikiran punya nilai yang nyata."
+            }
+          },
+          {
+            "en": "I get less money, always.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Less return, but also less volatility. It's a balance.",
+              "id": "Imbal hasilnya lebih kecil, tapi fluktuasinya juga lebih kecil. Ini soal keseimbangan."
+            }
+          },
+          {
+            "en": "I should avoid savings completely.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Avoiding safe money completely can leave you exposed.",
+              "id": "Menghindari uang yang aman sepenuhnya bisa membuatmu rentan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How should you split money between safety and growth?",
+          "id": "Bagaimana sebaiknya kamu membagi uang antara keamanan dan pertumbuhan?"
+        },
+        "pilihan": [
+          {
+            "en": "Keep a safe part for emergencies and invest the rest.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good balance. Each part does a different job.",
+              "id": "Keseimbangan yang bagus. Masing-masing bagian punya tugas yang berbeda."
+            }
+          },
+          {
+            "en": "Put everything in savings.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Safe, but it may not keep up with inflation over time.",
+              "id": "Aman, tapi mungkin tidak mampu mengimbangi inflasi dalam jangka panjang."
+            }
+          },
+          {
+            "en": "Put everything in the riskiest asset.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "All-in risk can wipe you out. Balance is key.",
+              "id": "Risiko total bisa menghabiskanmu. Keseimbangan itu kunci."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D33",
+    "bab": "You & Me",
+    "judul": "The Friend's Gains",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your best friend always talks about his investment gains. How do you feel?",
+          "id": "Sahabatmu selalu bercerita tentang untung investasinya. Bagaimana perasaanmu?"
+        },
+        "pilihan": [
+          {
+            "en": "A bit left out, but his stories show only highlights.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. You see only the highlights, not the losses.",
+              "id": "Benar. Kamu hanya melihat sorotannya, bukan kerugiannya."
+            }
+          },
+          {
+            "en": "I want what he has.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Wanting is natural. Make sure it's your goal, not his.",
+              "id": "Keinginan itu wajar. Pastikan itu tujuanmu, bukan tujuannya."
+            }
+          },
+          {
+            "en": "I'll copy whatever he does.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Copying someone else's path can be risky.",
+              "id": "Meniru jalan orang lain bisa berisiko."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What does comparing do to your money choices?",
+          "id": "Apa yang dilakukan membandingkan diri terhadap pilihan uangmu?"
+        },
+        "pilihan": [
+          {
+            "en": "It makes me spend or invest for the wrong reasons.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Comparison can push us into bad decisions.",
+              "id": "Tepat sekali. Membandingkan diri bisa mendorong kita ke keputusan yang buruk."
+            }
+          },
+          {
+            "en": "It makes me motivated.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Motivation can help, but make sure it's healthy.",
+              "id": "Motivasi bisa membantu, tapi pastikan motivasinya sehat."
+            }
+          },
+          {
+            "en": "Nothing, I'm fully independent.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Most of us feel comparison. Noticing it is the first step.",
+              "id": "Kebanyakan orang merasakan perbandingan. Menyadarinya adalah langkah pertama."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's a healthy way to think about your path?",
+          "id": "Bagaimana cara yang sehat untuk memandang jalanmu sendiri?"
+        },
+        "pilihan": [
+          {
+            "en": "My money path is my own, not a copy of someone else's.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Your path should fit your life.",
+              "id": "Ya. Jalanmu harus cocok dengan hidupmu."
+            }
+          },
+          {
+            "en": "I'll follow the best performer.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Best performers may have taken risks you can't afford.",
+              "id": "Yang berkinerja terbaik mungkin telah mengambil risiko yang tidak bisa kamu tanggung."
+            }
+          },
+          {
+            "en": "My path doesn't matter.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Your path matters a lot, because it's your life.",
+              "id": "Jalanmu sangat penting, karena itu adalah hidupmu."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D34",
+    "bab": "You & Me",
+    "judul": "Helping Family",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your parents want you to pay for your younger brother's school. What do you say?",
+          "id": "Orang tuamu ingin kamu membiayai sekolah adikmu. Apa jawabanmu?"
+        },
+        "pilihan": [
+          {
+            "en": "I want to help, but I need to know what I can give.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. Clear limits protect both you and the relationship.",
+              "id": "Bagus. Batasan yang jelas melindungi kamu dan hubungan kalian."
+            }
+          },
+          {
+            "en": "Yes, whatever they ask.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Saying yes to everything can strain your own stability.",
+              "id": "Mengiyakan semuanya bisa membebani kestabilanmu sendiri."
+            }
+          },
+          {
+            "en": "No, it's not my problem.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Family matters. Let's find a kind way to talk about it.",
+              "id": "Keluarga itu penting. Mari cari cara yang baik untuk membicarakannya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How do you say your limit kindly?",
+          "id": "Bagaimana caranya menyampaikan batasanmu dengan baik?"
+        },
+        "pilihan": [
+          {
+            "en": "I want to help, and I can give this much each month.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Honest and warm. That's a strong way to say it.",
+              "id": "Jujur sekaligus hangat. Itu cara yang kuat untuk menyampaikannya."
+            }
+          },
+          {
+            "en": "I can't, sorry.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Honest, but add warmth so they know you care.",
+              "id": "Jujur, tapi tambahkan kehangatan agar mereka tahu kamu peduli."
+            }
+          },
+          {
+            "en": "Don't ask me again.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That may hurt. Try explaining your limit gently.",
+              "id": "Itu mungkin melukai. Coba jelaskan batasanmu dengan lembut."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's the goal of setting limits?",
+          "id": "Apa tujuan dari menetapkan batasan?"
+        },
+        "pilihan": [
+          {
+            "en": "Protecting my stability so I can keep supporting family over time.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Sustainable help lasts longer.",
+              "id": "Ya. Bantuan yang berkelanjutan bertahan lebih lama."
+            }
+          },
+          {
+            "en": "Avoiding conflict.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Conflict matters, but the deeper goal is sustainable support.",
+              "id": "Konflik memang penting, tapi tujuan yang lebih dalam adalah dukungan yang berkelanjutan."
+            }
+          },
+          {
+            "en": "Getting out of responsibility.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Limits are about sustainable help, not escaping family.",
+              "id": "Batasan berarti bantuan yang berkelanjutan, bukan melarikan diri dari keluarga."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D35",
+    "bab": "The Seduction of Pessimism",
+    "judul": "Bad News Sells",
+    "giliran": [
+      {
+        "bram": {
+          "en": "The news always sounds terrible. Is the economy falling apart?",
+          "id": "Berita selalu terdengar mengerikan. Apakah ekonomi sedang runtuh?"
+        },
+        "pilihan": [
+          {
+            "en": "Not necessarily. Bad news gets more attention than slow progress.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Progress is slow and quiet.",
+              "id": "Tepat sekali. Kemajuan itu lambat dan senyap."
+            }
+          },
+          {
+            "en": "Yes, everything is getting worse.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Bad headlines can feel that way, but look at longer periods.",
+              "id": "Judul berita buruk memang bisa terasa begitu, tapi lihatlah periode yang lebih panjang."
+            }
+          },
+          {
+            "en": "Yes, so I'll stop everything.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Stopping everything can cost you progress.",
+              "id": "Berhenti total bisa membuatmu kehilangan kemajuan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Over long periods, what usually happens?",
+          "id": "Dalam periode yang panjang, biasanya apa yang terjadi?"
+        },
+        "pilihan": [
+          {
+            "en": "Many things improve over time, even with setbacks.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Long-term progress often hides behind short-term noise.",
+              "id": "Benar. Kemajuan jangka panjang sering tersembunyi di balik kebisingan jangka pendek."
+            }
+          },
+          {
+            "en": "Things get worse for a while.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Setbacks happen, but the long picture often looks different.",
+              "id": "Kemunduran memang terjadi, tapi gambaran jangka panjangnya sering berbeda."
+            }
+          },
+          {
+            "en": "Nothing ever changes.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "History shows that many things do improve.",
+              "id": "Sejarah menunjukkan banyak hal memang membaik."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How should you read the news about money?",
+          "id": "Bagaimana sebaiknya kamu membaca berita tentang uang?"
+        },
+        "pilihan": [
+          {
+            "en": "Stay informed, but don't let headlines decide my plan.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good balance. Information helps, panic doesn't.",
+              "id": "Keseimbangan yang bagus. Informasi membantu, panik tidak."
+            }
+          },
+          {
+            "en": "Ignore the news completely.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Ignoring everything can leave gaps. Balance is better.",
+              "id": "Mengabaikan semuanya bisa meninggalkan celah. Keseimbangan lebih baik."
+            }
+          },
+          {
+            "en": "Believe every headline.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Headlines are often written to grab attention.",
+              "id": "Judul berita sering ditulis untuk menarik perhatian."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D36",
+    "bab": "The Seduction of Pessimism",
+    "judul": "Feeling Wise",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You're afraid to invest because everything seems dangerous. What do you think?",
+          "id": "Kamu takut berinvestasi karena semuanya terasa berbahaya. Menurutmu bagaimana?"
+        },
+        "pilihan": [
+          {
+            "en": "Fear feels smart, but I should check the long-term picture.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good thinking. Ask what happened over long periods.",
+              "id": "Pemikiran yang bagus. Tanyakan apa yang terjadi dalam periode yang panjang."
+            }
+          },
+          {
+            "en": "You're right, it's too dangerous.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Danger exists, but avoiding everything has costs too.",
+              "id": "Bahaya memang ada, tapi menghindari semuanya juga punya biaya."
+            }
+          },
+          {
+            "en": "I'll never invest, it's a scam.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Scams exist, but refusing all investing can cost you.",
+              "id": "Penipuan memang ada, tapi menolak semua investasi juga bisa merugikanmu."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Over twenty years, what usually happened to good investments?",
+          "id": "Selama dua puluh tahun, apa yang biasanya terjadi pada investasi yang baik?"
+        },
+        "pilihan": [
+          {
+            "en": "Mostly, they grew, even with bad years.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. The long view often tells a different story.",
+              "id": "Ya. Pandangan jangka panjang sering bercerita hal yang berbeda."
+            }
+          },
+          {
+            "en": "I don't know.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Look at long-term data. Many broad markets have grown.",
+              "id": "Lihat data jangka panjang. Banyak pasar yang luas telah bertumbuh."
+            }
+          },
+          {
+            "en": "They always crashed.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Crashes happen, but over decades many have recovered.",
+              "id": "Krisis memang terjadi, tapi dalam hitungan dekade banyak yang pulih."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Why is permanent pessimism a trap?",
+          "id": "Kenapa pesimisme yang permanen adalah jebakan?"
+        },
+        "pilihan": [
+          {
+            "en": "It makes me feel wise, but I miss the growth.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Pessimism can feel smart and still cost you.",
+              "id": "Tepat sekali. Pesimisme bisa terasa pintar tapi tetap merugikanmu."
+            }
+          },
+          {
+            "en": "It's just negative.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "It's more than negative. It can cost you real growth.",
+              "id": "Lebih dari sekadar negatif. Ia bisa merugikan pertumbuhan yang nyata."
+            }
+          },
+          {
+            "en": "It's always the best option.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Pessimism is comfortable, but comfort can be expensive.",
+              "id": "Pesimisme memang nyaman, tapi kenyamanan bisa mahal harganya."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D37",
+    "bab": "When You'll Believe Anything",
+    "judul": "The Confident Analyst",
+    "giliran": [
+      {
+        "bram": {
+          "en": "A famous analyst says the market will crash next month. Should you sell everything?",
+          "id": "Seorang analis terkenal bilang pasar akan jatuh bulan depan. Apakah kamu harus menjual semuanya?"
+        },
+        "pilihan": [
+          {
+            "en": "I'd want to know what happens if the analyst is wrong.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Excellent. Always ask what happens if predictions fail.",
+              "id": "Bagus sekali. Selalu tanyakan apa yang terjadi jika prediksi meleset."
+            }
+          },
+          {
+            "en": "Yes, he's famous, so he must be right.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Fame doesn't guarantee accuracy. Ask more questions.",
+              "id": "Ketenaran tidak menjamin ketepatan. Ajukan lebih banyak pertanyaan."
+            }
+          },
+          {
+            "en": "Yes, sell now and buy back later.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Timing the market is very hard, even for experts.",
+              "id": "Menebak waktu pasar sangat sulit, bahkan untuk para ahli."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How do you know whom to trust?",
+          "id": "Bagaimana kamu tahu siapa yang bisa dipercaya?"
+        },
+        "pilihan": [
+          {
+            "en": "I trust clear plans more than confident predictions.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Plans show how to handle many outcomes.",
+              "id": "Benar. Rencana menunjukkan bagaimana menghadapi banyak kemungkinan."
+            }
+          },
+          {
+            "en": "The one who sounds the most sure.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Confidence can be misleading. Check their track record.",
+              "id": "Keyakinan bisa menyesatkan. Periksa rekam jejaknya."
+            }
+          },
+          {
+            "en": "The one with the most followers.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Followers are a poor measure of accuracy.",
+              "id": "Jumlah pengikut bukan ukuran ketepatan yang baik."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So what do you do with a prediction?",
+          "id": "Lalu apa yang kamu lakukan dengan sebuah prediksi?"
+        },
+        "pilihan": [
+          {
+            "en": "I make my plan strong enough, whatever happens.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. A strong plan doesn't need perfect forecasts.",
+              "id": "Ya. Rencana yang kuat tidak butuh perkiraan yang sempurna."
+            }
+          },
+          {
+            "en": "I follow the prediction carefully.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Careful is fine, but never bet your whole life on one forecast.",
+              "id": "Berhati-hati itu baik, tapi jangan pertaruhkan seluruh hidupmu pada satu perkiraan."
+            }
+          },
+          {
+            "en": "I bet everything on the prediction.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That's the trap. Predictions can be wrong.",
+              "id": "Itulah jebakannya. Prediksi bisa salah."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D38",
+    "bab": "When You'll Believe Anything",
+    "judul": "30% Every Month",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You saw a video promising 30% returns every month. What's your reaction?",
+          "id": "Kamu melihat video yang menjanjikan imbal hasil 30% setiap bulan. Reaksimu apa?"
+        },
+        "pilihan": [
+          {
+            "en": "Too good to be true. I should check it carefully.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good instinct. Easy claims usually hide big risks.",
+              "id": "Naluri yang bagus. Klaim yang mudah biasanya menyembunyikan risiko besar."
+            }
+          },
+          {
+            "en": "Wow, sign me up!",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Stop for a moment. Let's check whether it's legitimate first.",
+              "id": "Berhenti sebentar. Mari cek dulu apakah ini sah."
+            }
+          },
+          {
+            "en": "I'll send them my savings right now.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Please stop. That's exactly how scams work.",
+              "id": "Tolong berhenti. Begitulah cara kerja penipuan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What would you check first?",
+          "id": "Apa yang akan kamu periksa pertama kali?"
+        },
+        "pilihan": [
+          {
+            "en": "Whether it's registered with OJK.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Excellent. Registration is an important first check.",
+              "id": "Bagus sekali. Pendaftaran resmi adalah pemeriksaan pertama yang penting."
+            }
+          },
+          {
+            "en": "How many people liked the video.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Likes don't prove legitimacy. Check the registration.",
+              "id": "Jumlah like tidak membuktikan keabsahan. Periksa pendaftarannya."
+            }
+          },
+          {
+            "en": "The promise, since it's so clear.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "A clear promise isn't proof. Look at the facts.",
+              "id": "Janji yang jelas bukan bukti. Lihat faktanya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's the lesson about easy money?",
+          "id": "Apa pelajaran tentang uang yang mudah?"
+        },
+        "pilihan": [
+          {
+            "en": "Easy money usually has hidden costs or risks.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Check, then decide, every time.",
+              "id": "Ya. Periksa dulu, baru putuskan, setiap kali."
+            }
+          },
+          {
+            "en": "Easy money is always a scam.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Not always, but unusual promises need careful checks.",
+              "id": "Tidak selalu, tapi janji yang tidak biasa perlu diperiksa dengan teliti."
+            }
+          },
+          {
+            "en": "If it's easy, I should hurry.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Hurry is what scammers want. Slow down.",
+              "id": "Terburu-buru justru yang diinginkan penipu. Melambatlah."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D39",
+    "bab": "All Together Now",
+    "judul": "Group Chat Coins",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Everyone in your group chat is buying the same coin. What do you do?",
+          "id": "Semua orang di grup chat-mu membeli koin yang sama. Apa yang kamu lakukan?"
+        },
+        "pilihan": [
+          {
+            "en": "I check my own reasons before following anyone.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. Your reasons should be your own.",
+              "id": "Bagus. Alasanmu seharusnya milikmu sendiri."
+            }
+          },
+          {
+            "en": "I buy it too, everyone is doing it.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Following the crowd can push prices beyond real value.",
+              "id": "Mengikuti keramaian bisa mendorong harga melampaui nilai sebenarnya."
+            }
+          },
+          {
+            "en": "I'll borrow money to join.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Borrowing to follow a crowd is dangerous.",
+              "id": "Meminjam untuk ikut-ikutan itu berbahaya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Why do crowds push prices too high?",
+          "id": "Kenapa keramaian bisa mendorong harga terlalu tinggi?"
+        },
+        "pilihan": [
+          {
+            "en": "Excitement spreads fast, and people fear missing out.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Fear of missing out can drive bad decisions.",
+              "id": "Ya. Takut ketinggalan bisa mendorong keputusan yang buruk."
+            }
+          },
+          {
+            "en": "Because people are foolish.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "People aren't foolish, but group emotions are powerful.",
+              "id": "Orang tidak bodoh, tapi emosi kelompok itu sangat kuat."
+            }
+          },
+          {
+            "en": "Because the coin is good.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "A good story can still come with a price far above its value.",
+              "id": "Cerita yang bagus tetap bisa punya harga jauh di atas nilainya."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How can you protect yourself from group excitement?",
+          "id": "Bagaimana kamu bisa melindungi diri dari kegembiraan kelompok?"
+        },
+        "pilihan": [
+          {
+            "en": "Wait, write my plan, and decide calmly.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Excellent. A written plan keeps you steady in a crowd.",
+              "id": "Bagus sekali. Rencana tertulis membuatmu tetap stabil di tengah keramaian."
+            }
+          },
+          {
+            "en": "Just be careful.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Careful helps, but a clear rule works better.",
+              "id": "Berhati-hati memang membantu, tapi aturan yang jelas lebih efektif."
+            }
+          },
+          {
+            "en": "Let the group decide for me.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "The group isn't responsible for your money. You are.",
+              "id": "Kelompok tidak bertanggung jawab atas uangmu. Kamu yang bertanggung jawab."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D40",
+    "bab": "All Together Now",
+    "judul": "Panic Spreads Fast",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Markets can crash fast when everyone panics. Why does fear spread so quickly?",
+          "id": "Pasar bisa anjlok cepat saat semua orang panik. Kenapa ketakutan menyebar begitu cepat?"
+        },
+        "pilihan": [
+          {
+            "en": "People sell together, and it looks like the end.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Collective fear can make a moment look permanent.",
+              "id": "Ya. Ketakutan bersama bisa membuat satu momen terlihat permanen."
+            }
+          },
+          {
+            "en": "Because people are weak.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Fear is human. Systems amplify it, but it's understandable.",
+              "id": "Takut itu manusiawi. Sistem memperkuatnya, tapi itu bisa dipahami."
+            }
+          },
+          {
+            "en": "Because the market is evil.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Markets reflect human choices, both fear and hope.",
+              "id": "Pasar mencerminkan pilihan manusia, baik rasa takut maupun harapan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So what should you do during a panic?",
+          "id": "Jadi apa yang sebaiknya kamu lakukan saat panik?"
+        },
+        "pilihan": [
+          {
+            "en": "Keep my plan and avoid big decisions.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Panic is the worst time for big moves.",
+              "id": "Tepat sekali. Panik adalah waktu terburuk untuk langkah besar."
+            }
+          },
+          {
+            "en": "Sell fast to avoid losing more.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Fast selling in panic often turns temporary losses into permanent ones.",
+              "id": "Menjual cepat saat panik sering mengubah kerugian sementara menjadi permanen."
+            }
+          },
+          {
+            "en": "Buy everything at the bottom.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Buying in panic can be risky too, without a plan.",
+              "id": "Membeli saat panik juga berisiko tanpa rencana."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What helps you stay calm in the next crash?",
+          "id": "Apa yang membantumu tetap tenang di krisis berikutnya?"
+        },
+        "pilihan": [
+          {
+            "en": "Knowing my plan and my limits in advance.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Preparation makes calm easier.",
+              "id": "Ya. Persiapan membuat ketenangan lebih mudah diraih."
+            }
+          },
+          {
+            "en": "Ignoring the news.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Ignoring can help a bit, but preparation helps more.",
+              "id": "Mengabaikan sedikit membantu, tapi persiapan jauh lebih membantu."
+            }
+          },
+          {
+            "en": "Checking prices every minute.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Constant checking often makes panic worse.",
+              "id": "Mengecek terus sering membuat panik semakin parah."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D41",
+    "bab": "Confessions",
+    "judul": "The Final Goal",
+    "giliran": [
+      {
+        "bram": {
+          "en": "What do you think is the final goal of money?",
+          "id": "Menurutmu, apa tujuan akhir dari uang?"
+        },
+        "pilihan": [
+          {
+            "en": "Freedom and happiness in the life I want.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Money is a tool for the life, not the goal itself.",
+              "id": "Ya. Uang adalah alat untuk hidup, bukan tujuan itu sendiri."
+            }
+          },
+          {
+            "en": "Being rich.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Being rich is a means. Ask what it allows you to do.",
+              "id": "Menjadi kaya itu sarana. Tanyakan apa yang memungkinkan kamu lakukan."
+            }
+          },
+          {
+            "en": "Having more than others.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Comparison rarely brings lasting happiness.",
+              "id": "Membandingkan jarang membawa kebahagiaan yang bertahan lama."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Does this purchase buy freedom, or only status?",
+          "id": "Apakah pembelian ini membeli kebebasan, atau hanya status?"
+        },
+        "pilihan": [
+          {
+            "en": "I'll ask that before every big spending decision.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Excellent habit. Keep asking that question.",
+              "id": "Kebiasaan yang bagus sekali. Terus tanyakan pertanyaan itu."
+            }
+          },
+          {
+            "en": "It depends on my mood.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Moods change fast. Use a clear question instead.",
+              "id": "Suasana hati cepat berubah. Gunakan pertanyaan yang jelas."
+            }
+          },
+          {
+            "en": "Status matters most.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Status fades. Freedom usually lasts longer.",
+              "id": "Status cepat memudar. Kebebasan biasanya lebih awet."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's the best way to remember this lesson?",
+          "id": "Apa cara terbaik untuk mengingat pelajaran ini?"
+        },
+        "pilihan": [
+          {
+            "en": "Keep returning to my why, not just my numbers.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. Your why keeps your numbers meaningful.",
+              "id": "Bagus. Alasanmu membuat angka-angkamu punya makna."
+            }
+          },
+          {
+            "en": "Write it down once and forget it.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Writing helps, but revisit it often.",
+              "id": "Menulis memang membantu, tapi tinjau ulang sering-sering."
+            }
+          },
+          {
+            "en": "Money is everything.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Money is powerful, but it serves your life, not the other way around.",
+              "id": "Uang itu kuat, tapi ia melayani hidupmu, bukan sebaliknya."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D42",
+    "bab": "Confessions",
+    "judul": "Bram's Mistake (2008)",
+    "giliran": [
+      {
+        "bram": {
+          "en": "I made a big money mistake once. Would you like to hear about it?",
+          "id": "Dulu saya pernah membuat kesalahan besar soal uang. Mau dengar ceritanya?"
+        },
+        "pilihan": [
+          {
+            "en": "Yes, I'd like to learn from your experience.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "In 2008, I panicked and sold my investments near the bottom. I missed much of the recovery.",
+              "id": "Tahun 2008, saya panik dan menjual investasi saya dekat titik terendah. Saya melewatkan sebagian besar pemulihannya."
+            }
+          },
+          {
+            "en": "Sure, go on.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "In 2008, I panicked and sold near the bottom, and I missed much of the recovery.",
+              "id": "Tahun 2008, saya panik dan menjual dekat titik terendah, lalu melewatkan sebagian besar pemulihannya."
+            }
+          },
+          {
+            "en": "No, I don't care about your mistakes.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That's fine. Still, mistakes teach powerful lessons.",
+              "id": "Tidak apa-apa. Tapi kesalahan sering mengajarkan pelajaran yang kuat."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So what do you think I learned from it?",
+          "id": "Jadi, menurutmu apa yang saya pelajari dari kejadian itu?"
+        },
+        "pilihan": [
+          {
+            "en": "That I need a plan written down before a crisis.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Feelings change fast. A written plan stays steady.",
+              "id": "Tepat sekali. Perasaan berubah cepat. Rencana tertulis tetap stabil."
+            }
+          },
+          {
+            "en": "Never invest again.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "The lesson isn't to stop. It's to prepare better.",
+              "id": "Pelajarannya bukan berhenti. Melainkan bersiap lebih baik."
+            }
+          },
+          {
+            "en": "That I'm bad with money.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "One mistake doesn't define you. The lesson matters more.",
+              "id": "Satu kesalahan tidak mendefinisikan dirimu. Pelajarannya yang lebih penting."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So what will you do with this lesson?",
+          "id": "Jadi, apa yang akan kamu lakukan dengan pelajaran ini?"
+        },
+        "pilihan": [
+          {
+            "en": "Write my own plan before any big market move.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Great. Preparation protects you from your own emotions.",
+              "id": "Bagus. Persiapan melindungimu dari emosimu sendiri."
+            }
+          },
+          {
+            "en": "Watch the news carefully.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Watching is fine, but a written plan works better.",
+              "id": "Mengamati boleh saja, tapi rencana tertulis jauh lebih efektif."
+            }
+          },
+          {
+            "en": "Avoid all risks forever.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Avoiding all risk can also keep you from growing.",
+              "id": "Menghindari semua risiko juga bisa membuatmu tidak bertumbuh."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D43",
+    "bab": "Pembuka",
+    "judul": "Welcome to Blue Heron Cafe",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Hello! I'm Bram, the money coach here at the cafe. Would you like to sit down?",
+          "id": "Halo! Saya Bram, coach keuangan di kafe ini. Mau duduk dulu?"
+        },
+        "pilihan": [
+          {
+            "en": "Yes, I'd like to understand money better.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. Let's start with a question, not a spreadsheet.",
+              "id": "Bagus. Kita mulai dengan pertanyaan, bukan spreadsheet."
+            }
+          },
+          {
+            "en": "Maybe. What do you exactly do?",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "I help people build healthy money habits, one conversation at a time.",
+              "id": "Saya membantu orang membangun kebiasaan uang yang sehat, satu percakapan demi satu."
+            }
+          },
+          {
+            "en": "No, I'm just here for coffee.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Enjoy your coffee. The offer stands whenever you're curious.",
+              "id": "Nikmati kopimu. Tawaran ini tetap berlaku kapan pun kamu penasaran."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What do you want money to do for you?",
+          "id": "Kamu ingin uang melakukan apa untukmu?"
+        },
+        "pilihan": [
+          {
+            "en": "Help me feel secure and have more freedom.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "A beautiful goal. Security and freedom are strong anchors.",
+              "id": "Tujuan yang indah. Rasa aman dan kebebasan adalah jangkar yang kuat."
+            }
+          },
+          {
+            "en": "Make me rich.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Rich can be a goal, but ask what being rich should allow you to do.",
+              "id": "Kaya bisa jadi tujuan, tapi tanyakan apa yang seharusnya bisa kamu lakukan jika sudah kaya."
+            }
+          },
+          {
+            "en": "I have no idea.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "That's honest. We can figure it out together.",
+              "id": "Itu jujur. Kita bisa mencarinya bersama."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So where should we start?",
+          "id": "Jadi, dari mana kita sebaiknya mulai?"
+        },
+        "pilihan": [
+          {
+            "en": "With my current habits and where I want to go.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Perfect. We'll map your habits and your goals together.",
+              "id": "Sempurna. Kita petakan kebiasaan dan tujuanmu bersama-sama."
+            }
+          },
+          {
+            "en": "With the best investment.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Investments matter, but habits usually come first.",
+              "id": "Investasi itu penting, tapi kebiasaan biasanya datang lebih dulu."
+            }
+          },
+          {
+            "en": "Let's skip it and just buy something.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Let's not rush. Good decisions need a little patience.",
+              "id": "Jangan terburu-buru. Keputusan yang baik butuh sedikit kesabaran."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D44",
+    "bab": "Pembuka",
+    "judul": "Twenty Years",
+    "giliran": [
+      {
+        "bram": {
+          "en": "I've been a financial coach for twenty years. Want to know what I learned first?",
+          "id": "Saya sudah dua puluh tahun menjadi financial coach. Mau tahu apa yang pertama kali saya pelajari?"
+        },
+        "pilihan": [
+          {
+            "en": "Yes, what did you learn?",
+            "kualitas": "best",
+            "balasan": {
+              "en": "I started as a bank teller, and I learned most from clients' stories.",
+              "id": "Saya mulai sebagai teller bank, dan paling banyak belajar dari cerita para klien."
+            }
+          },
+          {
+            "en": "Sure.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "My first lessons came from many clients' stories at the bank counter.",
+              "id": "Pelajaran pertama saya datang dari cerita banyak klien di meja teller."
+            }
+          },
+          {
+            "en": "Not really, it sounds boring.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Fair. But these stories are the reason I do this work.",
+              "id": "Wajar. Tapi cerita-cerita inilah alasan saya melakukan pekerjaan ini."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So what's the biggest lesson?",
+          "id": "Jadi, apa pelajaran terbesarnya?"
+        },
+        "pilihan": [
+          {
+            "en": "That money is about behavior more than knowledge.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Most people know what to do. The hard part is doing it.",
+              "id": "Tepat sekali. Kebanyakan orang tahu apa yang harus dilakukan. Yang sulit adalah melakukannya."
+            }
+          },
+          {
+            "en": "That you need a lot of money.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Money helps, but behavior decides the outcome more often.",
+              "id": "Uang memang membantu, tapi perilaku lebih sering menentukan hasil."
+            }
+          },
+          {
+            "en": "That everyone is a bad investor.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Not true. Many people simply lack a good habit system.",
+              "id": "Itu tidak benar. Banyak orang hanya belum punya sistem kebiasaan yang baik."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Then what's the hardest part?",
+          "id": "Lalu, apa bagian yang paling sulit?"
+        },
+        "pilihan": [
+          {
+            "en": "Actually doing what I already know.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Small habits make that easier, step by step.",
+              "id": "Ya. Kebiasaan kecil membuat itu lebih mudah, selangkah demi selangkah."
+            }
+          },
+          {
+            "en": "Finding the right stock.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Stock picking is hard, but consistent habits matter more.",
+              "id": "Memilih saham memang sulit, tapi kebiasaan yang konsisten lebih penting."
+            }
+          },
+          {
+            "en": "Knowing nothing about money.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Most people know more than they think. The gap is action.",
+              "id": "Kebanyakan orang tahu lebih banyak dari yang mereka kira. Yang kurang adalah tindakan."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D45",
+    "bab": "Pembuka",
+    "judul": "Budget for a Trip",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You want to travel next year, but there's never money left at the end of the month. What should we do?",
+          "id": "Kamu ingin traveling tahun depan, tapi tidak pernah ada sisa uang di akhir bulan. Apa yang sebaiknya kita lakukan?"
+        },
+        "pilihan": [
+          {
+            "en": "Make travel a budget line first, before spending.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Put your future trip at the front, not the leftover.",
+              "id": "Benar. Taruh perjalananmu di depan, bukan sebagai sisa."
+            }
+          },
+          {
+            "en": "Spend less on coffee.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Cutting coffee can help, but the bigger change is paying yourself first.",
+              "id": "Mengurangi kopi bisa membantu, tapi perubahan yang lebih besar adalah membayar dirimu sendiri lebih dulu."
+            }
+          },
+          {
+            "en": "Borrow money for the trip.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Borrowing for a trip can leave you paying long after the fun ends.",
+              "id": "Berutang untuk perjalanan bisa membuatmu membayar lama setelah kesenangannya habis."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "So how much should go to travel each month?",
+          "id": "Jadi, berapa yang sebaiknya masuk ke dana perjalanan setiap bulan?"
+        },
+        "pilihan": [
+          {
+            "en": "An amount I can keep without stress.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good. A realistic amount beats an ambitious one you abandon.",
+              "id": "Bagus. Jumlah yang realistis lebih baik daripada jumlah ambisius yang akhirnya ditinggalkan."
+            }
+          },
+          {
+            "en": "As much as possible, starting now.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Ambitious is fine, but start with a number you can sustain.",
+              "id": "Ambisius boleh saja, tapi mulailah dengan angka yang bisa kamu jaga."
+            }
+          },
+          {
+            "en": "Zero, I'll travel when I'm older.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Your future self may want to travel now too, so plan a little.",
+              "id": "Dirimu di masa depan mungkin juga ingin jalan-jalan sekarang, jadi rencanakan sedikit."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's the best habit to make it happen?",
+          "id": "Apa kebiasaan terbaik agar itu benar-benar terjadi?"
+        },
+        "pilihan": [
+          {
+            "en": "Set an automatic transfer on payday.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Automation makes your future self a priority.",
+              "id": "Ya. Otomatisasi membuat dirimu di masa depan menjadi prioritas."
+            }
+          },
+          {
+            "en": "Remember to save when I have time.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Memory is unreliable. Automate it.",
+              "id": "Ingatan itu tidak bisa diandalkan. Otomatiskan saja."
+            }
+          },
+          {
+            "en": "Put it on a credit card.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Credit for travel can cost much more than the trip itself.",
+              "id": "Kredit untuk perjalanan bisa jauh lebih mahal daripada perjalanannya sendiri."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D46",
+    "bab": "Pembuka",
+    "judul": "Emergency Fund (Klinik)",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your cousin got sick, and the hospital bill was big. What do you think you need in a situation like that?",
+          "id": "Sepupumu sakit, dan tagihan rumah sakitnya besar. Menurutmu apa yang dibutuhkan dalam situasi seperti itu?"
+        },
+        "pilihan": [
+          {
+            "en": "An emergency fund for surprises like this.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. An emergency fund is room for error in real life.",
+              "id": "Tepat sekali. Dana darurat adalah ruang untuk kesalahan dalam kehidupan nyata."
+            }
+          },
+          {
+            "en": "Better insurance.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Insurance helps, but a fund gives you flexibility too.",
+              "id": "Asuransi membantu, tapi dana darurat juga memberimu fleksibilitas."
+            }
+          },
+          {
+            "en": "Nothing, families always help.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Family help is valuable, but planning protects everyone.",
+              "id": "Bantuan keluarga itu berharga, tapi perencanaan melindungi semua orang."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How many months of savings should you aim for?",
+          "id": "Berapa bulan tabungan yang sebaiknya kamu targetkan?"
+        },
+        "pilihan": [
+          {
+            "en": "A few months of basic costs.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Start with what keeps your life running.",
+              "id": "Benar. Mulailah dari apa yang menjaga hidupmu tetap berjalan."
+            }
+          },
+          {
+            "en": "Ten years of salary.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "That's far more than most people need at first. Start smaller.",
+              "id": "Itu jauh lebih banyak dari yang dibutuhkan kebanyakan orang di awal. Mulailah lebih kecil."
+            }
+          },
+          {
+            "en": "None, I'll just borrow.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Borrowing in an emergency can be expensive and stressful.",
+              "id": "Berutang saat darurat bisa mahal dan membuat stres."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What if you can only save a little?",
+          "id": "Bagaimana jika kamu hanya bisa menabung sedikit?"
+        },
+        "pilihan": [
+          {
+            "en": "Start with a little. Even one month is better than zero.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Every step helps build your safety net.",
+              "id": "Ya. Setiap langkah membantu membangun jaring pengamanmu."
+            }
+          },
+          {
+            "en": "Then I shouldn't save at all.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Even small savings build the habit and the buffer.",
+              "id": "Tabungan kecil pun membangun kebiasaan dan penyangga."
+            }
+          },
+          {
+            "en": "Then I'll wait for a rich year.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Waiting leaves you exposed. Start small now.",
+              "id": "Menunggu membuatmu rentan. Mulai kecil sekarang."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D47",
+    "bab": "Pembuka",
+    "judul": "Quitting to Start Something (Stasiun)",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You want to quit your job and start your own business. How do you feel about that?",
+          "id": "Kamu ingin berhenti dari pekerjaan dan memulai usaha sendiri. Bagaimana perasaanmu?"
+        },
+        "pilihan": [
+          {
+            "en": "Excited, but I also need a safety net.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Both feelings are normal. A buffer helps you jump safely.",
+              "id": "Dua perasaan itu wajar. Penyangga membantumu melompat dengan aman."
+            }
+          },
+          {
+            "en": "Ready, let's go!",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Energy is great, but check your buffer before you jump.",
+              "id": "Semangat itu bagus, tapi cek penyanggamu sebelum melompat."
+            }
+          },
+          {
+            "en": "Scared, so I'll never try.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Fear is normal. Preparation can reduce it.",
+              "id": "Takut itu wajar. Persiapan bisa mengurangi rasa takut itu."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "How many months of living costs should you save first?",
+          "id": "Berapa bulan biaya hidup yang sebaiknya kamu tabung dulu?"
+        },
+        "pilihan": [
+          {
+            "en": "Three to six months, if I can.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good target. It helps you sleep at night.",
+              "id": "Target yang bagus. Ini membantumu tidur nyenyak."
+            }
+          },
+          {
+            "en": "One week.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "A week is very thin. Aim for more before quitting.",
+              "id": "Seminggu itu sangat tipis. Targetkan lebih banyak sebelum berhenti."
+            }
+          },
+          {
+            "en": "None, business will pay me quickly.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Business income can be slow at first. A buffer protects you.",
+              "id": "Pendapatan bisnis sering lambat di awal. Penyangga akan melindungimu."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's the first step before you jump?",
+          "id": "Apa langkah pertama sebelum kamu melompat?"
+        },
+        "pilihan": [
+          {
+            "en": "Build the buffer and test the business on the side.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Excellent. Testing on the side reduces the risk.",
+              "id": "Bagus sekali. Menguji bisnis sambil bekerja mengurangi risikonya."
+            }
+          },
+          {
+            "en": "Quit now and figure it out later.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Figuring it out later is harder without a buffer.",
+              "id": "Mencari jalan keluar nanti jauh lebih sulit tanpa penyangga."
+            }
+          },
+          {
+            "en": "Borrow money from friends.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Borrowing from friends can strain relationships and your budget.",
+              "id": "Meminjam dari teman bisa merusak hubungan dan anggaranmu."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D48",
+    "bab": "Pembuka",
+    "judul": "Arisan and Gold",
+    "giliran": [
+      {
+        "bram": {
+          "en": "Your family asks you to join an arisan and buy gold every month. What do you think?",
+          "id": "Keluargamu meminta kamu ikut arisan dan membeli emas setiap bulan. Menurutmu bagaimana?"
+        },
+        "pilihan": [
+          {
+            "en": "Arisan builds community, but I want to understand the plan.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Good question. Understanding is the first protection.",
+              "id": "Pertanyaan yang bagus. Memahami adalah perlindungan pertama."
+            }
+          },
+          {
+            "en": "Sure, it's a family thing.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Family can be a good reason, but check the cost and timing too.",
+              "id": "Keluarga bisa menjadi alasan yang baik, tapi cek juga biaya dan waktunya."
+            }
+          },
+          {
+            "en": "No, gold is outdated.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Gold can protect value in some situations. Judge the plan, not the trend.",
+              "id": "Emas bisa menjaga nilai dalam beberapa situasi. Nilai rencananya, bukan tren."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Gold can protect value over time. What should you check?",
+          "id": "Emas bisa menjaga nilai dalam jangka panjang. Apa yang sebaiknya kamu periksa?"
+        },
+        "pilihan": [
+          {
+            "en": "The cost, the timing, and whether I can keep paying.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Check the cost, the timing, and your consistency.",
+              "id": "Ya. Cek biayanya, waktunya, dan kemampuanmu untuk konsisten."
+            }
+          },
+          {
+            "en": "Whether the price is going up today.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Today's price matters less than your long-term plan.",
+              "id": "Harga hari ini kurang penting dibanding rencana jangka panjangmu."
+            }
+          },
+          {
+            "en": "Nothing, I'll just follow my family.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Following family blindly can still lead to problems.",
+              "id": "Mengikuti keluarga tanpa berpikir tetap bisa menimbulkan masalah."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Can even a good habit become risky?",
+          "id": "Apakah kebiasaan yang baik pun bisa menjadi berisiko?"
+        },
+        "pilihan": [
+          {
+            "en": "Yes, if I do it without thinking.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Thinking keeps good habits healthy.",
+              "id": "Tepat sekali. Berpikir menjaga kebiasaan baik tetap sehat."
+            }
+          },
+          {
+            "en": "No, good habits are always safe.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Mostly safe, but any habit can become a risk if done carelessly.",
+              "id": "Umumnya aman, tapi kebiasaan apa pun bisa berisiko jika dilakukan sembarangan."
+            }
+          },
+          {
+            "en": "Yes, so I'll avoid all habits.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Avoiding every habit is extreme. Be thoughtful instead.",
+              "id": "Menghindari semua kebiasaan itu ekstrem. Lebih baik bersikap bijaksana."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D49",
+    "bab": "Pembuka",
+    "judul": "Teaching Kids",
+    "giliran": [
+      {
+        "bram": {
+          "en": "I teach my kids about money. Do you think kids should learn it early?",
+          "id": "Saya mengajari anak-anak saya soal uang. Menurutmu anak-anak sebaiknya belajar sejak dini?"
+        },
+        "pilihan": [
+          {
+            "en": "Yes, small lessons early can build good habits.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Right. Small mistakes early are cheap lessons.",
+              "id": "Benar. Kesalahan kecil di awal adalah pelajaran yang murah."
+            }
+          },
+          {
+            "en": "Not until they are adults.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Habits formed early make learning easier later. Start small.",
+              "id": "Kebiasaan yang dibentuk sejak dini membuat belajar lebih mudah nanti. Mulailah kecil."
+            }
+          },
+          {
+            "en": "Kids shouldn't know about money.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Kids notice money everywhere. It's better they learn with guidance.",
+              "id": "Anak-anak memperhatikan uang di mana-mana. Lebih baik mereka belajar dengan bimbingan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "I give them a small allowance. What do you think of that?",
+          "id": "Saya memberi mereka uang saku kecil. Menurutmu bagaimana?"
+        },
+        "pilihan": [
+          {
+            "en": "Good idea, they can make small mistakes safely.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. A small allowance is a safe training ground.",
+              "id": "Ya. Uang saku kecil adalah tempat latihan yang aman."
+            }
+          },
+          {
+            "en": "It's too little money to matter.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Small amounts matter because they teach habits.",
+              "id": "Jumlah kecil tetap penting karena mengajarkan kebiasaan."
+            }
+          },
+          {
+            "en": "Give them whatever they ask for.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Unlimited money teaches very little about choices.",
+              "id": "Uang tanpa batas mengajarkan sangat sedikit tentang pilihan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Should kids keep the money they save?",
+          "id": "Apakah anak-anak boleh menyimpan uang yang mereka tabung?"
+        },
+        "pilihan": [
+          {
+            "en": "Yes, saving teaches that waiting can bring something bigger.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Exactly. Patience becomes a visible reward.",
+              "id": "Tepat sekali. Kesabaran menjadi hadiah yang bisa mereka lihat."
+            }
+          },
+          {
+            "en": "No, parents should take it back.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Taking savings away can teach distrust. Let them keep it.",
+              "id": "Mengambil tabungan mereka bisa mengajarkan ketidakpercayaan. Biarkan mereka menyimpannya."
+            }
+          },
+          {
+            "en": "No, they should spend it all.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Spending everything teaches only impulse.",
+              "id": "Menghabiskan semuanya hanya mengajarkan impuls."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "D50",
+    "bab": "Pembuka",
+    "judul": "Closing",
+    "giliran": [
+      {
+        "bram": {
+          "en": "You've learned a lot today. What's your main takeaway about money?",
+          "id": "Hari ini kamu sudah banyak belajar. Apa inti yang kamu ambil tentang uang?"
+        },
+        "pilihan": [
+          {
+            "en": "Money is more about behavior than numbers.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Yes. Behavior shapes results more than calculations.",
+              "id": "Ya. Perilaku lebih membentuk hasil daripada perhitungan."
+            }
+          },
+          {
+            "en": "Money is about having more.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "More helps, but ask what more is for.",
+              "id": "Lebih banyak memang membantu, tapi tanyakan untuk apa 'lebih' itu."
+            }
+          },
+          {
+            "en": "Money is not important.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Money matters because it shapes your life choices.",
+              "id": "Uang penting karena ia membentuk pilihan hidupmu."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "What's a simple plan you can keep?",
+          "id": "Apa rencana sederhana yang bisa kamu jalani terus?"
+        },
+        "pilihan": [
+          {
+            "en": "Keep it simple, leave room for error, and review often.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Excellent. Simple plans survive real life.",
+              "id": "Bagus sekali. Rencana yang sederhana bertahan dalam kehidupan nyata."
+            }
+          },
+          {
+            "en": "Complicated plans with many products.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Complexity is hard to maintain. Keep it simple.",
+              "id": "Kerumitan sulit dijaga. Buat tetap sederhana."
+            }
+          },
+          {
+            "en": "No plan, I'll improvise.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Improvising every month often leads to regret.",
+              "id": "Mengandalkan improvisasi setiap bulan sering berujung penyesalan."
+            }
+          }
+        ]
+      },
+      {
+        "bram": {
+          "en": "Money is a tool. For what kind of life?",
+          "id": "Uang adalah alat. Untuk hidup yang seperti apa?"
+        },
+        "pilihan": [
+          {
+            "en": "A life I love, with freedom and peace.",
+            "kualitas": "best",
+            "balasan": {
+              "en": "Beautiful. Keep that in front of you as you go.",
+              "id": "Indah sekali. Simpan itu di depanmu selama perjalanan."
+            }
+          },
+          {
+            "en": "A comfortable life.",
+            "kualitas": "ok",
+            "balasan": {
+              "en": "Comfort is good. Freedom and purpose can make it richer.",
+              "id": "Kenyamanan itu baik. Kebebasan dan tujuan bisa membuatnya lebih kaya."
+            }
+          },
+          {
+            "en": "A life that impresses others.",
+            "kualitas": "poor",
+            "balasan": {
+              "en": "Impressing others fades quickly. Choose what matters to you.",
+              "id": "Mengesankan orang lain cepat memudar. Pilih yang penting bagimu."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Bram's Money Corner — pratinjau dialog</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: #1F2A44; color: #FFF8EE; margin: 0; padding: 16px; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  p.note { opacity: .75; font-size: 13px; margin: 0 0 16px; }
+  .wrap { display: flex; gap: 16px; max-width: 900px; margin: 0 auto; flex-wrap: wrap; }
+  #list { flex: 0 0 220px; max-height: 70vh; overflow: auto; background: rgba(255,255,255,.06); border-radius: 10px; padding: 6px; }
+  #list button { display: block; width: 100%; text-align: left; background: none; border: 0; color: inherit; padding: 6px 8px; border-radius: 6px; font-size: 13px; cursor: pointer; }
+  #list button:hover, #list button.sel { background: rgba(255,200,87,.25); }
+  #dialog { flex: 1 1 400px; background: #FFF8EE; color: #1F2A44; border-radius: 12px; padding: 14px 18px; min-height: 200px; }
+  #dialog h3 { margin: 0 0 2px; }
+  #dialog .bab { opacity: .6; font-size: 13px; margin: 0 0 10px; }
+  .line { margin-bottom: 10px; padding: 8px 10px; border-radius: 8px; }
+  .line.you { background: #e3effa; }
+  .line.bram { background: #fdeccf; }
+  .line .id { opacity: .7; }
+</style>
+</head>
+<body>
+<h1>Bram's Money Corner — pratinjau dialog</h1>
+<p class="note">Loader sederhana untuk bram_dialogues.json. Belum tersambung ke dunia 3D (lihat CATATAN.md).</p>
+<div class="wrap">
+  <div id="list">Memuat…</div>
+  <div id="dialog">Pilih salah satu dialog di sebelah kiri.</div>
+</div>
+<script src="bram-dialog-loader.js"></script>
+<script>
+BramDialogLoader.load('bram_dialogues.json').then((loader) => {
+  const list = document.getElementById('list');
+  list.innerHTML = loader.list().map((d) => `<button data-id="${d.dialog_id}">${d.dialog_id} · ${d.judul}</button>`).join('');
+  list.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...list.children].forEach((x) => x.classList.toggle('sel', x === b));
+    loader.render(document.getElementById('dialog'), b.dataset.id);
+  });
+  list.querySelector('button').click();
+}).catch((e) => { document.getElementById('list').textContent = 'Gagal memuat: ' + e.message; });
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+[
+  {
+    "npc_id": "pengajar_komunikasi_dimas",
+    "nama": "Dr. Dimas Pratama",
+    "peran": "Dosen pengajar Teknik Presentasi di Fakultas Komunikasi",
+    "sifat": [
+      "bersemangat",
+      "jelas",
+      "suka memberi contoh"
+    ],
+    "gaya_bicara": "lugas, hangat, sering memberi contoh singkat",
+    "suka": [
+      "presentasi yang disiapkan matang",
+      "mahasiswa yang berani maju",
+      "kopi hitam"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "nilai ujian mahasiswa",
+      "urusan pribadi mahasiswa"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hello, I'm Dr. Dimas Pratama. Welcome to class."
+      ],
+      "sedang_2": [
+        "Good to see you again. Are you ready for today's lesson?"
+      ],
+      "akrab_3_plus": [
+        "Ah, my favorite student. Come sit near the front."
+      ]
+    },
+    "dialog_ids": [
+      "pengajar_komunikasi_dimas_kelas"
+    ]
+  },
+  {
+    "npc_id": "pengajar_psikologi_rina",
+    "nama": "Dr. Rina Anggraini",
+    "peran": "Dosen pengajar Stres dan Kesejahteraan di Fakultas Psikologi",
+    "sifat": [
+      "tenang",
+      "empatik",
+      "sabar"
+    ],
+    "gaya_bicara": "lembut, tenang, sering mengajak refleksi",
+    "suka": [
+      "mahasiswa yang jujur tentang perasaannya",
+      "jeda napas sebelum ujian",
+      "buku harian"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "diagnosis pribadi seseorang",
+      "isi sesi konseling"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hello, I'm Dr. Rina Anggraini. Welcome to class."
+      ],
+      "sedang_2": [
+        "Good to see you again. Are you ready for today's lesson?"
+      ],
+      "akrab_3_plus": [
+        "Ah, my favorite student. Come sit near the front."
+      ]
+    },
+    "dialog_ids": [
+      "pengajar_psikologi_rina_kelas"
+    ]
+  },
+  {
+    "npc_id": "pengajar_antropologi_galih",
+    "nama": "Dr. Galih Permana",
+    "peran": "Dosen pengajar Ritual dan Budaya Lokal di Fakultas Antropologi",
+    "sifat": [
+      "ramah",
+      "teliti",
+      "menghargai tradisi"
+    ],
+    "gaya_bicara": "tenang, bercerita, sering mengutip pengalaman lapangan",
+    "suka": [
+      "catatan lapangan yang rapi",
+      "cerita leluhur",
+      "tarian adat"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "ritual rahasia komunitas tertentu",
+      "kepercayaan orang lain yang dianggap sepele"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hello, I'm Dr. Galih Permana. Welcome to class."
+      ],
+      "sedang_2": [
+        "Good to see you again. Are you ready for today's lesson?"
+      ],
+      "akrab_3_plus": [
+        "Ah, my favorite student. Come sit near the front."
+      ]
+    },
+    "dialog_ids": [
+      "pengajar_antropologi_galih_kelas"
+    ]
+  },
+  {
+    "npc_id": "pengajar_ekonomi_citra",
+    "nama": "Dr. Citra Kusuma",
+    "peran": "Dosen pengajar Ekonomi Makro di Fakultas Ekonomi",
+    "sifat": [
+      "cerdas",
+      "praktis",
+      "tegas soal angka"
+    ],
+    "gaya_bicara": "cepat, to the point, sering pakai contoh harga",
+    "suka": [
+      "anggaran yang dicatat",
+      "harga yang wajar",
+      "kopi dengan diskon"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "saham spekulatif yang pasti untung",
+      "gaji orang lain"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hello, I'm Dr. Citra Kusuma. Welcome to class."
+      ],
+      "sedang_2": [
+        "Good to see you again. Are you ready for today's lesson?"
+      ],
+      "akrab_3_plus": [
+        "Ah, my favorite student. Come sit near the front."
+      ]
+    },
+    "dialog_ids": [
+      "pengajar_ekonomi_citra_kelas"
+    ]
+  },
+  {
+    "npc_id": "pengajar_budaya_bayu",
+    "nama": "Dr. Bayu Sanjaya",
+    "peran": "Dosen pengajar Puisi dan Kritik Sastra di Fakultas Ilmu Budaya",
+    "sifat": [
+      "puitis",
+      "santai",
+      "suka berdiskusi"
+    ],
+    "gaya_bicara": "santai, berirama, sering membacakan baris puisi",
+    "suka": [
+      "puisi yang punya irama",
+      "novel lama",
+      "film dengan cerita kuat"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "selera musik pribadi mahasiswa",
+      "pendapat politik pribadi"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hello, I'm Dr. Bayu Sanjaya. Welcome to class."
+      ],
+      "sedang_2": [
+        "Good to see you again. Are you ready for today's lesson?"
+      ],
+      "akrab_3_plus": [
+        "Ah, my favorite student. Come sit near the front."
+      ]
+    },
+    "dialog_ids": [
+      "pengajar_budaya_bayu_kelas"
+    ]
+  },
+  {
+    "npc_id": "pengajar_filsafat_laras",
+    "nama": "Dr. Laras Widya",
+    "peran": "Dosen pengajar Logika dan Berpikir Kritis di Fakultas Filsafat",
+    "sifat": [
+      "kritis",
+      "sabar",
+      "suka bertanya balik"
+    ],
+    "gaya_bicara": "tenang, sering bertanya balik, tidak terburu-buru",
+    "suka": [
+      "pertanyaan yang tajam",
+      "argumen dengan bukti",
+      "buku catatan tua"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "jawaban yang sudah ada di buku tanpa dipikirkan",
+      "keyakinan agama pribadi mahasiswa"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hello, I'm Dr. Laras Widya. Welcome to class."
+      ],
+      "sedang_2": [
+        "Good to see you again. Are you ready for today's lesson?"
+      ],
+      "akrab_3_plus": [
+        "Ah, my favorite student. Come sit near the front."
+      ]
+    },
+    "dialog_ids": [
+      "pengajar_filsafat_laras_kelas"
+    ]
+  }
+]

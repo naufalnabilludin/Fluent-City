@@ -1,0 +1,4249 @@
+[
+ {
+  "dialog_id": "naufal_work",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 0,
+   "after": "naufal_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "I used to work as a copywriter. Now I'm looking for something new.",
+    "npc_id": "Dulu aku copywriter. Sekarang aku cari pekerjaan baru.",
+    "choices": [
+     {
+      "text_en": "What kind of work do you want next?",
+      "text_id": "Kamu mau kerja apa selanjutnya?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "what kind of work do you want next"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Oh, nice.",
+      "text_id": "Oh, keren.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "oh nice"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "I don't care about your job.",
+      "text_id": "Aku tidak peduli pekerjaanmu.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I want work where I can grow, not just pay the bills. Do you like your job?",
+    "npc_id": "Aku ingin kerja yang membuatku tumbuh, bukan sekadar bayar tagihan. Kamu suka pekerjaanmu?",
+    "choices": [
+     {
+      "text_en": "Mostly yes. I learn something new every week.",
+      "text_id": "Sebagian besar suka. Aku belajar hal baru tiap minggu.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "mostly yes i learn something new every week"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "It's okay.",
+      "text_id": "Lumayan.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "its okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Not really my problem.",
+      "text_id": "Itu bukan urusanku.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Learning every week sounds good. Let's keep in touch, okay?",
+    "npc_id": "Belajar tiap minggu kedengarannya bagus. Kita tetap kontak, ya?",
+    "choices": [
+     {
+      "text_en": "Yes, sure. Good luck, Naufal.",
+      "text_id": "Iya, tentu. Semoga berhasil, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "yes sure good luck naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_suitcase",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 0,
+   "after": "naufal_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Are you going on a trip? I saw your suitcase in the hallway.",
+    "npc_id": "Kamu mau pergi? Aku lihat kopermu di lorong.",
+    "choices": [
+     {
+      "text_en": "Not yet. I want to travel around Indonesia one day.",
+      "text_id": "Belum. Aku ingin keliling Indonesia suatu hari nanti.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "apartment_040"
+      ],
+      "accept": [
+       "not yet i want to travel around indonesia one day"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Yes, a short trip.",
+      "text_id": "Ya, perjalanan singkat.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "yes a short trip"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Not your business.",
+      "text_id": "Bukan urusanmu.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "That's a big dream! Where would you go first?",
+    "npc_id": "Mimpi yang besar! Kamu mau pergi ke mana dulu?",
+    "choices": [
+     {
+      "text_en": "Sumatra. I want to see the lakes and mountains.",
+      "text_id": "Sumatra. Aku ingin lihat danau dan gunung.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "sumatra i want to see the lakes and mountains"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Somewhere far.",
+      "text_id": "Tempat yang jauh.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "somewhere far"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Nowhere.",
+      "text_id": "Tidak ke mana-mana.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Sumatra is beautiful. I hope you get there. Have a good day!",
+    "npc_id": "Sumatra indah. Semoga kamu sampai ke sana. Selamat hari!",
+    "choices": [
+     {
+      "text_en": "Thanks, Naufal. You too!",
+      "text_id": "Terima kasih, Naufal. Kamu juga!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thanks naufal you too"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_letter",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 0,
+   "after": "naufal_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Did you ever write a letter to yourself?",
+    "npc_id": "Kamu pernah menulis surat untuk diri sendiri?",
+    "choices": [
+     {
+      "text_en": "No, but it sounds nice. Why do you ask?",
+      "text_id": "Belum, tapi kedengarannya bagus. Kenapa kamu tanya?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "no but it sounds nice why do you ask"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Belum.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "no"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "That's weird.",
+      "text_id": "Itu aneh.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Every May 14, on my birthday, I write one. I reflect on what I learned this year.",
+    "npc_id": "Setiap 14 Mei, saat ulang tahunku, aku menulis. Aku merenungkan apa yang kupelajari tahun ini.",
+    "choices": [
+     {
+      "text_en": "That's a great habit. Did you grow this year?",
+      "text_id": "Kebiasaan yang bagus. Apakah kamu tumbuh tahun ini?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats a great habit did you grow this year"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Nice.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "nice"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Boring.",
+      "text_id": "Membosankan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "I hope so. A little growth is enough for me. Thanks for asking.",
+    "npc_id": "Semoga. Sedikit tumbuh sudah cukup bagiku. Terima kasih sudah bertanya.",
+    "choices": [
+     {
+      "text_en": "Happy birthday in advance, Naufal!",
+      "text_id": "Selamat ulang tahun lebih awal, Naufal!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "happy birthday in advance naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Thanks.",
+      "text_id": "Terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "thanks"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_breakfast",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 0,
+   "after": "naufal_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Morning! Did you have breakfast yet?",
+    "npc_id": "Pagi! Kamu sudah sarapan?",
+    "choices": [
+     {
+      "text_en": "Not yet. I'm going to make eggs. You too?",
+      "text_id": "Belum. Aku mau bikin telur. Kamu juga?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "apartment_048"
+      ],
+      "accept": [
+       "not yet im going to make eggs you too"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Sudah.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "yes"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Leave me alone.",
+      "text_id": "Biarkan aku.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I usually have rice and eggs in the kitchen. It's simple, but it works.",
+    "npc_id": "Aku biasanya makan nasi dan telur di dapur. Sederhana, tapi cukup.",
+    "choices": [
+     {
+      "text_en": "Simple is good. Enjoy your breakfast!",
+      "text_id": "Sederhana itu bagus. Selamat sarapan!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "apartment_007"
+      ],
+      "accept": [
+       "simple is good enjoy your breakfast"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Boring food.",
+      "text_id": "Makanan membosankan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thanks! You can use my kitchen anytime if you need to cook.",
+    "npc_id": "Terima kasih! Kamu boleh pakai dapurku kapan saja kalau mau masak.",
+    "choices": [
+     {
+      "text_en": "Thank you, Naufal. That's kind.",
+      "text_id": "Terima kasih, Naufal. Itu baik sekali.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thank you naufal thats kind"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_plant",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 0,
+   "after": "naufal_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Do you see the plant by my window? I'm trying to keep it alive.",
+    "npc_id": "Kamu lihat tanaman di dekat jendelaku? Aku sedang berusaha merawatnya.",
+    "choices": [
+     {
+      "text_en": "It looks healthy! How often do you water it?",
+      "text_id": "Kelihatannya sehat! Seberapa sering kamu menyiraminya?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "apartment_041",
+       "apartment_013"
+      ],
+      "accept": [
+       "it looks healthy how often do you water it"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Nice plant.",
+      "text_id": "Tanaman bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "nice plant"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Plants are useless.",
+      "text_id": "Tanaman itu tidak berguna.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Every morning, a little water. I'm learning to be patient, like I am with everything else.",
+    "npc_id": "Setiap pagi, sedikit air. Aku belajar sabar, seperti hal lainnya.",
+    "choices": [
+     {
+      "text_en": "Patience is hard, but it helps.",
+      "text_id": "Sabar itu sulit, tapi membantu.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "patience is hard but it helps"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Ya.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "yes"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Patience is for losers.",
+      "text_id": "Sabar itu untuk orang kalah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Exactly. Thanks for talking with me. See you around.",
+    "npc_id": "Benar. Terima kasih sudah ngobrol. Sampai jumpa.",
+    "choices": [
+     {
+      "text_en": "See you, Naufal!",
+      "text_id": "Sampai jumpa, Naufal!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "see you naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Bye.",
+      "text_id": "Dah.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "bye"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_rumah_dunia",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 0,
+   "after": "naufal_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "On weekends I help at a small reading community. We run a small library in the neighborhood.",
+    "npc_id": "Akhir pekan aku membantu komunitas baca kecil. Kami menjalankan perpustakaan kecil di lingkungan.",
+    "choices": [
+     {
+      "text_en": "That's wonderful! What do kids read there?",
+      "text_id": "Keren sekali! Anak-anak membaca apa di sana?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats wonderful what do kids read there"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Nice.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "nice"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Reading is boring.",
+      "text_id": "Membaca itu membosankan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Storybooks, poetry, and some books about travel. Reading opens a door to places you haven't seen.",
+    "npc_id": "Buku cerita, puisi, dan buku tentang perjalanan. Membaca membuka pintu ke tempat yang belum pernah kamu lihat.",
+    "choices": [
+     {
+      "text_en": "I like that idea. Can I visit one day?",
+      "text_id": "Aku suka ide itu. Boleh aku datang suatu hari?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "i like that idea can i visit one day"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Maybe.",
+      "text_id": "Mungkin.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "maybe"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "No thanks.",
+      "text_id": "Tidak, terima kasih.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Of course! Come on a Saturday. We always need one more helper.",
+    "npc_id": "Tentu! Datang hari Sabtu. Kami selalu butuh satu relawan lagi.",
+    "choices": [
+     {
+      "text_en": "Thanks, I'll come. See you, Naufal!",
+      "text_id": "Terima kasih, aku akan datang. Sampai jumpa, Naufal!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thanks ill come see you naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_gorontalo",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 0,
+   "after": "naufal_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Have you ever lived far from home?",
+    "npc_id": "Kamu pernah tinggal jauh dari rumah?",
+    "choices": [
+     {
+      "text_en": "Not really. Where did you live?",
+      "text_id": "Belum. Kamu pernah tinggal di mana?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "not really where did you live"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Belum.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "no"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Why would I?",
+      "text_id": "Untuk apa?",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I spent four months in Gorontalo. I learned a lot about local culture and made many friends there.",
+    "npc_id": "Aku menghabiskan empat bulan di Gorontalo. Aku belajar budaya lokal dan mencoba ilabulo. Enak sekali.",
+    "choices": [
+     {
+      "text_en": "Sounds special! I'd like to visit someday.",
+      "text_id": "Ilabulo? Aku harus coba itu suatu hari!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "sounds special id like to visit someday"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Nice.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "nice"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Food is not important.",
+      "text_id": "Makanan tidak penting.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Living far changed my view. I learned that Indonesia is much bigger than my hometown.",
+    "npc_id": "Tinggal jauh mengubah caraku memandang. Aku bertemu teman dari Sabang sampai Merauke.",
+    "choices": [
+     {
+      "text_en": "That's amazing. Thank you for sharing, Naufal.",
+      "text_id": "Luar biasa. Terima kasih sudah berbagi, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats amazing thank you for sharing naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_youth",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_guitar"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Do you think your young years are precious?",
+    "npc_id": "Menurutmu masa mudamu berharga?",
+    "choices": [
+     {
+      "text_en": "Yes, I think so. Time doesn't come back.",
+      "text_id": "Ya, menurutku. Waktu tidak akan kembali.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "yes i think so time doesnt come back"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "I guess.",
+      "text_id": "Kurasa.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "i guess"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Not really.",
+      "text_id": "Tidak juga.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I feel that way too. I don't want to spend my best days somewhere that makes me feel small.",
+    "npc_id": "Aku juga merasa begitu. Aku tidak ingin menghabiskan hari terbaikku di tempat yang membuatku merasa kecil.",
+    "choices": [
+     {
+      "text_en": "That's a strong feeling. Did you make a change?",
+      "text_id": "Perasaan yang kuat. Apakah kamu sudah membuat perubahan?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats a strong feeling did you make a change"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Hmm.",
+      "text_id": "Hmm.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "hmm"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Stop complaining.",
+      "text_id": "Berhenti mengeluh.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "I'm still deciding. But I know I want to grow, not just survive.",
+    "npc_id": "Aku masih memutuskan. Tapi aku tahu aku ingin tumbuh, bukan sekadar bertahan.",
+    "choices": [
+     {
+      "text_en": "Growing is the right goal, Naufal.",
+      "text_id": "Tumbuh itu tujuan yang tepat, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "growing is the right goal naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_belajar",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_guitar"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "My first job after graduation was at an agency. I call it learning, not working.",
+    "npc_id": "Pekerjaan pertamaku setelah lulus di sebuah agency. Aku menyebutnya belajar, bukan bekerja.",
+    "choices": [
+     {
+      "text_en": "Why do you call it learning?",
+      "text_id": "Kenapa kamu menyebutnya belajar?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "why do you call it learning"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Interesting.",
+      "text_id": "Menarik.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "interesting"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "That's silly.",
+      "text_id": "Itu konyol.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "The pay was small. So I told myself I was learning. It gave me a reason to stay.",
+    "npc_id": "Gajinya kecil, bahkan lebih kecil dari magangku. Jadi aku bilang pada diri sendiri aku sedang belajar. Itu memberiku alasan untuk bertahan.",
+    "choices": [
+     {
+      "text_en": "I understand. Sometimes we need a reason to keep going.",
+      "text_id": "Aku mengerti. Kadang kita butuh alasan untuk terus maju.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "i understand sometimes we need a reason to keep going"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Sad.",
+      "text_id": "Sedih.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sad"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Then quit.",
+      "text_id": "Kalau begitu berhenti saja.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Exactly. Now I want a place where the learning comes with real growth.",
+    "npc_id": "Benar. Sekarang aku ingin tempat di mana belajar datang bersama pertumbuhan nyata.",
+    "choices": [
+     {
+      "text_en": "I hope you find it, Naufal.",
+      "text_id": "Semoga kamu menemukannya, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "i hope you find it naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_loan",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_guitar"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Do you ever lend money to friends?",
+    "npc_id": "Kamu pernah meminjamkan uang ke teman?",
+    "choices": [
+     {
+      "text_en": "Rarely. I prefer helping in other ways.",
+      "text_id": "Jarang. Aku lebih suka membantu dengan cara lain.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "rarely i prefer helping in other ways"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Sometimes.",
+      "text_id": "Kadang-kadang.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sometimes"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Of course, all the time.",
+      "text_id": "Tentu, setiap waktu.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Same here. I'm not good at asking people to pay me back, so I try to avoid it.",
+    "npc_id": "Sama. Aku tidak pandai menagih, jadi aku berusaha menghindarinya.",
+    "choices": [
+     {
+      "text_en": "I understand. Asking for money is hard for me too.",
+      "text_id": "Aku mengerti. Meminta uang juga sulit bagiku.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "i understand asking for money is hard for me too"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Just ask them.",
+      "text_id": "Tinggal tanyakan saja.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "If I must borrow, I choose places with clear rules. That feels fairer for everyone.",
+    "npc_id": "Kalau harus pinjam, aku memilih tempat dengan aturan jelas. Rasanya lebih adil untuk semua.",
+    "choices": [
+     {
+      "text_en": "That makes sense. Clear rules are good.",
+      "text_id": "Masuk akal. Aturan yang jelas itu bagus.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "that makes sense clear rules are good"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_trust",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_guitar"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Money can be found again, but trust is harder.",
+    "npc_id": "Uang masih bisa dicari lagi, tapi kepercayaan lebih sulit.",
+    "choices": [
+     {
+      "text_en": "I agree. A promise is worth more than money.",
+      "text_id": "Setuju. Janji lebih berharga dari uang.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "i agree a promise is worth more than money"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "True.",
+      "text_id": "Benar.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "true"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Money is everything.",
+      "text_id": "Uang adalah segalanya.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Once a promise is broken, friends look at each other differently. I learned that the hard way.",
+    "npc_id": "Begitu janji dilanggar, teman saling melihat dengan cara berbeda. Aku belajar itu dengan cara yang sulit.",
+    "choices": [
+     {
+      "text_en": "Sorry to hear that. Did you talk about it?",
+      "text_id": "Maaf mendengarnya. Apakah kalian sudah membicarakannya?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "sorry to hear that did you talk about it"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Hmm.",
+      "text_id": "Hmm.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "hmm"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "That's not my problem.",
+      "text_id": "Itu bukan masalahku.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "We did, and it helped. Now I think carefully before I say yes.",
+    "npc_id": "Sudah, dan itu membantu. Sekarang aku berpikir matang sebelum bilang iya.",
+    "choices": [
+     {
+      "text_en": "That's wise, Naufal.",
+      "text_id": "Itu bijak, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats wise naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_collect",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_guitar"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Sometimes I feel bad asking people to return things. It's hard for me.",
+    "npc_id": "Kadang aku merasa tidak enak meminta orang mengembalikan sesuatu. Itu sulit bagiku.",
+    "choices": [
+     {
+      "text_en": "Me too. Asking is hard, but it's fair.",
+      "text_id": "Aku juga. Meminta itu sulit, tapi wajar.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "me too asking is hard but its fair"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Oh.",
+      "text_id": "Oh.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "oh"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Then don't lend.",
+      "text_id": "Makanya jangan meminjamkan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I know. I'm not good at reminding people. I'd rather not put myself in that situation.",
+    "npc_id": "Aku tahu. Aku tidak pandai mengingatkan orang. Aku lebih memilih tidak berada di situasi itu.",
+    "choices": [
+     {
+      "text_en": "Honest. That's a good way to protect your feelings.",
+      "text_id": "Jujur. Itu cara yang baik untuk menjaga perasaanmu.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "honest thats a good way to protect your feelings"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Weak.",
+      "text_id": "Lemah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thank you. Maybe I'm learning to be braver, one step at a time.",
+    "npc_id": "Terima kasih. Mungkin aku sedang belajar lebih berani, selangkah demi selangkah.",
+    "choices": [
+     {
+      "text_en": "You can do it, Naufal!",
+      "text_id": "Kamu pasti bisa, Naufal!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "you can do it naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Good.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "good"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_fear_regret",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_guitar"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "What scares you the most?",
+    "npc_id": "Apa yang paling menakutimu?",
+    "choices": [
+     {
+      "text_en": "Wasting my time and never growing.",
+      "text_id": "Membuang waktu dan tidak pernah tumbuh.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "wasting my time and never growing"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Failure.",
+      "text_id": "Gagal.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "failure"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Nothing scares me.",
+      "text_id": "Tidak ada yang menakutiku.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Yes. I'm afraid that one day I'll look back and realize I stayed in the same place too long.",
+    "npc_id": "Ya. Aku takut suatu hari menoleh ke belakang dan sadar aku terlalu lama di tempat yang sama.",
+    "choices": [
+     {
+      "text_en": "That fear can push you forward.",
+      "text_id": "Ketakutan itu bisa mendorongmu maju.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "that fear can push you forward"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "I see.",
+      "text_id": "Aku mengerti.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "i see"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "That's dramatic.",
+      "text_id": "Itu berlebihan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Maybe you're right. I try to use fear as a reminder, not a cage.",
+    "npc_id": "Mungkin kamu benar. Aku mencoba memakai rasa takut sebagai pengingat, bukan sangkar.",
+    "choices": [
+     {
+      "text_en": "Nice way to say it, Naufal.",
+      "text_id": "Cara bicara yang bagus, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "nice way to say it naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_ship",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_guitar"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Since graduation, I feel like a ship that left the harbor. No rope holding me now.",
+    "npc_id": "Sejak lulus, aku merasa seperti kapal yang meninggalkan pelabuhan. Tidak ada tali lagi yang menahanku.",
+    "choices": [
+     {
+      "text_en": "That's a beautiful image. Where will you dock?",
+      "text_id": "Itu gambaran yang indah. Kamu akan berlabuh di mana?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats a beautiful image where will you dock"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Interesting.",
+      "text_id": "Menarik.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "interesting"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Boats are boring.",
+      "text_id": "Kapal itu membosankan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I don't know yet. The winds are unpredictable, and the waves come from every side.",
+    "npc_id": "Aku belum tahu. Anginnya tidak bisa ditebak, dan ombaknya datang dari segala arah.",
+    "choices": [
+     {
+      "text_en": "Then take your time and enjoy the sea.",
+      "text_id": "Kalau begitu nikmati saja lautnya pelan-pelan.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "then take your time and enjoy the sea"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Hmm.",
+      "text_id": "Hmm.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "hmm"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "You're lost.",
+      "text_id": "Kamu tersesat.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thanks. Talking helps me find my direction a little.",
+    "npc_id": "Terima kasih. Ngobrol membantuku sedikit menemukan arah.",
+    "choices": [
+     {
+      "text_en": "Anytime, Naufal.",
+      "text_id": "Kapan saja, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "anytime naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_titik_start",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_guitar"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Not everyone starts from the same line. Some people have more money or better connections.",
+    "npc_id": "Tidak semua orang mulai dari garis yang sama. Ada yang punya uang atau koneksi lebih baik.",
+    "choices": [
+     {
+      "text_en": "True. Some start far ahead of others.",
+      "text_id": "Benar. Ada yang mulai jauh di depan orang lain.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "true some start far ahead of others"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "True.",
+      "text_id": "Benar.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "true"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Everyone is equal.",
+      "text_id": "Semua orang sama saja.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I used to feel small because of that. Now I think: use what you have, and keep walking.",
+    "npc_id": "Dulu aku merasa kecil karena itu. Sekarang aku pikir: pakai apa yang kamu punya, dan terus berjalan.",
+    "choices": [
+     {
+      "text_en": "That's a healthy way to think, Naufal.",
+      "text_id": "Cara berpikir yang sehat, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats a healthy way to think naufal"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "That's an excuse.",
+      "text_id": "Itu alasan saja.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "The start line is different for everyone, but the finish line is still ours.",
+    "npc_id": "Garis awal memang berbeda untuk setiap orang, tapi garis akhir tetap milik kita.",
+    "choices": [
+     {
+      "text_en": "I like that. Thank you, Naufal.",
+      "text_id": "Aku suka itu. Terima kasih, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "i like that thank you naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_sumatra",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_song"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "I want to explore Sumatra one day, but I don't know how yet.",
+    "npc_id": "Aku ingin menjelajahi Sumatra suatu hari, tapi belum tahu caranya.",
+    "choices": [
+     {
+      "text_en": "Maybe through a program, or your own adventure?",
+      "text_id": "Mungkin lewat program, atau petualangan sendiri?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "maybe through a program or your own adventure"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Nice idea.",
+      "text_id": "Ide bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "nice idea"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Too far.",
+      "text_id": "Terlalu jauh.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I'm not sure yet. But I believe the path will open if I keep trying.",
+    "npc_id": "Aku belum yakin. Tapi aku percaya jalannya akan terbuka kalau aku terus berusaha.",
+    "choices": [
+     {
+      "text_en": "I believe so too. Good luck, Naufal!",
+      "text_id": "Aku juga percaya. Semoga berhasil, Naufal!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "i believe so too good luck naufal"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Just dream.",
+      "text_id": "Cuma bermimpi saja.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thanks. Maybe I'll tell you when I go.",
+    "npc_id": "Terima kasih. Mungkin aku akan memberitahumu saat berangkat.",
+    "choices": [
+     {
+      "text_en": "I'd love that!",
+      "text_id": "Aku mau sekali!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "id love that"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Sure.",
+      "text_id": "Tentu.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sure"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_family_trip",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_song"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "One of my dreams is to travel with my family, just once, to create a memory.",
+    "npc_id": "Salah satu mimpiku adalah pergi bersama keluarga, sekali saja, untuk menciptakan kenangan.",
+    "choices": [
+     {
+      "text_en": "That's a lovely dream. Where would you go?",
+      "text_id": "Mimpi yang indah. Kamu mau pergi ke mana?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats a lovely dream where would you go"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Nice.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "nice"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Families fight on trips.",
+      "text_id": "Keluarga biasanya bertengkar saat liburan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Somewhere with mountains or the sea. I want us to watch the sunset together.",
+    "npc_id": "Di tempat dengan gunung atau laut. Aku ingin kami menonton matahari terbenam bersama.",
+    "choices": [
+     {
+      "text_en": "Sunset with family sounds perfect.",
+      "text_id": "Matahari terbenam bersama keluarga kedengarannya sempurna.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "sunset with family sounds perfect"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Ya.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "yes"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Sunsets are boring.",
+      "text_id": "Matahari terbenam itu membosankan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "I'll make it happen, slowly. Thanks for listening.",
+    "npc_id": "Akan kuwujudkan, pelan-pelan. Terima kasih sudah mendengarkan.",
+    "choices": [
+     {
+      "text_en": "You will, Naufal!",
+      "text_id": "Pasti bisa, Naufal!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "you will naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_cruise",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_song"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Another dream: a cruise ship, standing on the deck, watching the open sea.",
+    "npc_id": "Mimpi lain: naik kapal pesiar, berdiri di dek, menatap laut lepas.",
+    "choices": [
+     {
+      "text_en": "Wow, I can imagine that. Cold sea wind and orange sky.",
+      "text_id": "Wah, aku bisa membayangkannya. Angin laut dingin dan langit oranye.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "wow i can imagine that cold sea wind and orange sky"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Nice.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "nice"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Too expensive.",
+      "text_id": "Terlalu mahal.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Yes! Maybe that's a dream for many years. I don't mind waiting.",
+    "npc_id": "Ya! Mungkin ini mimpi untuk bertahun-tahun. Aku tidak keberatan menunggu.",
+    "choices": [
+     {
+      "text_en": "Some dreams are worth waiting for.",
+      "text_id": "Beberapa mimpi memang layak ditunggu.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "some dreams are worth waiting for"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Just forget it.",
+      "text_id": "Lupakan saja.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thanks, friend. Your words help me keep dreaming.",
+    "npc_id": "Terima kasih, teman. Kata-katamu membantuku terus bermimpi.",
+    "choices": [
+     {
+      "text_en": "Keep dreaming, Naufal!",
+      "text_id": "Terus bermimpi, Naufal!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "keep dreaming naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_bertebaran",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_song"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "I read that we should travel the earth and see its beauty. It changed how I see trips.",
+    "npc_id": "Aku pernah membaca bahwa kita sebaiknya menjelajah bumi dan melihat keindahannya. Itu mengubah caraku melihat perjalanan.",
+    "choices": [
+     {
+      "text_en": "Really? What do you think about it?",
+      "text_id": "Benarkah? Menurutmu bagaimana?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "really what do you think about it"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Interesting.",
+      "text_id": "Menarik.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "interesting"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Religion has nothing to do with travel.",
+      "text_id": "Agama tidak ada hubungannya dengan perjalanan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "To me, traveling is not only moving places. It's learning, appreciating, and feeling grateful.",
+    "npc_id": "Bagiku, perjalanan bukan sekadar pindah tempat. Itu belajar, mengapresiasi, dan merasa bersyukur.",
+    "choices": [
+     {
+      "text_en": "I like that. Travel can be a kind of learning.",
+      "text_id": "Aku suka itu. Perjalanan bisa jadi cara belajar.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "i like that travel can be a kind of learning"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "True.",
+      "text_id": "Benar.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "true"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Just photos.",
+      "text_id": "Cuma foto-foto.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Exactly. Maybe that's why I still keep the dream.",
+    "npc_id": "Tepat. Mungkin itu sebabnya aku masih menyimpan mimpi itu.",
+    "choices": [
+     {
+      "text_en": "Keep it, Naufal.",
+      "text_id": "Simpan terus, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "keep it naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_bandung",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_song"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "I did an internship in Bandung. The street food there was amazing.",
+    "npc_id": "Aku magang di Bandung. Jajanan kaki lima di sana luar biasa.",
+    "choices": [
+     {
+      "text_en": "What did you eat?",
+      "text_id": "Kamu makan apa?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "what did you eat"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Nice.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "nice"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Street food is dirty.",
+      "text_id": "Jajanan kaki lima itu kotor.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Lots of small snacks, and every corner had a new smell. Also, I covered news for the first time.",
+    "npc_id": "Banyak jajanan kecil, dan setiap sudut punya aroma baru. Aku juga pertama kali meliput berita.",
+    "choices": [
+     {
+      "text_en": "Reporting sounds exciting!",
+      "text_id": "Meliput kedengarannya seru!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "reporting sounds exciting"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Cool.",
+      "text_id": "Keren.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "cool"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Boring.",
+      "text_id": "Membosankan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "It was. It was my first time working in a city far from home.",
+    "npc_id": "Memang. Dan aku juga menjalani Ramadan di sana. Rasanya istimewa.",
+    "choices": [
+     {
+      "text_en": "That's a special memory, Naufal.",
+      "text_id": "Itu kenangan yang istimewa, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats a special memory naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_sembalun",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_song"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "I was in Sembalun, Lombok. The air felt so pure, like prayers that go up without any blocks.",
+    "npc_id": "Aku pernah di Sembalun, Lombok. Udaranya murni sekali, seperti doa yang naik tanpa penghalang.",
+    "choices": [
+     {
+      "text_en": "It sounds peaceful. I'd love to see it.",
+      "text_id": "Kedengarannya tenang. Aku ingin melihatnya.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "it sounds peaceful id love to see it"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Nice.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "nice"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Mountains are dull.",
+      "text_id": "Gunung itu membosankan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I stood there and felt very small. Like a dot in the universe. It made me calm.",
+    "npc_id": "Aku berdiri di sana dan merasa sangat kecil. Seperti titik di semesta. Itu membuatku tenang.",
+    "choices": [
+     {
+      "text_en": "That's a strong feeling. Calmness is a gift.",
+      "text_id": "Itu perasaan yang kuat. Ketenangan itu anugerah.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats a strong feeling calmness is a gift"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "I see.",
+      "text_id": "Aku mengerti.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "i see"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Sounds dramatic.",
+      "text_id": "Kedengarannya berlebihan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Yes. I'm grateful for that moment. Thanks for listening.",
+    "npc_id": "Ya. Aku bersyukur atas momen itu. Terima kasih sudah mendengarkan.",
+    "choices": [
+     {
+      "text_en": "Thank you for sharing, Naufal.",
+      "text_id": "Terima kasih sudah berbagi, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thank you for sharing naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_compare",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 1,
+   "after": "naufal_song"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "I used to compare myself to others all the time. It made me tired.",
+    "npc_id": "Dulu aku terus membandingkan diri dengan orang lain. Itu membuatku lelah.",
+    "choices": [
+     {
+      "text_en": "Me too. Comparing is exhausting.",
+      "text_id": "Aku juga. Membandingkan itu melelahkan.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "me too comparing is exhausting"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "I can imagine.",
+      "text_id": "Aku bisa bayangkan.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "i can imagine"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Then stop being weak.",
+      "text_id": "Makanya jangan lemah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Now I try to be only a little better than yesterday. Small steps.",
+    "npc_id": "Sekarang aku berusaha hanya sedikit lebih baik dari kemarin. Langkah kecil.",
+    "choices": [
+     {
+      "text_en": "Small steps add up. That's good advice.",
+      "text_id": "Langkah kecil itu menumpuk. Itu saran yang bagus.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "small steps add up thats good advice"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Good.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "good"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "That's too easy.",
+      "text_id": "Itu terlalu mudah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thanks. I'm still practicing it, every day.",
+    "npc_id": "Terima kasih. Aku masih terus berlatih setiap hari.",
+    "choices": [
+     {
+      "text_en": "You're doing well, Naufal.",
+      "text_id": "Kamu sudah bagus, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "youre doing well naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_survival",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 2,
+   "after": "naufal_quiet"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "I don't want my life to be only paying bills, then paying the next month's bills.",
+    "npc_id": "Aku tidak ingin hidupku hanya membayar tagihan, lalu membayar tagihan bulan berikutnya.",
+    "choices": [
+     {
+      "text_en": "Me neither. We need room for dreams.",
+      "text_id": "Aku juga tidak. Kita butuh ruang untuk mimpi.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "me neither we need room for dreams"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "True.",
+      "text_id": "Benar.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "true"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "That's life, deal with it.",
+      "text_id": "Begitulah hidup, terima saja.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Work should give you room to breathe, not just survive. Rest, learning, and a little fun.",
+    "npc_id": "Kerja seharusnya memberi ruang untuk bernapas, bukan sekadar bertahan. Istirahat, belajar, dan sedikit bersenang-senang.",
+    "choices": [
+     {
+      "text_en": "That's a good balance, Naufal.",
+      "text_id": "Itu keseimbangan yang bagus, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats a good balance naufal"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Fun is for kids.",
+      "text_id": "Senang-senang itu untuk anak kecil.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Exactly. That's what I want to build, slowly.",
+    "npc_id": "Tepat. Itu yang ingin kubangun, pelan-pelan.",
+    "choices": [
+     {
+      "text_en": "I believe you can, Naufal.",
+      "text_id": "Aku percaya kamu bisa, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "i believe you can naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Good.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "good"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_risk",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 2,
+   "after": "naufal_quiet"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Once, I took a risk for an opportunity. I didn't know if it would work.",
+    "npc_id": "Pernah, aku mengambil risiko demi sebuah kesempatan. Aku tidak tahu apakah itu akan berhasil.",
+    "choices": [
+     {
+      "text_en": "Did it work out?",
+      "text_id": "Apakah berhasil?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "did it work out"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Oh.",
+      "text_id": "Oh.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "oh"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Risks are stupid.",
+      "text_id": "Risiko itu bodoh.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "It did, but I learned that I must count the risk before I jump.",
+    "npc_id": "Berhasil, tapi aku belajar bahwa aku harus menghitung risikonya sebelum melompat.",
+    "choices": [
+     {
+      "text_en": "That's a smart lesson, Naufal.",
+      "text_id": "Itu pelajaran yang cerdas, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats a smart lesson naufal"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "True.",
+      "text_id": "Benar.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "true"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "You were lucky.",
+      "text_id": "Kamu cuma beruntung.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Yes, luck helps. But planning helps more.",
+    "npc_id": "Ya, keberuntungan membantu. Tapi perencanaan lebih membantu.",
+    "choices": [
+     {
+      "text_en": "Thanks for the advice!",
+      "text_id": "Terima kasih atas sarannya!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thanks for the advice"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_mealtable",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 2,
+   "after": "naufal_quiet"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Years ago, I sat at a table with friends and a mentor. He asked me: where is the farthest you've gone?",
+    "npc_id": "Bertahun-tahun lalu, aku duduk di meja bersama teman-teman dan seorang mentor. Dia bertanya: kamu pernah pergi paling jauh ke mana?",
+    "choices": [
+     {
+      "text_en": "What did you answer?",
+      "text_id": "Apa jawabanmu?",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "what did you answer"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Hmm.",
+      "text_id": "Hmm.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "hmm"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Who cares?",
+      "text_id": "Siapa peduli?",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "A place I had never really been. I felt embarrassed. But that question stayed in my mind.",
+    "npc_id": "Yogyakarta, waktu aku masih kecil. Aku malu. Tapi pertanyaan itu terus terngiang.",
+    "choices": [
+     {
+      "text_en": "A question can stay with us for years.",
+      "text_id": "Sebuah pertanyaan bisa menemani kita bertahun-tahun.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "a question can stay with us for years"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Ya.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "yes"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "That's sad.",
+      "text_id": "Itu menyedihkan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "It made me start my journey. I'm still on it.",
+    "npc_id": "Itu yang membuatku mulai perjalanan. Aku masih menjalaninya.",
+    "choices": [
+     {
+      "text_en": "Good luck on your journey, Naufal.",
+      "text_id": "Semoga perjalananmu lancar, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "good luck on your journey naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_room_breathe",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 2,
+   "after": "naufal_quiet"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Do you think a life needs room to breathe, not only survival?",
+    "npc_id": "Menurutmu hidup butuh ruang untuk bernapas, bukan sekadar bertahan?",
+    "choices": [
+     {
+      "text_en": "Yes. Otherwise, life becomes only work and stress.",
+      "text_id": "Ya. Kalau tidak, hidup hanya jadi kerja dan stres.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "yes otherwise life becomes only work and stress"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Maybe.",
+      "text_id": "Mungkin.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "maybe"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No, work is everything.",
+      "text_id": "Tidak, kerja adalah segalanya.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "That's how I think too. A little saving, a little rest, a little adventure.",
+    "npc_id": "Begitu juga aku berpikir. Sedikit tabungan, sedikit istirahat, sedikit petualangan.",
+    "choices": [
+     {
+      "text_en": "That's a balanced way to live, Naufal.",
+      "text_id": "Itu cara hidup yang seimbang, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats a balanced way to live naufal"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Adventure is a waste.",
+      "text_id": "Petualangan itu buang-buang waktu.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thanks. I'm glad we can talk like this.",
+    "npc_id": "Terima kasih. Aku senang kita bisa ngobrol seperti ini.",
+    "choices": [
+     {
+      "text_en": "Me too, friend.",
+      "text_id": "Aku juga, teman.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "me too friend"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_sunset",
+  "npc": "naufal",
+  "kind": "topic",
+  "once": true,
+  "requires": {
+   "minRelasi": 2,
+   "after": "naufal_quiet"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "When I miss the sea, I think about watching the sunset from a ship.",
+    "npc_id": "Saat aku rindu laut, aku membayangkan melihat matahari terbenam dari kapal.",
+    "choices": [
+     {
+      "text_en": "I'd like to watch it with you someday.",
+      "text_id": "Aku ingin menontonnya bersamamu suatu hari.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "id like to watch it with you someday"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Nice.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "nice"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Ships are too expensive.",
+      "text_id": "Kapal terlalu mahal.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Maybe we can just watch it from the rooftop, for now.",
+    "npc_id": "Mungkin kita bisa menontonnya dari atap, untuk sekarang.",
+    "choices": [
+     {
+      "text_en": "Deal! Let's watch it this week.",
+      "text_id": "Setuju! Ayo tonton minggu ini.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "deal lets watch it this week"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Good. I'll bring my guitar. Maybe I'll finish that song.",
+    "npc_id": "Bagus. Aku akan bawa gitar. Mungkin aku akan selesaikan lagu itu.",
+    "choices": [
+     {
+      "text_en": "I'd love to hear it!",
+      "text_id": "Aku mau sekali mendengarnya!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "id love to hear it"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Sure.",
+      "text_id": "Tentu.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sure"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_deep_dream",
+  "npc": "naufal",
+  "kind": "deep",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "naufal_deep"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "If you could go anywhere in Indonesia, where would you go?",
+    "npc_id": "Kalau kamu bisa pergi ke mana saja di Indonesia, kamu mau ke mana?",
+    "choices": [
+     {
+      "text_en": "Sumatra, maybe Lake Toba.",
+      "text_id": "Sumatra, mungkin Danau Toba.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "sumatra maybe lake toba"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Bali.",
+      "text_id": "Bali.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "bali"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Nowhere.",
+      "text_id": "Tidak ke mana-mana.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Lake Toba! I've always wanted to see it. Mountains and calm water.",
+    "npc_id": "Danau Toba! Aku selalu ingin melihatnya. Gunung dan air yang tenang.",
+    "choices": [
+     {
+      "text_en": "We should go together someday.",
+      "text_id": "Kita harus pergi bersama suatu hari.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "we should go together someday"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Nice.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "nice"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Too far for me.",
+      "text_id": "Terlalu jauh untukku.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thanks for dreaming with me. It means a lot, friend.",
+    "npc_id": "Terima kasih sudah bermimpi bersamaku. Itu sangat berarti, teman.",
+    "choices": [
+     {
+      "text_en": "Anytime, Naufal.",
+      "text_id": "Kapan saja, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "anytime naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_deep_fear",
+  "npc": "naufal",
+  "kind": "deep",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "naufal_deep"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Can I tell you my biggest fear?",
+    "npc_id": "Boleh aku ceritakan ketakutan terbesarku?",
+    "choices": [
+     {
+      "text_en": "Of course. I'm listening.",
+      "text_id": "Tentu. Aku mendengarkan.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "of course im listening"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No, I don't want to hear.",
+      "text_id": "Tidak, aku tidak mau dengar.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I'm afraid to look back and realize I was standing still while others moved.",
+    "npc_id": "Aku takut menoleh ke belakang dan sadar aku diam di tempat sementara yang lain bergerak.",
+    "choices": [
+     {
+      "text_en": "You're not standing still now. You're thinking and changing.",
+      "text_id": "Kamu tidak diam sekarang. Kamu sedang berpikir dan berubah.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "youre not standing still now youre thinking and changing"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "I understand.",
+      "text_id": "Aku mengerti.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "i understand"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Everyone feels that.",
+      "text_id": "Semua orang merasa begitu.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thank you for listening. Talking to you makes it lighter.",
+    "npc_id": "Terima kasih sudah mendengarkan. Ngobrol denganmu membuatnya lebih ringan.",
+    "choices": [
+     {
+      "text_en": "I'm here, Naufal. Any time.",
+      "text_id": "Aku di sini, Naufal. Kapan saja.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "im here naufal any time"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_deep_apology",
+  "npc": "naufal",
+  "kind": "deep",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "naufal_deep"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "When I make a mistake, I say sorry fast. Sometimes too fast.",
+    "npc_id": "Saat aku salah, aku cepat minta maaf. Kadang terlalu cepat.",
+    "choices": [
+     {
+      "text_en": "A quick apology is fine if you mean it.",
+      "text_id": "Minta maaf cepat itu baik kalau memang tulus.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "a quick apology is fine if you mean it"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Sorry doesn't matter.",
+      "text_id": "Maaf itu tidak penting.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I'm not good at asking for things. I'd rather fix things myself.",
+    "npc_id": "Aku tidak pandai meminta sesuatu. Aku lebih memilih memperbaikinya sendiri.",
+    "choices": [
+     {
+      "text_en": "Asking for help is also strength, Naufal.",
+      "text_id": "Meminta bantuan juga kekuatan, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "asking for help is also strength naufal"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Hmm.",
+      "text_id": "Hmm.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "hmm"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Then you're stubborn.",
+      "text_id": "Berarti kamu keras kepala.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "You're right. I'm trying to learn that.",
+    "npc_id": "Kamu benar. Aku sedang belajar itu.",
+    "choices": [
+     {
+      "text_en": "Good luck, Naufal!",
+      "text_id": "Semoga berhasil, Naufal!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "good luck naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_deep_small",
+  "npc": "naufal",
+  "kind": "deep",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "naufal_deep"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Do you ever feel very small when you look at the sky?",
+    "npc_id": "Kamu pernah merasa sangat kecil saat melihat langit?",
+    "choices": [
+     {
+      "text_en": "Yes, it reminds me to be humble.",
+      "text_id": "Pernah, itu mengingatkanku untuk rendah hati.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "yes it reminds me to be humble"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Sometimes.",
+      "text_id": "Kadang-kadang.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sometimes"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No, I'm big.",
+      "text_id": "Tidak, aku besar.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I felt that when I stood in Sembalun. I'm just a small dot, and God is eternal.",
+    "npc_id": "Aku merasakannya saat berdiri di Sembalun. Aku hanya titik kecil, dan Tuhan itu abadi.",
+    "choices": [
+     {
+      "text_en": "That's a beautiful thought, Naufal.",
+      "text_id": "Itu pemikiran yang indah, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats a beautiful thought naufal"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "I see.",
+      "text_id": "Aku mengerti.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "i see"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "That's not important to me.",
+      "text_id": "Itu tidak penting bagiku.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thanks for respecting that. It's special for me.",
+    "npc_id": "Terima kasih sudah menghormatinya. Itu istimewa bagiku.",
+    "choices": [
+     {
+      "text_en": "I respect you, friend.",
+      "text_id": "Aku menghormatimu, teman.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "i respect you friend"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_deep_help",
+  "npc": "naufal",
+  "kind": "deep",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "naufal_deep"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Can you help me with an English word? I want to say 'calm' the right way.",
+    "npc_id": "Bisa bantu aku dengan satu kata bahasa Inggris? Aku ingin bilang 'calm' dengan tepat.",
+    "choices": [
+     {
+      "text_en": "'Calm' means tenang. You can say 'the night is calm'.",
+      "text_id": "'Calm' artinya tenang. Kamu bisa bilang 'the night is calm'.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "calm means tenang you can say the night is calm"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Calm.",
+      "text_id": "Tenang.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "calm"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Look it up yourself.",
+      "text_id": "Cari sendiri saja.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Thank you! I'm still learning English. It's a long journey, like a ship on the sea.",
+    "npc_id": "Terima kasih! Aku masih belajar bahasa Inggris. Ini perjalanan panjang, seperti kapal di laut.",
+    "choices": [
+     {
+      "text_en": "Every step counts, Naufal.",
+      "text_id": "Setiap langkah berarti, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "every step counts naufal"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "True.",
+      "text_id": "Benar.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "true"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "English is easy.",
+      "text_id": "Bahasa Inggris itu mudah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Maybe we can practice together sometimes. Would you like that?",
+    "npc_id": "Mungkin kapan-kapan kita bisa latihan bersama. Mau?",
+    "choices": [
+     {
+      "text_en": "Yes, I'd love that!",
+      "text_id": "Ya, aku mau sekali!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "yes id love that"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Sure.",
+      "text_id": "Tentu.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sure"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "No.",
+      "text_id": "Tidak.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_deep_friend",
+  "npc": "naufal",
+  "kind": "deep",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "naufal_deep"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "How do you treat a friend who needs help?",
+    "npc_id": "Bagaimana caramu memperlakukan teman yang butuh bantuan?",
+    "choices": [
+     {
+      "text_en": "I help in the way I can, without losing the friendship.",
+      "text_id": "Aku membantu dengan cara yang bisa, tanpa kehilangan pertemanan.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "i help in the way i can without losing the friendship"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "I help.",
+      "text_id": "Aku bantu.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "i help"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "I don't help.",
+      "text_id": "Aku tidak membantu.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "That's what I try to do too. Money can change a friendship, so I think about other ways first.",
+    "npc_id": "Itu juga yang kucoba. Uang bisa mengubah pertemanan, jadi aku memikirkan cara lain dulu.",
+    "choices": [
+     {
+      "text_en": "That's wise. Friendship matters more.",
+      "text_id": "Itu bijak. Pertemanan lebih penting.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thats wise friendship matters more"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Money is the best way.",
+      "text_id": "Uang adalah cara terbaik.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thanks for sharing that with me. You're a good friend too.",
+    "npc_id": "Terima kasih sudah berbagi. Kamu juga teman yang baik.",
+    "choices": [
+     {
+      "text_en": "Thanks, Naufal.",
+      "text_id": "Terima kasih, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "thanks naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_deep_titik",
+  "npc": "naufal",
+  "kind": "deep",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "naufal_deep"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Do you still compare yourself to others?",
+    "npc_id": "Kamu masih membandingkan dirimu dengan orang lain?",
+    "choices": [
+     {
+      "text_en": "Less than before. I try to focus on my own path.",
+      "text_id": "Sudah berkurang. Aku berusaha fokus pada jalanku sendiri.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "less than before i try to focus on my own path"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Sometimes.",
+      "text_id": "Kadang-kadang.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sometimes"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "All the time, I'm better.",
+      "text_id": "Setiap saat, aku lebih baik.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Me too. Every person has a different start line. What matters is where we go next.",
+    "npc_id": "Aku juga. Setiap orang punya garis awal berbeda. Yang penting adalah ke mana kita melangkah.",
+    "choices": [
+     {
+      "text_en": "Yes, that's a good way to see life.",
+      "text_id": "Ya, itu cara pandang hidup yang baik.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "yes thats a good way to see life"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "I agree.",
+      "text_id": "Aku setuju.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "i agree"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "That's naive.",
+      "text_id": "Itu naif.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thanks, friend. Let's keep walking together.",
+    "npc_id": "Terima kasih, teman. Ayo terus berjalan bersama.",
+    "choices": [
+     {
+      "text_en": "Let's do it, Naufal!",
+      "text_id": "Ayo, Naufal!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "lets do it naufal"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "naufal_deep_rest",
+  "npc": "naufal",
+  "kind": "deep",
+  "once": true,
+  "requires": {
+   "minRelasi": 3,
+   "after": "naufal_deep"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Do you take time to rest and enjoy small things?",
+    "npc_id": "Kamu meluangkan waktu untuk istirahat dan menikmati hal-hal kecil?",
+    "choices": [
+     {
+      "text_en": "Yes, I try to. Like a cup of tea by the window.",
+      "text_id": "Iya, aku berusaha. Seperti secangkir teh di dekat jendela.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [
+       "apartment_022",
+       "apartment_013"
+      ],
+      "accept": [
+       "yes i try to like a cup of tea by the window"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "Sometimes.",
+      "text_id": "Kadang.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "sometimes"
+      ],
+      "next": "n2"
+     },
+     {
+      "text_en": "No time for that.",
+      "text_id": "Tidak ada waktu untuk itu.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n2"
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "A cup of tea by the window. Same here. Those moments remind me I'm alive.",
+    "npc_id": "Secangkir teh di dekat jendela. Aku juga. Momen seperti itu mengingatkanku bahwa aku hidup.",
+    "choices": [
+     {
+      "text_en": "Enjoy those moments, Naufal.",
+      "text_id": "Nikmati momen itu, Naufal.",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "enjoy those moments naufal"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Good.",
+      "text_id": "Bagus.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "good"
+      ],
+      "next": "n3"
+     },
+     {
+      "text_en": "Silly.",
+      "text_id": "Konyol.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "n3"
+     }
+    ]
+   },
+   "n3": {
+    "npc_en": "Thanks, friend. See you next time, maybe by the window.",
+    "npc_id": "Terima kasih, teman. Sampai jumpa lain kali, mungkin di dekat jendela.",
+    "choices": [
+     {
+      "text_en": "See you by the window!",
+      "text_id": "Sampai jumpa di dekat jendela!",
+      "rating": "best",
+      "feedback_id": "Jawaban sopan dan jelas.",
+      "new_words": [],
+      "accept": [
+       "see you by the window"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Bye.",
+      "text_id": "Dah.",
+      "rating": "ok",
+      "feedback_id": "Benar, tapi bisa lebih ramah.",
+      "new_words": [],
+      "accept": [
+       "bye"
+      ],
+      "next": "end"
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Terdengar kurang sopan.",
+      "new_words": [],
+      "next": "end"
+     }
+    ]
+   }
+  }
+ }
+]

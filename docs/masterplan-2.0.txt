@@ -1,0 +1,473 @@
+Masterplan Baru Fluent City
+Saya menyarankan Fluent City diubah dari kota yang berkembang dengan menambahkan bangunan secara acak menjadi kota yang berkembang berdasarkan masterplan dan sistem zonasi.
+
+Konsep yang paling cocok adalah Compact University City: kota pendidikan yang mempunyai pusat komersial, permukiman, fasilitas publik, transportasi terpadu, dan waterfront.
+
+Saya mempertahankan fungsi bangunan yang sudah ada. Jadi, ini bukan desain ulang yang mengharuskan kamu membuat ulang seluruh aset game.
+
+Gambar yang dihasilkan di atas adalah visualisasi arah desain. Untuk penempatan objek dan implementasi game, gunakan rancangan berikut sebagai acuan utama.
+1. Konsep struktur kota
+Saya menetapkan lima distrik utama.
+
+
+
+
+
+
+
+
+
+
+A. Campus District — Barat Laut
+
+Pusat pendidikan utama. Kawasan relatif tenang, memiliki gerbang, plaza kampus, taman tengah, enam fakultas, rektorat, lapangan, dan parkir.
+Pusat pendidikan
+
+
+
+
+
+
+
+
+
+
+
+
+
+B. North Academic District — Utara Tengah
+
+Perluasan fungsi pendidikan dari universitas. Perpustakaan dan Language Academy berada dalam satu kawasan yang saling terhubung.
+Pendidikan dan literasi
+
+
+
+
+
+
+
+
+
+
+
+
+
+C. West Residential District — Barat Tengah
+
+Permukiman penduduk, apartemen, fasilitas kebugaran, kafe, dan ruang interaksi masyarakat.
+Hunian
+
+
+
+
+
+
+
+
+
+
+
+
+
+D. Central & East Commercial District — Timur Tengah
+
+Pusat ekonomi kota. Bangunan lebih rapat, aktivitas komersial tinggi, ada menara ikonik, pusat belanja harian, restoran, bank, hiburan, dan layanan publik.
+Pusat aktivitas ekonomi
+
+
+
+
+
+
+
+
+
+
+
+
+
+E. South Transit & Waterfront District — Selatan
+
+Pusat transportasi kota dan kawasan rekreasi tepi air. Stasiun, terminal bus, taman sungai, dan Harbor Market.
+Transportasi dan rekreasi
+
+
+
+Pembagian ini penting karena setiap kawasan mempunyai karakter, tinggi bangunan, kepadatan, dan kebutuhan jalan yang berbeda.
+
+2. Penempatan ulang seluruh bangunan
+Ini rancangan penataan aset berdasarkan fungsi dan hubungan antarkawasan.
+Kawasan	Bangunan dan fasilitas	Penataan
+Campus	Rektorat	Dekat gerbang utama
+Campus	Komunikasi, Psikologi, Antropologi, Ekonomi, Ilmu Budaya, Filsafat	Mengelilingi halaman tengah
+North Academic	Perpustakaan	Berdekatan dengan Language Academy
+North Academic	Language Academy	Menghadap plaza pendidikan
+West Residential	Rumah Tetangga	Pusat lingkungan permukiman
+West Residential	Apartemen	Dekat jalan kolektor
+West Residential	Iron Gym	Tepi kawasan hunian
+West Residential	Blue Heron Café	Dekat taman dan jalur pejalan kaki
+Commercial	Skyline Tower	Landmark pusat kota
+Commercial	Bank	Dekat plaza komersial
+Commercial	Kantor Pos	Koridor komersial
+Commercial	FreshMart	Jalan utama perdagangan
+Commercial	Quick Fix	Dekat FreshMart
+Commercial	Fresh Cut	Koridor pertokoan
+Commercial	Noodle House	Jalan komersial aktif
+Commercial	Star Cinema	Dekat plaza hiburan
+Commercial	City Inn	Dekat kawasan stasiun
+Commercial	Bay Clinic	Dekat jalan kolektor utama
+Waterfront	Harbor Market	Tepi laut dan area publik
+Waterfront	Taman Riverside	Sepanjang tepian air
+Transit	Stasiun Fluent Central	Pusat transit selatan
+Transit	Terminal Bus	Tenggara, terhubung dengan stasiun
+
+Ada satu perubahan yang sangat penting: jangan menyebarkan semua toko dan fasilitas komersial ke berbagai sudut kota.
+
+Buat satu koridor perdagangan. Ketika pemain berjalan di kawasan itu, mereka akan merasa sedang berada di pusat kota yang benar-benar hidup.
+3. Sistem jalan: bagian yang paling perlu dibenahi
+Menurut saya, ini persoalan terbesar dalam peta pertama.
+
+Kamu perlu meninggalkan pendekatan jalan yang hanya menghubungkan bangunan satu demi satu. Bangun jaringan jalan yang membentuk sistem.
+
+Saya menyarankan empat hierarki jalan.
+4 LANE
+
+1. Primary Boulevard
+
+Jalan utama yang menghubungkan kampus, pusat komersial, klinik, dan transportasi. Dua lajur setiap arah, median hijau, trotoar.
+
+
+2 LANE
+
+2. Secondary Collector
+
+Menghubungkan antardistrik dan menjadi akses kendaraan menuju bangunan.
+
+
+LOCAL
+
+3. Local Street
+
+Jalan lingkungan untuk rumah, apartemen, dan toko kecil. Kecepatan kendaraan rendah.
+
+
+PATH
+
+4. Pedestrian Path
+
+Jalur khusus pejalan kaki, taman, kampus, plaza, dan waterfront. Tidak boleh dipakai sebagai jalur potong kendaraan.
+
+
+
+Pola jaringan jalan yang saya rekomendasikan:
+- Satu boulevard utama barat–timur.
+- Satu avenue utara–selatan yang melewati pusat kota.
+- Jalan kolektor yang menghubungkan kawasan permukiman dan komersial.
+- Jalan lingkungan yang membentuk blok-blok kecil.
+- Jalur khusus pedestrian yang menghubungkan landmark kota.
+Hindari membuat terlalu banyak jalan buntu. Setiap kawasan sebaiknya mempunyai lebih dari satu akses.
+
+Untuk ukuran blok, gunakan sekitar 70–100 meter sebagai target desain game. ITDP dalam TOD Standard menyarankan panjang sisi blok kecil tidak melebihi 110 meter, agar jaringan jalan dan jalur pejalan kaki lebih terhubung. 
+ITDP+1
+
+4. Bangun satu pedestrian spine
+Ini salah satu elemen yang paling ingin saya tambahkan.
+
+
+
+
+
+
+
+
+projectrestorela.org
+
+
+Buat satu jalur pedestrian utama yang menghubungkan:
+1. University Main Gate
+   
+   Plaza depan universitas.
+2. North Academic District
+   
+   Perpustakaan dan Language Academy.
+3. Commercial Plaza
+   
+   Skyline Tower, Bank, Noodle House, dan pusat aktivitas.
+4. Stasiun Fluent Central
+   
+   Plaza transit dan City Inn.
+5. Taman Riverside
+   
+   Taman terbuka, promenade, dan area interaksi.
+6. Harbor Market
+   
+   Tujuan akhir pedestrian di waterfront.
+
+Jalur ini harus memiliki pepohonan, lampu, bangku, zebra cross, papan petunjuk, dan beberapa plaza kecil.
+
+Dampaknya untuk game juga besar: pemain mempunyai rute yang jelas untuk menjelajahi kota dan menemukan NPC.
+
+5. Struktur koordinat untuk implementasi
+Agar tidak hanya bagus secara visual, saya menyarankan kamu mulai menggunakan sistem koordinat relatif.
+
+Gunakan peta konseptual 100 × 100.
+- X = barat ke timur.
+- Z = utara ke selatan.
+- Utara berada di bagian atas peta.
+- Titik (0,0) merupakan sudut barat laut.
+Pembagian zona koordinat relatif
+
+Ini batas kawasan konseptual, bukan koordinat final engine.
+Campus
+
+X 4–34 · Z 4–41
+
+CAMPUS DISTRICT
+
+
+North Academic
+
+X 38–64 · Z 4–28
+
+NORTH ACADEMIC
+
+
+West Residential
+
+X 4–34 · Z 45–70
+
+WEST RESIDENTIAL
+
+
+Commercial
+
+X 66–97 · Z 24–70
+
+CENTRAL & EAST COMMERCIAL
+
+
+Transit & Waterfront
+
+X 34–97 · Z 74–93
+
+SOUTH TRANSIT & WATERFRONT
+
+
+WATERFRONT / AREA PERAIRAN — SISI SELATAN
+
+
+Pemetaan ini sengaja menyisakan ruang di antara bangunan. Jangan mengisi semua lahan sekaligus.
+Pengembangan bentuk kota
+Saya merekomendasikan perubahan bentuk bangunan berdasarkan zona:
+Fungsi	Ketinggian rekomendasi
+Fakultas kampus	2 lantai
+Perpustakaan / akademi	3–4 lantai
+Rumah warga	1–2 lantai
+Apartemen	4–6 lantai
+Toko dan restoran	2–3 lantai
+Gedung komersial	3–5 lantai
+Skyline Tower	8–12 lantai
+Bangunan waterfront	1–3 lantai
+
+Dengan demikian, Skyline Tower memiliki alasan untuk menjadi landmark tertinggi, bukan sekadar bangunan tinggi yang diletakkan secara acak.
+
+6. Integrasi dengan file game
+Ini bagian yang penting karena kamu sudah menjelaskan bahwa koordinat bangunan saling terikat.
+
+Saya menyarankan perubahan arsitektur secara bertahap.
+A. index.html — Building Placement
+
+Jadikan setiap gedung sebagai satu root/group dengan koordinat pusat dan rotasi sendiri. Pintu, papan, NPC, dan komponen yang terikat gedung sebaiknya menggunakan koordinat lokal terhadap root tersebut.
+
+Contohnya:
+{
+  id: "skyline_tower",
+  district: "commercial",
+  x: 80,
+  z: 43,
+  rotation: 0
+}
+
+
+Ketika gedung dipindahkan, semua komponen ikut berpindah. Kamu tidak perlu mengubah koordinat pintu, papan, dan NPC satu per satu.
+
+
+B. traffic.js — Road Network
+
+Jangan sekadar menyimpan rute mobil dengan titik koordinat terpisah.
+
+Gunakan sistem node dan edge:
+- Node = persimpangan.
+- Edge = ruas jalan.
+- Road class = boulevard, collector, local.
+- Speed limit = kecepatan berdasarkan kelas jalan.
+- Route = rangkaian edge yang dilewati kendaraan.
+Buat rute NPC kendaraan yang melewati beberapa distrik, tetapi tidak melewati pedestrian plaza.
+
+
+C. campus_layout.json — Campus Masterplan
+
+File ini tetap menjadi sumber data khusus kampus.
+
+Pisahkan informasi:
+- Posisi enam fakultas.
+- Gerbang utama.
+- Rektorat.
+- Plaza kampus.
+- Taman tengah.
+- Lapangan.
+- Parkir.
+- Jalur pedestrian internal.
+Hindari menduplikasi koordinat yang sama di beberapa tempat.
+
+
+Prinsip teknis paling penting: satu gedung harus mempunyai satu sumber koordinat utama. Semua komponen lain mengikuti transformasi gedung itu.
+7. Buat kota berkembang secara terencana
+Karena game kamu memang mempunyai mekanisme kota yang bertumbuh, saya ingin menyarankan sistem Planned Urban Growth.
+
+Jangan menambahkan bangunan baru berdasarkan lahan kosong yang kebetulan tersedia.
+
+Setiap lahan harus mempunyai status:
+Status lahan	Fungsi
+Developed	Sudah ada bangunan
+Reserved	Disiapkan untuk pembangunan mendatang
+Green Space	Tidak boleh dibangun
+Road Reserve	Cadangan pelebaran jalan
+Public Facility	Khusus fasilitas publik
+
+Lalu buat tiga tahap perkembangan kota:
+
+
+
+
+
+
+
+
+
+
+Tahap 1 — Early City
+
+Kampus, hunian awal, minimarket, fasilitas dasar, dan jalan utama.
+
+
+
+
+
+
+
+
+
+
+
+
+Tahap 2 — Growing City
+
+Akademi, perpustakaan, apartemen, restoran, bank, dan pusat komersial mulai berkembang.
+
+
+
+
+
+
+
+
+
+
+
+
+Tahap 3 — Fluent Metropolis
+
+Pusat komersial lebih padat, transportasi terpadu aktif, hotel, waterfront berkembang, serta fasilitas publik semakin lengkap.
+
+
+
+Dengan cara ini, kota bisa berkembang tanpa kehilangan struktur tata ruangnya.
+
+8. Tambahan yang saya rekomendasikan
+Ada beberapa fasilitas yang belum terlihat jelas pada peta awal tetapi akan memperkaya kota.
+
+
+
+
+
+
+
+
+
+
+Pocket Park
+
+Taman kecil pada setiap lingkungan hunian.
+
+
+
+
+
+
+
+
+
+
+
+Central Plaza
+
+Alun-alun kota sebagai ruang pertemuan.
+
+
+
+
+
+
+
+
+
+
+
+Bike Lane
+
+Jalur sepeda yang menghubungkan seluruh distrik.
+
+
+
+
+
+
+
+
+
+
+
+Waterfront Promenade
+
+Jalur rekreasi sepanjang tepian air.
+
+
+Sebaiknya jangan langsung menambahkan terlalu banyak gedung baru. Tambahkan ruang publik dan konektivitas lebih dahulu. Secara tata kota, keduanya lebih penting daripada sekadar memperbanyak bangunan.
+
+Desain ini mengikuti prinsip TOD (Transit-Oriented Development): berjalan kaki, bersepeda, keterhubungan jaringan, transportasi publik, penggunaan campuran, kepadatan terarah, kota kompak, dan pengurangan dominasi kendaraan pribadi. 
+ITDP+1
+
+
+9. Prioritas pengerjaan yang paling realistis
+Urutan yang saya rekomendasikan:
+Tahap	Pekerjaan	Prioritas
+1	Tetapkan batas lima distrik	Sangat tinggi
+2	Redesain jaringan jalan utama	Sangat tinggi
+3	Pindahkan gedung sesuai zonasi	Sangat tinggi
+4	Buat pedestrian spine dan taman	Tinggi
+5	Perbaiki sistem koordinat gedung	Sangat tinggi
+6	Redesain traffic.js	Tinggi
+7	Tambahkan fasilitas pendukung	Menengah
+8	Perluas kota berdasarkan tahap perkembangan	Menengah
+
+Keputusan desain saya: jangan mulai dengan memindahkan setiap gedung satu per satu. Tetapkan terlebih dahulu jaringan jalan, batas distrik, dan blok lahan. Setelah itu baru tempatkan gedung pada blok yang sesuai.
+
+Langkah selanjutnya: membuat masterplan yang benar-benar siap diterapkan
+Saya ingin membawa desain ini satu tingkat lebih teknis: membuat Detailed Urban Masterplan Fluent City, dengan denah top-down berpetak, posisi setiap gedung, koordinat X/Z, jaringan jalan, persimpangan, dan pedestrian path.
+
+Agar hasilnya benar-benar cocok dengan game kamu, unggah tiga file berikut:
+- index.html
+- traffic.js
+- campus_layout.json
+Dari sana, rancangan bisa diturunkan menjadi penempatan bangunan dan jaringan jalan yang konsisten dengan sistem game saat ini, bukan sekadar gambar kota yang terlihat bagus.

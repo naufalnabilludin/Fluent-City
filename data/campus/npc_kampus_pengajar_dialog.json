@@ -1,0 +1,808 @@
+[
+  {
+    "dialog_id": "pengajar_komunikasi_dimas_kelas",
+    "npc": "pengajar_komunikasi_dimas",
+    "kind": "kelas",
+    "once": false,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Good morning, everyone. Today we practice public speaking. Who can tell me the first thing a speaker should do before a presentation?",
+        "npc_id": "Selamat pagi, semuanya. Hari ini kita latihan public speaking. Siapa yang bisa menyebutkan hal pertama yang harus dilakukan pembicara sebelum presentasi?",
+        "choices": [
+          {
+            "text_en": "The first thing is to know the target audience, Dr. Pratama.",
+            "text_id": "Yang pertama adalah mengenali target audiens, Dr. Pratama.",
+            "rating": "best",
+            "feedback_id": "Jawaban tepat, audiens menentukan gaya presentasi.",
+            "next": "n2",
+            "new_words": [
+              "fkom_025",
+              "fkom_011"
+            ],
+            "accept": [
+              "the first thing is to know the target audience dr pratama"
+            ]
+          },
+          {
+            "text_en": "Rehearse it first?",
+            "text_id": "Latihan dulu?",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi kalimat lengkap akan lebih jelas.",
+            "next": "n2",
+            "new_words": [
+              "fkom_041"
+            ],
+            "accept": [
+              "rehearse it first"
+            ]
+          },
+          {
+            "text_en": "This lecture sounds boring.",
+            "text_id": "Kuliah ini kedengarannya membosankan.",
+            "rating": "rude",
+            "feedback_id": "Terdengar meremehkan kelas dan materinya.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Correct. Your eye contact and body language matter a lot. Give me one sentence to open your presentation.",
+        "npc_id": "Benar. Kontak mata dan bahasa tubuh sangat penting. Berikan satu kalimat untuk membuka presentasimu.",
+        "choices": [
+          {
+            "text_en": "Good morning, everyone. Today I will talk about our new campaign.",
+            "text_id": "Selamat pagi, semuanya. Hari ini saya akan membahas kampanye baru kami.",
+            "rating": "best",
+            "feedback_id": "Pembukaan yang jelas dan menyebut topik.",
+            "next": "n3",
+            "new_words": [
+              "fkom_048",
+              "fkom_020"
+            ],
+            "accept": [
+              "good morning everyone today i will talk about our new campaign"
+            ]
+          },
+          {
+            "text_en": "Good morning.",
+            "text_id": "Selamat pagi.",
+            "rating": "ok",
+            "feedback_id": "Sopan, tapi tambahkan topiknya.",
+            "next": "n3",
+            "new_words": [
+              "fkom_048"
+            ],
+            "accept": [
+              "good morning"
+            ]
+          },
+          {
+            "text_en": "Why do I need to speak in front of people?",
+            "text_id": "Kenapa saya harus bicara di depan orang?",
+            "rating": "rude",
+            "feedback_id": "Pertanyaan itu menutup latihan kelas.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Excellent. Keep your tone clear and summarize your main point at the end. Next week, bring your draft.",
+        "npc_id": "Bagus sekali. Jaga nada bicaramu tetap jelas dan rangkum poin utama di akhir. Minggu depan, bawa draftmu.",
+        "choices": [
+          {
+            "text_en": "Thank you, Dr. Pratama. I will bring my draft and summarize the main point.",
+            "text_id": "Terima kasih, Dr. Pratama. Saya akan membawa draf dan merangkum poin utama.",
+            "rating": "best",
+            "feedback_id": "Komitmen yang jelas dan sopan.",
+            "next": "end",
+            "new_words": [
+              "fkom_047",
+              "fkom_018"
+            ],
+            "accept": [
+              "thank you dr pratama i will bring my draft and summarize the main point"
+            ]
+          },
+          {
+            "text_en": "Okay, I will bring the draft.",
+            "text_id": "Oke, saya akan membawa drafnya.",
+            "rating": "ok",
+            "feedback_id": "Benar, dan sopan.",
+            "next": "end",
+            "new_words": [
+              "fkom_018"
+            ],
+            "accept": [
+              "okay i will bring the draft"
+            ]
+          },
+          {
+            "text_en": "I already know this, I won't come back.",
+            "text_id": "Saya sudah tahu ini, saya tidak akan kembali.",
+            "rating": "rude",
+            "feedback_id": "Terdengar tidak menghargai kelas.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "pengajar_psikologi_rina_kelas",
+    "npc": "pengajar_psikologi_rina",
+    "kind": "kelas",
+    "once": false,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Welcome to the class. Today we discuss stress. What is one way to cope with stress?",
+        "npc_id": "Selamat datang di kelas. Hari ini kita membahas stres. Apa satu cara untuk mengatasi stres?",
+        "choices": [
+          {
+            "text_en": "I can breathe slowly and relax for a few minutes.",
+            "text_id": "Saya bisa bernapas perlahan dan rileks beberapa menit.",
+            "rating": "best",
+            "feedback_id": "Teknik napas itu sangat dianjurkan.",
+            "next": "n2",
+            "new_words": [
+              "fpsy_030",
+              "fpsy_029"
+            ],
+            "accept": [
+              "i can breathe slowly and relax for a few minutes"
+            ]
+          },
+          {
+            "text_en": "I talk to a friend.",
+            "text_id": "Saya bicara dengan teman.",
+            "rating": "ok",
+            "feedback_id": "Benar, dukungan sosial membantu. Jelaskan lebih lengkap.",
+            "next": "n2",
+            "new_words": [
+              "fpsy_047"
+            ],
+            "accept": [
+              "i talk to a friend"
+            ]
+          },
+          {
+            "text_en": "Stress is not important, just ignore it.",
+            "text_id": "Stres tidak penting, abaikan saja.",
+            "rating": "rude",
+            "feedback_id": "Terdengar meremehkan perasaan orang lain.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. How do you feel when you are under pressure?",
+        "npc_id": "Bagus. Bagaimana perasaanmu saat berada di bawah tekanan?",
+        "choices": [
+          {
+            "text_en": "I feel anxious, but I focus on one task at a time.",
+            "text_id": "Saya merasa cemas, tapi saya fokus pada satu tugas dalam satu waktu.",
+            "rating": "best",
+            "feedback_id": "Jujur dan punya strategi yang sehat.",
+            "next": "n3",
+            "new_words": [
+              "fpsy_044",
+              "fpsy_028"
+            ],
+            "accept": [
+              "i feel anxious but i focus on one task at a time"
+            ]
+          },
+          {
+            "text_en": "I feel worried.",
+            "text_id": "Saya merasa khawatir.",
+            "rating": "ok",
+            "feedback_id": "Jujur, coba tambahkan apa yang kamu lakukan.",
+            "next": "n3",
+            "new_words": [
+              "fpsy_033"
+            ],
+            "accept": [
+              "i feel worried"
+            ]
+          },
+          {
+            "text_en": "Psychology is a fake science.",
+            "text_id": "Psikologi itu ilmu palsu.",
+            "rating": "rude",
+            "feedback_id": "Terdengar tidak sopan kepada kelas dan dosen.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Thank you. Your emotions are valid. Write a short reflection for next class.",
+        "npc_id": "Terima kasih. Perasaanmu valid. Tulis refleksi singkat untuk kelas berikutnya.",
+        "choices": [
+          {
+            "text_en": "Thank you, Dr. Anggraini. I will reflect on my mood and my progress.",
+            "text_id": "Terima kasih, Dr. Anggraini. Saya akan merefleksikan suasana hati dan kemajuan saya.",
+            "rating": "best",
+            "feedback_id": "Refleksi diri yang baik.",
+            "next": "end",
+            "new_words": [
+              "fpsy_034",
+              "fpsy_027"
+            ],
+            "accept": [
+              "thank you dr anggraini i will reflect on my mood and my progress"
+            ]
+          },
+          {
+            "text_en": "Okay, I will write it.",
+            "text_id": "Oke, saya akan menulisnya.",
+            "rating": "ok",
+            "feedback_id": "Benar, sopan.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "okay i will write it"
+            ]
+          },
+          {
+            "text_en": "I don't have any emotions.",
+            "text_id": "Saya tidak punya emosi.",
+            "rating": "rude",
+            "feedback_id": "Menutup diskusi, dan kurang terbuka.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "pengajar_antropologi_galih_kelas",
+    "npc": "pengajar_antropologi_galih",
+    "kind": "kelas",
+    "once": false,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Good afternoon. Today we study rituals in local communities. What is a ritual, in your own words?",
+        "npc_id": "Selamat siang. Hari ini kita mempelajari ritual di komunitas lokal. Apa itu ritual, menurut kata-katamu sendiri?",
+        "choices": [
+          {
+            "text_en": "A ritual is a ceremony that shows culture and tradition.",
+            "text_id": "Ritual adalah upacara yang menunjukkan budaya dan tradisi.",
+            "rating": "best",
+            "feedback_id": "Definisi yang tepat dan jelas.",
+            "next": "n2",
+            "new_words": [
+              "fant_013",
+              "fant_012"
+            ],
+            "accept": [
+              "a ritual is a ceremony that shows culture and tradition"
+            ]
+          },
+          {
+            "text_en": "It is a custom.",
+            "text_id": "Itu sebuah kebiasaan adat.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi tambahkan contohnya.",
+            "next": "n2",
+            "new_words": [
+              "fant_017"
+            ],
+            "accept": [
+              "it is a custom"
+            ]
+          },
+          {
+            "text_en": "Rituals are just superstition.",
+            "text_id": "Ritual itu hanya takhayul.",
+            "rating": "rude",
+            "feedback_id": "Terdengar meremehkan kepercayaan komunitas.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. Why do you think the community keeps this tradition?",
+        "npc_id": "Bagus. Menurutmu, mengapa komunitas tetap menjaga tradisi ini?",
+        "choices": [
+          {
+            "text_en": "Because it keeps their identity and respect for their ancestors.",
+            "text_id": "Karena itu menjaga identitas dan rasa hormat kepada leluhur mereka.",
+            "rating": "best",
+            "feedback_id": "Analisis yang kuat, menghubungkan budaya dan nilai.",
+            "next": "n3",
+            "new_words": [
+              "fant_025",
+              "fant_020"
+            ],
+            "accept": [
+              "because it keeps their identity and respect for their ancestors"
+            ]
+          },
+          {
+            "text_en": "To preserve the culture.",
+            "text_id": "Untuk melestarikan budaya.",
+            "rating": "ok",
+            "feedback_id": "Benar, coba jelaskan alasan yang lebih dalam.",
+            "next": "n3",
+            "new_words": [
+              "fant_047"
+            ],
+            "accept": [
+              "to preserve the culture"
+            ]
+          },
+          {
+            "text_en": "Nobody needs old traditions.",
+            "text_id": "Tidak ada yang butuh tradisi lama.",
+            "rating": "rude",
+            "feedback_id": "Terdengar meremehkan komunitas lokal.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Excellent. On your next fieldwork, observe carefully and respect local people.",
+        "npc_id": "Bagus sekali. Pada kerja lapangan berikutnya, amati dengan cermat dan hormati warga setempat.",
+        "choices": [
+          {
+            "text_en": "I will observe carefully and show respect to the community.",
+            "text_id": "Saya akan mengamati dengan cermat dan menunjukkan rasa hormat kepada komunitas.",
+            "rating": "best",
+            "feedback_id": "Sikap etis yang tepat untuk peneliti.",
+            "next": "end",
+            "new_words": [
+              "fant_023",
+              "fant_030"
+            ],
+            "accept": [
+              "i will observe carefully and show respect to the community"
+            ]
+          },
+          {
+            "text_en": "Okay, I will observe.",
+            "text_id": "Oke, saya akan mengamati.",
+            "rating": "ok",
+            "feedback_id": "Benar, tambahkan sikap hormat.",
+            "next": "end",
+            "new_words": [
+              "fant_023"
+            ],
+            "accept": [
+              "okay i will observe"
+            ]
+          },
+          {
+            "text_en": "I will ignore the local people.",
+            "text_id": "Saya akan mengabaikan warga setempat.",
+            "rating": "rude",
+            "feedback_id": "Tidak sesuai etika penelitian lapangan.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "pengajar_ekonomi_citra_kelas",
+    "npc": "pengajar_ekonomi_citra",
+    "kind": "kelas",
+    "once": false,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Good morning. Today we discuss inflation. If prices go up every month, what happens to our savings?",
+        "npc_id": "Selamat pagi. Hari ini kita membahas inflasi. Jika harga naik setiap bulan, apa yang terjadi pada tabunganmu?",
+        "choices": [
+          {
+            "text_en": "The value of savings goes down because of inflation.",
+            "text_id": "Nilai tabungan turun karena inflasi.",
+            "rating": "best",
+            "feedback_id": "Penjelasan yang tepat dan jelas.",
+            "next": "n2",
+            "new_words": [
+              "fecon_011",
+              "fecon_020"
+            ],
+            "accept": [
+              "the value of savings goes down because of inflation"
+            ]
+          },
+          {
+            "text_en": "Prices become higher.",
+            "text_id": "Harga menjadi lebih tinggi.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi hubungkan dengan tabungan.",
+            "next": "n2",
+            "new_words": [
+              "fecon_014"
+            ],
+            "accept": [
+              "prices become higher"
+            ]
+          },
+          {
+            "text_en": "Money does not matter at all.",
+            "text_id": "Uang sama sekali tidak penting.",
+            "rating": "rude",
+            "feedback_id": "Tidak sesuai dengan materi ekonomi.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. What does a consumer do when the price is too high?",
+        "npc_id": "Bagus. Apa yang dilakukan konsumen saat harga terlalu tinggi?",
+        "choices": [
+          {
+            "text_en": "The consumer looks for a discount or a bargain.",
+            "text_id": "Konsumen mencari diskon atau barang murah.",
+            "rating": "best",
+            "feedback_id": "Respons yang masuk akal dan praktis.",
+            "next": "n3",
+            "new_words": [
+              "fecon_048",
+              "fecon_049"
+            ],
+            "accept": [
+              "the consumer looks for a discount or a bargain"
+            ]
+          },
+          {
+            "text_en": "The consumer buys less.",
+            "text_id": "Konsumen membeli lebih sedikit.",
+            "rating": "ok",
+            "feedback_id": "Benar, coba tambahkan alternatifnya.",
+            "next": "n3",
+            "new_words": [
+              "fecon_031"
+            ],
+            "accept": [
+              "the consumer buys less"
+            ]
+          },
+          {
+            "text_en": "The consumer should pay anyway.",
+            "text_id": "Konsumen tetap harus membayar.",
+            "rating": "rude",
+            "feedback_id": "Terdengar tidak logis.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Right. Next, calculate your monthly budget in the ledger.",
+        "npc_id": "Benar. Selanjutnya, hitung anggaran bulananmu di buku besar.",
+        "choices": [
+          {
+            "text_en": "I will calculate my budget and track my expenses.",
+            "text_id": "Saya akan menghitung anggaran dan mencatat pengeluaran.",
+            "rating": "best",
+            "feedback_id": "Kebiasaan keuangan yang sehat.",
+            "next": "end",
+            "new_words": [
+              "fecon_017",
+              "fecon_027"
+            ],
+            "accept": [
+              "i will calculate my budget and track my expenses"
+            ]
+          },
+          {
+            "text_en": "Okay, I will do the budget.",
+            "text_id": "Oke, saya akan membuat anggarannya.",
+            "rating": "ok",
+            "feedback_id": "Benar, tambahkan rincian pengeluarannya.",
+            "next": "end",
+            "new_words": [
+              "fecon_017"
+            ],
+            "accept": [
+              "okay i will do the budget"
+            ]
+          },
+          {
+            "text_en": "Budgets are for poor people.",
+            "text_id": "Anggaran itu untuk orang miskin.",
+            "rating": "rude",
+            "feedback_id": "Terdengar meremehkan pengelolaan keuangan.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "pengajar_budaya_bayu_kelas",
+    "npc": "pengajar_budaya_bayu",
+    "kind": "kelas",
+    "once": false,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Good morning. Today we read a poem. What makes a poem different from a novel?",
+        "npc_id": "Selamat pagi. Hari ini kita membaca puisi. Apa yang membuat puisi berbeda dari novel?",
+        "choices": [
+          {
+            "text_en": "A poem uses rhythm and metaphor, while a novel tells a long story.",
+            "text_id": "Puisi memakai irama dan metafora, sedangkan novel bercerita panjang.",
+            "rating": "best",
+            "feedback_id": "Perbandingan yang jelas dan tepat.",
+            "next": "n2",
+            "new_words": [
+              "fbud_039",
+              "fbud_020"
+            ],
+            "accept": [
+              "a poem uses rhythm and metaphor while a novel tells a long story"
+            ]
+          },
+          {
+            "text_en": "A poem is shorter.",
+            "text_id": "Puisi lebih pendek.",
+            "rating": "ok",
+            "feedback_id": "Benar, coba jelaskan dari sisi gaya bahasanya.",
+            "next": "n2",
+            "new_words": [
+              "fbud_012"
+            ],
+            "accept": [
+              "a poem is shorter"
+            ]
+          },
+          {
+            "text_en": "Poems are useless.",
+            "text_id": "Puisi itu tidak berguna.",
+            "rating": "rude",
+            "feedback_id": "Terdengar meremehkan karya sastra.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. What is the theme of the poem on your desk?",
+        "npc_id": "Bagus. Apa tema puisi yang ada di mejamu?",
+        "choices": [
+          {
+            "text_en": "The theme is love and loss, and the poem uses strong emotion.",
+            "text_id": "Temanya adalah cinta dan kehilangan, dan puisinya memakai emosi yang kuat.",
+            "rating": "best",
+            "feedback_id": "Analisis tema dan emosi yang bagus.",
+            "next": "n3",
+            "new_words": [
+              "fbud_037",
+              "fbud_047"
+            ],
+            "accept": [
+              "the theme is love and loss and the poem uses strong emotion"
+            ]
+          },
+          {
+            "text_en": "The theme is love.",
+            "text_id": "Temanya adalah cinta.",
+            "rating": "ok",
+            "feedback_id": "Benar, tambahkan emosi di dalamnya.",
+            "next": "n3",
+            "new_words": [
+              "fbud_037"
+            ],
+            "accept": [
+              "the theme is love"
+            ]
+          },
+          {
+            "text_en": "I didn't read it, it's too long.",
+            "text_id": "Saya tidak membacanya, terlalu panjang.",
+            "rating": "rude",
+            "feedback_id": "Terdengar tidak menghargai tugas kelas.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Excellent. Write a critique of one short poem for next week.",
+        "npc_id": "Bagus sekali. Tulis kritik untuk satu puisi pendek minggu depan.",
+        "choices": [
+          {
+            "text_en": "I will write a critique and share my interpretation.",
+            "text_id": "Saya akan menulis kritik dan membagikan interpretasi saya.",
+            "rating": "best",
+            "feedback_id": "Rencana yang jelas untuk tugas kritik.",
+            "next": "end",
+            "new_words": [
+              "fbud_050",
+              "fbud_030"
+            ],
+            "accept": [
+              "i will write a critique and share my interpretation"
+            ]
+          },
+          {
+            "text_en": "Okay, I will write a critique.",
+            "text_id": "Oke, saya akan menulis kritik.",
+            "rating": "ok",
+            "feedback_id": "Benar, sopan.",
+            "next": "end",
+            "new_words": [
+              "fbud_050"
+            ],
+            "accept": [
+              "okay i will write a critique"
+            ]
+          },
+          {
+            "text_en": "Critiques are unnecessary.",
+            "text_id": "Kritik itu tidak perlu.",
+            "rating": "rude",
+            "feedback_id": "Tidak sesuai dengan tujuan kelas.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "pengajar_filsafat_laras_kelas",
+    "npc": "pengajar_filsafat_laras",
+    "kind": "kelas",
+    "once": false,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Good afternoon. Today we discuss truth and reason. Can you tell me how to argue well?",
+        "npc_id": "Selamat siang. Hari ini kita membahas kebenaran dan nalar. Bisakah kamu menjelaskan cara berargumen dengan baik?",
+        "choices": [
+          {
+            "text_en": "I should give clear evidence and a strong premise.",
+            "text_id": "Saya harus memberi bukti yang jelas dan premis yang kuat.",
+            "rating": "best",
+            "feedback_id": "Jawaban yang tepat, menyebut bukti dan premis.",
+            "next": "n2",
+            "new_words": [
+              "ffil_036",
+              "ffil_030"
+            ],
+            "accept": [
+              "i should give clear evidence and a strong premise"
+            ]
+          },
+          {
+            "text_en": "I should use logic.",
+            "text_id": "Saya harus memakai logika.",
+            "rating": "ok",
+            "feedback_id": "Benar, tambahkan contohnya.",
+            "next": "n2",
+            "new_words": [
+              "ffil_011"
+            ],
+            "accept": [
+              "i should use logic"
+            ]
+          },
+          {
+            "text_en": "Arguments are useless, just be quiet.",
+            "text_id": "Argumen itu tidak berguna, diam saja.",
+            "rating": "rude",
+            "feedback_id": "Terdengar tidak sesuai dengan diskusi kelas.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. Watch out for fallacies. Give me one question you would ask.",
+        "npc_id": "Bagus. Waspadai kesalahan berpikir. Berikan satu pertanyaan yang akan kamu ajukan.",
+        "choices": [
+          {
+            "text_en": "Is freedom always good, or does it need responsibility?",
+            "text_id": "Apakah kebebasan selalu baik, atau memerlukan tanggung jawab?",
+            "rating": "best",
+            "feedback_id": "Pertanyaan filosofis yang tajam.",
+            "next": "n3",
+            "new_words": [
+              "ffil_023",
+              "ffil_047"
+            ],
+            "accept": [
+              "is freedom always good or does it need responsibility"
+            ]
+          },
+          {
+            "text_en": "What is truth?",
+            "text_id": "Apa itu kebenaran?",
+            "rating": "ok",
+            "feedback_id": "Pertanyaan yang bagus, coba buat lebih spesifik.",
+            "next": "n3",
+            "new_words": [
+              "ffil_013"
+            ],
+            "accept": [
+              "what is truth"
+            ]
+          },
+          {
+            "text_en": "I don't ask questions, I accept everything.",
+            "text_id": "Saya tidak bertanya, saya menerima semuanya.",
+            "rating": "rude",
+            "feedback_id": "Bertentangan dengan semangat berpikir kritis.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Thank you. Remember, doubt is the start of wisdom. Keep thinking critically.",
+        "npc_id": "Terima kasih. Ingat, keraguan adalah awal dari kebijaksanaan. Teruslah berpikir kritis.",
+        "choices": [
+          {
+            "text_en": "Thank you, Dr. Widya. I will keep questioning and thinking critically.",
+            "text_id": "Terima kasih, Dr. Widya. Saya akan terus bertanya dan berpikir kritis.",
+            "rating": "best",
+            "feedback_id": "Komitmen yang bagus untuk belajar.",
+            "next": "end",
+            "new_words": [
+              "ffil_034",
+              "ffil_020"
+            ],
+            "accept": [
+              "thank you dr widya i will keep questioning and thinking critically"
+            ]
+          },
+          {
+            "text_en": "Okay, thank you.",
+            "text_id": "Oke, terima kasih.",
+            "rating": "ok",
+            "feedback_id": "Sopan, tapi bisa lebih jelas.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "okay thank you"
+            ]
+          },
+          {
+            "text_en": "Philosophy is a waste of time.",
+            "text_id": "Filsafat itu membuang waktu.",
+            "rating": "rude",
+            "feedback_id": "Terdengar meremehkan materi kelas.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  }
+]

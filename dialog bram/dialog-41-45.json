@@ -1,0 +1,122 @@
+{
+  "npc": "Bram",
+  "lokasi": "Blue Heron Cafe, Pasar District",
+  "format": "Bram bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Bram membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "D41", "bab": "Confessions", "judul": "The Final Goal",
+      "giliran": [
+        {"bram": {"en": "What do you think is the final goal of money?", "id": "Menurutmu, apa tujuan akhir dari uang?"},
+         "pilihan": [
+           {"en": "Freedom and happiness in the life I want.", "kualitas": "best", "balasan": {"en": "Yes. Money is a tool for the life, not the goal itself.", "id": "Ya. Uang adalah alat untuk hidup, bukan tujuan itu sendiri."}},
+           {"en": "Being rich.", "kualitas": "ok", "balasan": {"en": "Being rich is a means. Ask what it allows you to do.", "id": "Menjadi kaya itu sarana. Tanyakan apa yang memungkinkan kamu lakukan."}},
+           {"en": "Having more than others.", "kualitas": "poor", "balasan": {"en": "Comparison rarely brings lasting happiness.", "id": "Membandingkan jarang membawa kebahagiaan yang bertahan lama."}}
+         ]},
+        {"bram": {"en": "Does this purchase buy freedom, or only status?", "id": "Apakah pembelian ini membeli kebebasan, atau hanya status?"},
+         "pilihan": [
+           {"en": "I'll ask that before every big spending decision.", "kualitas": "best", "balasan": {"en": "Excellent habit. Keep asking that question.", "id": "Kebiasaan yang bagus sekali. Terus tanyakan pertanyaan itu."}},
+           {"en": "It depends on my mood.", "kualitas": "ok", "balasan": {"en": "Moods change fast. Use a clear question instead.", "id": "Suasana hati cepat berubah. Gunakan pertanyaan yang jelas."}},
+           {"en": "Status matters most.", "kualitas": "poor", "balasan": {"en": "Status fades. Freedom usually lasts longer.", "id": "Status cepat memudar. Kebebasan biasanya lebih awet."}}
+         ]},
+        {"bram": {"en": "What's the best way to remember this lesson?", "id": "Apa cara terbaik untuk mengingat pelajaran ini?"},
+         "pilihan": [
+           {"en": "Keep returning to my why, not just my numbers.", "kualitas": "best", "balasan": {"en": "Good. Your why keeps your numbers meaningful.", "id": "Bagus. Alasanmu membuat angka-angkamu punya makna."}},
+           {"en": "Write it down once and forget it.", "kualitas": "ok", "balasan": {"en": "Writing helps, but revisit it often.", "id": "Menulis memang membantu, tapi tinjau ulang sering-sering."}},
+           {"en": "Money is everything.", "kualitas": "poor", "balasan": {"en": "Money is powerful, but it serves your life, not the other way around.", "id": "Uang itu kuat, tapi ia melayani hidupmu, bukan sebaliknya."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D42", "bab": "Confessions", "judul": "Bram's Mistake (2008)",
+      "giliran": [
+        {"bram": {"en": "I made a big money mistake once. Would you like to hear about it?", "id": "Dulu saya pernah membuat kesalahan besar soal uang. Mau dengar ceritanya?"},
+         "pilihan": [
+           {"en": "Yes, I'd like to learn from your experience.", "kualitas": "best", "balasan": {"en": "In 2008, I panicked and sold my investments near the bottom. I missed much of the recovery.", "id": "Tahun 2008, saya panik dan menjual investasi saya dekat titik terendah. Saya melewatkan sebagian besar pemulihannya."}},
+           {"en": "Sure, go on.", "kualitas": "ok", "balasan": {"en": "In 2008, I panicked and sold near the bottom, and I missed much of the recovery.", "id": "Tahun 2008, saya panik dan menjual dekat titik terendah, lalu melewatkan sebagian besar pemulihannya."}},
+           {"en": "No, I don't care about your mistakes.", "kualitas": "poor", "balasan": {"en": "That's fine. Still, mistakes teach powerful lessons.", "id": "Tidak apa-apa. Tapi kesalahan sering mengajarkan pelajaran yang kuat."}}
+         ]},
+        {"bram": {"en": "So what do you think I learned from it?", "id": "Jadi, menurutmu apa yang saya pelajari dari kejadian itu?"},
+         "pilihan": [
+           {"en": "That I need a plan written down before a crisis.", "kualitas": "best", "balasan": {"en": "Exactly. Feelings change fast. A written plan stays steady.", "id": "Tepat sekali. Perasaan berubah cepat. Rencana tertulis tetap stabil."}},
+           {"en": "Never invest again.", "kualitas": "ok", "balasan": {"en": "The lesson isn't to stop. It's to prepare better.", "id": "Pelajarannya bukan berhenti. Melainkan bersiap lebih baik."}},
+           {"en": "That I'm bad with money.", "kualitas": "poor", "balasan": {"en": "One mistake doesn't define you. The lesson matters more.", "id": "Satu kesalahan tidak mendefinisikan dirimu. Pelajarannya yang lebih penting."}}
+         ]},
+        {"bram": {"en": "So what will you do with this lesson?", "id": "Jadi, apa yang akan kamu lakukan dengan pelajaran ini?"},
+         "pilihan": [
+           {"en": "Write my own plan before any big market move.", "kualitas": "best", "balasan": {"en": "Great. Preparation protects you from your own emotions.", "id": "Bagus. Persiapan melindungimu dari emosimu sendiri."}},
+           {"en": "Watch the news carefully.", "kualitas": "ok", "balasan": {"en": "Watching is fine, but a written plan works better.", "id": "Mengamati boleh saja, tapi rencana tertulis jauh lebih efektif."}},
+           {"en": "Avoid all risks forever.", "kualitas": "poor", "balasan": {"en": "Avoiding all risk can also keep you from growing.", "id": "Menghindari semua risiko juga bisa membuatmu tidak bertumbuh."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D43", "bab": "Pembuka", "judul": "Welcome to Blue Heron Cafe",
+      "giliran": [
+        {"bram": {"en": "Hello! I'm Bram, the money coach here at the cafe. Would you like to sit down?", "id": "Halo! Saya Bram, coach keuangan di kafe ini. Mau duduk dulu?"},
+         "pilihan": [
+           {"en": "Yes, I'd like to understand money better.", "kualitas": "best", "balasan": {"en": "Good. Let's start with a question, not a spreadsheet.", "id": "Bagus. Kita mulai dengan pertanyaan, bukan spreadsheet."}},
+           {"en": "Maybe. What do you exactly do?", "kualitas": "ok", "balasan": {"en": "I help people build healthy money habits, one conversation at a time.", "id": "Saya membantu orang membangun kebiasaan uang yang sehat, satu percakapan demi satu."}},
+           {"en": "No, I'm just here for coffee.", "kualitas": "poor", "balasan": {"en": "Enjoy your coffee. The offer stands whenever you're curious.", "id": "Nikmati kopimu. Tawaran ini tetap berlaku kapan pun kamu penasaran."}}
+         ]},
+        {"bram": {"en": "What do you want money to do for you?", "id": "Kamu ingin uang melakukan apa untukmu?"},
+         "pilihan": [
+           {"en": "Help me feel secure and have more freedom.", "kualitas": "best", "balasan": {"en": "A beautiful goal. Security and freedom are strong anchors.", "id": "Tujuan yang indah. Rasa aman dan kebebasan adalah jangkar yang kuat."}},
+           {"en": "Make me rich.", "kualitas": "ok", "balasan": {"en": "Rich can be a goal, but ask what being rich should allow you to do.", "id": "Kaya bisa jadi tujuan, tapi tanyakan apa yang seharusnya bisa kamu lakukan jika sudah kaya."}},
+           {"en": "I have no idea.", "kualitas": "poor", "balasan": {"en": "That's honest. We can figure it out together.", "id": "Itu jujur. Kita bisa mencarinya bersama."}}
+         ]},
+        {"bram": {"en": "So where should we start?", "id": "Jadi, dari mana kita sebaiknya mulai?"},
+         "pilihan": [
+           {"en": "With my current habits and where I want to go.", "kualitas": "best", "balasan": {"en": "Perfect. We'll map your habits and your goals together.", "id": "Sempurna. Kita petakan kebiasaan dan tujuanmu bersama-sama."}},
+           {"en": "With the best investment.", "kualitas": "ok", "balasan": {"en": "Investments matter, but habits usually come first.", "id": "Investasi itu penting, tapi kebiasaan biasanya datang lebih dulu."}},
+           {"en": "Let's skip it and just buy something.", "kualitas": "poor", "balasan": {"en": "Let's not rush. Good decisions need a little patience.", "id": "Jangan terburu-buru. Keputusan yang baik butuh sedikit kesabaran."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D44", "bab": "Pembuka", "judul": "Twenty Years",
+      "giliran": [
+        {"bram": {"en": "I've been a financial coach for twenty years. Want to know what I learned first?", "id": "Saya sudah dua puluh tahun menjadi financial coach. Mau tahu apa yang pertama kali saya pelajari?"},
+         "pilihan": [
+           {"en": "Yes, what did you learn?", "kualitas": "best", "balasan": {"en": "I started as a bank teller, and I learned most from clients' stories.", "id": "Saya mulai sebagai teller bank, dan paling banyak belajar dari cerita para klien."}},
+           {"en": "Sure.", "kualitas": "ok", "balasan": {"en": "My first lessons came from many clients' stories at the bank counter.", "id": "Pelajaran pertama saya datang dari cerita banyak klien di meja teller."}},
+           {"en": "Not really, it sounds boring.", "kualitas": "poor", "balasan": {"en": "Fair. But these stories are the reason I do this work.", "id": "Wajar. Tapi cerita-cerita inilah alasan saya melakukan pekerjaan ini."}}
+         ]},
+        {"bram": {"en": "So what's the biggest lesson?", "id": "Jadi, apa pelajaran terbesarnya?"},
+         "pilihan": [
+           {"en": "That money is about behavior more than knowledge.", "kualitas": "best", "balasan": {"en": "Exactly. Most people know what to do. The hard part is doing it.", "id": "Tepat sekali. Kebanyakan orang tahu apa yang harus dilakukan. Yang sulit adalah melakukannya."}},
+           {"en": "That you need a lot of money.", "kualitas": "ok", "balasan": {"en": "Money helps, but behavior decides the outcome more often.", "id": "Uang memang membantu, tapi perilaku lebih sering menentukan hasil."}},
+           {"en": "That everyone is a bad investor.", "kualitas": "poor", "balasan": {"en": "Not true. Many people simply lack a good habit system.", "id": "Itu tidak benar. Banyak orang hanya belum punya sistem kebiasaan yang baik."}}
+         ]},
+        {"bram": {"en": "Then what's the hardest part?", "id": "Lalu, apa bagian yang paling sulit?"},
+         "pilihan": [
+           {"en": "Actually doing what I already know.", "kualitas": "best", "balasan": {"en": "Yes. Small habits make that easier, step by step.", "id": "Ya. Kebiasaan kecil membuat itu lebih mudah, selangkah demi selangkah."}},
+           {"en": "Finding the right stock.", "kualitas": "ok", "balasan": {"en": "Stock picking is hard, but consistent habits matter more.", "id": "Memilih saham memang sulit, tapi kebiasaan yang konsisten lebih penting."}},
+           {"en": "Knowing nothing about money.", "kualitas": "poor", "balasan": {"en": "Most people know more than they think. The gap is action.", "id": "Kebanyakan orang tahu lebih banyak dari yang mereka kira. Yang kurang adalah tindakan."}}
+         ]}
+      ]
+    },
+    {
+      "id": "D45", "bab": "Pembuka", "judul": "Budget for a Trip",
+      "giliran": [
+        {"bram": {"en": "You want to travel next year, but there's never money left at the end of the month. What should we do?", "id": "Kamu ingin traveling tahun depan, tapi tidak pernah ada sisa uang di akhir bulan. Apa yang sebaiknya kita lakukan?"},
+         "pilihan": [
+           {"en": "Make travel a budget line first, before spending.", "kualitas": "best", "balasan": {"en": "Right. Put your future trip at the front, not the leftover.", "id": "Benar. Taruh perjalananmu di depan, bukan sebagai sisa."}},
+           {"en": "Spend less on coffee.", "kualitas": "ok", "balasan": {"en": "Cutting coffee can help, but the bigger change is paying yourself first.", "id": "Mengurangi kopi bisa membantu, tapi perubahan yang lebih besar adalah membayar dirimu sendiri lebih dulu."}},
+           {"en": "Borrow money for the trip.", "kualitas": "poor", "balasan": {"en": "Borrowing for a trip can leave you paying long after the fun ends.", "id": "Berutang untuk perjalanan bisa membuatmu membayar lama setelah kesenangannya habis."}}
+         ]},
+        {"bram": {"en": "So how much should go to travel each month?", "id": "Jadi, berapa yang sebaiknya masuk ke dana perjalanan setiap bulan?"},
+         "pilihan": [
+           {"en": "An amount I can keep without stress.", "kualitas": "best", "balasan": {"en": "Good. A realistic amount beats an ambitious one you abandon.", "id": "Bagus. Jumlah yang realistis lebih baik daripada jumlah ambisius yang akhirnya ditinggalkan."}},
+           {"en": "As much as possible, starting now.", "kualitas": "ok", "balasan": {"en": "Ambitious is fine, but start with a number you can sustain.", "id": "Ambisius boleh saja, tapi mulailah dengan angka yang bisa kamu jaga."}},
+           {"en": "Zero, I'll travel when I'm older.", "kualitas": "poor", "balasan": {"en": "Your future self may want to travel now too, so plan a little.", "id": "Dirimu di masa depan mungkin juga ingin jalan-jalan sekarang, jadi rencanakan sedikit."}}
+         ]},
+        {"bram": {"en": "What's the best habit to make it happen?", "id": "Apa kebiasaan terbaik agar itu benar-benar terjadi?"},
+         "pilihan": [
+           {"en": "Set an automatic transfer on payday.", "kualitas": "best", "balasan": {"en": "Yes. Automation makes your future self a priority.", "id": "Ya. Otomatisasi membuat dirimu di masa depan menjadi prioritas."}},
+           {"en": "Remember to save when I have time.", "kualitas": "ok", "balasan": {"en": "Memory is unreliable. Automate it.", "id": "Ingatan itu tidak bisa diandalkan. Otomatiskan saja."}},
+           {"en": "Put it on a credit card.", "kualitas": "poor", "balasan": {"en": "Credit for travel can cost much more than the trip itself.", "id": "Kredit untuk perjalanan bisa jauh lebih mahal daripada perjalanannya sendiri."}}
+         ]}
+      ]
+    }
+  ]
+}

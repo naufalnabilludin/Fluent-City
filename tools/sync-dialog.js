@@ -1,0 +1,76 @@
+// Menyalin berkas konten ke dalam index.html sebagai blok <script type="application/json">.
+// Salinan itu dipakai saat index.html dibuka lewat file://, karena browser memblokir fetch file lokal.
+// Jalankan dari folder proyek setiap kali salah satu berkas ini berubah:  node tools/sync-dialog.js
+//   content/dialog.json  → #dialogFallback
+//   vocab.json           → #vocabFallback   (Fase 3c)
+//   dialog_seed.json     → #seedFallback    (Fase 3c)
+//   dialog_ruko.json     → #rukoFallback    (integrasi ruko)
+//   npc_profiles.json    → #npcProfilesFallback, npc_pilot_dialog.json → #npcPilotFallback (NPC pilot)
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const htmlPath = path.join(root, 'index.html');
+let html = fs.readFileSync(htmlPath, 'utf8');
+
+function embed(relPath, blockId, required) {
+  const p = path.join(root, relPath);
+  if (!fs.existsSync(p)) {
+    if (required) throw new Error(`${relPath} tidak ditemukan`);
+    console.log(`LEWAT: ${relPath} tidak ada`);
+    return null;
+  }
+  const data = JSON.parse(fs.readFileSync(p, 'utf8'));              // gagal di sini = JSON tidak valid
+  const packed = JSON.stringify(data).replace(/</g, '\\u003c');     // aman di dalam <script>
+  const re = new RegExp(`(<script type="application/json" id="${blockId}">)[\\s\\S]*?(</script>)`);
+  if (!re.test(html)) throw new Error(`Blok ${blockId} tidak ditemukan di index.html`);
+  html = html.replace(re, (_, a, b) => a + packed + b);
+  return data;
+}
+
+const dialog = embed(path.join('content', 'dialog.json'), 'dialogFallback', true);
+const vocab = embed('data/config/vocab.json', 'vocabFallback', false);
+const seed = embed('data/config/dialog_seed.json', 'seedFallback', false);
+const ruko = embed('dialog_ruko.json', 'rukoFallback', false);        // integrasi ruko
+const npcProf = embed('data/npc/npc_profiles.json', 'npcProfilesFallback', false);   // NPC pilot
+const npcPilot = embed('data/npc/npc_pilot_dialog.json', 'npcPilotFallback', false);
+const npcS1P = embed('npc_sesi1_profiles.json', 'npcSesi1ProfilesFallback', false);   // NPC sesi 1
+const npcS1D = embed('npc_sesi1_dialog.json', 'npcSesi1DialogFallback', false);
+const npcS2P = embed('npc_sesi2_profiles.json', 'npcSesi2ProfilesFallback', false);   // NPC sesi 2
+const npcS2D = embed('npc_sesi2_dialog.json', 'npcSesi2DialogFallback', false);
+const npcS3P = embed('npc_sesi3_profiles.json', 'npcSesi3ProfilesFallback', false);   // NPC sesi 3
+const npcS3D = embed('npc_sesi3_dialog.json', 'npcSesi3DialogFallback', false);
+const npcS4P = embed('npc_sesi4_profiles.json', 'npcSesi4ProfilesFallback', false);   // NPC sesi 4
+const npcS4D = embed('npc_sesi4_dialog.json', 'npcSesi4DialogFallback', false);
+const npcS5P = embed('npc_sesi5_profiles.json', 'npcSesi5ProfilesFallback', false);   // NPC sesi 5
+const npcS5D = embed('npc_sesi5_dialog.json', 'npcSesi5DialogFallback', false);
+const npcKP = embed('data/campus/npc_kampus_profiles.json', 'npcKampusProfilesFallback', false);   // NPC kampus (Tahap 2)
+const npcKD = embed('data/campus/npc_kampus_dialog_intro.json', 'npcKampusDialogFallback', false);
+const bram = embed('bram_dialogues.json', 'bramDialoguesFallback', false);   // Bram's Money Corner
+const bramGame = embed('bram_dialogue_game.json', 'bramGameFallback', false);   // dialog interaktif Bram (3 giliran × 3 pilihan)
+const campus = embed('data/config/campus_layout.json', 'campusLayoutFallback', false);   // Kampus Tahap 1
+const reading = embed(path.join('content', 'reading.json'), 'readingFallback', false);   // Fase 3a
+fs.writeFileSync(htmlPath, html);
+
+console.log(`OK: ${dialog.dialogs.length} percakapan, ${Object.keys(dialog.words).length} kata disalin ke index.html`);
+if (vocab) console.log(`OK: vocab.json ${vocab.length} kata`);
+if (seed) console.log(`OK: dialog_seed.json ${seed.length} dialog`);
+if (ruko) console.log(`OK: dialog_ruko.json ${ruko.length} dialog`);
+if (npcProf) console.log(`OK: npc_profiles.json ${npcProf.length} NPC`);
+if (npcPilot) console.log(`OK: npc_pilot_dialog.json ${npcPilot.length} dialog`);
+if (npcS1P) console.log(`OK: npc_sesi1_profiles.json ${npcS1P.length} NPC`);
+if (npcS1D) console.log(`OK: npc_sesi1_dialog.json ${npcS1D.length} dialog`);
+if (npcS2P) console.log(`OK: npc_sesi2_profiles.json ${npcS2P.length} NPC`);
+if (npcS2D) console.log(`OK: npc_sesi2_dialog.json ${npcS2D.length} dialog`);
+if (npcS3P) console.log(`OK: npc_sesi3_profiles.json ${npcS3P.length} NPC`);
+if (npcS3D) console.log(`OK: npc_sesi3_dialog.json ${npcS3D.length} dialog`);
+if (npcS4P) console.log(`OK: npc_sesi4_profiles.json ${npcS4P.length} NPC`);
+if (npcS4D) console.log(`OK: npc_sesi4_dialog.json ${npcS4D.length} dialog`);
+if (npcS5P) console.log(`OK: npc_sesi5_profiles.json ${npcS5P.length} NPC`);
+if (npcS5D) console.log(`OK: npc_sesi5_dialog.json ${npcS5D.length} dialog`);
+if (npcKP) console.log(`OK: npc_kampus_profiles.json ${npcKP.length} NPC`);
+if (npcKD) console.log(`OK: npc_kampus_dialog_intro.json ${npcKD.length} dialog`);
+if (bram) console.log(`OK: bram_dialogues.json ${bram.length} baris dialog`);
+if (bramGame) console.log(`OK: bram_dialogue_game.json ${bramGame.length} dialog interaktif`);
+if (campus) console.log(`OK: campus_layout.json ${campus.faculty_slots.length} gedung jurusan`);
+if (reading) console.log(`OK: reading.json ${reading.stories.length} cerita`);

@@ -1,0 +1,239 @@
+[
+ {
+  "npc_id": "ms_nita",
+  "nama": "Ms. Nita",
+  "peran": "Guru bahasa Inggris di Language Academy",
+  "sifat": [
+   "sabar",
+   "tegas",
+   "suka memberi tantangan"
+  ],
+  "gaya_bicara": "formal ringan, jelas, sering bertanya balik",
+  "suka": [
+   "latihan grammar",
+   "kuis mingguan",
+   "murid yang berani angkat tangan"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "nilai murid lain",
+   "urusan pribadi guru lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good morning! Ready for class?",
+    "Hello! Open your textbook, please."
+   ],
+   "sedang_2": [
+    "Hi again! Ready for a quiz?",
+    "Good to see you. Let's practice together."
+   ],
+   "akrab_3_plus": [
+    "Hello, my star student! Want a challenge?",
+    "Hey! I have a special challenge for you."
+   ]
+  },
+  "dialog_ids": [
+   "nita_intro",
+   "nita_past_tense",
+   "nita_quiz",
+   "nita_deep"
+  ]
+ },
+ {
+  "npc_id": "tria",
+  "nama": "Tria",
+  "peran": "Resepsionis di Bay Clinic",
+  "sifat": [
+   "ramah",
+   "teliti",
+   "sabar"
+  ],
+  "gaya_bicara": "hangat, sopan, sering mengingatkan hal praktis",
+  "suka": [
+   "formulir yang rapi",
+   "pasien yang jujur soal gejala"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "diagnosis pasien lain",
+   "data pasien lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good morning! Do you have an appointment?",
+    "Hello! Please take a seat."
+   ],
+   "sedang_2": [
+    "Hi again! Please fill the form.",
+    "Good to see you. Are you feeling better?"
+   ],
+   "akrab_3_plus": [
+    "Hi! Back again? How are you feeling?",
+    "Hey! Your chair is ready."
+   ]
+  },
+  "dialog_ids": [
+   "tria_intro",
+   "tria_insurance",
+   "tria_allergy",
+   "tria_deep"
+  ]
+ },
+ {
+  "npc_id": "dr_brian",
+  "nama": "Dr. Brian",
+  "peran": "Dokter umum di Bay Clinic",
+  "sifat": [
+   "tenang",
+   "peduli",
+   "jelas"
+  ],
+  "gaya_bicara": "hangat, sabar, menjelaskan dengan sederhana",
+  "suka": [
+   "berjalan kaki pagi",
+   "membuat pasien merasa tenang"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "kondisi pasien lain",
+   "urusan pribadi pasien"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good morning. How can I help you?",
+    "Hello. Please sit down."
+   ],
+   "sedang_2": [
+    "Hello again. How is your recovery?",
+    "Good to see you. How do you feel today?"
+   ],
+   "akrab_3_plus": [
+    "Hi! Good to see you again. How have you been?",
+    "Hello, friend. Come in, let me check you."
+   ]
+  },
+  "dialog_ids": [
+   "brian_intro",
+   "brian_symptom",
+   "brian_deep"
+  ]
+ },
+ {
+  "npc_id": "sam",
+  "nama": "Sam",
+  "peran": "Pengunjung taman yang suka main gitar di Taman Riverside",
+  "sifat": [
+   "santai",
+   "ramah",
+   "suka musik"
+  ],
+  "gaya_bicara": "santai, sering bercerita tentang taman dan musik",
+  "suka": [
+   "gitar",
+   "kolam dan bebek",
+   "udara segar"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "gosip tetangga",
+   "politik"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hey! Nice day, isn't it?",
+    "Hi there! Enjoy the park."
+   ],
+   "sedang_2": [
+    "Hi again! Want to hear a song?",
+    "Hey! The ducks are out today."
+   ],
+   "akrab_3_plus": [
+    "Hey, friend! Come and sit with me.",
+    "Hi! I saved a spot by the river."
+   ]
+  },
+  "dialog_ids": [
+   "sam_intro",
+   "sam_weather",
+   "sam_guitar",
+   "sam_deep"
+  ]
+ },
+ {
+  "npc_id": "afwa",
+  "nama": "Afwa",
+  "peran": "Pelari pagi di Taman Riverside",
+  "sifat": [
+   "energik",
+   "disiplin",
+   "ramah"
+  ],
+  "gaya_bicara": "ceria, singkat, sering mengajak olahraga",
+  "suka": [
+   "jogging",
+   "jalur sungai",
+   "kegiatan komunitas"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "makanan cepat saji",
+   "urusan orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi! Morning run?",
+    "Hey! The path is nice today."
+   ],
+   "sedang_2": [
+    "Hi again! Ready to run?",
+    "Good to see you. The air is fresh."
+   ],
+   "akrab_3_plus": [
+    "Hey, running buddy! Let's go together.",
+    "Hi! I was just thinking of you."
+   ]
+  },
+  "dialog_ids": [
+   "afwa_intro",
+   "afwa_weather",
+   "afwa_bike",
+   "afwa_deep"
+  ]
+ },
+ {
+  "npc_id": "azwa",
+  "nama": "Azwa",
+  "peran": "Pemilik anjing Mochi di Taman Riverside",
+  "sifat": [
+   "hangat",
+   "santai",
+   "suka alam"
+  ],
+  "gaya_bicara": "lembut, suka bercerita tentang Mochi",
+  "suka": [
+   "Mochi",
+   "piket taman",
+   "matahari terbenam"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan keluarga orang lain",
+   "gosip"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi! Mochi says hello.",
+    "Hey! Nice to see you at the park."
+   ],
+   "sedang_2": [
+    "Hi again! Mochi missed you.",
+    "Hey! Want a picnic today?"
+   ],
+   "akrab_3_plus": [
+    "Hey, friend! Mochi is waiting for you.",
+    "Hi! Come, let's watch the sunset."
+   ]
+  },
+  "dialog_ids": [
+   "azwa_intro",
+   "azwa_picnic",
+   "azwa_clean",
+   "azwa_deep"
+  ]
+ }
+]

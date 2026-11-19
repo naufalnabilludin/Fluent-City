@@ -1,0 +1,298 @@
+[
+  {
+    "npc_id": "rektor_hendrik",
+    "nama": "Prof. Hendrik Santoso",
+    "peran": "Rektor Fluent University",
+    "sifat": [
+      "tegas",
+      "sopan",
+      "berwibawa"
+    ],
+    "gaya_bicara": "formal, tenang, singkat",
+    "suka": [
+      "rapat yang tertib",
+      "jawaban yang jelas dan jujur",
+      "mahasiswa yang datang tepat waktu"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "gosip kampus",
+      "detail keuangan pribadi mahasiswa"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Good morning. Please, have a seat.",
+        "How may I help you?"
+      ],
+      "sedang_2": [
+        "Good to see you again. How are your studies?",
+        "I have a few minutes. Go ahead."
+      ],
+      "akrab_3_plus": [
+        "Ah, my most diligent student. Come in.",
+        "Let's talk briefly before the meeting."
+      ]
+    },
+    "dialog_ids": [
+      "rektor_hendrik_intro"
+    ]
+  },
+  {
+    "npc_id": "wakil_rektor_ayu",
+    "nama": "Dr. Ayu Lestari",
+    "peran": "Wakil Rektor Bidang Kemahasiswaan",
+    "sifat": [
+      "ramah",
+      "teliti",
+      "cepat tanggap"
+    ],
+    "gaya_bicara": "santai tapi rapi, sering menanyakan dokumen",
+    "suka": [
+      "jadwal yang tertib",
+      "mahasiswa yang menyiapkan berkas lengkap",
+      "kopi tanpa gula"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "keputusan rektor sebelum diumumkan",
+      "nilai ujian mahasiswa"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hello, I'm Dr. Lestari.",
+        "Do you have your papers ready?"
+      ],
+      "sedang_2": [
+        "Welcome back. Did you get the form?",
+        "Good to see you. What do you need today?"
+      ],
+      "akrab_3_plus": [
+        "You're always so prepared! Come in.",
+        "Sit down, let's go through your file together."
+      ]
+    },
+    "dialog_ids": [
+      "wakil_rektor_ayu_intro"
+    ]
+  },
+  {
+    "npc_id": "dosen_komunikasi_reza",
+    "nama": "Dr. Reza Pradipta",
+    "peran": "Dosen Komunikasi, Gedung Komunikasi",
+    "sifat": [
+      "tegas",
+      "cepat",
+      "suka memberi contoh"
+    ],
+    "gaya_bicara": "lugas, banyak contoh dari iklan dan berita",
+    "suka": [
+      "presentasi yang jelas",
+      "contoh iklan yang kreatif",
+      "diskusi singkat"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "gosip selebritas",
+      "politik praktis partai"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hello! I'm Dr. Pradipta.",
+        "Ready for a quick lesson?"
+      ],
+      "sedang_2": [
+        "Good, you're back. Show me your draft.",
+        "Let's talk about your last presentation."
+      ],
+      "akrab_3_plus": [
+        "You're my best speaker! Let's rehearse.",
+        "Want a challenge today?"
+      ]
+    },
+    "dialog_ids": [
+      "dosen_komunikasi_reza_intro"
+    ]
+  },
+  {
+    "npc_id": "dosen_psikologi_nadia",
+    "nama": "Dr. Nadia Firdaus",
+    "peran": "Dosen Psikologi, Gedung Psikologi",
+    "sifat": [
+      "hangat",
+      "sabar",
+      "pendengar yang baik"
+    ],
+    "gaya_bicara": "lembut, banyak bertanya, tidak menghakimi",
+    "suka": [
+      "teh hangat",
+      "buku bacaan di rak",
+      "percakapan yang jujur"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "diagnosis pribadi mahasiswa",
+      "urusan keluarga mahasiswa"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hello, welcome to the psychology building.",
+        "How are you feeling today?"
+      ],
+      "sedang_2": [
+        "Good to see you again. How have you been?",
+        "Did you try the breathing exercise?"
+      ],
+      "akrab_3_plus": [
+        "I'm glad you came back. Sit, please.",
+        "You've made real progress, I think."
+      ]
+    },
+    "dialog_ids": [
+      "dosen_psikologi_nadia_intro"
+    ]
+  },
+  {
+    "npc_id": "dosen_antropologi_teguh",
+    "nama": "Dr. Teguh Wicaksono",
+    "peran": "Dosen Antropologi, Gedung Antropologi",
+    "sifat": [
+      "tenang",
+      "suka bercerita",
+      "menghargai budaya"
+    ],
+    "gaya_bicara": "pelan, sering memakai contoh dari desa",
+    "suka": [
+      "cerita rakyat",
+      "buku catatan lapangan",
+      "tari tradisional"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "rahasia upacara adat yang tertutup",
+      "gosip antarwarga"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Welcome to the anthropology building.",
+        "Do you know what we study here?"
+      ],
+      "sedang_2": [
+        "Welcome back. Did you read the field notes?",
+        "Let me tell you about my village trip."
+      ],
+      "akrab_3_plus": [
+        "My friend! Come, I'll show you the map wall.",
+        "Let's talk about your next fieldwork."
+      ]
+    },
+    "dialog_ids": [
+      "dosen_antropologi_teguh_intro"
+    ]
+  },
+  {
+    "npc_id": "dosen_ekonomi_yuliana",
+    "nama": "Dr. Yuliana Hartono",
+    "peran": "Dosen Ekonomi, Gedung Ekonomi",
+    "sifat": [
+      "analitis",
+      "tegas",
+      "sigap dengan angka"
+    ],
+    "gaya_bicara": "to the point, banyak angka dan contoh harga",
+    "suka": [
+      "grafik harga",
+      "kopi hitam",
+      "diskusi tentang pasar"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "harga saham yang akan naik besok",
+      "isi dompet mahasiswa"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hello, I'm Dr. Hartono.",
+        "Are you ready to talk about prices?"
+      ],
+      "sedang_2": [
+        "You're back! Did you finish the reading?",
+        "Let's check your answer from last time."
+      ],
+      "akrab_3_plus": [
+        "Great to see you. You're my sharpest student!",
+        "Let's look at the market together."
+      ]
+    },
+    "dialog_ids": [
+      "dosen_ekonomi_yuliana_intro"
+    ]
+  },
+  {
+    "npc_id": "dosen_budaya_sekar",
+    "nama": "Dr. Sekar Wulandari",
+    "peran": "Dosen Ilmu Budaya, Gedung Ilmu Budaya",
+    "sifat": [
+      "ekspresif",
+      "hangat",
+      "kreatif"
+    ],
+    "gaya_bicara": "hidup, penuh ekspresi, sering mengutip puisi",
+    "suka": [
+      "puisi",
+      "film lama",
+      "panggung kecil"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "kritik pedas pada karya mahasiswa tanpa alasan",
+      "jadwal pertunjukan yang belum pasti"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hi! I'm Dr. Wulandari.",
+        "Do you like poems or films?"
+      ],
+      "sedang_2": [
+        "Hello again! Did you bring a poem?",
+        "Your story had a strong character, I remember."
+      ],
+      "akrab_3_plus": [
+        "My favorite storyteller is here!",
+        "Come, let's rehearse on the stage."
+      ]
+    },
+    "dialog_ids": [
+      "dosen_budaya_sekar_intro"
+    ]
+  },
+  {
+    "npc_id": "dosen_filsafat_arman",
+    "nama": "Dr. Arman Halim",
+    "peran": "Dosen Filsafat, Gedung Filsafat",
+    "sifat": [
+      "sabar",
+      "kritis",
+      "suka bertanya balik"
+    ],
+    "gaya_bicara": "tenang, sering bertanya balik sebelum menjawab",
+    "suka": [
+      "perdebatan sehat",
+      "catur",
+      "lilin di meja"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "jawaban final untuk semua pertanyaan",
+      "hasil pertandingan catur hari ini"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hello. What is your question?",
+        "Why do you think you're here?"
+      ],
+      "sedang_2": [
+        "Welcome back. Have you thought about my question?",
+        "Let's test your argument today."
+      ],
+      "akrab_3_plus": [
+        "You always ask the best questions. Sit down.",
+        "Shall we argue about freedom again?"
+      ]
+    },
+    "dialog_ids": [
+      "dosen_filsafat_arman_intro"
+    ]
+  }
+]
