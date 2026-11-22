@@ -773,6 +773,7 @@ function resolveCollisions(pos, vel, radius) {
     let hit = false;
     for (const c of colliders) {
       if (c.off) continue;
+      if (c.lv !== undefined && c.lv !== P.lv) continue;     // collider satu lantai (Fluent Mall): hanya di lantai pemain
       let nx = 0, nz = 0, depth = 0;
       if (c.type === 'box') {
         const cx = clamp(pos.x, c.minX, c.maxX), cz = clamp(pos.z, c.minZ, c.maxZ);
@@ -1463,11 +1464,13 @@ function addExtra(x, z, yaw, look) {
   extras.push(ch);
   return ch;
 }
-function roomShell(x0, x1, z0, z1, h, wallColor, floorColor) {
+function roomShell(x0, x1, z0, z1, h, wallColor, floorColor, opt = {}) {
   const w = x1 - x0, d = z1 - z0, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
   occluders.push(flat(w + 0.6, d + 0.6, floorColor, cx, 0.01, cz));
+  if (!opt.noCeil) {                                     // mall bertingkat membuat langit-langitnya sendiri (sebagian kaca)
   const ceil = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.6, d + 0.6), mat(0xd9d2c4));
   ceil.rotation.x = Math.PI / 2; ceil.position.set(cx, h, cz); scene.add(ceil); occluders.push(ceil);
+  }
   for (const [x, z, ww, dd] of [[cx, z0 - 0.15, w + 0.6, 0.3], [cx, z1 + 0.15, w + 0.6, 0.3], [x0 - 0.15, cz, 0.3, d], [x1 + 0.15, cz, 0.3, d]]) {
     const m = box(ww, h, dd, wallColor, x, h / 2, z); m.castShadow = false;
     occluders.push(m); addBoxCol(x - ww / 2, x + ww / 2, z - dd / 2, z + dd / 2);
@@ -1481,10 +1484,10 @@ function updateRoomLights() {
   if (key === roomLightsKey) return;
   roomLightsKey = key;
   const o = key ? INTERIOR[key] : null;
-  for (const l of roomLights) l.visible = !!o && Math.abs(l.position.x - o.x) < 20;
+  for (const l of roomLights) l.visible = !!o && Math.abs(l.position.x - o.x) < (o.r || 20);
   for (const l of nightLights) l.visible = !key;     // lampu jalan kota tidak perlu dihitung saat di dalam ruangan
   // di dalam ruangan: jarak pandang pendek (kota dan ruang lain tidak digambar) dan peta bayangan kota tidak dihitung ulang
-  camera.far = key ? 40 : 150; camera.updateProjectionMatrix();
+  camera.far = key ? (o && o.far) || 40 : 150; camera.updateProjectionMatrix();
   renderer.shadowMap.autoUpdate = !key; if (!key) renderer.shadowMap.needsUpdate = true;
 }
 const GLOW_SKY = { emissive: PAL.sky, emissiveIntensity: 0.55 };
@@ -2247,6 +2250,139 @@ function disc(r, color, x, y, z, extra, sx = 1, sz = 1) {
 // ---------- Fluent Mall tahap 1 (PLAN.md 7.4k): bangunan luar, atrium kaca, plaza + air mancur, parkir bertingkat, papan nama ----------
 // Interior dan NPC belum ada: pintu utama hanya menampilkan pesan "belum dibuka" (useDoor, field closed).
 let MALL_SKYBRIDGE = null;                                // TAHAP AKHIR: ujung skybridge ke Skyline Tower = sisi SELATAN mall, ujung barat (data mall.skybridge_anchor). Belum dibangun.
+// ---------- Fluent Mall tahap 2 (PLAN.md 7.4l): 4 lantai bertumpuk, void atrium, lift kaca 4 lantai, 6 eskalator. Belum ada toko/NPC/kosakata ----------
+const MALL_X = 4600;                                      // ruang interior jauh (x lokal -46..46, z lokal -23..23 = ukuran badan mall)
+const MALL_FLOORS = [
+  { floor: 1, name: 'Lantai 1 (Shopping)', short: 'Shopping', built: true, note: '' },
+  { floor: 2, name: 'Lantai 2 (Lifestyle)', short: 'Lifestyle', built: true, note: '' },
+  { floor: 3, name: 'Lantai 3 (Dining)', short: 'Dining', built: true, note: '' },
+  { floor: 4, name: 'Lantai 4 (Entertainment)', short: 'Entertainment', built: true, note: '' },
+];
+const MALL = { ready: false, FH: 4.5, escs: [], lift: null, SPEED: 1.0 };
+function mallCol(x0, x1, z0, z1, lv) { colliders.push({ type: 'box', minX: MALL_X + x0, maxX: MALL_X + x1, minZ: z0, maxZ: z1, lv }); }   // collider satu lantai
+function buildMallInterior(M) {
+  const X = MALL_X, FH = M.floor_h_m || 4.5, NF = M.floors || 4, H = FH * NF, HW = (M.body.x1 - M.body.x0) / 2, HD = (M.body.z1 - M.body.z0) / 2;
+  const VX = (M.atrium.x1 - M.atrium.x0) / 2, VZ = (M.atrium.z1 - M.atrium.z0) / 2;           // void = atrium luar (32 x 18 m)
+  const WALL = 0xefe8dc, FLOOR = [0xd9cbb4, 0xcfd8dc, 0xe2cfb8, 0xd3cbe0], SLAB = 0xd8d0c4, GL = { roughness: 0.08, metalness: 0.2, transparent: true, opacity: 0.32 };
+  MALL.FH = FH; INTERIOR.mall = { x: X, z: 0, r: HW + 6, far: 120 }; PLACE_NAME_EXTRA.mall = MALL_NAME;
+  // --- cangkang: dinding luar setinggi 4 lantai (pola roomShell, tanpa langit-langit) ---
+  roomShell(X - HW, X + HW, -HD, HD, H, WALL, FLOOR[0], { noCeil: true });
+  flat(VX * 2, VZ * 2, 0xf1ebe0, X, 0.02, 0);                                                            // lantai atrium (di bawah void)
+  // --- lantai 2-4: pelat cincin di sekeliling void (lubang sama besar di tiap tingkat) ---
+  const ring = (y, col, th) => {
+    for (const [x0, x1, z0, z1] of [[-HW, -VX, -HD, HD], [VX, HW, -HD, HD], [-VX, VX, -HD, -VZ], [-VX, VX, VZ, HD]]) { const m = box(x1 - x0, th, z1 - z0, col, X + (x0 + x1) / 2, y - th / 2, (z0 + z1) / 2); m.castShadow = false; occluders.push(m); }
+  };
+  for (let L = 1; L < NF; L++) { ring(L * FH, SLAB, 0.4); ring(L * FH + 0.01, FLOOR[L], 0.02); }
+  // --- langit-langit lantai 4: sebagian besar kaca (x -30..30, z -16..16), tepi buram ---
+  const GX = 30, GZ = 16;
+  box(GX * 2, 0.1, GZ * 2, PAL.sky, X, H, 0, null, GL).castShadow = false;
+  for (const [x0, x1, z0, z1] of [[-HW, -GX, -HD, HD], [GX, HW, -HD, HD], [-GX, GX, -HD, -GZ], [-GX, GX, GZ, HD]]) { const m = box(x1 - x0, 0.3, z1 - z0, 0xd9d2c4, X + (x0 + x1) / 2, H + 0.15, (z0 + z1) / 2); m.castShadow = false; occluders.push(m); }
+  for (let x = -GX; x <= GX + 0.01; x += 7.5) box(0.18, 0.18, GZ * 2, PAL.navy, X + x, H - 0.1, 0).castShadow = false;
+  for (let z = -GZ; z <= GZ + 0.01; z += 8) box(GX * 2, 0.18, 0.18, PAL.navy, X, H - 0.1, z).castShadow = false;
+  // --- lampu: dua per lantai ---
+  for (let L = 0; L < NF; L++) { roomLight(X - 28, L * FH + FH - 0.6, 0); roomLight(X + 28, L * FH + FH - 0.6, 0); }
+  // --- pintu masuk/keluar (lantai 1, tengah dinding selatan) ---
+  box(4.4, 3.2, 0.14, PAL.navy, X, 1.6, HD - 0.04).castShadow = false; box(4.0, 3.0, 0.1, PAL.sky, X, 1.5, HD - 0.08, null, GLOW_SKY).castShadow = false;
+  plaque('Keluar · Exit', 2.4, 0.4, X, 3.5, HD - 0.12, Math.PI, '#2A9D8F', '#FFF8EE'); marker(X, 3.0, HD - 0.5);
+  // --- eskalator: naik di tepi utara void, turun di tepi selatan, berurutan dengan bordes di antaranya ---
+  const SW = 1.6, ZN = -VZ + SW / 2, ZS = VZ - SW / 2, LD = 2, RUN = (VX * 2 - LD * 2) / 3;
+  const xs = [-VX, -VX + RUN, -VX + RUN + LD, -VX + RUN * 2 + LD, -VX + RUN * 2 + LD * 2, VX];      // ujung eskalator dan bordes sepanjang x
+  const defs = [
+    { id: 1, from: xs[0], to: xs[1], zc: ZN, lvS: 0, lvE: 1 }, { id: 2, from: xs[2], to: xs[3], zc: ZN, lvS: 1, lvE: 2 }, { id: 3, from: xs[4], to: xs[5], zc: ZN, lvS: 2, lvE: 3 },
+    { id: 4, from: xs[5], to: xs[4], zc: ZS, lvS: 3, lvE: 2 }, { id: 5, from: xs[3], to: xs[2], zc: ZS, lvS: 2, lvE: 1 }, { id: 6, from: xs[1], to: xs[0], zc: ZS, lvS: 1, lvE: 0 },
+  ];
+  const landings = [{ lv: 1, x0: xs[1], x1: xs[2], zc: ZN }, { lv: 2, x0: xs[3], x1: xs[4], zc: ZN }, { lv: 2, x0: xs[3], x1: xs[4], zc: ZS }, { lv: 1, x0: xs[1], x1: xs[2], zc: ZS }];
+  for (const e of defs) {
+    const d = Math.sign(e.to - e.from), run = Math.abs(e.to - e.from), yS = e.lvS * FH, yE = e.lvE * FH, rise = yE - yS, Ls = Math.hypot(run, rise), up = rise > 0;
+    const g = new THREE.Group(); g.position.set(X + e.from, yS, e.zc); g.rotation.y = d > 0 ? Math.PI / 2 : -Math.PI / 2; scene.add(g);
+    const t = new THREE.Group(); t.rotation.x = -Math.atan2(rise, run); g.add(t);                         // +z lokal = arah jalan; miring naik/turun
+    box(SW, 0.25, Ls, 0x5b6370, 0, -0.14, Ls / 2, t); box(SW + 0.3, 0.9, Ls, 0xb8b2a8, 0, -0.7, Ls / 2, t).castShadow = false;   // pelat dan rangka bawah
+    for (const sx of [-1, 1]) {
+      box(0.08, 0.9, Ls, PAL.sky, sx * (SW / 2 + 0.05), 0.45, Ls / 2, t, GL).castShadow = false;          // panel kaca samping
+      box(0.14, 0.1, Ls + 0.6, 0x1b1b24, sx * (SW / 2 + 0.05), 0.95, Ls / 2, t).castShadow = false;       // pegangan tangan (karet hitam)
+    }
+    const SP = 0.42, lines = [];
+    for (let k = 0; k * SP < Ls; k++) { const m = box(SW - 0.2, 0.03, 0.07, 0xd8d8d8, 0, 0.0, k * SP, t); m.castShadow = false; lines.push(m); }
+    for (const [ex, ey] of [[e.from, yS], [e.to, yE]]) box(SW, 0.04, 1.2, 0xc9a46a, X + ex - d * (ex === e.from ? -0.6 : 0.6), ey + 0.03, e.zc).castShadow = false;   // pelat sisir di ujung
+    const lo = Math.min(e.from, e.to), hi = Math.max(e.from, e.to);
+    MALL.escs.push({ ...e, d, run, yS, yE, x0: lo, x1: hi, z0: e.zc - SW / 2, z1: e.zc + SW / 2, lines, SP, Ls, off: 0, up });
+    const nf = MALL_FLOORS[e.lvE];                                                                           // plang di ujung masuk
+    plaque((up ? '▲ ' : '▼ ') + nf.name, 3.4, 0.5, X + e.from - d * 0.4, yS + 2.75, e.zc, d > 0 ? -Math.PI / 2 : Math.PI / 2, up ? '#2A9D8F' : '#1F2A44', '#FFF8EE');
+  }
+  for (const q of landings) { const m = box(q.x1 - q.x0, 0.4, SW, SLAB, X + (q.x0 + q.x1) / 2, q.lv * FH - 0.2, q.zc); occluders.push(m); box(q.x1 - q.x0, 0.02, SW, FLOOR[q.lv], X + (q.x0 + q.x1) / 2, q.lv * FH + 0.01, q.zc).castShadow = false; }
+  // --- penghalang per lantai: void tidak bisa diinjak, kecuali bordes dan 1,2 m pertama tiap eskalator yang berangkat dari lantai itu ---
+  const minus = (a, b, holes) => { let segs = [[a, b]]; for (const [h0, h1] of holes) segs = segs.flatMap(([s0, s1]) => (h1 <= s0 || h0 >= s1 ? [[s0, s1]] : [[s0, h0], [h1, s1]].filter(([p, q]) => q - p > 0.05))); return segs; };
+  const ENTRY = 1.2;
+  for (let L = 0; L < NF; L++) {
+    for (const zc of [ZN, ZS]) {
+      const holes = [];
+      for (const q of landings) if (q.lv === L && q.zc === zc) holes.push([q.x0, q.x1]);
+      for (const e of MALL.escs) if (e.lvS === L && e.zc === zc) holes.push(e.d > 0 ? [e.from, e.from + ENTRY] : [e.from - ENTRY, e.from]);
+      const span = L === 0 ? [-VX + 2, VX] : [-VX, VX];                                                   // lantai 1: hanya kolong eskalator yang ditutup
+      for (const [a, b] of minus(span[0], span[1], holes)) mallCol(a, b, zc - SW / 2, zc + SW / 2, L);
+    }
+    if (L > 0) mallCol(-VX, VX, ZN + SW / 2, ZS - SW / 2, L);                                             // tengah void
+  }
+  // --- pagar kaca rendah di tepi void (lantai 2-4), terbuka di bordes dan ujung eskalator ---
+  const rail = (x0, x1, z0, z1, y) => { const w = Math.max(0.06, x1 - x0), dd = Math.max(0.06, z1 - z0); box(w, 1.0, dd, PAL.sky, X + (x0 + x1) / 2, y + 0.5, (z0 + z1) / 2, null, GL).castShadow = false; box(w + 0.04, 0.07, dd + 0.04, PAL.navy, X + (x0 + x1) / 2, y + 1.02, (z0 + z1) / 2).castShadow = false; };
+  for (let L = 1; L < NF; L++) {
+    const y = L * FH;
+    for (const [zEdge, zc] of [[-VZ, ZN], [VZ, ZS]]) {
+      const gaps = landings.filter((q) => q.lv === L && q.zc === zc).map((q) => [q.x0, q.x1]);
+      for (const [a, b] of minus(-VX, VX, gaps)) rail(a, b, zEdge - 0.03, zEdge + 0.03, y);
+      for (const q of landings) if (q.lv === L && q.zc === zc) { const zi = zc + (zc < 0 ? SW / 2 : -SW / 2); rail(q.x0, q.x1, zi - 0.03, zi + 0.03, y); }
+    }
+    const egaps = L === NF - 1 ? [[-VZ, -VZ + SW], [VZ - SW, VZ]] : [];
+    for (const [a, b] of minus(-VZ, VZ, egaps)) rail(VX - 0.03, VX + 0.03, a, b, y);
+    rail(-VX - 0.03, -VX + 0.03, -VZ, VZ, y);
+  }
+  // --- lift kaca di dekat pintu masuk: poros setinggi 4 lantai, E di depan pintu tiap lantai ---
+  const LX = -12, LZ = 20.5, LW = 3;
+  MALL.lift = { x: X + LX, z: LZ - LW / 2 };
+  box(LW, H, LW, PAL.sky, X + LX, H / 2, LZ, null, GL).castShadow = false;
+  for (const [cx2, cz2] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box(0.14, H, 0.14, PAL.navy, X + LX + cx2 * LW / 2, H / 2, LZ + cz2 * LW / 2);
+  box(LW - 0.3, 2.6, LW - 0.3, 0xe9e2f0, X + LX, 1.4, LZ, null, { transparent: true, opacity: 0.85 }).castShadow = false;   // kabin (diam di lantai 1)
+  addBoxCol(X + LX - LW / 2, X + LX + LW / 2, LZ - LW / 2, LZ + LW / 2);                                // poros: semua lantai
+  for (let L = 0; L < NF; L++) {
+    const y = L * FH, fz = LZ - LW / 2;
+    buildPlaceFromData({ key: 'mall', at: [X, 0], items: [
+      { p: 'item', x: LX, z: fz - 0.02, y: y + 0.0, w: 1.72, h: 2.6, d: 0.02, c: 0x3a4a6b },
+      { p: 'item', x: LX - 0.4, z: fz - 0.04, y: y + 0.05, w: 0.76, h: 2.45, d: 0.03, c: 0xe9e2f0 },
+      { p: 'item', x: LX + 0.4, z: fz - 0.04, y: y + 0.05, w: 0.76, h: 2.45, d: 0.03, c: 0xe9e2f0 },
+      ...[0, 1, 2, 3].map((k) => ({ p: 'item', x: LX + 1.05, z: fz - 0.05, y: y + 0.85 + k * 0.17, w: 0.13, h: 0.12, d: 0.03, c: k === L ? PAL.yellow : PAL.cream })),   // 4 tombol lantai
+    ] });
+    plaque(MALL_FLOORS[L].name, 3.2, 0.5, X + LX, y + 3.05, fz - 0.06, Math.PI, '#1F2A44', '#FFD166');
+    marker(X + LX, y + 3.6, fz - 0.6);
+    interiorBoards.push({ place: 'mall', x: X + LX, z: fz - 0.8, lv: L, label: 'Tekan E untuk memanggil lift · ' + MALL_FLOORS[L].name, kind: 'lift', mall: true, floor: L + 1, range: 2.4, any: true });
+  }
+  // --- plang nama lantai di tepi void (terlihat dari lift dan eskalator) ---
+  for (let L = 0; L < NF; L++) plaque(MALL_FLOORS[L].name, 4.2, 0.6, X - VX - 3, L * FH + 3.2, VZ + 0.3, Math.PI, '#2A9D8F', '#FFF8EE');
+  // --- lantai 4: area kosong untuk rooftop lounge (sayap timur), diisi nanti ---
+  const RL = { x0: 24, x1: 44, z0: -20, z1: -4 }, ry = 3 * FH;
+  box(RL.x1 - RL.x0, 0.03, RL.z1 - RL.z0, 0xb08a64, X + (RL.x0 + RL.x1) / 2, ry + 0.03, (RL.z0 + RL.z1) / 2).castShadow = false;
+  plaque('Rooftop Lounge · segera dibuka', 4.6, 0.6, X + RL.x0 - 0.1, ry + 1.6, (RL.z0 + RL.z1) / 2, -Math.PI / 2, '#1F2A44', '#FFD166');
+  MALL.ready = true;
+  console.log(`[Lingo District] ${MALL_NAME} interior: ${NF} lantai x ${FH} m, void ${VX * 2} x ${VZ * 2} m, ${MALL.escs.length} eskalator, lift di (${X + LX}, ${LZ})`);
+}
+function updateEscalators(dt) {                         // dipanggil tiap frame saat pemain di dalam mall, setelah tabrakan
+  for (const e of MALL.escs) { e.off = (e.off + MALL.SPEED * (e.Ls / e.run) * dt) % e.SP; for (let k = 0; k < e.lines.length; k++) e.lines[k].position.z = (k * e.SP + e.off) % e.Ls; }   // garis anak tangga bergeser
+  const lx = P.pos.x - MALL_X, lz = P.pos.z;
+  if (!P.esc) {
+    for (const e of MALL.escs) {
+      if (P.lv !== e.lvS || lx < e.x0 || lx > e.x1 || lz < e.z0 || lz > e.z1) continue;
+      const u = (lx - e.from) / (e.to - e.from); if (u > 0.5) continue;                                     // masuk hanya dari ujung berangkat
+      P.esc = e; P.lv = 'e' + e.id; break;
+    }
+    if (!P.esc) { P.pos.y = (typeof P.lv === 'number' ? P.lv : 0) * MALL.FH; return; }
+  }
+  const e = P.esc;
+  P.pos.x += e.d * MALL.SPEED * dt;                                                                          // dorongan tetap searah eskalator, apa pun tombolnya
+  P.pos.z = clamp(P.pos.z, e.z0 + 0.32, e.z1 - 0.32);
+  const u = (P.pos.x - MALL_X - e.from) / (e.to - e.from);
+  P.pos.y = lerp(e.yS, e.yE, clamp(u, 0, 1));
+  if (u >= 1) { P.lv = e.lvE; P.esc = null; P.pos.y = e.yE; }
+  else if (u < 0) { P.lv = e.lvS; P.esc = null; P.pos.y = e.yS; }
+}
 function buildFluentMall(M) {
   const B = M.body, A = M.atrium, H = M.height_m, FH = M.floor_h_m, cx = (B.x0 + B.x1) / 2, cz = (B.z0 + B.z1) / 2;
   const WALL = 0xe8dccb, BAND = PAL.teal, FRAME = PAL.navy, PAVE = 0xe6dfd0, WALK = 0xd8c8ad, ASPH = 0x4a556f;
@@ -2276,8 +2412,9 @@ function buildFluentMall(M) {
   for (const dx of [-(doorW / 2 + 1.6), doorW / 2 + 1.6]) { cyl(0.22, 0.22, 5, 8, PAL.cream, cx + dx, 2.5, B.z1 + 5.1); addCircleCol(cx + dx, B.z1 + 5.1, 0.3); }
   box(6, 3.0, 0.1, PAL.sky, cx, 1.5, B.z1 + 0.2, null, GLOW_SKY).castShadow = false;            // pintu otomatis (tertutup)
   marker(cx, 6.0, B.z1 + 1.2);
-  interiorDoors.push({ id: 'mall_in', x: cx, z: B.z1 + 0.6, label: `Masuk ke ${MALL_NAME}`, inside: 'mall', to: [cx, B.z1 + 2.2, Math.PI],
-    closed: `${MALL_NAME} belum dibuka. Interior dan tokonya sedang disiapkan.` });
+  interiorDoors.push({ id: 'mall_in', x: cx, z: B.z1 + 0.6, label: `Masuk ke ${MALL_NAME}`, inside: 'mall', to: [MALL_X, 21.2, Math.PI] },   // tahap 2: interior bertingkat (PLAN.md 7.4l)
+    { id: 'mall_out', x: MALL_X, z: 22.6, lv: 0, label: 'Tekan E untuk keluar', inside: null, to: [cx, B.z1 + 1.6, 0] });
+  buildMallInterior(M);
   // --- papan nama besar di muka depan dan tugu nama di tepi plaza ---
   box(26, 4.2, 0.5, FRAME, cx, 13.4, B.z1 + 0.3);
   plaque(MALL_NAME, 24, 3.4, cx, 13.4, B.z1 + 0.58, 0, '#1F2A44', '#FFD166');
@@ -3856,6 +3993,7 @@ const START = { x: -16.4, z: 4.5, face: Math.PI / 2 };
 const player = makeCharacter({ skin: 0xe8b796, hair: PAL.navy, shirt: PAL.coral, pants: PAL.navy, shoes: PAL.cream });
 scene.add(player.root);
 const P = {
+  lv: 0, esc: null,                                       // lantai (Fluent Mall: 0-3, atau 'e'+n saat di eskalator) dan eskalator yang dinaiki
   pos: new THREE.Vector3(START.x, 0, START.z),
   vel: new THREE.Vector3(),
   face: START.face,
@@ -4972,7 +5110,7 @@ function fadeTeleport(x, z, face, after) {
   fader.busy = true;
   setMode('fade'); $('fade').classList.add('on');
   setTimeout(() => {
-    P.pos.set(x, 0, z); P.vel.set(0, 0, 0); P.face = face; cam.yaw = face; cam.pitch = 12 * Math.PI / 180; cam.snap = true;
+    P.pos.set(x, 0, z); P.vel.set(0, 0, 0); P.face = face; P.lv = 0; P.esc = null; cam.yaw = face; cam.pitch = 12 * Math.PI / 180; cam.snap = true;
     if (after) after();
     $('fade').classList.remove('on');
     setTimeout(() => { fader.busy = false; if (ui.mode === 'fade') setMode('play'); refreshHud(); }, FADE_MS);
@@ -4992,6 +5130,7 @@ function findDoor() {
   if (!started || ui.mode !== 'play') return null;
   let best = null, bd = 1e9;
   for (const d of DOORS) {
+    if (d.lv !== undefined && d.lv !== P.lv) continue;      // pintu satu lantai (Fluent Mall)
     const dx = d.x - P.pos.x, dz = d.z - P.pos.z, dist = Math.hypot(dx, dz);
     if (dist > 2.2 || dist >= bd) continue;
     if (Math.abs(wrapAngle(Math.atan2(dx, dz) - P.face)) > 1.1) continue;   // harus menghadap pintu
@@ -5515,6 +5654,7 @@ let activeBoard = null;
 function findBoard() {
   if (!started || ui.mode !== 'play') return null;
   for (const b of interiorBoards.concat(vehicleSpots())) {     // papan kata, meja cerita, halte taksi, mobil parkir
+    if (b.lv !== undefined && b.lv !== P.lv) continue;      // papan satu lantai (Fluent Mall)
     const dx = b.x - P.pos.x, dz = b.z - P.pos.z;
     if (Math.hypot(dx, dz) <= (b.range || 2.0) && (b.any || Math.abs(wrapAngle(Math.atan2(dx, dz) - P.face)) <= 1.2)) return b;
   }
@@ -6311,27 +6451,32 @@ function updateBuses(dt) {
 const LIFTP = { state: 'idle', cur: 1, sel: 0, tower: 0 };
 function openAptLift(b) {
   if (ui.mode !== 'play' || LIFTP.state !== 'idle' || RAIL.state !== 'idle' || BUS.state !== 'idle' || ride.state !== 'idle') return false;
-  LIFTP.state = 'choose'; LIFTP.cur = b.floor; LIFTP.tower = b.tower || 0; setMode('ride'); sfx('door');
+  LIFTP.state = 'choose'; LIFTP.cur = b.floor; LIFTP.tower = b.tower || 0; LIFTP.mall = !!b.mall; LIFTP.floors = b.mall ? MALL_FLOORS : APARTMENT_FLOORS; setMode('ride'); sfx('door');
   const box = $('taxiChoices'); box.innerHTML = '';
-  APARTMENT_FLOORS.slice().reverse().forEach((fl) => {
+  LIFTP.floors.slice().reverse().forEach((fl) => {
     const el = document.createElement('button'); el.className = 'choice' + (fl.floor === b.floor ? ' sel' : ''); el.tabIndex = -1; if (!fl.built) el.style.opacity = '0.5';
-    const note = !fl.built ? 'Belum dibuka' : fl.floor === b.floor ? 'lantai ini' : fl.rooms.map((r) => r.no).join(' · ');
+    const note = !fl.built ? 'Belum dibuka' : fl.floor === b.floor ? 'lantai ini' : fl.note || (fl.rooms || []).map((r) => r.no).join(' · ');
     el.innerHTML = `<span class="n">${fl.floor}</span><span>${esc(fl.name)}</span><span class="dist">${esc(note)}</span>`; el.addEventListener('click', () => chooseAptFloor(fl.floor)); box.appendChild(el);
   });
-  LIFTP.sel = APARTMENT_FLOORS.length - b.floor; box.scrollTop = 0;
-  setRidePanel('Lift · ' + aptName(LIFTP.tower), 'Lantai ' + b.floor + ' · mau ke lantai berapa?'); $('taxiPanel').hidden = false; $('vehHud').textContent = 'Lift · tekan angka lantai, atau ↑ ↓ lalu Enter · Esc batal';
+  LIFTP.sel = LIFTP.floors.length - b.floor; box.scrollTop = 0;
+  setRidePanel('Lift · ' + (b.mall ? MALL_NAME : aptName(LIFTP.tower)), 'Lantai ' + b.floor + ' · mau ke lantai berapa?'); $('taxiPanel').hidden = false; $('vehHud').textContent = 'Lift · tekan angka lantai, atau ↑ ↓ lalu Enter · Esc batal';
   return true;
 }
 function closeAptLift() { LIFTP.state = 'idle'; $('taxiPanel').hidden = true; if (ui.mode === 'ride') setMode('play'); }
 function chooseAptFloor(n) {
-  const fl = APARTMENT_FLOORS.find((q) => q.floor === n); if (LIFTP.state !== 'choose' || !fl) return;
+  const fl = (LIFTP.floors || APARTMENT_FLOORS).find((q) => q.floor === n); if (LIFTP.state !== 'choose' || !fl) return;
   if (!fl.built) { toast(`Lantai ${n} belum dibuka`, 2400); return; }
   if (n === LIFTP.cur) { closeAptLift(); return; }
+  if (LIFTP.mall) {                                        // lift kaca Fluent Mall: muncul di depan pintu lift lantai tujuan
+    LIFTP.state = 'idle'; $('taxiPanel').hidden = true; sfx('door'); const L0 = MALL.lift;
+    if (!fadeTeleport(L0.x, L0.z - 1.3, Math.PI, () => { P.inside = 'mall'; P.lv = n - 1; P.pos.y = (n - 1) * MALL.FH; toast(fl.name, 1800); })) setMode('play');
+    return;
+  }
   LIFTP.state = 'idle'; $('taxiPanel').hidden = true; const a = aptArrive(LIFTP.tower, n), key = aptKey(LIFTP.tower, n); sfx('door');
   if (!fadeTeleport(a[0], a[1], a[2], () => { P.inside = key; })) setMode('play');
 }
 function liftKey(code) {
-  const m = /^(?:Digit|Numpad)([1-9])$/.exec(code), N = APARTMENT_FLOORS.length;
+  const m = /^(?:Digit|Numpad)([1-9])$/.exec(code), N = (LIFTP.floors || APARTMENT_FLOORS).length;
   if (m) chooseAptFloor(+m[1]);
   else if (code === 'ArrowUp' || code === 'ArrowDown') { LIFTP.sel = clamp(LIFTP.sel + (code === 'ArrowDown' ? 1 : -1), 0, N - 1); [...$('taxiChoices').children].forEach((b, j) => b.classList.toggle('sel', j === LIFTP.sel)); }
   else if (code === 'Enter' || code === 'NumpadEnter') chooseAptFloor(N - LIFTP.sel);
@@ -7013,6 +7158,7 @@ function updatePlayer(dt, t) {
 
   P.pos.x += P.vel.x * dt; P.pos.z += P.vel.z * dt;
   resolveCollisions(P.pos, P.vel, CFG.radius);
+  if (MALL.ready && P.inside === 'mall') updateEscalators(dt);      // dorongan eskalator + ketinggian lantai (Fluent Mall)
   P.speed = Math.hypot(P.vel.x, P.vel.z);
 
   // tubuh berputar halus menghadap arah yang diminta (bukan arah luncur di dinding)
@@ -7160,7 +7306,7 @@ function dialogCamera() {
 
 function updateCamera(dt, snap) {
   // titik fokus (bahu) mengikuti pemain dengan peredaman 0,12 detik
-  _want.set(P.pos.x, CFG.camFocusY, P.pos.z);
+  _want.set(P.pos.x, CFG.camFocusY + P.pos.y, P.pos.z);
   if (snap) cam.focus.copy(_want); else cam.focus.lerp(_want, damp(dt, CFG.camDamp));
 
   const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
@@ -7351,7 +7497,7 @@ window.LINGO = {
   PLACES, DOORS, extras, INTERIOR, fader, trv, LEVELS, syncUnlocks, rollDaily, gameEvent, missionText, levelGoal, isUnlocked,
   openMissions, closeMissions, openTravel, chooseTravel, closeTravel, travelOptions, useDoor, findDoor, fadeTeleport, normalizeSave, pickConversation,
   get activeDoor() { return activeDoor; }, get activeBoard() { return activeBoard; }, get vocabNear() { return vocabNear; },
-  STROLL, RAIL, BUS, ELOOP, get MALL_SKYBRIDGE() { return MALL_SKYBRIDGE; }, MALL_NAME, LIFTP, APARTMENT_FLOORS, VEH, ROADS, TAXI_STOPS, SIG, STOP_LINES, taxi, ride, npcCars, parked, drive, walkers, trafficLights, HADI, LOOP, LOOPS, NEW_ROADS, CITY, filler, RUKO, greetNpc, SEED, PILOT, npcState, pilotGreetLine, pilotPick, pilotEligible, pilotGreet, pilotLocked, pilotReplay, pilotMeet, migrateV4, voice, voiceHeard, voiceMatch, voiceSim, voiceNorm, voiceToggle, TRAFFIC, CITY_PLACES, RE, RN, cityRoute, taxiDest, nearestRoad, openMap, closeMap, mapState, toggleMinimap, markVisited, drawFullMap, zoomMap, mapKey, migrateV3, SAVE_VERSION,
+  STROLL, RAIL, BUS, ELOOP, get MALL_SKYBRIDGE() { return MALL_SKYBRIDGE; }, MALL_NAME, MALL, MALL_X, MALL_FLOORS, LIFTP, APARTMENT_FLOORS, VEH, ROADS, TAXI_STOPS, SIG, STOP_LINES, taxi, ride, npcCars, parked, drive, walkers, trafficLights, HADI, LOOP, LOOPS, NEW_ROADS, CITY, filler, RUKO, greetNpc, SEED, PILOT, npcState, pilotGreetLine, pilotPick, pilotEligible, pilotGreet, pilotLocked, pilotReplay, pilotMeet, migrateV4, voice, voiceHeard, voiceMatch, voiceSim, voiceNorm, voiceToggle, TRAFFIC, CITY_PLACES, RE, RN, cityRoute, taxiDest, nearestRoad, openMap, closeMap, mapState, toggleMinimap, markVisited, drawFullMap, zoomMap, mapKey, migrateV3, SAVE_VERSION,
   callTaxi, chooseTaxiDest, leaveTaxi, enterCar, exitCar, onRoad, carFits, buildRoute, fareFor, updateVehicles,
   audio, sfx, audioInit, applyAudioSettings, surfaceAt, voiceFor, openSettings, closeSettings, changeSetting, VOICE_GENDER,
   READ, rd, openReading, closeReading, openStory, answerStory, advanceReading, vocabMatcher, linkWords, speak,

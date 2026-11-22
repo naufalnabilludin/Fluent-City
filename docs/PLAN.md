@@ -547,6 +547,17 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - **Skybridge (tahap akhir):** sisi selatan ujung barat mall ditandai di data (`mall.skybridge_anchor`) dan di kode, menghadap Skyline Tower. Belum dibangun.
 - Data: `road_network_2_0.mall` (tools/gen-world2-data.js). Nama di kode: konstanta `MALL_NAME`.
 
+### 7.4l Fluent Mall tahap 2: kerangka sirkulasi vertikal (permintaan pemilik 22 Nov 2026)
+
+- **Interior:** ruang jauh di x 4600 (z 0), ukuran sama dengan badan mall (92 x 46 m, x lokal -46..46, z lokal -23..23). Pintu luar mall (7.4k) sekarang membuka ke pintu di tengah dinding selatan interior. Empat lantai bertumpuk setinggi 4,5 m (y 0 / 4,5 / 9 / 13,5), langit-langit lantai 4 di y 18.
+- **Void atrium:** lubang 32 x 18 m (x lokal -16..16, z lokal -9..9) di lantai 2-4, sama dengan atrium kaca di atap luar. Pagar kaca rendah di tepinya. Lantai 1 bisa memandang ke atas sampai atap kaca.
+- **Lantai pemain:** pemain punya tingkat (`P.lv`, 0-3) dan ketinggian (`P.pos.y`). Collider yang hanya berlaku di satu lantai diberi field `lv`; collider tanpa `lv` (dinding luar, poros lift) berlaku di semua lantai. Papan E dan pintu yang ber-`lv` hanya aktif di lantai itu.
+- **Lift kaca:** satu, di dekat pintu masuk (x lokal -12, z lokal 20,5), E di depan pintu lift tiap lantai, pilih lantai 1-4 (panel yang sama dengan lift apartemen).
+- **Eskalator:** enam, di tepi void. Naik di tepi utara, turun di tepi selatan, saling berhadapan. Tiap pasangan lantai punya satu naik dan satu turun, disusun berurutan sepanjang tepi void dengan bordes kecil di antaranya. Selama pemain di area eskalator, posisi didorong tetap 1 m/dtk searah eskalator dan ketinggian mengikuti kemiringan. Di ujung, pemain pindah lantai.
+- **Nama lantai:** Lantai 1 (Shopping), Lantai 2 (Lifestyle), Lantai 3 (Dining), Lantai 4 (Entertainment), di plang dekat lift dan eskalator.
+- **Atap:** langit-langit lantai 4 sebagian besar kaca. Area kosong untuk rooftop lounge di sayap timur lantai 4 (diisi nanti).
+- Belum ada toko, NPC, atau kosakata.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

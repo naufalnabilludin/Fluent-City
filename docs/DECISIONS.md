@@ -145,3 +145,9 @@ Dicatat di `docs/CATATAN.md` (entri Tahap 0). Singkatnya:
 - Ukuran 92 x 46 m (bukan 120 x 90): blok hanya 77 m dalamnya, dan gedung harus mundur 11 m dari kereta layang di sisi utara dan timur.
 - Tempat tanpa interior: pintu memakai field `closed` di `useDoor` (pesan belum dibuka). Mall masuk CITY_PLACES (peta, taksi, kunjungan) sebagai tempat ke-21, bukan tempat bernomor di PLAN bagian 2.
 - Skybridge ke Skyline Tower: titik di sisi selatan ujung barat (`mall.skybridge_anchor`, `MALL_SKYBRIDGE` di kode). Belum dibangun.
+
+## K63 · Fluent Mall tahap 2: lantai bertumpuk sungguhan (22 Nov 2026)
+- Interior mall di x 4600 berukuran sama dengan badan mall (92 x 46 m), empat lantai bertumpuk (y 0 / 4,5 / 9 / 13,5), bukan ruang terpisah yang dihubungkan teleport seperti Language Academy lantai 2. Alasan: void atrium harus terlihat dari lantai 1 sampai atap kaca.
+- Gerak pemain tetap 2D. Tambahan kecil: `P.lv` (lantai) dan `P.pos.y` (tinggi). Collider dengan field `lv` hanya berlaku di lantai itu (`resolveCollisions`), papan E dan pintu ber-`lv` hanya aktif di lantai itu. Kamera mengikuti `P.pos.y`. `fadeTeleport` selalu mengembalikan `P.lv = 0`.
+- Eskalator: area persegi di sepanjang pelat. Pemain di lantai berangkat yang masuk dari separuh ujung berangkat menjadi "di eskalator" (`P.esc`), posisinya didorong 1 m/dtk searah eskalator tiap frame (tombol tetap bisa menambah), tinggi = interpolasi kemiringan. Di ujung (u >= 1) pindah ke lantai tujuan; mundur keluar dari ujung berangkat (u < 0) kembali ke lantai asal.
+- Lift mall memakai panel lift apartemen (`openAptLift`), diperluas dengan daftar lantai `MALL_FLOORS`.

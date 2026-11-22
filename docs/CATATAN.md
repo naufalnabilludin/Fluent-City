@@ -1060,3 +1060,4 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 - Mobil pribadi: kecepatan maks 50 km/j (Shift: 79 km/j), setir berputar pelan dan belokan makin tumpul saat kencang, M membuka peta dari mobil.
 - Lampu lalu lintas, tanda P, dan papan nama jalur pejalan kaki dipindah ke trotoar (di luar badan jalan), termasuk di gerbang kampus.
 - 22 Nov 2026: Fluent Mall tahap 1 (bangunan luar, atrium kaca, plaza + air mancur, parkir bertingkat timur, papan nama, pintu belum dibuka). Validator 7.4k ditambah. Belum diuji pemilik.
+- 22 Nov 2026: Fluent Mall tahap 2 (4 lantai bertumpuk, void 32 x 18 m, lift kaca 4 lantai, 6 eskalator, plang nama lantai, area rooftop lounge kosong). Uji simulasi: naik E1-E3 sampai lantai 4 dan turun E4-E6 tanpa tombol, lift ke lantai 3, void tertahan pagar, keluar lewat pintu. Belum diuji pemilik.
