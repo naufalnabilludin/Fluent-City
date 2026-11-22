@@ -2817,7 +2817,7 @@
    {
     "id": "blk_ne_reserved",
     "district": null,
-    "kind": "reserved",
+    "kind": "developed",
     "bounds": {
      "west": "r_E",
      "east": "r_O",
@@ -2830,14 +2830,14 @@
      "gz0": 2.83,
      "gz1": 21.17
     },
-    "note": "X 66-97 Z 0-24 belum ditetapkan di masterplan",
+    "note": "Lahan Fluent Mall (PLAN.md 7.4k). Dulu cadangan: X 66-97 Z 0-24 belum ditetapkan di masterplan.",
     "world": {
      "x0": 66.49,
      "x1": 198.11,
      "z0": -198.11,
      "z1": -121.09
     },
-    "land_status": "reserved"
+    "land_status": "developed"
    },
    {
     "id": "blk_station",
@@ -3724,6 +3724,74 @@
     "call_speed_m_s": 40,
     "ride_speed_m_s": 26,
     "dwell_s": 8
+   }
+  },
+  "mall": {
+   "note": "Fluent Mall tahap 1: bangunan luar saja. Interior dan NPC belum. Muka menghadap selatan (Jalan Niaga).",
+   "block": "blk_ne_reserved",
+   "body": {
+    "x0": 69.99,
+    "x1": 162,
+    "z0": -182,
+    "z1": -136
+   },
+   "floors": 4,
+   "floor_h_m": 4.5,
+   "height_m": 18,
+   "atrium": {
+    "x0": 100,
+    "x1": 132,
+    "z0": -168,
+    "z1": -150
+   },
+   "plaza": {
+    "x0": 69.99,
+    "x1": 162,
+    "z0": -136,
+    "z1": -121.09
+   },
+   "fountain": {
+    "x": 116,
+    "z": -128.15,
+    "r": 3.2
+   },
+   "walkway": {
+    "x0": 113,
+    "x1": 119,
+    "z0": -136,
+    "z1": -121.09
+   },
+   "door": {
+    "x": 116,
+    "z": -136,
+    "face": 0
+   },
+   "arrive": [
+    116,
+    -133.6,
+    3.141592653589793
+   ],
+   "parking": {
+    "x0": 166,
+    "x1": 183,
+    "z0": -182,
+    "z1": -136,
+    "levels": 3,
+    "level_h_m": 3.2,
+    "entry": {
+     "x0": 169.5,
+     "x1": 179.5,
+     "z0": -136,
+     "z1": -121.09
+    }
+   },
+   "skybridge_anchor": {
+    "side": "s",
+    "x": 77.99,
+    "z": -136,
+    "y": 9,
+    "toward": "office",
+    "note": "Ujung skybridge ke Skyline Tower (tahap akhir, belum dibangun)"
    }
   }
  }

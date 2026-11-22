@@ -139,3 +139,9 @@ Dicatat di `docs/CATATAN.md` (entri Tahap 0). Singkatnya:
 - Sudut lintasan dibulatkan (Bezier, radius 16 m) supaya kereta berbelok halus.
 - Gedung Stasiun Fluent (#5) dipindah ke blk_riverside (x 30, z 188, pintu menghadap utara) dekat lintasan selatan; aturan "terminal berdekatan stasiun" dicabut. Stasiun layang "central" bergeser ke x -30 karena spine pejalan kaki memakai z 196,5.
 - Pasar Harbor tidak bisa mundur lebih jauh (blok sudah mentok jalan); jarak ke rel sekitar 5-6 m. Belum diuji pemilik.
+
+## K62 · Fluent Mall tahap 1 di blok cadangan timur laut (22 Nov 2026)
+- Lahan: `blk_ne_reserved`, satu-satunya blok cadangan yang bersebelahan dengan distrik Pasar (Skyline Tower ada di `blk_pasar_sw`). Blok berubah menjadi `developed`; field distrik tetap kosong karena blok berada di luar zona masterplan Pasar.
+- Ukuran 92 x 46 m (bukan 120 x 90): blok hanya 77 m dalamnya, dan gedung harus mundur 11 m dari kereta layang di sisi utara dan timur.
+- Tempat tanpa interior: pintu memakai field `closed` di `useDoor` (pesan belum dibuka). Mall masuk CITY_PLACES (peta, taksi, kunjungan) sebagai tempat ke-21, bukan tempat bernomor di PLAN bagian 2.
+- Skybridge ke Skyline Tower: titik di sisi selatan ujung barat (`mall.skybridge_anchor`, `MALL_SKYBRIDGE` di kode). Belum dibangun.

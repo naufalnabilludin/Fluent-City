@@ -538,6 +538,15 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - **Satu-satunya rel = kereta layang lingkar (7.4i).** Kereta berhenti di enam stasiun kecil di dekat tempat ramai, searah jarum jam: North Academic (utara, x 0), Pasar Timur (timur, z 0, dekat bioskop dan plaza hiburan), Harbor (selatan, x 121, dekat Harbor Market), Fluent Central (selatan, x 62; stasiun lama dipindah ke sini, cabang x 38 menuju gedung stasiun), Hunian Barat (barat, z 50), dan Kampus (barat, z -60). Data: `road_network_2_0.loop_rail.stations`.
 - **Stasiun:** kios 5 x 4 m di tanah, 5,5 m di dalam garis rel (digeser di sepanjang rel ke lahan bebas bila perlu), lift (E, layar memudar) ke peron beratap di atas dek. **Naik:** peron → daftar stasiun tujuan (jarak ke depan, gratis) → kamera di jendela → turun di lift tujuan. Kereta berhenti 12 dtk di tiap stasiun (8 dtk di tujuan), 8 m/dtk; dipanggil/membawa penumpang lebih cepat (26 / 18 m/dtk).
 
+### 7.4k Fluent Mall (tahap 1: lahan dan bangunan luar; permintaan pemilik 22 Nov 2026)
+
+- **Lahan:** blok `blk_ne_reserved` (x 66,5 sampai 198,1; z -198,1 sampai -121,1), satu-satunya blok cadangan yang bersebelahan dengan distrik Pasar (tempat Skyline Tower). Dua blok cadangan lain ada di barat daya, jauh dari Skyline Tower. Status lahan berubah menjadi `developed` (blok tetap di luar zona masterplan Pasar, jadi field distrik dibiarkan kosong).
+- **Ukuran:** permintaan awal sekitar 120 x 90 m tidak muat. Blok hanya 77 m dalamnya, dan kereta layang lewat di sisi utara dan timur blok (gedung harus mundur 11 m dari rel, 7.4j). Mall dibuat 92 x 46 m, 4 lantai x 4,5 m = 18 m, atrium kaca 32 x 18 m di tengah atap.
+- **Tata letak:** muka mall menghadap selatan ke Jalan Niaga. Plaza depan (seluruh lebar mall, sampai tepi jalan) dengan air mancur bundar dan jalur pejalan kaki dari tepi jalan ke pintu utama. Parkir bertingkat (3 lapis, 17 x 46 m) di sisi timur, mobil masuk lewat jalan masuk dari Jalan Niaga ke lantai dasar parkir.
+- **Tempat:** "Fluent Mall" masuk daftar tempat (peta, taksi, kunjungan). Pintu utama ada, E menampilkan pesan belum dibuka. Interior dan NPC dibuat di tahap berikutnya.
+- **Skybridge (tahap akhir):** sisi selatan ujung barat mall ditandai di data (`mall.skybridge_anchor`) dan di kode, menghadap Skyline Tower. Belum dibangun.
+- Data: `road_network_2_0.mall` (tools/gen-world2-data.js). Nama di kode: konstanta `MALL_NAME`.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

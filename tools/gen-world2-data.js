@@ -226,6 +226,25 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
     { id: 'kampus', name: 'Stasiun Kampus', en: 'Campus Station', side: 'w', pos: -60 } ], train: { cars: 3, speed_m_s: 15, call_speed_m_s: 40, ride_speed_m_s: 26, dwell_s: 8 } };
 }
 
+// ---------- 13. Fluent Mall tahap 1 (PLAN.md 7.4k): blok cadangan timur laut menjadi lahan mall ----------
+{
+  const blk = NET.blocks.find((q) => q.id === 'blk_ne_reserved'), W = blk.world, RAIL_IN = 195.6 - 11, ROAD_Z = W.z1;   // rel layang di x 195,6 dan z -195,6; gedung mundur >= 11 m
+  blk.kind = 'developed'; blk.district = null; blk.note = 'Lahan Fluent Mall (PLAN.md 7.4k). Dulu cadangan: X 66-97 Z 0-24 belum ditetapkan di masterplan.';
+  const body = { x0: r2(W.x0 + 3.5), x1: 162, z0: -182, z1: -136 }, cx = r2((body.x0 + body.x1) / 2);
+  NET.mall = {
+    note: 'Fluent Mall tahap 1: bangunan luar saja. Interior dan NPC belum. Muka menghadap selatan (Jalan Niaga).',
+    block: blk.id, body, floors: 4, floor_h_m: 4.5, height_m: 18,
+    atrium: { x0: cx - 16, x1: cx + 16, z0: -168, z1: -150 },
+    plaza: { x0: body.x0, x1: body.x1, z0: body.z1, z1: r2(ROAD_Z) },
+    fountain: { x: cx, z: r2((body.z1 + ROAD_Z) / 2 + 0.4), r: 3.2 },
+    walkway: { x0: cx - 3, x1: cx + 3, z0: body.z1, z1: r2(ROAD_Z) },
+    door: { x: cx, z: body.z1, face: 0 }, arrive: [cx, -133.6, Math.PI],
+    parking: { x0: 166, x1: r2(Math.min(183, RAIL_IN)), z0: body.z0, z1: body.z1, levels: 3, level_h_m: 3.2, entry: { x0: 169.5, x1: 179.5, z0: body.z1, z1: r2(ROAD_Z) } },
+    skybridge_anchor: { side: 's', x: r2(body.x0 + 8), z: body.z1, y: 9, toward: 'office', note: 'Ujung skybridge ke Skyline Tower (tahap akhir, belum dibangun)' },
+  };
+  obst.push([body.x0 - CLEAR, NET.mall.parking.x1 + CLEAR, body.z0 - CLEAR, ROAD_Z, 'mall']);
+}
+
 // ---------- 7. status lahan (Tahap 8, PLAN.md 7.4e): data saja, field land_status (status = status konten tempat, K12) ----------
 const LAND_OF_KIND = { developed: 'developed', reserved: 'reserved', green: 'green_space', campus: 'public_facility' };
 for (const b of NET.blocks) {

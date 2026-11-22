@@ -598,6 +598,24 @@ const m = read('index.html').match(/<script type="application\/json" id="cityLay
 if (!m) err('index.html: blok cityLayoutFallback tidak ada');
 else { try { if (JSON.stringify(JSON.parse(m[1])) !== JSON.stringify(L)) err('index.html: salinan tertanam city_layout.json berbeda. Jalankan: node tools/sync-dialog.js'); } catch (e) { err('index.html: cityLayoutFallback bukan JSON'); } }
 
+// ---- Fluent Mall tahap 1 (PLAN.md 7.4k): di dalam bloknya, tidak menimpa jalan, mundur >= 11 m dari kereta layang ----
+{
+  const N = L.road_network_2_0, M = N.mall;
+  if (M) {
+    const blk = N.blocks.find((b) => b.id === M.block), W = blk && blk.world, inside = (r) => W && r.x0 >= W.x0 && r.x1 <= W.x1 && r.z0 >= W.z0 && r.z1 <= W.z1 + 0.01;
+    if (!blk) err('Fluent Mall (7.4k): blok ' + M.block + ' tidak ada');
+    else if (blk.land_status !== 'developed') err('Fluent Mall (7.4k): blok ' + blk.id + ' harus developed');
+    for (const [k, r] of [['badan', M.body], ['plaza', M.plaza], ['parkir', M.parking], ['jalan masuk parkir', M.parking.entry], ['atrium', M.atrium]]) if (!inside(r)) err('Fluent Mall (7.4k): ' + k + ' keluar dari blok');
+    if (!(M.atrium.x0 > M.body.x0 && M.atrium.x1 < M.body.x1 && M.atrium.z0 > M.body.z0 && M.atrium.z1 < M.body.z1)) err('Fluent Mall (7.4k): atrium harus di dalam badan');
+    if (M.parking.x0 < M.body.x1) err('Fluent Mall (7.4k): parkir menimpa badan mall');
+    const nodes = Object.values(N.nodes), loopX = Math.max(...nodes.map((q) => q.x)) - 6, loopZ = Math.min(...nodes.map((q) => q.z)) + 6;
+    const gapE = loopX - Math.max(M.body.x1, M.parking.x1), gapN = M.body.z0 - loopZ;
+    if (gapE < 11 || gapN < 11) err('Fluent Mall (7.4k): terlalu dekat kereta layang (timur ' + gapE.toFixed(1) + ' m, utara ' + gapN.toFixed(1) + ' m)');
+    const f = M.fountain; if (Math.hypot(f.x - M.arrive[0], f.z - M.arrive[1]) < f.r + 1) err('Fluent Mall (7.4k): titik tiba di dalam air mancur');
+    infos.push('Fluent Mall (7.4k): badan ' + (M.body.x1 - M.body.x0).toFixed(0) + ' x ' + (M.body.z1 - M.body.z0).toFixed(0) + ' m, ' + M.floors + ' lantai, jarak ke rel layang timur ' + gapE.toFixed(1) + ' m, utara ' + gapN.toFixed(1) + ' m');
+  }
+}
+
 // ---- info (bukan galat) ----
 const green = L.districts.find((d) => d.id === 'central_park').world;
 const inGreen = boxes.filter(({ bb }) => Math.min(bb.x1, green.x1) > Math.max(bb.x0, green.x0) && Math.min(bb.z1, green.z1) > Math.max(bb.z0, green.z0)).map((x) => x.b.id);

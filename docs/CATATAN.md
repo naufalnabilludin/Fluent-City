@@ -1059,3 +1059,4 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 - Stasiun layang Fluent Central digabung dengan gedung Stasiun Fluent: lift ke kereta ada di dalam gedung (dinding timur ruang tunggu), keluar di depan pintu; tidak ada kios lift di luar. Belum diuji pemilik.
 - Mobil pribadi: kecepatan maks 50 km/j (Shift: 79 km/j), setir berputar pelan dan belokan makin tumpul saat kencang, M membuka peta dari mobil.
 - Lampu lalu lintas, tanda P, dan papan nama jalur pejalan kaki dipindah ke trotoar (di luar badan jalan), termasuk di gerbang kampus.
+- 22 Nov 2026: Fluent Mall tahap 1 (bangunan luar, atrium kaca, plaza + air mancur, parkir bertingkat timur, papan nama, pintu belum dibuka). Validator 7.4k ditambah. Belum diuji pemilik.
