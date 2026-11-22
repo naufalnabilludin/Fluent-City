@@ -161,3 +161,7 @@ Dicatat di `docs/CATATAN.md` (entri Tahap 0). Singkatnya:
 - Lift mall menjadi pintu rata di dinding selatan (pemilik: "jangan menonjol, seperti di ruang kelas kampus"). Posisi tiba setelah naik lift: 1,3 m di depan pintu lift.
 - Toko lantai 2-4 memakai denah dan posisi meja layanan lantai 1 yang sudah terbukti bisa dijangkau dari pintunya. Isi lantai dibangun di y 0 lalu diangkat (`mallInLevel`), bukan sistem ruang baru.
 - 12 NPC baru (salsa, yoga, andi, sinta, fajar, intan, kevin, lala, andre, tasya, gilang, mira) di `npc_sesi6_*.json`, tempat dialog `mall`. Pengunjung dan penjual stand hanya dekorasi (addExtra), tanpa dialog.
+
+## K66 · Ramp parkir dan pengunjung yang berjalan (23 Nov 2026)
+- Ramp parkir memakai pola lantai yang sama dengan mall (collider ber-`lv`), diperluas ke mobil: `parkRamp(o)` dipanggil untuk mobil (sebelum `carFits`, dengan `P.lv` = lantai mobil) dan untuk pemain berjalan di luar ruangan. Collider mobil yang diparkir di lantai atas hanya berlaku di lantai itu.
+- Pengunjung mall berjalan di graf simpul tetap (bukan pencarian jalur), tanpa collider; hanya diperbarui saat pemain di dalam mall.

@@ -581,6 +581,11 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
   - Lantai 4 (Entertainment): Fluent Cinema (`mall_cinema`, Andre), Arcade (`mall_arcade`, Tasya), Karaoke (`mall_karaoke`, Gilang), Kids Playground (`mall_play`, Mira). Rooftop lounge (kosong) pindah ke sayap timur tengah lantai 4.
 - Isi tiap lantai dibangun di y 0 lalu diangkat ke lantainya (`mallInLevel`); collider barunya hanya berlaku di lantai itu.
 
+### 7.4o Parkir bertingkat yang bisa dinaiki, pengunjung mall berjalan (permintaan pemilik 23 Nov 2026)
+
+- **Parkir mall:** ramp sungguhan di lajur timur dek (x 178,4..182,4), satu ramp per lantai (panjang 11 m, naik 3,2 m), searah ke utara: P1 -> P2 -> P3 -> P4. Pelat tiap lantai berlubang tempat ramp dari bawah muncul. Mobil dan pejalan kaki punya lantai (`lv`, atau 'r' saat di ramp) dan tinggi; ketinggian mengikuti posisi di ramp (`parkRamp`). Penghalang per lantai: tepi dek, separuh rendah lubang ramp, dan kolong separuh tinggi ramp. Jalan masuk dari Jalan Niaga dilebarkan ke timur (x 170..182,4) supaya mobil bisa langsung masuk lajur ramp. Tidak bisa keluar mobil di tengah ramp.
+- **Pengunjung mall:** pengunjung dekoratif (sekitar 65 orang di 4 lantai) berjalan di graf jalur yang sama untuk tiap lantai: koridor di sekeliling void, masuk toko lewat pintunya, berhenti 3-9 dtk melihat-lihat di dalam toko, kadang berhenti sebentar di koridor. Penjual stand, orang yang duduk di food court, dan penjaga toko tetap di tempatnya.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:
