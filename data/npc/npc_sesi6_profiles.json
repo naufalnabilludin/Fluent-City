@@ -178,5 +178,437 @@
   "dialog_ids": [
    "nadia_intro"
   ]
+ },
+ {
+  "npc_id": "salsa",
+  "nama": "Salsa",
+  "peran": "Penjaga Fashion Corner di Fluent Mall lantai 2",
+  "sifat": [
+   "modis",
+   "ramah",
+   "jujur"
+  ],
+  "gaya_bicara": "santai, suka memberi saran warna",
+  "suka": [
+   "pelanggan yang sopan",
+   "mall yang ramai"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "gosip toko lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Hi there!"
+   ],
+   "sedang_2": [
+    "Hi again! Nice to see you.",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "salsa_intro"
+  ]
+ },
+ {
+  "npc_id": "yoga",
+  "nama": "Yoga",
+  "peran": "Penjaga Shoe Gallery di Fluent Mall lantai 2",
+  "sifat": [
+   "sabar",
+   "teliti",
+   "sportif"
+  ],
+  "gaya_bicara": "tenang, sering bertanya ukuran",
+  "suka": [
+   "pelanggan yang sopan",
+   "mall yang ramai"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "gosip toko lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Hi there!"
+   ],
+   "sedang_2": [
+    "Hi again! Nice to see you.",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "yoga_intro"
+  ]
+ },
+ {
+  "npc_id": "andi",
+  "nama": "Andi",
+  "peran": "Penjaga Gadget Store di Fluent Mall lantai 2",
+  "sifat": [
+   "pintar",
+   "sabar",
+   "suka teknologi"
+  ],
+  "gaya_bicara": "jelas, menjelaskan fitur dengan sederhana",
+  "suka": [
+   "pelanggan yang sopan",
+   "mall yang ramai"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "gosip toko lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Hi there!"
+   ],
+   "sedang_2": [
+    "Hi again! Nice to see you.",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "andi_intro"
+  ]
+ },
+ {
+  "npc_id": "sinta",
+  "nama": "Sinta",
+  "peran": "Penjaga Sport Zone di Fluent Mall lantai 2",
+  "sifat": [
+   "energik",
+   "ceria",
+   "disiplin"
+  ],
+  "gaya_bicara": "semangat, suka bertanya soal olahraga",
+  "suka": [
+   "pelanggan yang sopan",
+   "mall yang ramai"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "gosip toko lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Hi there!"
+   ],
+   "sedang_2": [
+    "Hi again! Nice to see you.",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "sinta_intro"
+  ]
+ },
+ {
+  "npc_id": "fajar",
+  "nama": "Fajar",
+  "peran": "Juru masak Food Court di Fluent Mall lantai 3",
+  "sifat": [
+   "ramah",
+   "cekatan",
+   "suka bercanda"
+  ],
+  "gaya_bicara": "riang, menawarkan menu",
+  "suka": [
+   "pelanggan yang sopan",
+   "mall yang ramai"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "gosip toko lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Hi there!"
+   ],
+   "sedang_2": [
+    "Hi again! Nice to see you.",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "fajar_intro"
+  ]
+ },
+ {
+  "npc_id": "intan",
+  "nama": "Intan",
+  "peran": "Pembuat roti Bakery di Fluent Mall lantai 3",
+  "sifat": [
+   "lembut",
+   "teliti",
+   "rajin"
+  ],
+  "gaya_bicara": "pelan dan hangat",
+  "suka": [
+   "pelanggan yang sopan",
+   "mall yang ramai"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "gosip toko lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Hi there!"
+   ],
+   "sedang_2": [
+    "Hi again! Nice to see you.",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "intan_intro"
+  ]
+ },
+ {
+  "npc_id": "kevin",
+  "nama": "Kevin",
+  "peran": "Barista Coffee Bar di Fluent Mall lantai 3",
+  "sifat": [
+   "tenang",
+   "teliti",
+   "ramah"
+  ],
+  "gaya_bicara": "santai, suka bertanya selera kopi",
+  "suka": [
+   "pelanggan yang sopan",
+   "mall yang ramai"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "gosip toko lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Hi there!"
+   ],
+   "sedang_2": [
+    "Hi again! Nice to see you.",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "kevin_intro"
+  ]
+ },
+ {
+  "npc_id": "lala",
+  "nama": "Lala",
+  "peran": "Penjaga Ice Cream Bar di Fluent Mall lantai 3",
+  "sifat": [
+   "ceria",
+   "manis",
+   "sabar"
+  ],
+  "gaya_bicara": "riang, sering menawarkan cicip",
+  "suka": [
+   "pelanggan yang sopan",
+   "mall yang ramai"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "gosip toko lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Hi there!"
+   ],
+   "sedang_2": [
+    "Hi again! Nice to see you.",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "lala_intro"
+  ]
+ },
+ {
+  "npc_id": "andre",
+  "nama": "Andre",
+  "peran": "Petugas tiket Fluent Cinema di Fluent Mall lantai 4",
+  "sifat": [
+   "ramah",
+   "rapi",
+   "suka film"
+  ],
+  "gaya_bicara": "jelas, menyebut jam tayang",
+  "suka": [
+   "pelanggan yang sopan",
+   "mall yang ramai"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "gosip toko lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Hi there!"
+   ],
+   "sedang_2": [
+    "Hi again! Nice to see you.",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "andre_intro"
+  ]
+ },
+ {
+  "npc_id": "tasya",
+  "nama": "Tasya",
+  "peran": "Penjaga Arcade di Fluent Mall lantai 4",
+  "sifat": [
+   "ceria",
+   "kompetitif",
+   "ramah"
+  ],
+  "gaya_bicara": "semangat, suka menantang pemain",
+  "suka": [
+   "pelanggan yang sopan",
+   "mall yang ramai"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "gosip toko lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Hi there!"
+   ],
+   "sedang_2": [
+    "Hi again! Nice to see you.",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "tasya_intro"
+  ]
+ },
+ {
+  "npc_id": "gilang",
+  "nama": "Gilang",
+  "peran": "Penjaga Karaoke di Fluent Mall lantai 4",
+  "sifat": [
+   "lucu",
+   "ramah",
+   "suka musik"
+  ],
+  "gaya_bicara": "santai, suka bernyanyi sedikit",
+  "suka": [
+   "pelanggan yang sopan",
+   "mall yang ramai"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "gosip toko lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Hi there!"
+   ],
+   "sedang_2": [
+    "Hi again! Nice to see you.",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "gilang_intro"
+  ]
+ },
+ {
+  "npc_id": "mira",
+  "nama": "Mira",
+  "peran": "Penjaga Kids Playground di Fluent Mall lantai 4",
+  "sifat": [
+   "sabar",
+   "penyayang",
+   "teliti"
+  ],
+  "gaya_bicara": "lembut, mengingatkan aturan bermain",
+  "suka": [
+   "pelanggan yang sopan",
+   "mall yang ramai"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "urusan pribadi pelanggan",
+   "gosip toko lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Hi there!"
+   ],
+   "sedang_2": [
+    "Hi again! Nice to see you.",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite customer!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "mira_intro"
+  ]
  }
 ]

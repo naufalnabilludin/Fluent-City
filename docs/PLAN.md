@@ -571,6 +571,16 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - Tiap NPC punya satu dialog perkenalan (2 giliran, 3 pilihan best/ok/rude), data `data/npc/npc_sesi6_*.json`, tempat dialog = `mall`. Belum ada kosakata (new_words kosong).
 - Lantai 2-4 belum disentuh.
 
+### 7.4n Fluent Mall tahap 4: lantai 1 lebih ramai, lift di dinding, lantai 2-4 diisi (permintaan pemilik 23 Nov 2026)
+
+- **Lift:** tidak lagi poros kaca yang menonjol. Pintu lift rata di dinding selatan (x lokal -12), pola pintu lift ruang kelas kampus, di semua lantai.
+- **Lantai 1 lebih ramai:** empat stand di lantai atrium (fashion, phone case, perfume, snack), stand mainan dan buku, ATM, panggung promo kecil di sisi utara, stand jus dan meja duduk di sayap timur tengah, bangku, pot tanaman, dan sekitar 18 pengunjung dekoratif.
+- **Denah lantai 2-4 sama dengan lantai 1** (sayap barat utara/selatan, sayap timur utara/selatan), satu penjaga per tempat dengan dialog perkenalan 2 giliran:
+  - Lantai 2 (Lifestyle): Fashion Corner (, Salsa), Shoe Gallery (, Yoga), Gadget Store (, Andi), Sport Zone (, Sinta). Stand batik, baju, parfum, phone case.
+  - Lantai 3 (Dining): Food Court (, Fajar), Bakery (, Intan), Coffee Bar (, Kevin), Ice Cream Bar (, Lala). Meja makan di sisi utara, selatan, dan sayap timur tengah.
+  - Lantai 4 (Entertainment): Fluent Cinema (, Andre), Arcade (, Tasya), Karaoke (, Gilang), Kids Playground (, Mira). Rooftop lounge (kosong) pindah ke sayap timur tengah lantai 4.
+- Isi tiap lantai dibangun di y 0 lalu diangkat ke lantainya (); collider barunya hanya berlaku di lantai itu.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

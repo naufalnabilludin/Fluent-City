@@ -418,5 +418,1013 @@
     ]
    }
   }
+ },
+ {
+  "dialog_id": "salsa_intro",
+  "npc": "salsa",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi! I'm Salsa. Welcome to Fashion Corner. Are you looking for something casual or formal?",
+    "npc_id": "Hai! Saya Salsa. Selamat datang di Fashion Corner. Cari yang santai atau formal?",
+    "choices": [
+     {
+      "text_en": "Hi, Salsa. I'm looking for a casual shirt.",
+      "text_id": "Hai, Salsa. Saya cari kemeja santai.",
+      "rating": "best",
+      "feedback_id": "Membalas perkenalan dengan sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi salsa im looking for a casual shirt"
+      ]
+     },
+     {
+      "text_en": "A casual shirt.",
+      "text_id": "Kemeja santai.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski singkat dan tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "a casual shirt"
+      ]
+     },
+     {
+      "text_en": "Stop talking, I'll choose myself.",
+      "text_id": "Diam saja, saya pilih sendiri.",
+      "rating": "rude",
+      "feedback_id": "Terdengar ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "The new casual shirts are on the second rack. The fitting rooms are at the back.",
+    "npc_id": "Kemeja santai baru ada di rak kedua. Kamar pas ada di belakang.",
+    "choices": [
+     {
+      "text_en": "Great, thank you! Can I try one on?",
+      "text_id": "Bagus, terima kasih! Boleh saya coba?",
+      "rating": "best",
+      "feedback_id": "Hangat dan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "great thank you can i try one on"
+      ]
+     },
+     {
+      "text_en": "Okay, thanks.",
+      "text_id": "Oke, terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay thanks"
+      ]
+     },
+     {
+      "text_en": "I know where the rooms are.",
+      "text_id": "Saya tahu kamarnya di mana.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "yoga_intro",
+  "npc": "yoga",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello, I'm Yoga from Shoe Gallery. What size do you usually wear?",
+    "npc_id": "Halo, saya Yoga dari Shoe Gallery. Biasanya kamu pakai ukuran berapa?",
+    "choices": [
+     {
+      "text_en": "Hi, Yoga. I usually wear size forty-two.",
+      "text_id": "Hai, Yoga. Biasanya saya pakai ukuran empat puluh dua.",
+      "rating": "best",
+      "feedback_id": "Membalas perkenalan dengan sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi yoga i usually wear size fortytwo"
+      ]
+     },
+     {
+      "text_en": "Size forty-two.",
+      "text_id": "Ukuran empat puluh dua.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski singkat dan tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "size fortytwo"
+      ]
+     },
+     {
+      "text_en": "Why do you care?",
+      "text_id": "Apa urusanmu?",
+      "rating": "rude",
+      "feedback_id": "Terdengar ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Nice. Please sit on the bench and try these sneakers.",
+    "npc_id": "Baik. Silakan duduk di bangku dan coba sepatu kets ini.",
+    "choices": [
+     {
+      "text_en": "Thanks, they look comfortable.",
+      "text_id": "Terima kasih, kelihatannya nyaman.",
+      "rating": "best",
+      "feedback_id": "Hangat dan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thanks they look comfortable"
+      ]
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ]
+     },
+     {
+      "text_en": "I don't like your shoes.",
+      "text_id": "Saya tidak suka sepatumu.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "andi_intro",
+  "npc": "andi",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi there! I'm Andi. Do you need a new phone, or help with your old one?",
+    "npc_id": "Halo! Saya Andi. Kamu perlu ponsel baru, atau bantuan untuk ponsel lama?",
+    "choices": [
+     {
+      "text_en": "Hi, Andi. My phone battery dies too fast.",
+      "text_id": "Hai, Andi. Baterai ponsel saya cepat habis.",
+      "rating": "best",
+      "feedback_id": "Membalas perkenalan dengan sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi andi my phone battery dies too fast"
+      ]
+     },
+     {
+      "text_en": "My battery is bad.",
+      "text_id": "Baterai saya jelek.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski singkat dan tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "my battery is bad"
+      ]
+     },
+     {
+      "text_en": "Just fix it, quickly.",
+      "text_id": "Perbaiki saja, cepat.",
+      "rating": "rude",
+      "feedback_id": "Terdengar ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I see. We can check it, or you can buy a power bank today.",
+    "npc_id": "Begitu. Kami bisa memeriksanya, atau kamu bisa beli power bank hari ini.",
+    "choices": [
+     {
+      "text_en": "Please check it first. Thank you.",
+      "text_id": "Tolong periksa dulu. Terima kasih.",
+      "rating": "best",
+      "feedback_id": "Hangat dan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "please check it first thank you"
+      ]
+     },
+     {
+      "text_en": "Check it, please.",
+      "text_id": "Periksa saja.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "check it please"
+      ]
+     },
+     {
+      "text_en": "You just want my money.",
+      "text_id": "Kamu cuma mau uang saya.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "sinta_intro",
+  "npc": "sinta",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hey! I'm Sinta from Sport Zone. What sport do you like?",
+    "npc_id": "Hai! Saya Sinta dari Sport Zone. Kamu suka olahraga apa?",
+    "choices": [
+     {
+      "text_en": "Hi, Sinta. I like running in the morning.",
+      "text_id": "Hai, Sinta. Saya suka lari pagi.",
+      "rating": "best",
+      "feedback_id": "Membalas perkenalan dengan sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi sinta i like running in the morning"
+      ]
+     },
+     {
+      "text_en": "Running.",
+      "text_id": "Lari.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski singkat dan tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "running"
+      ]
+     },
+     {
+      "text_en": "Sports are boring.",
+      "text_id": "Olahraga itu membosankan.",
+      "rating": "rude",
+      "feedback_id": "Terdengar ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Cool! We have light running shoes and water bottles on sale.",
+    "npc_id": "Keren! Ada sepatu lari ringan dan botol minum yang sedang diskon.",
+    "choices": [
+     {
+      "text_en": "Nice, can you show me the bottles?",
+      "text_id": "Bagus, bisa tunjukkan botolnya?",
+      "rating": "best",
+      "feedback_id": "Hangat dan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "nice can you show me the bottles"
+      ]
+     },
+     {
+      "text_en": "Okay, thanks.",
+      "text_id": "Oke, terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay thanks"
+      ]
+     },
+     {
+      "text_en": "I don't need anything.",
+      "text_id": "Saya tidak butuh apa-apa.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "fajar_intro",
+  "npc": "fajar",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello! I'm Fajar, the cook here at the Food Court. Are you hungry?",
+    "npc_id": "Halo! Saya Fajar, juru masak di Food Court. Kamu lapar?",
+    "choices": [
+     {
+      "text_en": "Hi, Fajar. Yes, I'm very hungry. What do you recommend?",
+      "text_id": "Hai, Fajar. Ya, saya lapar sekali. Apa rekomendasimu?",
+      "rating": "best",
+      "feedback_id": "Membalas perkenalan dengan sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi fajar yes im very hungry what do you recommend"
+      ]
+     },
+     {
+      "text_en": "Yes, I'm hungry.",
+      "text_id": "Ya, saya lapar.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski singkat dan tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes im hungry"
+      ]
+     },
+     {
+      "text_en": "Just give me food.",
+      "text_id": "Kasih makanan saja.",
+      "rating": "rude",
+      "feedback_id": "Terdengar ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Try our fried rice. It is hot and ready in five minutes.",
+    "npc_id": "Coba nasi goreng kami. Panas dan siap dalam lima menit.",
+    "choices": [
+     {
+      "text_en": "Sounds good. One fried rice, please.",
+      "text_id": "Kedengarannya enak. Satu nasi goreng, ya.",
+      "rating": "best",
+      "feedback_id": "Hangat dan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "sounds good one fried rice please"
+      ]
+     },
+     {
+      "text_en": "Fried rice, then.",
+      "text_id": "Nasi goreng saja.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "fried rice then"
+      ]
+     },
+     {
+      "text_en": "Five minutes is too long.",
+      "text_id": "Lima menit terlalu lama.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "intan_intro",
+  "npc": "intan",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good morning! I'm Intan. The bread just came out of the oven.",
+    "npc_id": "Selamat pagi! Saya Intan. Rotinya baru keluar dari oven.",
+    "choices": [
+     {
+      "text_en": "Good morning, Intan. It smells wonderful!",
+      "text_id": "Selamat pagi, Intan. Wanginya enak sekali!",
+      "rating": "best",
+      "feedback_id": "Membalas perkenalan dengan sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "good morning intan it smells wonderful"
+      ]
+     },
+     {
+      "text_en": "It smells good.",
+      "text_id": "Wanginya enak.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski singkat dan tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "it smells good"
+      ]
+     },
+     {
+      "text_en": "I don't eat bread.",
+      "text_id": "Saya tidak makan roti.",
+      "rating": "rude",
+      "feedback_id": "Terdengar ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Thank you! Would you like a chocolate bun or a cheese roll?",
+    "npc_id": "Terima kasih! Mau roti cokelat atau roti keju?",
+    "choices": [
+     {
+      "text_en": "A chocolate bun, please.",
+      "text_id": "Roti cokelat, ya.",
+      "rating": "best",
+      "feedback_id": "Hangat dan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "a chocolate bun please"
+      ]
+     },
+     {
+      "text_en": "Chocolate.",
+      "text_id": "Cokelat.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "chocolate"
+      ]
+     },
+     {
+      "text_en": "Neither. They look old.",
+      "text_id": "Dua-duanya tidak. Kelihatannya basi.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "kevin_intro",
+  "npc": "kevin",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi, I'm Kevin, the barista. Hot or iced coffee today?",
+    "npc_id": "Hai, saya Kevin, baristanya. Kopi panas atau dingin hari ini?",
+    "choices": [
+     {
+      "text_en": "Hi, Kevin. An iced coffee with milk, please.",
+      "text_id": "Hai, Kevin. Kopi susu dingin, ya.",
+      "rating": "best",
+      "feedback_id": "Membalas perkenalan dengan sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi kevin an iced coffee with milk please"
+      ]
+     },
+     {
+      "text_en": "Iced coffee.",
+      "text_id": "Kopi dingin.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski singkat dan tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "iced coffee"
+      ]
+     },
+     {
+      "text_en": "Whatever, I'm busy.",
+      "text_id": "Terserah, saya sibuk.",
+      "rating": "rude",
+      "feedback_id": "Terdengar ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Coming right up. Less sugar or normal?",
+    "npc_id": "Segera dibuat. Gula sedikit atau normal?",
+    "choices": [
+     {
+      "text_en": "Less sugar, please. Thanks!",
+      "text_id": "Gula sedikit, ya. Terima kasih!",
+      "rating": "best",
+      "feedback_id": "Hangat dan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "less sugar please thanks"
+      ]
+     },
+     {
+      "text_en": "Normal.",
+      "text_id": "Normal.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "normal"
+      ]
+     },
+     {
+      "text_en": "Don't ask so many questions.",
+      "text_id": "Jangan banyak tanya.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "lala_intro",
+  "npc": "lala",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello! I'm Lala. Do you want to taste our new mango ice cream?",
+    "npc_id": "Halo! Saya Lala. Mau mencicipi es krim mangga kami yang baru?",
+    "choices": [
+     {
+      "text_en": "Hi, Lala. Yes, I'd love to try it!",
+      "text_id": "Hai, Lala. Ya, saya mau mencobanya!",
+      "rating": "best",
+      "feedback_id": "Membalas perkenalan dengan sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi lala yes id love to try it"
+      ]
+     },
+     {
+      "text_en": "Yes, please.",
+      "text_id": "Ya, boleh.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski singkat dan tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes please"
+      ]
+     },
+     {
+      "text_en": "No. Ice cream is for kids.",
+      "text_id": "Tidak. Es krim itu untuk anak-anak.",
+      "rating": "rude",
+      "feedback_id": "Terdengar ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Here you go. Cup or cone?",
+    "npc_id": "Ini dia. Pakai mangkuk atau cone?",
+    "choices": [
+     {
+      "text_en": "A cone, please. It tastes great!",
+      "text_id": "Cone, ya. Rasanya enak!",
+      "rating": "best",
+      "feedback_id": "Hangat dan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "a cone please it tastes great"
+      ]
+     },
+     {
+      "text_en": "Cup.",
+      "text_id": "Mangkuk.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "cup"
+      ]
+     },
+     {
+      "text_en": "It tastes strange.",
+      "text_id": "Rasanya aneh.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "andre_intro",
+  "npc": "andre",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good evening! I'm Andre from Fluent Cinema. Which movie would you like to watch?",
+    "npc_id": "Selamat malam! Saya Andre dari Fluent Cinema. Mau menonton film apa?",
+    "choices": [
+     {
+      "text_en": "Hi, Andre. One ticket for the comedy, please.",
+      "text_id": "Hai, Andre. Satu tiket untuk film komedi, ya.",
+      "rating": "best",
+      "feedback_id": "Membalas perkenalan dengan sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi andre one ticket for the comedy please"
+      ]
+     },
+     {
+      "text_en": "The comedy.",
+      "text_id": "Yang komedi.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski singkat dan tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "the comedy"
+      ]
+     },
+     {
+      "text_en": "I don't know. You choose.",
+      "text_id": "Tidak tahu. Kamu yang pilih.",
+      "rating": "rude",
+      "feedback_id": "Terdengar ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "The next show is at seven. Do you want a seat in the middle?",
+    "npc_id": "Pertunjukan berikutnya jam tujuh. Mau kursi di tengah?",
+    "choices": [
+     {
+      "text_en": "Yes, the middle, please. Thank you!",
+      "text_id": "Ya, di tengah. Terima kasih!",
+      "rating": "best",
+      "feedback_id": "Hangat dan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "yes the middle please thank you"
+      ]
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ]
+     },
+     {
+      "text_en": "Any seat. Hurry up.",
+      "text_id": "Kursi mana saja. Cepat.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "tasya_intro",
+  "npc": "tasya",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi! I'm Tasya. Welcome to the Arcade! Do you want to buy a game card?",
+    "npc_id": "Hai! Saya Tasya. Selamat datang di Arcade! Mau beli kartu permainan?",
+    "choices": [
+     {
+      "text_en": "Hi, Tasya. Yes, how much is one card?",
+      "text_id": "Hai, Tasya. Ya, berapa harga satu kartu?",
+      "rating": "best",
+      "feedback_id": "Membalas perkenalan dengan sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi tasya yes how much is one card"
+      ]
+     },
+     {
+      "text_en": "Yes, one card.",
+      "text_id": "Ya, satu kartu.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski singkat dan tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes one card"
+      ]
+     },
+     {
+      "text_en": "Games are a waste of time.",
+      "text_id": "Permainan itu buang waktu.",
+      "rating": "rude",
+      "feedback_id": "Terdengar ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Fifty thousand for twenty games. The racing game is the most popular.",
+    "npc_id": "Lima puluh ribu untuk dua puluh permainan. Permainan balap paling populer.",
+    "choices": [
+     {
+      "text_en": "Great, I'll take one. Thanks!",
+      "text_id": "Bagus, saya ambil satu. Terima kasih!",
+      "rating": "best",
+      "feedback_id": "Hangat dan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "great ill take one thanks"
+      ]
+     },
+     {
+      "text_en": "Okay, one card.",
+      "text_id": "Oke, satu kartu.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay one card"
+      ]
+     },
+     {
+      "text_en": "That's too expensive.",
+      "text_id": "Itu terlalu mahal.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "gilang_intro",
+  "npc": "gilang",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hey! I'm Gilang from Karaoke. Do you want a room for one hour?",
+    "npc_id": "Hai! Saya Gilang dari Karaoke. Mau sewa ruangan satu jam?",
+    "choices": [
+     {
+      "text_en": "Hi, Gilang. Yes, a small room for two people, please.",
+      "text_id": "Hai, Gilang. Ya, ruangan kecil untuk dua orang, ya.",
+      "rating": "best",
+      "feedback_id": "Membalas perkenalan dengan sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi gilang yes a small room for two people please"
+      ]
+     },
+     {
+      "text_en": "A small room.",
+      "text_id": "Ruangan kecil.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski singkat dan tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "a small room"
+      ]
+     },
+     {
+      "text_en": "I don't sing in front of people.",
+      "text_id": "Saya tidak bernyanyi di depan orang.",
+      "rating": "rude",
+      "feedback_id": "Terdengar ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Room two is free now. What kind of songs do you like?",
+    "npc_id": "Ruangan dua kosong sekarang. Suka lagu jenis apa?",
+    "choices": [
+     {
+      "text_en": "I like pop songs. Thank you!",
+      "text_id": "Saya suka lagu pop. Terima kasih!",
+      "rating": "best",
+      "feedback_id": "Hangat dan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "i like pop songs thank you"
+      ]
+     },
+     {
+      "text_en": "Pop.",
+      "text_id": "Pop.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "pop"
+      ]
+     },
+     {
+      "text_en": "That is none of your business.",
+      "text_id": "Itu bukan urusanmu.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "mira_intro",
+  "npc": "mira",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello! I'm Mira. This is the Kids Playground. Is a child coming with you?",
+    "npc_id": "Halo! Saya Mira. Ini Kids Playground. Ada anak yang ikut denganmu?",
+    "choices": [
+     {
+      "text_en": "Hi, Mira. Yes, my little cousin wants to play.",
+      "text_id": "Hai, Mira. Ya, sepupu kecil saya mau bermain.",
+      "rating": "best",
+      "feedback_id": "Membalas perkenalan dengan sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi mira yes my little cousin wants to play"
+      ]
+     },
+     {
+      "text_en": "Yes, my cousin.",
+      "text_id": "Ya, sepupu saya.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski singkat dan tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes my cousin"
+      ]
+     },
+     {
+      "text_en": "Kids are too noisy.",
+      "text_id": "Anak-anak terlalu berisik.",
+      "rating": "rude",
+      "feedback_id": "Terdengar ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Wonderful! Please take off his shoes, and he can play for one hour.",
+    "npc_id": "Bagus! Tolong lepas sepatunya, dan dia boleh bermain satu jam.",
+    "choices": [
+     {
+      "text_en": "Okay. Thank you for watching him!",
+      "text_id": "Baik. Terima kasih sudah menjaganya!",
+      "rating": "best",
+      "feedback_id": "Hangat dan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay thank you for watching him"
+      ]
+     },
+     {
+      "text_en": "Okay, thanks.",
+      "text_id": "Oke, terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay thanks"
+      ]
+     },
+     {
+      "text_en": "Why so many rules?",
+      "text_id": "Kenapa banyak aturan?",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
  }
 ]
