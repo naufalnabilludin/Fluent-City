@@ -151,3 +151,8 @@ Dicatat di `docs/CATATAN.md` (entri Tahap 0). Singkatnya:
 - Gerak pemain tetap 2D. Tambahan kecil: `P.lv` (lantai) dan `P.pos.y` (tinggi). Collider dengan field `lv` hanya berlaku di lantai itu (`resolveCollisions`), papan E dan pintu ber-`lv` hanya aktif di lantai itu. Kamera mengikuti `P.pos.y`. `fadeTeleport` selalu mengembalikan `P.lv = 0`.
 - Eskalator: area persegi di sepanjang pelat. Pemain di lantai berangkat yang masuk dari separuh ujung berangkat menjadi "di eskalator" (`P.esc`), posisinya didorong 1 m/dtk searah eskalator tiap frame (tombol tetap bisa menambah), tinggi = interpolasi kemiringan. Di ujung (u >= 1) pindah ke lantai tujuan; mundur keluar dari ujung berangkat (u < 0) kembali ke lantai asal.
 - Lift mall memakai panel lift apartemen (`openAptLift`), diperluas dengan daftar lantai `MALL_FLOORS`.
+
+## K64 · Fluent Mall lantai 1: lima tempat, lima NPC (23 Nov 2026)
+- Toko lantai 1 bukan ruang teleport baru: dibangun langsung di lantai 1 interior mall (sekat, muka kaca, perabot buildPlaceFromData). Semua collider toko, perabot, dan NPC diberi `lv: 0`.
+- NPC mall memakai mesin dialog pilot (profil + dialog `data/npc/npc_sesi6_*.json`), tempat dialog dipaksa `mall` lewat PILOT_PLACE karena belum ada kosakata. NPC ber-`lv` hanya bisa diajak bicara dari lantainya.
+- Key tempat: `mall_fresh`, `mall_retail`, `mall_bank`, `mall_post`, `mall_info` (tidak bentrok dengan FreshMart, Bank, dan kantor pos kota).

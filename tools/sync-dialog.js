@@ -45,6 +45,8 @@ const npcS4P = embed('data/npc/npc_sesi4_profiles.json', 'npcSesi4ProfilesFallba
 const npcS4D = embed('data/npc/npc_sesi4_dialog.json', 'npcSesi4DialogFallback', false);
 const npcS5P = embed('data/npc/npc_sesi5_profiles.json', 'npcSesi5ProfilesFallback', false);   // NPC sesi 5
 const npcS5D = embed('data/npc/npc_sesi5_dialog.json', 'npcSesi5DialogFallback', false);
+const npcS6P = embed('data/npc/npc_sesi6_profiles.json', 'npcSesi6ProfilesFallback', false);   // NPC Fluent Mall lantai 1
+const npcS6D = embed('data/npc/npc_sesi6_dialog.json', 'npcSesi6DialogFallback', false);
 const npcKP = embed('data/campus/npc_kampus_profiles.json', 'npcKampusProfilesFallback', false);   // NPC kampus (Tahap 2)
 const npcKD = embed('data/campus/npc_kampus_dialog_intro.json', 'npcKampusDialogFallback', false);
 const npcKPP = embed('data/campus/npc_kampus_pengajar_profiles.json', 'npcKampusPengajarProfilesFallback', false);   // dosen pengajar lantai 2 (kampus Tahap 2)
@@ -72,6 +74,8 @@ if (npcS4P) console.log(`OK: npc_sesi4_profiles.json ${npcS4P.length} NPC`);
 if (npcS4D) console.log(`OK: npc_sesi4_dialog.json ${npcS4D.length} dialog`);
 if (npcS5P) console.log(`OK: npc_sesi5_profiles.json ${npcS5P.length} NPC`);
 if (npcS5D) console.log(`OK: npc_sesi5_dialog.json ${npcS5D.length} dialog`);
+if (npcS6P) console.log(`OK: npc_sesi6_profiles.json ${npcS6P.length} NPC`);
+if (npcS6D) console.log(`OK: npc_sesi6_dialog.json ${npcS6D.length} dialog`);
 if (npcKP) console.log(`OK: npc_kampus_profiles.json ${npcKP.length} NPC`);
 if (npcKD) console.log(`OK: npc_kampus_dialog_intro.json ${npcKD.length} dialog`);
 if (npcKPP) console.log(`OK: npc_kampus_pengajar_profiles.json ${npcKPP.length} NPC`);

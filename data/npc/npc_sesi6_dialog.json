@@ -1,0 +1,422 @@
+[
+ {
+  "dialog_id": "wulan_intro",
+  "npc": "wulan",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi! I'm Wulan, the cashier here at FreshMart. First time shopping with us?",
+    "npc_id": "Hai! Saya Wulan, kasir di FreshMart ini. Pertama kali belanja di sini?",
+    "choices": [
+     {
+      "text_en": "Yes, it is. Nice to meet you, Wulan.",
+      "text_id": "Ya. Senang bertemu denganmu, Wulan.",
+      "rating": "best",
+      "feedback_id": "Menjawab dan membalas perkenalan dengan sopan.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes it is nice to meet you wulan"
+      ]
+     },
+     {
+      "text_en": "Yes, first time.",
+      "text_id": "Ya, pertama kali.",
+      "rating": "ok",
+      "feedback_id": "Jelas, tetapi tanpa membalas perkenalan.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes first time"
+      ]
+     },
+     {
+      "text_en": "Just scan my stuff.",
+      "text_id": "Pindai saja barangku.",
+      "rating": "rude",
+      "feedback_id": "Terdengar memerintah dan mengabaikan sapaan.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "We have fresh fruit, snacks, and cold drinks in the freezer. Do you need a bag?",
+    "npc_id": "Kami punya buah segar, camilan, dan minuman dingin di freezer. Perlu kantong?",
+    "choices": [
+     {
+      "text_en": "No, thank you. I brought my own bag.",
+      "text_id": "Tidak, terima kasih. Saya bawa tas sendiri.",
+      "rating": "best",
+      "feedback_id": "Sopan, dan menjelaskan alasannya.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "no thank you i brought my own bag"
+      ]
+     },
+     {
+      "text_en": "No bag, thanks.",
+      "text_id": "Tidak usah kantong, terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Singkat dan tetap sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "no bag thanks"
+      ]
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Tidak menjawab pertanyaan kasir.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "reza_intro",
+  "npc": "reza",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello, I'm Reza. This is the Retail shop. We sell bags, umbrellas, and small things for home.",
+    "npc_id": "Halo, saya Reza. Ini toko Retail. Kami menjual tas, payung, dan barang kecil untuk rumah.",
+    "choices": [
+     {
+      "text_en": "Hi, Reza. I'm just looking around today.",
+      "text_id": "Hai, Reza. Hari ini saya cuma melihat-lihat.",
+      "rating": "best",
+      "feedback_id": "Membalas sapaan dan memberi tahu niatmu dengan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi reza im just looking around today"
+      ]
+     },
+     {
+      "text_en": "I'm just looking.",
+      "text_id": "Saya cuma melihat-lihat.",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski tanpa sapaan balik.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "im just looking"
+      ]
+     },
+     {
+      "text_en": "Don't follow me around.",
+      "text_id": "Jangan ikuti saya.",
+      "rating": "rude",
+      "feedback_id": "Kasar untuk penjaga yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "No problem. The glass case has our best watches. Just call me if you need help.",
+    "npc_id": "Tidak apa-apa. Etalase kaca berisi jam tangan terbaik kami. Panggil saja kalau perlu bantuan.",
+    "choices": [
+     {
+      "text_en": "Thanks, Reza. I will.",
+      "text_id": "Terima kasih, Reza. Nanti saya panggil.",
+      "rating": "best",
+      "feedback_id": "Hangat dan menyebut namanya.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thanks reza i will"
+      ]
+     },
+     {
+      "text_en": "Okay, thanks.",
+      "text_id": "Oke, terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay thanks"
+      ]
+     },
+     {
+      "text_en": "I don't need you.",
+      "text_id": "Saya tidak butuh kamu.",
+      "rating": "rude",
+      "feedback_id": "Menolak dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "citra_intro",
+  "npc": "citra",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good morning. I'm Citra, the teller at this bank counter. How can I help you today?",
+    "npc_id": "Selamat pagi. Saya Citra, teller di loket bank ini. Ada yang bisa saya bantu hari ini?",
+    "choices": [
+     {
+      "text_en": "Good morning, Citra. I'd like to ask about opening an account.",
+      "text_id": "Selamat pagi, Citra. Saya ingin bertanya soal membuka rekening.",
+      "rating": "best",
+      "feedback_id": "Formal, sopan, dan kebutuhannya jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "good morning citra id like to ask about opening an account"
+      ]
+     },
+     {
+      "text_en": "I want to open an account.",
+      "text_id": "Saya mau buka rekening.",
+      "rating": "ok",
+      "feedback_id": "Jelas, tetapi kurang sapaan.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "i want to open an account"
+      ]
+     },
+     {
+      "text_en": "Hurry up, I have no time.",
+      "text_id": "Cepat, saya tidak punya waktu.",
+      "rating": "rude",
+      "feedback_id": "Terburu-buru dan kasar pada petugas.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Of course. Please take a seat and fill in this form. I will need your ID card.",
+    "npc_id": "Tentu. Silakan duduk dan isi formulir ini. Saya perlu kartu identitasmu.",
+    "choices": [
+     {
+      "text_en": "Sure. Here is my ID card.",
+      "text_id": "Baik. Ini kartu identitas saya.",
+      "rating": "best",
+      "feedback_id": "Mengikuti arahan dengan sopan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "sure here is my id card"
+      ]
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Cukup, meski singkat sekali.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ]
+     },
+     {
+      "text_en": "Why do you need that?",
+      "text_id": "Kenapa perlu itu?",
+      "rating": "rude",
+      "feedback_id": "Mencurigai prosedur yang wajar dengan nada ketus.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "bimo_intro",
+  "npc": "bimo",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi there! I'm Bimo from the post office counter. Do you have a letter or a parcel?",
+    "npc_id": "Halo! Saya Bimo dari loket pos. Kamu bawa surat atau paket?",
+    "choices": [
+     {
+      "text_en": "Hi, Bimo. I have a small parcel for my friend.",
+      "text_id": "Hai, Bimo. Saya punya paket kecil untuk teman.",
+      "rating": "best",
+      "feedback_id": "Menyapa balik dan menjelaskan kirimanmu.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi bimo i have a small parcel for my friend"
+      ]
+     },
+     {
+      "text_en": "A parcel.",
+      "text_id": "Paket.",
+      "rating": "ok",
+      "feedback_id": "Jelas, tetapi sangat singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "a parcel"
+      ]
+     },
+     {
+      "text_en": "Is it your business?",
+      "text_id": "Memangnya urusanmu?",
+      "rating": "rude",
+      "feedback_id": "Petugas memang perlu tahu jenis kiriman.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Great! Put it on the scale, please. Do you want regular or express delivery?",
+    "npc_id": "Bagus! Taruh di timbangan, ya. Mau pengiriman biasa atau kilat?",
+    "choices": [
+     {
+      "text_en": "Regular, please. It isn't urgent.",
+      "text_id": "Biasa saja. Tidak mendesak.",
+      "rating": "best",
+      "feedback_id": "Memilih dengan jelas dan memberi alasan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "regular please it isnt urgent"
+      ]
+     },
+     {
+      "text_en": "Regular.",
+      "text_id": "Biasa.",
+      "rating": "ok",
+      "feedback_id": "Jelas dan cukup.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "regular"
+      ]
+     },
+     {
+      "text_en": "Just send it.",
+      "text_id": "Kirim saja.",
+      "rating": "rude",
+      "feedback_id": "Tidak menjawab pilihan yang ditanyakan.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "nadia_intro",
+  "npc": "nadia",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Welcome to Fluent Mall! I'm Nadia from the information desk. Can I help you find something?",
+    "npc_id": "Selamat datang di Fluent Mall! Saya Nadia dari meja informasi. Bisa saya bantu mencari sesuatu?",
+    "choices": [
+     {
+      "text_en": "Hi, Nadia. Where is the FreshMart, please?",
+      "text_id": "Hai, Nadia. Di mana FreshMart, ya?",
+      "rating": "best",
+      "feedback_id": "Menyapa dan bertanya dengan sopan.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi nadia where is the freshmart please"
+      ]
+     },
+     {
+      "text_en": "Where is FreshMart?",
+      "text_id": "FreshMart di mana?",
+      "rating": "ok",
+      "feedback_id": "Jelas, meski tanpa sapaan.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "where is freshmart"
+      ]
+     },
+     {
+      "text_en": "I can find it myself.",
+      "text_id": "Saya bisa cari sendiri.",
+      "rating": "rude",
+      "feedback_id": "Menolak bantuan dengan ketus.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "FreshMart is on this floor, on the west side. The lift is next to the entrance, and the escalators are by the atrium.",
+    "npc_id": "FreshMart ada di lantai ini, di sisi barat. Lift ada di sebelah pintu masuk, dan eskalator di tepi atrium.",
+    "choices": [
+     {
+      "text_en": "Thank you so much, Nadia!",
+      "text_id": "Terima kasih banyak, Nadia!",
+      "rating": "best",
+      "feedback_id": "Berterima kasih dengan hangat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thank you so much nadia"
+      ]
+     },
+     {
+      "text_en": "Thanks.",
+      "text_id": "Terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Sopan dan singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thanks"
+      ]
+     },
+     {
+      "text_en": "That took too long.",
+      "text_id": "Lama sekali.",
+      "rating": "rude",
+      "feedback_id": "Mengeluh padahal sudah dibantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ }
+]

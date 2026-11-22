@@ -1,0 +1,182 @@
+[
+ {
+  "npc_id": "wulan",
+  "nama": "Wulan",
+  "peran": "Kasir FreshMart di Fluent Mall lantai 1",
+  "sifat": [
+   "ceria",
+   "cekatan",
+   "teliti"
+  ],
+  "gaya_bicara": "ramah, cepat, sering menawarkan bantuan",
+  "suka": [
+   "pelanggan yang membawa tas belanja sendiri",
+   "buah segar yang baru datang"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "harga di toko lain",
+   "urusan pribadi pelanggan"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi! Ready to check out?",
+    "Hello! Found everything you need?"
+   ],
+   "sedang_2": [
+    "Hi again! Fresh bread came in today.",
+    "Welcome back! Need a bag?"
+   ],
+   "akrab_3_plus": [
+    "Hey, my favorite shopper!",
+    "Hi! The usual today?"
+   ]
+  },
+  "dialog_ids": [
+   "wulan_intro"
+  ]
+ },
+ {
+  "npc_id": "reza",
+  "nama": "Reza",
+  "peran": "Penjaga toko Retail di Fluent Mall lantai 1",
+  "sifat": [
+   "santai",
+   "jujur",
+   "sabar"
+  ],
+  "gaya_bicara": "tenang, menjelaskan barang dengan jelas",
+  "suka": [
+   "barang yang awet",
+   "pelanggan yang bertanya dulu sebelum membeli"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "merek saingan",
+   "gosip mall"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi! Looking for something special?",
+    "Hello! Take your time."
+   ],
+   "sedang_2": [
+    "Hi again! New stock on the left shelf.",
+    "Good to see you!"
+   ],
+   "akrab_3_plus": [
+    "Hey! I saved the good one for you.",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "reza_intro"
+  ]
+ },
+ {
+  "npc_id": "citra",
+  "nama": "Citra",
+  "peran": "Teller loket bank di Fluent Mall lantai 1",
+  "sifat": [
+   "rapi",
+   "sopan",
+   "teliti"
+  ],
+  "gaya_bicara": "formal tetapi hangat",
+  "suka": [
+   "antrean yang tertib",
+   "formulir yang terisi lengkap"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "saldo orang lain",
+   "kata sandi"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good morning. How can I help you?",
+    "Hello, welcome to the bank counter."
+   ],
+   "sedang_2": [
+    "Hello again. Short queue today.",
+    "Hi! Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hi! Your usual deposit?",
+    "Hello, my regular customer!"
+   ]
+  },
+  "dialog_ids": [
+   "citra_intro"
+  ]
+ },
+ {
+  "npc_id": "bimo",
+  "nama": "Bimo",
+  "peran": "Petugas loket pos di Fluent Mall lantai 1",
+  "sifat": [
+   "teliti",
+   "lucu",
+   "tepat waktu"
+  ],
+  "gaya_bicara": "riang, suka bercanda soal paket",
+  "suka": [
+   "paket yang terbungkus rapi",
+   "alamat yang ditulis jelas"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "isi paket orang lain",
+   "janji pengiriman yang mustahil"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi! Sending something today?",
+    "Hello! Put it on the scale."
+   ],
+   "sedang_2": [
+    "Hi again! Another parcel?",
+    "Welcome back!"
+   ],
+   "akrab_3_plus": [
+    "Hey, my best sender!",
+    "Hi! Same address as last time?"
+   ]
+  },
+  "dialog_ids": [
+   "bimo_intro"
+  ]
+ },
+ {
+  "npc_id": "nadia",
+  "nama": "Nadia",
+  "peran": "Penjaga meja informasi Fluent Mall",
+  "sifat": [
+   "ramah",
+   "sigap",
+   "hafal denah"
+  ],
+  "gaya_bicara": "jelas, memberi arah dengan lantai dan sisi",
+  "suka": [
+   "membantu pengunjung baru",
+   "denah mall yang rapi"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "harga barang di toko",
+   "rahasia pengelola mall"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Welcome to Fluent Mall! Need directions?",
+    "Hello! How can I help?"
+   ],
+   "sedang_2": [
+    "Hi again! Found your way?",
+    "Hello! Need the map?"
+   ],
+   "akrab_3_plus": [
+    "Hey! You know this mall better than me now.",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "nadia_intro"
+  ]
+ }
+]

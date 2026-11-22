@@ -559,6 +559,18 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - **Atap:** langit-langit lantai 4 sebagian besar kaca. Area kosong untuk rooftop lounge di sayap timur lantai 4 (diisi nanti).
 - Belum ada toko, NPC, atau kosakata.
 
+### 7.4m Fluent Mall tahap 3: isi Lantai 1 (Shopping) (permintaan pemilik 23 Nov 2026)
+
+- Lima tempat di lantai 1, mengelilingi void atrium tanpa menimpa void, kolong eskalator, ujung eskalator E1/E6 (x lokal -30..-24), poros lift, dan lobi pintu masuk:
+  - **FreshMart** (`mall_fresh`, toko terbesar): sayap barat x lokal -46..-31, z -23..4. Rak, freezer, satu meja kasir. NPC **Wulan** (kasir).
+  - **Retail** (`mall_retail`): sayap barat x lokal -46..-31, z 8..23. Rak dan etalase kaca. NPC **Reza**.
+  - **Bank** (`mall_bank`, loket kecil, bukan Bank kota): sayap timur x lokal 31..46, z -23..-12. Meja teller dan kursi tunggu. NPC **Citra**.
+  - **Post Office** (`mall_post`, loket kecil): sayap timur x lokal 31..46, z 12..23. Meja dengan timbangan paket. NPC **Bimo**.
+  - **Information Desk** (`mall_info`): meja oval di lobi (x lokal 7, z 15,9), papan peta mall kecil di atasnya. NPC **Nadia**.
+- Tiap toko: dinding samping, muka kaca menghadap koridor dengan bukaan pintu, papan nama di atas pintu. Collider toko, perabot, dan NPC hanya berlaku di lantai 1 (field `lv`).
+- Tiap NPC punya satu dialog perkenalan (2 giliran, 3 pilihan best/ok/rude), data `data/npc/npc_sesi6_*.json`, tempat dialog = `mall`. Belum ada kosakata (new_words kosong).
+- Lantai 2-4 belum disentuh.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:
