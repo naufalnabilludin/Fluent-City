@@ -3736,13 +3736,13 @@
     "z1": -136
    },
    "floors": 4,
-   "floor_h_m": 4.5,
-   "height_m": 18,
+   "floor_h_m": 6,
+   "height_m": 24,
    "atrium": {
-    "x0": 100,
-    "x1": 132,
-    "z0": -168,
-    "z1": -150
+    "x0": 92,
+    "x1": 140,
+    "z0": -170,
+    "z1": -148
    },
    "plaza": {
     "x0": 69.99,
@@ -3789,7 +3789,7 @@
     "side": "s",
     "x": 77.99,
     "z": -136,
-    "y": 9,
+    "y": 12,
     "toward": "office",
     "note": "Ujung skybridge ke Skyline Tower (tahap akhir, belum dibangun)"
    }

@@ -541,7 +541,7 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 ### 7.4k Fluent Mall (tahap 1: lahan dan bangunan luar; permintaan pemilik 22 Nov 2026)
 
 - **Lahan:** blok `blk_ne_reserved` (x 66,5 sampai 198,1; z -198,1 sampai -121,1), satu-satunya blok cadangan yang bersebelahan dengan distrik Pasar (tempat Skyline Tower). Dua blok cadangan lain ada di barat daya, jauh dari Skyline Tower. Status lahan berubah menjadi `developed` (blok tetap di luar zona masterplan Pasar, jadi field distrik dibiarkan kosong).
-- **Ukuran:** permintaan awal sekitar 120 x 90 m tidak muat. Blok hanya 77 m dalamnya, dan kereta layang lewat di sisi utara dan timur blok (gedung harus mundur 11 m dari rel, 7.4j). Mall dibuat 92 x 46 m, 4 lantai x 4,5 m = 18 m, atrium kaca 32 x 18 m di tengah atap.
+- **Ukuran:** permintaan awal sekitar 120 x 90 m tidak muat. Blok hanya 77 m dalamnya, dan kereta layang lewat di sisi utara dan timur blok (gedung harus mundur 11 m dari rel, 7.4j). Mall dibuat 92 x 46 m, 4 lantai x 6 m = 24 m (revisi 7.4l), atrium kaca 48 x 22 m di tengah atap.
 - **Tata letak:** muka mall menghadap selatan ke Jalan Niaga. Plaza depan (seluruh lebar mall, sampai tepi jalan) dengan air mancur bundar dan jalur pejalan kaki dari tepi jalan ke pintu utama. Parkir bertingkat (3 lapis, 17 x 46 m) di sisi timur, mobil masuk lewat jalan masuk dari Jalan Niaga ke lantai dasar parkir.
 - **Tempat:** "Fluent Mall" masuk daftar tempat (peta, taksi, kunjungan). Pintu utama ada, E menampilkan pesan belum dibuka. Interior dan NPC dibuat di tahap berikutnya.
 - **Skybridge (tahap akhir):** sisi selatan ujung barat mall ditandai di data (`mall.skybridge_anchor`) dan di kode, menghadap Skyline Tower. Belum dibangun.
@@ -549,11 +549,12 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 
 ### 7.4l Fluent Mall tahap 2: kerangka sirkulasi vertikal (permintaan pemilik 22 Nov 2026)
 
-- **Interior:** ruang jauh di x 4600 (z 0), ukuran sama dengan badan mall (92 x 46 m, x lokal -46..46, z lokal -23..23). Pintu luar mall (7.4k) sekarang membuka ke pintu di tengah dinding selatan interior. Empat lantai bertumpuk setinggi 4,5 m (y 0 / 4,5 / 9 / 13,5), langit-langit lantai 4 di y 18.
-- **Void atrium:** lubang 32 x 18 m (x lokal -16..16, z lokal -9..9) di lantai 2-4, sama dengan atrium kaca di atap luar. Pagar kaca rendah di tepinya. Lantai 1 bisa memandang ke atas sampai atap kaca.
+- **Interior:** ruang jauh di x 4600 (z 0), ukuran sama dengan badan mall (92 x 46 m, x lokal -46..46, z lokal -23..23). Pintu luar mall (7.4k) sekarang membuka ke pintu di tengah dinding selatan interior. Empat lantai bertumpuk setinggi 6 m (y 0 / 6 / 12 / 18), langit-langit lantai 4 di y 24 (revisi pemilik 22 Nov: semula 4,5 m terasa sempit). Badan luar ikut setinggi 24 m.
+- **Void atrium:** lubang 48 x 22 m (x lokal -24..24, z lokal -11..11; revisi: semula 32 x 18 m) di lantai 2-4, sama dengan atrium kaca di atap luar. Pagar kaca rendah di tepinya. Lantai 1 bisa memandang ke atas sampai atap kaca.
 - **Lantai pemain:** pemain punya tingkat (`P.lv`, 0-3) dan ketinggian (`P.pos.y`). Collider yang hanya berlaku di satu lantai diberi field `lv`; collider tanpa `lv` (dinding luar, poros lift) berlaku di semua lantai. Papan E dan pintu yang ber-`lv` hanya aktif di lantai itu.
 - **Lift kaca:** satu, di dekat pintu masuk (x lokal -12, z lokal 20,5), E di depan pintu lift tiap lantai, pilih lantai 1-4 (panel yang sama dengan lift apartemen).
 - **Eskalator:** enam, di tepi void. Naik di tepi utara, turun di tepi selatan, saling berhadapan. Tiap pasangan lantai punya satu naik dan satu turun, disusun berurutan sepanjang tepi void dengan bordes kecil di antaranya. Selama pemain di area eskalator, posisi didorong tetap 1 m/dtk searah eskalator dan ketinggian mengikuti kemiringan. Di ujung, pemain pindah lantai.
+- **Penerangan:** tiga lampu kuat per lantai, panel lampu menyala di langit-langit tiap lantai (setiap 6 m, tidak di atas void), dan cahaya ruang yang hanya menyala saat pemain di dalam mall.
 - **Nama lantai:** Lantai 1 (Shopping), Lantai 2 (Lifestyle), Lantai 3 (Dining), Lantai 4 (Entertainment), di plang dekat lift dan eskalator.
 - **Atap:** langit-langit lantai 4 sebagian besar kaca. Area kosong untuk rooftop lounge di sayap timur lantai 4 (diisi nanti).
 - Belum ada toko, NPC, atau kosakata.
