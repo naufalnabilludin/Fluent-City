@@ -638,6 +638,12 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - RS Fluent City maju ke depan, rapat ke Avenue Tengah.
 - Blok barat daya utara kembali diisi gedung pengisi.
 
+### 7.4x Jalur lobi Fluent Mall (23 Nov 2026)
+
+- Jalur drop-off setengah elips (lebar 6,2 m, a 34 m, b 11,4 m) di depan pintu mall: masuk dari Jalan Niaga di barat (x ~84), lewat bawah kanopi lobi (zebra di depan pintu, garis kuning drop-off), keluar di timur (x ~152, di luar simpang Jalan Pasar).
+- Tiga petak parkir VIP di dalam lengkung, timur air mancur (dua terisi mobil hias, satu kosong untuk pemain).
+- Air mancur maju ke z -125,6; tiang kanopi pindah ke muka gedung; pohon/pot yang kena jalur dibuang.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

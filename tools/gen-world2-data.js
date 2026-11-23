@@ -237,7 +237,7 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
     block: blk.id, body, floors: 4, floor_h_m: 6, height_m: 24,
     atrium: { x0: cx - 24, x1: cx + 24, z0: -170, z1: -148 },
     plaza: { x0: body.x0, x1: body.x1, z0: body.z1, z1: r2(ROAD_Z) },
-    fountain: { x: cx, z: r2((body.z1 + ROAD_Z) / 2 + 0.4), r: 3.2 },
+    fountain: { x: cx, z: r2((body.z1 + ROAD_Z) / 2 + 2.95), r: 3.2 },   // maju ke arah jalan: jalur lobi melengkung di utaranya (7.4x)
     walkway: { x0: cx - 3, x1: cx + 3, z0: body.z1, z1: r2(ROAD_Z) },
     door: { x: cx, z: body.z1, face: 0 }, arrive: [cx, -133.6, Math.PI],
     parking: { x0: 163, x1: r2(Math.min(184.3, RAIL_IN - 0.3)), z0: -184.5, z1: body.z1, levels: 3, level_h_m: 3.6,   // P1 (dasar) + 3 dek; spiral naik di utara, ramp turun di lajur timur (PLAN.md 7.4p)
