@@ -615,6 +615,17 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - **Lantai:** 1 Lobi (interior lama), 2 Co-working Space (Raka), 3 Startup Studio (Nisa), 4 Law Office (Pak Hendra), 5 Podcast Studio (Dewi), 6 Tech Company (Tomi), 7 Finance & Meeting (Bu Linda), 8 Sky Lounge (Marco). Ruang 16 x 12 m di x 5800 + (n-2) x 40. Tiap penjaga punya dialog perkenalan (`data/npc/npc_sesi7_*.json`), tempat dialog `office`.
 - **Skybridge:** jembatan kaca tertutup setinggi 18 m dari muka selatan mall (x 88) ke muka utara Skyline Tower, 145,5 m, tiang penyangga hanya di tempat yang bukan jalan atau gedung. Pintu di mall lantai 4 (dinding selatan, x lokal -28) <-> Skyline Tower lantai 6 (dinding timur).
 
+### 7.4t Skyline Tower ditukar dengan Bay Clinic, stasiun Fluent Mall (23 Nov 2026)
+
+- Skyline Tower menempati posisi Bay Clinic lama (seberang Fluent Mall, blok Pasar utara, menghadap utara) dan Bay Clinic menempati posisi Skyline lama. Struktur, interior, NPC tetap; hanya pose. Skybridge kini 28,5 m setinggi lantai 2 (Skyline Tower 13 m): mall lantai 2 <-> Skyline lantai 2. Aturan masterplan "Skyline dekat Commercial Plaza" dicabut.
+- Stasiun kereta layang ke-7: Stasiun Fluent Mall, sisi timur, di perempatan Jalan Niaga x Jalan Timur.
+
+### 7.4u Gedung kota: Balai Kota, Kantor Polisi, Rumah Sakit (23 Nov 2026)
+
+- Blok cadangan barat daya menjadi lahan kota (`road_network_2_0.civic`). Balai Kota Fluent City (42 x 22 m, kolom depan, kubah rendah, tiang bendera, plaza) dan Kantor Polisi (26 x 17 m, pelataran parkir dengan 7 mobil polisi) menghadap Boulevard Utama; RS Fluent City (54 x 32 m, 18 m, helipad, 2 ambulans, plaza drop-off) menghadap Avenue Tengah.
+- Interior sederhana (ruang jauh x 6600/6650/6700) dengan petugas berdialog: Rani (Balai Kota), Bu Sari (polisi piket), Suster Nina (RS); Pak Joko (polisi lalu lintas) di pelataran parkir polisi. Ketiga tempat masuk daftar tempat (peta, taksi) dan selalu terbuka.
+- Sisa lahan: Taman Kota di barat RS, jalur hijau di bekas koridor rel lama, pohon di tepi plaza.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

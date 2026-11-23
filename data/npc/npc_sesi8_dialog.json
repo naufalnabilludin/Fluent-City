@@ -1,0 +1,338 @@
+[
+ {
+  "dialog_id": "rani_intro",
+  "npc": "rani",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good morning, welcome to City Hall. How can I help you today?",
+    "npc_id": "Selamat pagi, selamat datang di Balai Kota. Ada yang bisa saya bantu?",
+    "choices": [
+     {
+      "text_en": "Good morning. I'd like to register as a new resident.",
+      "text_id": "Selamat pagi. Saya ingin mendaftar sebagai warga baru.",
+      "rating": "best",
+      "feedback_id": "Sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "good morning id like to register as a new resident"
+      ]
+     },
+     {
+      "text_en": "I want to register.",
+      "text_id": "Saya mau mendaftar.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "i want to register"
+      ]
+     },
+     {
+      "text_en": "Hurry up, I am busy.",
+      "text_id": "Cepat, saya sibuk.",
+      "rating": "rude",
+      "feedback_id": "Ketus pada petugas yang mau membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Welcome to Fluent City! Please fill in this form and take a number.",
+    "npc_id": "Selamat datang di Fluent City! Silakan isi formulir ini dan ambil nomor antrean.",
+    "choices": [
+     {
+      "text_en": "Thank you. Where should I sit while I wait?",
+      "text_id": "Terima kasih. Saya duduk di mana sambil menunggu?",
+      "rating": "best",
+      "feedback_id": "Hangat dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thank you where should i sit while i wait"
+      ]
+     },
+     {
+      "text_en": "Okay, thanks.",
+      "text_id": "Oke, terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Cukup.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay thanks"
+      ]
+     },
+     {
+      "text_en": "More forms? Seriously?",
+      "text_id": "Formulir lagi? Serius?",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "sari_polisi_intro",
+  "npc": "sari_polisi",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good afternoon. I am Officer Sari. What happened?",
+    "npc_id": "Selamat siang. Saya Petugas Sari. Ada kejadian apa?",
+    "choices": [
+     {
+      "text_en": "Good afternoon, officer. I lost my wallet near the market.",
+      "text_id": "Selamat siang, Bu. Dompet saya hilang di dekat pasar.",
+      "rating": "best",
+      "feedback_id": "Sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "good afternoon officer i lost my wallet near the market"
+      ]
+     },
+     {
+      "text_en": "I lost my wallet.",
+      "text_id": "Dompet saya hilang.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "i lost my wallet"
+      ]
+     },
+     {
+      "text_en": "Just find it for me.",
+      "text_id": "Carikan saja untuk saya.",
+      "rating": "rude",
+      "feedback_id": "Ketus pada petugas yang mau membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I'm sorry to hear that. Can you describe it and tell me when you lost it?",
+    "npc_id": "Turut prihatin. Bisa jelaskan ciri-cirinya dan kapan hilangnya?",
+    "choices": [
+     {
+      "text_en": "It's a small brown wallet. I lost it this morning.",
+      "text_id": "Dompet kecil cokelat. Hilangnya tadi pagi.",
+      "rating": "best",
+      "feedback_id": "Hangat dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "its a small brown wallet i lost it this morning"
+      ]
+     },
+     {
+      "text_en": "A brown one.",
+      "text_id": "Yang cokelat.",
+      "rating": "ok",
+      "feedback_id": "Cukup.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "a brown one"
+      ]
+     },
+     {
+      "text_en": "I don't remember. That's your job.",
+      "text_id": "Saya tidak ingat. Itu tugas Anda.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "joko_intro",
+  "npc": "joko",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello! Please remember to use the zebra crossing. Where are you going?",
+    "npc_id": "Halo! Ingat menyeberang di zebra cross ya. Mau ke mana?",
+    "choices": [
+     {
+      "text_en": "Hello, sir. I am going to the hospital. Which way is it?",
+      "text_id": "Halo, Pak. Saya mau ke rumah sakit. Lewat mana?",
+      "rating": "best",
+      "feedback_id": "Sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hello sir i am going to the hospital which way is it"
+      ]
+     },
+     {
+      "text_en": "To the hospital.",
+      "text_id": "Ke rumah sakit.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "to the hospital"
+      ]
+     },
+     {
+      "text_en": "Mind your own business.",
+      "text_id": "Urus urusanmu sendiri.",
+      "rating": "rude",
+      "feedback_id": "Ketus pada petugas yang mau membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Go south along Avenue Tengah. The hospital is on your right.",
+    "npc_id": "Jalan ke selatan lewat Avenue Tengah. Rumah sakitnya di sebelah kanan.",
+    "choices": [
+     {
+      "text_en": "Thank you, sir. Have a safe day!",
+      "text_id": "Terima kasih, Pak. Selamat bertugas!",
+      "rating": "best",
+      "feedback_id": "Hangat dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thank you sir have a safe day"
+      ]
+     },
+     {
+      "text_en": "Thanks.",
+      "text_id": "Terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Cukup.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thanks"
+      ]
+     },
+     {
+      "text_en": "I know the way already.",
+      "text_id": "Saya sudah tahu jalannya.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "nina_intro",
+  "npc": "nina",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello, I am Nurse Nina. Are you here to see a doctor?",
+    "npc_id": "Halo, saya Suster Nina. Mau periksa ke dokter?",
+    "choices": [
+     {
+      "text_en": "Yes, please. I have a fever and a headache.",
+      "text_id": "Ya. Saya demam dan sakit kepala.",
+      "rating": "best",
+      "feedback_id": "Sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes please i have a fever and a headache"
+      ]
+     },
+     {
+      "text_en": "Yes, I feel sick.",
+      "text_id": "Ya, saya merasa sakit.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes i feel sick"
+      ]
+     },
+     {
+      "text_en": "Why else would I be here?",
+      "text_id": "Memangnya mau apa lagi?",
+      "rating": "rude",
+      "feedback_id": "Ketus pada petugas yang mau membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Please sit down. I will check your temperature first.",
+    "npc_id": "Silakan duduk. Saya ukur suhu badan dulu.",
+    "choices": [
+     {
+      "text_en": "Thank you, nurse. How long do I need to wait?",
+      "text_id": "Terima kasih, Sus. Berapa lama saya menunggu?",
+      "rating": "best",
+      "feedback_id": "Hangat dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thank you nurse how long do i need to wait"
+      ]
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Cukup.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ]
+     },
+     {
+      "text_en": "Hurry up.",
+      "text_id": "Cepat.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ }
+]

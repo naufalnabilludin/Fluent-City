@@ -1,0 +1,138 @@
+[
+ {
+  "npc_id": "rani",
+  "nama": "Rani",
+  "peran": "Petugas layanan Balai Kota",
+  "sifat": [
+   "sigap",
+   "sopan",
+   "sabar"
+  ],
+  "gaya_bicara": "jelas dan membantu",
+  "suka": [
+   "warga yang tertib"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "rani_intro"
+  ]
+ },
+ {
+  "npc_id": "sari_polisi",
+  "nama": "Bu Sari",
+  "peran": "Polisi piket di Kantor Polisi",
+  "sifat": [
+   "sigap",
+   "sopan",
+   "sabar"
+  ],
+  "gaya_bicara": "jelas dan membantu",
+  "suka": [
+   "warga yang tertib"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "sari_polisi_intro"
+  ]
+ },
+ {
+  "npc_id": "joko",
+  "nama": "Pak Joko",
+  "peran": "Polisi lalu lintas",
+  "sifat": [
+   "sigap",
+   "sopan",
+   "sabar"
+  ],
+  "gaya_bicara": "jelas dan membantu",
+  "suka": [
+   "warga yang tertib"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "joko_intro"
+  ]
+ },
+ {
+  "npc_id": "nina",
+  "nama": "Suster Nina",
+  "peran": "Perawat di RS Fluent City",
+  "sifat": [
+   "sigap",
+   "sopan",
+   "sabar"
+  ],
+  "gaya_bicara": "jelas dan membantu",
+  "suka": [
+   "warga yang tertib"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "nina_intro"
+  ]
+ }
+]

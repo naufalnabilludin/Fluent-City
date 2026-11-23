@@ -2892,7 +2892,7 @@
    {
     "id": "blk_sw_reserved_n",
     "district": null,
-    "kind": "reserved",
+    "kind": "developed",
     "bounds": {
      "west": "open",
      "east": "r_V",
@@ -2905,19 +2905,19 @@
      "gz0": 74.67,
      "gz1": 83
     },
-    "note": "X 4-34 Z 74-93 belum ditetapkan; sisi barat terbuka",
+    "note": "Lahan kota: gedung pemerintahan dan layanan (PLAN.md 7.4u)",
     "world": {
      "x0": -201.6,
      "x1": -65.81,
      "z0": 103.61,
      "z1": 138.6
     },
-    "land_status": "reserved"
+    "land_status": "developed"
    },
    {
     "id": "blk_sw_reserved_s",
     "district": null,
-    "kind": "reserved",
+    "kind": "developed",
     "bounds": {
      "west": "open",
      "east": "r_V",
@@ -2930,14 +2930,14 @@
      "gz0": 85,
      "gz1": 97.5
     },
-    "note": "lanjutan blk_sw_reserved_n di selatan rel",
+    "note": "Lahan kota: gedung pemerintahan dan layanan (PLAN.md 7.4u)",
     "world": {
      "x0": -201.6,
      "x1": -65.81,
      "z0": 147,
      "z1": 199.5
     },
-    "land_status": "reserved"
+    "land_status": "developed"
    },
    {
     "id": "blk_riverside",
@@ -3805,6 +3805,78 @@
     "y": 6,
     "toward": "office",
     "note": "Ujung skybridge ke Skyline Tower lantai 2 (PLAN.md 7.4t); pintu dalam mall di lantai 2, x lokal -28"
+   }
+  },
+  "civic": {
+   "note": "Balai Kota dan Kantor Polisi menghadap Boulevard Utama (utara); Rumah Sakit menghadap Avenue Tengah (timur). Interior ruang jauh x 6600+.",
+   "cityhall": {
+    "key": "cityhall",
+    "name": "Balai Kota Fluent City",
+    "en": "Fluent City Hall",
+    "body": {
+     "x0": -170,
+     "x1": -128,
+     "z0": 110,
+     "z1": 132
+    },
+    "h": 14,
+    "face": "n",
+    "door": {
+     "x": -149,
+     "z": 110
+    },
+    "plaza": {
+     "x0": -172,
+     "x1": -126,
+     "z0": 104,
+     "z1": 110
+    }
+   },
+   "police": {
+    "key": "police",
+    "name": "Kantor Polisi",
+    "en": "Police Station",
+    "body": {
+     "x0": -122,
+     "x1": -96,
+     "z0": 111,
+     "z1": 128
+    },
+    "h": 9,
+    "face": "n",
+    "door": {
+     "x": -109,
+     "z": 111
+    },
+    "lot": {
+     "x0": -92,
+     "x1": -70,
+     "z0": 106,
+     "z1": 134
+    }
+   },
+   "hospital": {
+    "key": "hospital",
+    "name": "RS Fluent City",
+    "en": "Fluent City Hospital",
+    "body": {
+     "x0": -160,
+     "x1": -106,
+     "z0": 152,
+     "z1": 184
+    },
+    "h": 18,
+    "face": "e",
+    "door": {
+     "x": -106,
+     "z": 168
+    },
+    "plaza": {
+     "x0": -106,
+     "x1": -66.5,
+     "z0": 156,
+     "z1": 180
+    }
    }
   }
  }

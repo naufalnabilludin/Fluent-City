@@ -247,6 +247,17 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
   obst.push([body.x0 - CLEAR, NET.mall.parking.x1 + CLEAR, body.z0 - CLEAR, ROAD_Z, 'mall']);
 }
 
+// ---------- 14. gedung pemerintahan dan layanan (PLAN.md 7.4u): blok cadangan barat daya ----------
+{
+  for (const id of ['blk_sw_reserved_n', 'blk_sw_reserved_s']) { const b = NET.blocks.find((q) => q.id === id); b.kind = 'developed'; b.district = null; b.note = 'Lahan kota: gedung pemerintahan dan layanan (PLAN.md 7.4u)'; }
+  NET.civic = {
+    note: 'Balai Kota dan Kantor Polisi menghadap Boulevard Utama (utara); Rumah Sakit menghadap Avenue Tengah (timur). Interior ruang jauh x 6600+.',
+    cityhall: { key: 'cityhall', name: 'Balai Kota Fluent City', en: 'Fluent City Hall', body: { x0: -170, x1: -128, z0: 110, z1: 132 }, h: 14, face: 'n', door: { x: -149, z: 110 }, plaza: { x0: -172, x1: -126, z0: 104, z1: 110 } },
+    police: { key: 'police', name: 'Kantor Polisi', en: 'Police Station', body: { x0: -122, x1: -96, z0: 111, z1: 128 }, h: 9, face: 'n', door: { x: -109, z: 111 }, lot: { x0: -92, x1: -70, z0: 106, z1: 134 } },
+    hospital: { key: 'hospital', name: 'RS Fluent City', en: 'Fluent City Hospital', body: { x0: -160, x1: -106, z0: 152, z1: 184 }, h: 18, face: 'e', door: { x: -106, z: 168 }, plaza: { x0: -106, x1: -66.5, z0: 156, z1: 180 } },
+  };
+}
+
 // ---------- 7. status lahan (Tahap 8, PLAN.md 7.4e): data saja, field land_status (status = status konten tempat, K12) ----------
 const LAND_OF_KIND = { developed: 'developed', reserved: 'reserved', green: 'green_space', campus: 'public_facility' };
 for (const b of NET.blocks) {
