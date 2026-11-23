@@ -2706,12 +2706,12 @@ function buildMallParking(PK, BAND, FRAME) {
   // --- lantai dasar dan gerbang masuk/keluar (barat) ---
   flat(X1 - X0, Z1 - Z0, ASPH, (X0 + X1) / 2, 0.022, (Z0 + Z1) / 2); flat(E.x1 - E.x0, E.z1 - E.z0, ASPH, (E.x0 + E.x1) / 2, 0.022, (E.z0 + E.z1) / 2);
   disc(dn.Rout + 0.3, ASPH, dn.C.x, 0.023, dn.C.z);
-  ROADS.push({ x0: X0 + 0.3, x1: X1 - 0.3, z0: DZ, z1: Z1, name: 'Parkir ' + MALL_NAME }, { x0: E.x0, x1: E.x1, z0: E.z0 - 0.6, z1: E.z1 + 0.6, name: 'Parkir ' + MALL_NAME + ' · masuk/keluar' },
+  ROADS.push({ x0: X0 + 0.3, x1: X1 - 0.3, z0: DZ, z1: Z1, name: 'Parkir ' + MALL_NAME }, { x0: E.x0, x1: E.x1, z0: E.z0 - 0.6, z1: E.z1 + 0.6, name: 'Parkir ' + MALL_NAME + ' · masuk/keluar' }, { x0: E.x0 - 5, x1: E.x1 + 4, z0: E.z1 - 4, z1: E.z1 + 0.6, name: 'Parkir ' + MALL_NAME + ' · mulut gerbang' }, { x0: E.x0, x1: E.x1 + 2.5, z0: Z1 - 0.6, z1: Z1 + 5, name: 'Parkir ' + MALL_NAME + ' · gerbang lebar' },
     { x0: UX - 5.2, x1: UX + 5.2, z0: DZ - 3.2, z1: DZ + 0.5, name: 'Parkir ' + MALL_NAME + ' · mulut spiral naik' }, { x0: DXm - 4.8, x1: DXm + 4.8, z0: Z1 - 0.5, z1: Z1 + 2.8, name: 'Parkir ' + MALL_NAME + ' · mulut spiral turun' });
-  { const cx = (E.x0 + E.x1) / 2, gz = Z1 + 1.2;
-    box(E.x1 - E.x0 + 0.6, 0.35, 2.2, FRAME, cx, 4.0, gz); for (const x of [E.x0 + 0.2, E.x1 - 0.2]) { box(0.35, 4.0, 0.35, PAL.cream, x, 2.0, gz); addCircleCol(x, gz, 0.25); }
+  { const gx1 = E.x1 + 2.9, cx = (E.x0 + gx1) / 2, gz = Z1 + 1.2;   // gerbang dilebarkan ke timur (di samping spiral turun)
+    box(gx1 - E.x0 + 0.7, 0.35, 2.2, FRAME, cx, 4.0, gz); for (const x of [E.x0 - 0.35, gx1]) { box(0.35, 4.0, 0.35, PAL.cream, x, 2.0, gz); addCircleCol(x, gz, 0.2); }   // tiang gerbang di luar lajur
     plaque('↑ ENTRANCE · EXIT ↓', E.x1 - E.x0 - 0.6, 0.7, cx, 4.6, gz + 1.12, 0, '#2B6CB0', '#FFF8EE');
-    const arm = box(3.0, 0.12, 0.12, 0xe63946, E.x0 + 0.6, 2.4, gz + 1.6); arm.rotation.z = 1.25; box(0.4, 1.1, 0.4, PAL.yellow, E.x0 + 0.6, 0.55, gz + 1.6); }
+    const arm = box(3.0, 0.12, 0.12, 0xe63946, E.x0 - 0.2, 2.6, gz + 1.6); arm.rotation.z = Math.PI / 2; box(0.4, 1.1, 0.4, PAL.yellow, E.x0 - 0.2, 0.55, gz + 1.6); }   // palang tegak di luar lajur (gerbang terbuka)
   plaque('P  ' + MALL_NAME + ' Parking', 7.5, 1.4, X0 + 5.5, 2 * H + 1.6, Z1 + 0.18, 0, '#2B6CB0', '#FFF8EE');
   // --- dek P2-P4 (tanpa penghalang di mulut spiral turun) ---
   const mouthX = [DXm - 4.8, DXm + 4.8];
@@ -2730,7 +2730,8 @@ function buildMallParking(PK, BAND, FRAME) {
     pcol(X0, UX - 5.2, Z0, DZ - 0.15, l); pcol(UX + 5.2, X1, Z0, DZ - 0.15, l);                             // tapak spiral naik, terbuka di mulutnya
     for (let z = -164.5; z <= -140; z += 2.8) box(0.1, 0.02, 4.6, PAL.cream, 168.7, l * H + (l ? 0.2 : 0.04), z - 1.4).castShadow = false;
   }
-  for (let z = DZ + 0.5; z <= Z1 - 4; z += (Z1 - 4 - DZ - 0.5) / 3) for (const x of [X0 + 0.3, X1 - 0.3]) { box(0.6, NL * H - H + 1.2, 0.6, 0x9a948a, x, (NL * H - H + 1.2) / 2, z); addBoxCol(x - 0.3, x + 0.3, z - 0.3, z + 0.3); }
+  for (let z = DZ + 0.5; z <= Z1 - 4; z += (Z1 - 4 - DZ - 0.5) / 3) for (const x of [X0 + 0.3, X1 - 0.3]) { if (x < X1 - 1 && z > Z1 - 9) continue;   // tidak ada tiang di lajur keluar gerbang barat
+    box(0.6, NL * H - H + 1.2, 0.6, 0x9a948a, x, (NL * H - H + 1.2) / 2, z); addBoxCol(x - 0.3, x + 0.3, z - 0.3, z + 0.3); }
   // --- permukaan spiral mulus (helikoid), dinding luar, tepi dalam, inti ---
   for (const sp of [up, dn]) {
     PARK.spirals.push(sp);
