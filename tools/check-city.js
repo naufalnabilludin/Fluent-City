@@ -364,7 +364,7 @@ if (P2) {
   must(acc.library && acc.library.what === 'education_plaza', 'Perpustakaan harus menghadap plaza pendidikan');
   must(acc.apartment && acc.apartment.cls === 'collector' && acc.apartment.d <= 12, 'Apartemen harus dekat jalan kolektor');
   must(acc.bank && acc.bank.what === 'commercial_plaza', 'Bank harus dekat Commercial Plaza (menghadapnya)');
-  must(dToRect('office', plz('blk_pasar_sw', 'commercial_plaza')) <= 25, 'Skyline Tower harus dekat Commercial Plaza (<= 25 m)');
+  // (dicabut 23 Nov 2026, PLAN.md 7.4t: Skyline Tower ditukar dengan Bay Clinic supaya dekat Fluent Mall) // must(dToRect('office', plz('blk_pasar_sw', 'commercial_plaza')) <= 25, 'Skyline Tower harus dekat Commercial Plaza (<= 25 m)');
   must(dToRect('restaurant', plz('blk_pasar_sw', 'commercial_plaza')) <= 25, 'Noodle House harus dekat Commercial Plaza (<= 25 m)');
   must(dToRect('cinema', plz('blk_pasar_se', 'entertainment_plaza')) <= 25, 'Star Cinema harus dekat plaza hiburan (<= 25 m)');
   must(dToRect('cafe', parkW) <= 15, 'D9: Blue Heron Café harus dekat taman tengah kota (<= 15 m)');

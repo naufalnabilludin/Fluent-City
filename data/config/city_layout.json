@@ -735,23 +735,23 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": 106.49,
-    "z": -102.66,
-    "rotation": 3.141592653589793,
-    "block": "blk_pasar_nw",
-    "edge": "north",
+    "x": 76.69,
+    "z": 18.38,
+    "rotation": -1.5707963267948966,
+    "block": "blk_pasar_sw",
+    "edge": "west",
     "face": "outward",
-    "along_m": 40,
+    "along_m": 28,
     "setback_m": 3,
     "extent": {
-     "x0": 98.79,
-     "x1": 114.19,
-     "z0": -111.11,
-     "z1": -95.71
+     "x0": 68.24,
+     "x1": 83.64,
+     "z0": 10.68,
+     "z1": 26.08
     },
     "door": {
-     "x": 107.99,
-     "z": -109.41
+     "x": 69.94,
+     "z": 16.88
     }
    }
   },
@@ -957,23 +957,23 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": 76.69,
-    "z": 18.38,
-    "rotation": -1.5707963267948966,
-    "block": "blk_pasar_sw",
-    "edge": "west",
+    "x": 106.49,
+    "z": -102.66,
+    "rotation": 3.141592653589793,
+    "block": "blk_pasar_nw",
+    "edge": "north",
     "face": "outward",
-    "along_m": 28,
+    "along_m": 40,
     "setback_m": 3,
     "extent": {
-     "x0": 69.49,
-     "x1": 82.89,
-     "z0": 9.28,
-     "z1": 27.48
+     "x0": 97.39,
+     "x1": 115.59,
+     "z0": -109.86,
+     "z1": -96.46
     },
     "door": {
-     "x": 70.69,
-     "z": 12.98
+     "x": 111.89,
+     "z": -108.66
     }
    }
   },
@@ -3262,8 +3262,8 @@
     "name": "Clinic",
     "building": "clinic",
     "near": [
-     107.99,
-     -109.41
+     69.94,
+     16.88
     ],
     "slots": 3,
     "pocket": 1
@@ -3682,6 +3682,13 @@
      "pos": 0
     },
     {
+     "id": "mall",
+     "name": "Stasiun Fluent Mall",
+     "en": "Fluent Mall Station",
+     "side": "e",
+     "pos": -117.6
+    },
+    {
      "id": "pasar",
      "name": "Stasiun Pasar Timur",
      "en": "East Market Station",
@@ -3795,9 +3802,9 @@
     "side": "s",
     "x": 88,
     "z": -136,
-    "y": 18,
+    "y": 6,
     "toward": "office",
-    "note": "Ujung skybridge ke Skyline Tower lantai 6 (PLAN.md 7.4s); pintu dalam mall di lantai 4, x lokal -28"
+    "note": "Ujung skybridge ke Skyline Tower lantai 2 (PLAN.md 7.4t); pintu dalam mall di lantai 2, x lokal -28"
    }
   }
  }

@@ -219,6 +219,7 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
   rail.removed = true; delete rail.stations; delete rail.train;
   NET.loop_rail = { note: 'Satu-satunya rel di dunia 2.0 (kereta layang lingkar, geometri di index.html buildElevatedLoop). Stasiun diurutkan searah jarum jam dari barat laut. side n/e/s/w = sisi lintasan, pos = x (n, s) atau z (e, w).', stations: [
     { id: 'north', name: 'Stasiun North Academic', en: 'North Academic Station', side: 'n', pos: 0 },
+    { id: 'mall', name: 'Stasiun Fluent Mall', en: 'Fluent Mall Station', side: 'e', pos: -117.6 },   // perempatan Jalan Niaga x Jalan Timur, dekat mall (PLAN.md 7.4t)
     { id: 'pasar', name: 'Stasiun Pasar Timur', en: 'East Market Station', side: 'e', pos: 0 },
     { id: 'harbor', name: 'Stasiun Harbor', en: 'Harbor Station', side: 's', pos: 121 },
     { id: 'central', name: 'Stasiun Fluent Central', en: 'Fluent Central Station', side: 's', pos: 30, building: 'station' },
@@ -241,7 +242,7 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
     door: { x: cx, z: body.z1, face: 0 }, arrive: [cx, -133.6, Math.PI],
     parking: { x0: 163, x1: r2(Math.min(184.3, RAIL_IN - 0.3)), z0: -184.5, z1: body.z1, levels: 3, level_h_m: 3.6,   // P1 (dasar) + 3 dek; spiral naik di utara, ramp turun di lajur timur (PLAN.md 7.4p)
       entry: { x0: 163.4, x1: 170.0, z0: body.z1, z1: r2(ROAD_Z) }, exit: { x0: 177.6, x1: 184.3, z0: r2(ROAD_Z - 3), z1: r2(ROAD_Z) } },   // revisi 7.4q: masuk di barat, spiral turun di depan dan keluar ke jalan
-    skybridge_anchor: { side: 's', x: r2(cx - 28), z: body.z1, y: 18, toward: 'office', note: 'Ujung skybridge ke Skyline Tower lantai 6 (PLAN.md 7.4s); pintu dalam mall di lantai 4, x lokal -28' },
+    skybridge_anchor: { side: 's', x: r2(cx - 28), z: body.z1, y: 6, toward: 'office', note: 'Ujung skybridge ke Skyline Tower lantai 2 (PLAN.md 7.4t); pintu dalam mall di lantai 2, x lokal -28' },
   };
   obst.push([body.x0 - CLEAR, NET.mall.parking.x1 + CLEAR, body.z0 - CLEAR, ROAD_Z, 'mall']);
 }
