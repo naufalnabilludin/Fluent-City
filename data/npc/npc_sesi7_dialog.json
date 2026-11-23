@@ -1,0 +1,590 @@
+[
+ {
+  "dialog_id": "raka_intro",
+  "npc": "raka",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi! I'm Raka. Welcome to the co-working space. Do you need a desk today?",
+    "npc_id": "Hai! Saya Raka. Selamat datang di co-working space. Butuh meja hari ini?",
+    "choices": [
+     {
+      "text_en": "Hi, Raka. Yes, a quiet desk for two hours, please.",
+      "text_id": "Hai, Raka. Ya, meja yang tenang untuk dua jam.",
+      "rating": "best",
+      "feedback_id": "Sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hi raka yes a quiet desk for two hours please"
+      ]
+     },
+     {
+      "text_en": "A desk, please.",
+      "text_id": "Satu meja.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "a desk please"
+      ]
+     },
+     {
+      "text_en": "Just leave me alone.",
+      "text_id": "Biarkan saya sendiri.",
+      "rating": "rude",
+      "feedback_id": "Ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Sure. The Wi-Fi password is on the board. Coffee is free.",
+    "npc_id": "Baik. Kata sandi Wi-Fi ada di papan. Kopinya gratis.",
+    "choices": [
+     {
+      "text_en": "Great, thank you! That is very helpful.",
+      "text_id": "Bagus, terima kasih! Sangat membantu.",
+      "rating": "best",
+      "feedback_id": "Hangat dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "great thank you that is very helpful"
+      ]
+     },
+     {
+      "text_en": "Thanks.",
+      "text_id": "Terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Cukup.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thanks"
+      ]
+     },
+     {
+      "text_en": "Free coffee is always bad.",
+      "text_id": "Kopi gratis selalu tidak enak.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "nisa_intro",
+  "npc": "nisa",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello! I'm Nisa, a product designer. We are testing a new app. Can you help us?",
+    "npc_id": "Halo! Saya Nisa, desainer produk. Kami sedang menguji aplikasi baru. Bisa bantu?",
+    "choices": [
+     {
+      "text_en": "Sure, Nisa. What do I need to do?",
+      "text_id": "Tentu, Nisa. Saya harus apa?",
+      "rating": "best",
+      "feedback_id": "Sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "sure nisa what do i need to do"
+      ]
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ]
+     },
+     {
+      "text_en": "I have no time for that.",
+      "text_id": "Saya tidak punya waktu.",
+      "rating": "rude",
+      "feedback_id": "Ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Just try the app and tell us what is confusing.",
+    "npc_id": "Coba saja aplikasinya dan beri tahu bagian yang membingungkan.",
+    "choices": [
+     {
+      "text_en": "No problem. The menu button is a little hard to find.",
+      "text_id": "Tidak masalah. Tombol menunya agak susah dicari.",
+      "rating": "best",
+      "feedback_id": "Hangat dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "no problem the menu button is a little hard to find"
+      ]
+     },
+     {
+      "text_en": "It's fine.",
+      "text_id": "Sudah oke.",
+      "rating": "ok",
+      "feedback_id": "Cukup.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "its fine"
+      ]
+     },
+     {
+      "text_en": "Your app is bad.",
+      "text_id": "Aplikasimu jelek.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "hendra_intro",
+  "npc": "hendra",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good afternoon. I am Hendra, a lawyer. Do you have an appointment?",
+    "npc_id": "Selamat siang. Saya Hendra, pengacara. Sudah ada janji?",
+    "choices": [
+     {
+      "text_en": "Good afternoon, sir. Not yet. Can I make one for next week?",
+      "text_id": "Selamat siang, Pak. Belum. Bisa buat janji untuk minggu depan?",
+      "rating": "best",
+      "feedback_id": "Sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "good afternoon sir not yet can i make one for next week"
+      ]
+     },
+     {
+      "text_en": "No appointment.",
+      "text_id": "Belum ada janji.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "no appointment"
+      ]
+     },
+     {
+      "text_en": "I don't need one.",
+      "text_id": "Saya tidak perlu janji.",
+      "rating": "rude",
+      "feedback_id": "Ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Of course. Please leave your name and phone number with me.",
+    "npc_id": "Tentu. Silakan tinggalkan nama dan nomor telepon.",
+    "choices": [
+     {
+      "text_en": "Thank you. Here is my business card.",
+      "text_id": "Terima kasih. Ini kartu nama saya.",
+      "rating": "best",
+      "feedback_id": "Hangat dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thank you here is my business card"
+      ]
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Cukup.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ]
+     },
+     {
+      "text_en": "Why do you need my number?",
+      "text_id": "Kenapa perlu nomor saya?",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "dewi_intro",
+  "npc": "dewi",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi! I'm Dewi. We're recording a podcast about city life. Want to say hello to our listeners?",
+    "npc_id": "Hai! Saya Dewi. Kami merekam podcast tentang kehidupan kota. Mau menyapa pendengar?",
+    "choices": [
+     {
+      "text_en": "Sure! Hello, everyone. I love living in Fluent City.",
+      "text_id": "Tentu! Halo, semuanya. Saya suka tinggal di Fluent City.",
+      "rating": "best",
+      "feedback_id": "Sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "sure hello everyone i love living in fluent city"
+      ]
+     },
+     {
+      "text_en": "Hello, everyone.",
+      "text_id": "Halo, semuanya.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hello everyone"
+      ]
+     },
+     {
+      "text_en": "No, turn off the microphone.",
+      "text_id": "Tidak, matikan mikrofonnya.",
+      "rating": "rude",
+      "feedback_id": "Ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "That was great! What is your favorite place in the city?",
+    "npc_id": "Bagus sekali! Tempat favoritmu di kota ini apa?",
+    "choices": [
+     {
+      "text_en": "The riverside park. It is quiet in the morning.",
+      "text_id": "Taman Riverside. Tenang di pagi hari.",
+      "rating": "best",
+      "feedback_id": "Hangat dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "the riverside park it is quiet in the morning"
+      ]
+     },
+     {
+      "text_en": "The park.",
+      "text_id": "Taman.",
+      "rating": "ok",
+      "feedback_id": "Cukup.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "the park"
+      ]
+     },
+     {
+      "text_en": "None. The city is boring.",
+      "text_id": "Tidak ada. Kotanya membosankan.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "tomi_intro",
+  "npc": "tomi",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hey, I'm Tomi. I write code here. You came from the mall skybridge?",
+    "npc_id": "Hai, saya Tomi. Saya menulis kode di sini. Kamu datang dari skybridge mall?",
+    "choices": [
+     {
+      "text_en": "Yes! The bridge has a great view of the city.",
+      "text_id": "Ya! Jembatannya punya pemandangan kota yang bagus.",
+      "rating": "best",
+      "feedback_id": "Sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes the bridge has a great view of the city"
+      ]
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Ya.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes"
+      ]
+     },
+     {
+      "text_en": "Why do you ask?",
+      "text_id": "Kenapa tanya?",
+      "rating": "rude",
+      "feedback_id": "Ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I eat lunch at the food court every day. It is so close.",
+    "npc_id": "Saya makan siang di food court setiap hari. Dekat sekali.",
+    "choices": [
+     {
+      "text_en": "Nice! Maybe we can have lunch there sometime.",
+      "text_id": "Asyik! Mungkin kapan-kapan kita makan siang di sana.",
+      "rating": "best",
+      "feedback_id": "Hangat dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "nice maybe we can have lunch there sometime"
+      ]
+     },
+     {
+      "text_en": "Cool.",
+      "text_id": "Keren.",
+      "rating": "ok",
+      "feedback_id": "Cukup.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "cool"
+      ]
+     },
+     {
+      "text_en": "Food court food is unhealthy.",
+      "text_id": "Makanan food court tidak sehat.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "linda_intro",
+  "npc": "linda",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good morning. I am Linda, a financial analyst. Are you here for the meeting?",
+    "npc_id": "Selamat pagi. Saya Linda, analis keuangan. Kamu ke sini untuk rapat?",
+    "choices": [
+     {
+      "text_en": "Good morning. Yes, I am a little early.",
+      "text_id": "Selamat pagi. Ya, saya agak awal.",
+      "rating": "best",
+      "feedback_id": "Sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "good morning yes i am a little early"
+      ]
+     },
+     {
+      "text_en": "Yes.",
+      "text_id": "Ya.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes"
+      ]
+     },
+     {
+      "text_en": "Meetings are a waste of time.",
+      "text_id": "Rapat itu buang waktu.",
+      "rating": "rude",
+      "feedback_id": "Ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Being early is good. Please take a seat. We start at ten.",
+    "npc_id": "Datang awal itu bagus. Silakan duduk. Kita mulai jam sepuluh.",
+    "choices": [
+     {
+      "text_en": "Thank you. May I read the report first?",
+      "text_id": "Terima kasih. Boleh saya baca laporannya dulu?",
+      "rating": "best",
+      "feedback_id": "Hangat dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thank you may i read the report first"
+      ]
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Cukup.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ]
+     },
+     {
+      "text_en": "Ten is too late.",
+      "text_id": "Jam sepuluh terlalu siang.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "marco_intro",
+  "npc": "marco",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Welcome to the Sky Lounge! I am Marco. Table by the window?",
+    "npc_id": "Selamat datang di Sky Lounge! Saya Marco. Meja dekat jendela?",
+    "choices": [
+     {
+      "text_en": "Yes, please. The view is amazing up here!",
+      "text_id": "Ya. Pemandangannya luar biasa dari atas!",
+      "rating": "best",
+      "feedback_id": "Sopan dan jelas.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes please the view is amazing up here"
+      ]
+     },
+     {
+      "text_en": "Window, please.",
+      "text_id": "Dekat jendela.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "window please"
+      ]
+     },
+     {
+      "text_en": "Any table, quickly.",
+      "text_id": "Meja mana saja, cepat.",
+      "rating": "rude",
+      "feedback_id": "Ketus pada orang yang baru menyapa.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "You can see the whole city and the sea from here. Would you like a drink?",
+    "npc_id": "Dari sini kelihatan seluruh kota dan laut. Mau minum apa?",
+    "choices": [
+     {
+      "text_en": "A lemon tea, please. Thank you, Marco.",
+      "text_id": "Teh lemon, ya. Terima kasih, Marco.",
+      "rating": "best",
+      "feedback_id": "Hangat dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "a lemon tea please thank you marco"
+      ]
+     },
+     {
+      "text_en": "Lemon tea.",
+      "text_id": "Teh lemon.",
+      "rating": "ok",
+      "feedback_id": "Cukup.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "lemon tea"
+      ]
+     },
+     {
+      "text_en": "Nothing. Prices are too high.",
+      "text_id": "Tidak. Harganya terlalu mahal.",
+      "rating": "rude",
+      "feedback_id": "Menutup percakapan dengan kasar.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ }
+]

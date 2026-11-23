@@ -1074,3 +1074,4 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 - 23 Nov 2026: kelancaran mall: pengecekan orang di depan tiap 3 frame bergiliran, animasi tubuh pengunjung jauh/lantai lain 1 dari 4 frame. Ukur (simulasi step): mall 10,1 -> 3,4 ms per frame; kota sekitar 2-4,7 ms; draw call mall 747, kota 979.
 - 23 Nov 2026: bantuan setir di spiral parkir: tanpa A/D mobil mengikuti lengkungan dan kembali ke tengah lajur (A/D tetap mengalahkan bantuan). Uji: hanya W dari mulut P1 sampai hampir P4, 0 tabrakan, jari-jari stabil 7,4 m.
 - 23 Nov 2026: tiang kereta layang: pencarian geser diperluas sampai 8 m, dan tiang portal di samping lintasan bila perlu. Hasil: 114 tiang, 0 gagal, bentang maks 20,5 m (dulu 27 m).
+- 23 Nov 2026: Skyline Tower 8 lantai (lift pilih lantai, 7 ruang baru, 7 NPC dengan dialog perkenalan) dan skybridge mall lantai 4 <-> Skyline lantai 6. Uji: lift ke lantai 6, pintu skybridge dua arah, NPC lantai 8 bisa diajak bicara.

@@ -1,0 +1,254 @@
+[
+ {
+  "npc_id": "raka",
+  "nama": "Raka",
+  "peran": "Pengelola co-working space di Skyline Tower lantai 2",
+  "sifat": [
+   "ramah",
+   "profesional",
+   "sabar"
+  ],
+  "gaya_bicara": "sopan dan jelas",
+  "suka": [
+   "tamu yang sopan",
+   "kantor yang rapi"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "rahasia kantor",
+   "gaji orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Good day."
+   ],
+   "sedang_2": [
+    "Hi again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you, friend!",
+    "Hi! Coffee?"
+   ]
+  },
+  "dialog_ids": [
+   "raka_intro"
+  ]
+ },
+ {
+  "npc_id": "nisa",
+  "nama": "Nisa",
+  "peran": "Desainer produk di startup lantai 3",
+  "sifat": [
+   "ramah",
+   "profesional",
+   "sabar"
+  ],
+  "gaya_bicara": "sopan dan jelas",
+  "suka": [
+   "tamu yang sopan",
+   "kantor yang rapi"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "rahasia kantor",
+   "gaji orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Good day."
+   ],
+   "sedang_2": [
+    "Hi again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you, friend!",
+    "Hi! Coffee?"
+   ]
+  },
+  "dialog_ids": [
+   "nisa_intro"
+  ]
+ },
+ {
+  "npc_id": "hendra",
+  "nama": "Pak Hendra",
+  "peran": "Pengacara di kantor hukum lantai 4",
+  "sifat": [
+   "ramah",
+   "profesional",
+   "sabar"
+  ],
+  "gaya_bicara": "sopan dan jelas",
+  "suka": [
+   "tamu yang sopan",
+   "kantor yang rapi"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "rahasia kantor",
+   "gaji orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Good day."
+   ],
+   "sedang_2": [
+    "Hi again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you, friend!",
+    "Hi! Coffee?"
+   ]
+  },
+  "dialog_ids": [
+   "hendra_intro"
+  ]
+ },
+ {
+  "npc_id": "dewi",
+  "nama": "Dewi",
+  "peran": "Penyiar podcast di studio lantai 5",
+  "sifat": [
+   "ramah",
+   "profesional",
+   "sabar"
+  ],
+  "gaya_bicara": "sopan dan jelas",
+  "suka": [
+   "tamu yang sopan",
+   "kantor yang rapi"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "rahasia kantor",
+   "gaji orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Good day."
+   ],
+   "sedang_2": [
+    "Hi again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you, friend!",
+    "Hi! Coffee?"
+   ]
+  },
+  "dialog_ids": [
+   "dewi_intro"
+  ]
+ },
+ {
+  "npc_id": "tomi",
+  "nama": "Tomi",
+  "peran": "Programmer di perusahaan teknologi lantai 6",
+  "sifat": [
+   "ramah",
+   "profesional",
+   "sabar"
+  ],
+  "gaya_bicara": "sopan dan jelas",
+  "suka": [
+   "tamu yang sopan",
+   "kantor yang rapi"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "rahasia kantor",
+   "gaji orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Good day."
+   ],
+   "sedang_2": [
+    "Hi again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you, friend!",
+    "Hi! Coffee?"
+   ]
+  },
+  "dialog_ids": [
+   "tomi_intro"
+  ]
+ },
+ {
+  "npc_id": "linda",
+  "nama": "Bu Linda",
+  "peran": "Analis keuangan di lantai 7",
+  "sifat": [
+   "ramah",
+   "profesional",
+   "sabar"
+  ],
+  "gaya_bicara": "sopan dan jelas",
+  "suka": [
+   "tamu yang sopan",
+   "kantor yang rapi"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "rahasia kantor",
+   "gaji orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Good day."
+   ],
+   "sedang_2": [
+    "Hi again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you, friend!",
+    "Hi! Coffee?"
+   ]
+  },
+  "dialog_ids": [
+   "linda_intro"
+  ]
+ },
+ {
+  "npc_id": "marco",
+  "nama": "Marco",
+  "peran": "Pengelola Sky Lounge di lantai 8",
+  "sifat": [
+   "ramah",
+   "profesional",
+   "sabar"
+  ],
+  "gaya_bicara": "sopan dan jelas",
+  "suka": [
+   "tamu yang sopan",
+   "kantor yang rapi"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "rahasia kantor",
+   "gaji orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hello! Welcome.",
+    "Good day."
+   ],
+   "sedang_2": [
+    "Hi again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you, friend!",
+    "Hi! Coffee?"
+   ]
+  },
+  "dialog_ids": [
+   "marco_intro"
+  ]
+ }
+]

@@ -609,6 +609,12 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - **Penghalang dibuang:** tepi selatan dek P2-P4 dan tapak spiral naik terbuka di mulut spiral, sehingga dari P2/P3 bisa langsung turun. Jalan dek diperluas sampai mulut kedua spiral. Gerbang barat menjadi ENTRANCE/EXIT (keluar dari P1 lewat gerbang ini).
 - **P4 -> mall:** pintu di dinding barat P4 (z -144,5) langsung ke Fluent Mall lantai 4 (Entertainment), muncul di sayap timur tengah (area rooftop lounge). Pintu balik di dinding timur mall lantai 4. Lantai parkir lain tidak tersambung ke mall.
 
+### 7.4s Skyline Tower 8 lantai dan skybridge ke Fluent Mall (23 Nov 2026)
+
+- **Lift Skyline Tower:** E di panel elevator lobi (dinding barat) atau di depan pintu lift tiap lantai, pilih lantai 1-8 (panel lift yang sama).
+- **Lantai:** 1 Lobi (interior lama), 2 Co-working Space (Raka), 3 Startup Studio (Nisa), 4 Law Office (Pak Hendra), 5 Podcast Studio (Dewi), 6 Tech Company (Tomi), 7 Finance & Meeting (Bu Linda), 8 Sky Lounge (Marco). Ruang 16 x 12 m di x 5800 + (n-2) x 40. Tiap penjaga punya dialog perkenalan (`data/npc/npc_sesi7_*.json`), tempat dialog `office`.
+- **Skybridge:** jembatan kaca tertutup setinggi 18 m dari muka selatan mall (x 88) ke muka utara Skyline Tower, 145,5 m, tiang penyangga hanya di tempat yang bukan jalan atau gedung. Pintu di mall lantai 4 (dinding selatan, x lokal -28) <-> Skyline Tower lantai 6 (dinding timur).
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

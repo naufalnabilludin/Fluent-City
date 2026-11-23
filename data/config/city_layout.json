@@ -3793,11 +3793,11 @@
    },
    "skybridge_anchor": {
     "side": "s",
-    "x": 77.99,
+    "x": 88,
     "z": -136,
-    "y": 12,
+    "y": 18,
     "toward": "office",
-    "note": "Ujung skybridge ke Skyline Tower (tahap akhir, belum dibangun)"
+    "note": "Ujung skybridge ke Skyline Tower lantai 6 (PLAN.md 7.4s); pintu dalam mall di lantai 4, x lokal -28"
    }
   }
  }
