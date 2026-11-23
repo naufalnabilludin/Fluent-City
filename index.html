@@ -239,7 +239,7 @@
     background: rgba(31,42,68,.86); color: var(--cream); border-radius: 14px; padding: 9px 16px; font-size: 14px;
     max-width: calc(100vw - 32px); text-align: center; pointer-events: none;
   }
-  body[data-mode="drive"] #vehHud, body[data-mode="ride"] #vehHud { display: block; }
+  body[data-mode="drive"] #vehHud, body[data-mode="ride"] #vehHud, body[data-mode="bike"] #vehHud { display: block; }
   #taxiPanel {
     position: fixed; z-index: 7; left: 50%; bottom: 64px; transform: translateX(-50%); width: min(520px, calc(100vw - 28px));
     background: var(--cream); border-radius: 18px; padding: 12px 16px; box-shadow: 0 8px 0 rgba(31,42,68,.28); border-top: 5px solid var(--yellow);
@@ -2271,7 +2271,8 @@ const MALL_FLOORS = [
   { floor: 4, name: 'Lantai 4 (Entertainment)', short: 'Entertainment', built: true, note: '' },
 ];
 const MALL = { ready: false, FH: 4.5, escs: [], lift: null, SPEED: 1.0, shops: [], walkers: [] };
-const MALL_NPC_QUEUE = [];                                // NPC mall dibuat setelah daftar NPCS siap (pola PENGAJAR_QUEUE)
+const MALL_NPC_QUEUE = [];
+const BIKE = { routes: {}, on: false, route: null, s: 0, v: 0, dir: 1, lat: 0, x: 0, z: 0, h: 0, mesh: null, kmh: -1 };   // sepeda Grand Square (PLAN.md 7.5c)                                // NPC mall dibuat setelah daftar NPCS siap (pola PENGAJAR_QUEUE)
 // ---------- Fluent Mall tahap 3 (PLAN.md 7.4m): Lantai 1 (Shopping), lima tempat mengelilingi void, satu NPC per tempat ----------
 // Area yang dihindari (koordinat lokal): void x -24..24 z -11..11 (kolong eskalator di z -11..-9,4 dan 9,4..11), ujung eskalator E1/E6 x -30..-24,
 // poros lift x -13,5..-10,5 z 19..22 (+ ruang depan pintunya), lobi pintu masuk x -4..4 z 15..23. Semua collider di sini hanya untuk lantai 1 (lv 0).
@@ -3476,7 +3477,7 @@ function buildWorld2Extras(ctx) {
   // lintasan jogging 6 m dari tepi; jalur sepeda di sisi dalamnya (offset BK0..BK1 dari garis tengah lintasan); zona berada di dalam tepi dalam jalur sepeda
   const BK0 = -1.32, BK1 = -3.72, BKC = (BK0 + BK1) / 2;
   const GS = { lawn: { x0: -41.4, x1: -9, z0: -79.1, z1: -6 }, garden: { x0: -41.4, x1: -12, z0: 22, z1: 76 }, skate: { x0: -2.5, x1: 15.5, z0: -78.5, z1: -47 }, play: { x0: 23, x1: 48.5, z0: 3, z1: 27 },
-    amphi: { x0: 21.5, x1: 49, z0: -79.1, z1: -55 }, cycle: { x0: 21.4, x1: 49.2, z0: 34, z1: 79.2 }, ring: { x0: PK.x0 + 6, x1: PK.x1 - 6, z0: PK.z0 + 6, z1: PK.z1 - 6, r: 8, w: 2.4 }, oval: { x: 36, z: 58.5, rx: 11, rz: 19, w: 2.4 } };
+    amphi: { x0: 21.5, x1: 49, z0: -79.1, z1: -55 }, cycle: { x0: 21.4, x1: 49.2, z0: 34, z1: 79.2 }, bikeS: { x0: 6.5, x1: 9.5, z0: 72.5, z1: 78.5 }, bikeE: { x0: 45.5, x1: 48.5, z0: -43, z1: -37 }, bikeW: { x0: -40.5, x1: -37.5, z0: 3.5, z1: 9.5 }, ring: { x0: PK.x0 + 6, x1: PK.x1 - 6, z0: PK.z0 + 6, z1: PK.z1 - 6, r: 8, w: 2.4 }, oval: { x: 36, z: 58.5, rx: 11, rz: 19, w: 2.4 } };
   const rrect = (q, n = 8) => { const P2 = [], c = [[q.x1 - q.r, q.z1 - q.r, 0], [q.x0 + q.r, q.z1 - q.r, Math.PI / 2], [q.x0 + q.r, q.z0 + q.r, Math.PI], [q.x1 - q.r, q.z0 + q.r, Math.PI * 1.5]];
     for (const [cx, cz, a0] of c) for (let i = 0; i <= n; i++) { const a = a0 + (i / n) * Math.PI / 2; P2.push([cx + Math.cos(a) * q.r, cz + Math.sin(a) * q.r]); } return P2; };
   const RINGP = rrect(GS.ring), OVALP = []; for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2; OVALP.push([GS.oval.x + Math.cos(a) * GS.oval.rx, GS.oval.z + Math.sin(a) * GS.oval.rz]); }
@@ -3529,6 +3530,9 @@ function buildWorld2Extras(ctx) {
       for (const [p, q] of segs) { const L2 = Math.hypot(q[0] - p[0], q[1] - p[1]), tx = (q[0] - p[0]) / L2, tz = (q[1] - p[1]) / L2;
         for (let t = 12; t < L2 - 6; t += 30) { const x = p[0] + tx * t, z = p[1] + tz * t; if ((Math.abs(tz) < 0.5 ? crossX.some((c) => Math.abs(c - x) < 4) : crossZ.some((c) => Math.abs(c - z) < 4))) continue; bikeGlyph(x, z, tx, tz, 0.016); } }
       zebra(FX, R2.z0 - BKC, true); zebra(FX, R2.z1 + BKC, true); zebra(18.5, R2.z0 - BKC, true, SW); zebra(36, R2.z1 + BKC, true); zebra(R2.x0 - BKC, 0, false); zebra(R2.x1 + BKC, 30.5, false, SW); }
+    { const offPts = (P2, o) => P2.map((p, i) => { const a = P2[(i - 1 + P2.length) % P2.length], b = P2[(i + 1) % P2.length]; let tx = b[0] - a[0], tz = b[1] - a[1]; const L2 = Math.hypot(tx, tz) || 1; return [p[0] + tz / L2 * o, p[1] - tx / L2 * o]; });   // garis tengah jalur sepeda (sepeda yang bisa dinaiki, PLAN.md 7.5c)
+      BIKE.routes.green = { id: 'green', name: 'Jalur Sepeda Hijau', path: makePath(offPts(RINGP, BKC), true), halfW: 0.85, center: [(GS.ring.x0 + GS.ring.x1) / 2, (GS.ring.z0 + GS.ring.z1) / 2] };
+      BIKE.routes.oval = { id: 'oval', name: 'Sirkuit Sepeda', path: makePath(OVALP, true), halfW: 0.75, center: [GS.oval.x, GS.oval.z] }; }
     zoneSign(GS.ring.x0 + 5.2, 12, 'Bike Lane', 'Jalur Sepeda', Math.PI / 2, '#4F9D6F'); zoneSign(GS.ring.x1 - 5.2, -30, 'Bike Lane', 'Jalur Sepeda', Math.PI / 2, '#4F9D6F');
     // 1. Civic Monument Plaza
     zoneSign(FX + 4.6, FZ + 20.6, 'Civic Monument Plaza', 'Plaza Monumen Kota');
@@ -3560,6 +3564,9 @@ function buildWorld2Extras(ctx) {
     const bikeRack = (rx, rz) => { box(0.1, 0.1, 4.6, STONE_D, rx, 0.75, rz); for (let k = 0; k < 6; k++) { const m = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.04, 4, 12, Math.PI), mat(PAL.navy)); m.position.set(rx, 0.05, rz - 2 + k * 0.8); m.rotation.y = Math.PI / 2; scene.add(m); } addBoxCol(rx - 0.25, rx + 0.25, rz - 2.4, rz + 2.4);
       for (const [k, c] of [[1, PAL.coral], [3, PAL.teal], [4, PAL.yellow]]) { const bz = rz - 2 + k * 0.8; for (const o of [-0.5, 0.5]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.05, 6, 14), mat(0x2b2b2b)); w.position.set(rx + o, 0.34, bz); scene.add(w); } box(0.9, 0.06, 0.06, c, rx, 0.62, bz).castShadow = false; box(0.06, 0.5, 0.06, c, rx + 0.3, 0.6, bz).castShadow = false; } };
     bikeRack(O.x - O.rx - 2.6, O.z); bikeRack(O.x - 5.5, O.z); bikeRack(O.x + 5.5, O.z);
+    const bikeBoard = (x, z, route, side) => { interiorBoards.push({ place: 'grandsquare', x: x + side * 0.9, z, label: 'Tekan E untuk naik sepeda · ' + (route === 'green' ? 'Jalur Sepeda Hijau' : 'Sirkuit Sepeda'), kind: 'bike', route, range: 2.4, any: true }); marker(x + side * 0.9, 2.0, z); };
+    for (const [x, side] of [[O.x - O.rx - 2.6, 1], [O.x - 5.5, 1], [O.x + 5.5, -1]]) bikeBoard(x, O.z, 'oval', side);
+    for (const q of [GS.bikeS, GS.bikeE, GS.bikeW]) { const x = (q.x0 + q.x1) / 2, z = (q.z0 + q.z1) / 2, side = x > 0 ? -1 : 1; bikeRack(x, z); bikeBoard(x, z, 'green', side); plaque('Bike Station', 1.8, 0.4, x, 1.5, z + 2.55, 0, '#4F9D6F', '#FFF8EE'); }
     zoneSign(O.x - 5.5, 35.6, 'Cycling Circuit', 'Sirkuit Sepeda', 0, '#4F9D6F');
     // 6. Skate & Roller Park 1,5x: beton sampai tepi zona, 3 ramp, rail 10,5 m, funbox, manual pad, dua ledge (dekorasi)
     { const Q = GS.skate, CON = 0xb9b4aa, MET = 0x8a929c, cx = (Q.x0 + Q.x1) / 2; flat(Q.x1 - Q.x0, Q.z1 - Q.z0, CON, cx, 0.02, (Q.z0 + Q.z1) / 2);
@@ -6707,6 +6714,7 @@ function openBoard(b) {
   if (b.kind === 'honor') return openHonor(b);
   if (b.kind === 'jejak') return openJejakHub(b);           // Kampus Tahap 2: papan penghormatan
   if (b.kind === 'car') return enterCar(b.ref);
+  if (b.kind === 'bike') return mountBike(b);
   const list = VOCAB.byPlace[b.place] || [];
   if (ui.mode !== 'play') return false;
   if (!list.length && RUKO_KEYS.has(b.place)) {
@@ -7225,6 +7233,74 @@ function updateDrive(dt) {
   cam.pitch = lerp(cam.pitch, 0.24, damp(dt, 0.5));
   const kmh = Math.round(Math.abs(c.v) * 3.6);
   if (kmh !== drive.kmh) { drive.kmh = kmh; $('vehHud').textContent = `${kmh} km/j · W maju · S mundur · A D belok pelan · Shift ngebut · Spasi rem · M peta · E keluar`; }
+}
+
+// ---------- Sepeda Grand Square (PLAN.md 7.5c): mengikuti garis tengah jalur, tanpa fisika baru ----------
+function makeRideBike() {
+  const g = new THREE.Group(), R = 0.34, wb = 0.52; scene.add(g); g.visible = false;
+  const wheels = [];
+  for (const sx of [-wb, wb]) { const w = shadowed(new THREE.Mesh(new THREE.TorusGeometry(R, 0.035, 5, 14), mat(0x1b1b24))); w.position.set(sx, R, 0); g.add(w); wheels.push(w);
+    for (let k = 0; k < 3; k++) { const sp = box(0.02, R * 2 - 0.06, 0.02, PAL.cream, 0, 0, 0, w); sp.rotation.z = k * Math.PI / 3; sp.castShadow = false; } }
+  const bb = [0.02, 0.3, 0], seat = [-0.17, 0.82, 0], head = [0.38, 0.84, 0];
+  bar([-wb, R, 0], bb, 0.04, 0x4f9d6f, g); bar([-wb, R, 0], seat, 0.035, 0x4f9d6f, g); bar(bb, seat, 0.045, 0x4f9d6f, g); bar(bb, head, 0.045, 0x4f9d6f, g); bar(seat, head, 0.045, 0x4f9d6f, g);
+  bar([wb, R, 0], [0.36, 0.98, 0], 0.04, 0x4f9d6f, g); box(0.06, 0.04, 0.56, PAL.navy, 0.36, 1.0, 0, g); box(0.26, 0.05, 0.14, PAL.navy, -0.19, 0.92, 0, g);
+  const crank = new THREE.Group(); crank.position.set(0.02, 0.3, 0); g.add(crank); box(0.04, 0.34, 0.04, PAL.navy, 0, 0, 0, crank);
+  return { g, wheels, crank, R };
+}
+function bikeNearestS(path, x, z) { let best = 0, bd = 1e9; for (const q of path.seg) { const dx = q.b[0] - q.a[0], dz = q.b[1] - q.a[1], u = clamp(((x - q.a[0]) * dx + (z - q.a[1]) * dz) / (q.len * q.len), 0, 1), d = Math.hypot(q.a[0] + dx * u - x, q.a[1] + dz * u - z); if (d < bd) { bd = d; best = q.s0 + u * q.len; } } return best; }
+const _bk = { x: 0, z: 0, h: 0 };
+function bikePlace() {
+  const R2 = BIKE.route; pathAt(R2.path, BIKE.s, _bk);
+  const H = wrapAngle(_bk.h + (BIKE.dir < 0 ? Math.PI : 0)), rx = -Math.cos(H), rz = Math.sin(H);     // kanan = (-cos, sin)
+  BIKE.h = H; BIKE.x = _bk.x + rx * BIKE.lat; BIKE.z = _bk.z + rz * BIKE.lat;
+  const m = BIKE.mesh; m.g.position.set(BIKE.x, 0, BIKE.z); m.g.rotation.y = H - Math.PI / 2;
+  P.pos.set(BIKE.x, 0, BIKE.z); P.vel.set(0, 0, 0); P.face = H;
+}
+function mountBike(b) {
+  if (ui.mode !== 'play' || P.inside || BIKE.on) return false;
+  const R2 = BIKE.routes[b.route]; if (!R2) return false;
+  if (!BIKE.mesh) BIKE.mesh = makeRideBike();
+  BIKE.route = R2; BIKE.s = bikeNearestS(R2.path, P.pos.x, P.pos.z); BIKE.v = 0; BIKE.lat = 0; pathAt(R2.path, BIKE.s, _bk);
+  BIKE.dir = Math.cos(wrapAngle(P.face - _bk.h)) >= 0 ? 1 : -1; BIKE.on = true; BIKE.kmh = -1; BIKE.mesh.g.visible = true;
+  bikePlace(); cam.yaw = BIKE.h; cam.snap = true; setMode('bike'); sfx('ok');
+  toast('Naik sepeda · ' + R2.name + '. W kayuh, E turun.', 2600);
+  console.log('[Lingo District] Naik sepeda: ' + R2.id);
+  return true;
+}
+function dismountBike() {
+  if (!BIKE.on) return;
+  const R2 = BIKE.route, rx = -Math.cos(BIKE.h), rz = Math.sin(BIKE.h);
+  const cands = [2.3, -2.3].map((o) => [BIKE.x + rx * o, BIKE.z + rz * o]).sort((a, b) => Math.hypot(a[0] - R2.center[0], a[1] - R2.center[1]) - Math.hypot(b[0] - R2.center[0], b[1] - R2.center[1]));   // turun di sisi dalam (bukan lintasan jogging)
+  const c = cands[0]; _cp.set(c[0], 0, c[1]); _cv.set(0, 0, 0); resolveCollisions(_cp, _cv, CFG.radius);
+  P.pos.set(_cp.x, 0, _cp.z); P.vel.set(0, 0, 0); P.face = BIKE.h;
+  BIKE.on = false; BIKE.v = 0; BIKE.mesh.g.visible = false; setMode('play'); sfx('ok');
+  console.log('[Lingo District] Turun dari sepeda');
+}
+function updateBike(dt) {
+  const fw = keys.has('KeyW') || keys.has('ArrowUp'), br = keys.has('KeyS') || keys.has('ArrowDown') || keys.has('Space');
+  const side = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
+  const fast = keys.has('ShiftLeft') || keys.has('ShiftRight'), vmax = fast ? 9 : 6;
+  if (ui.mode === 'bike' && br) BIKE.v = Math.max(0, BIKE.v - 7 * dt);
+  else if (ui.mode === 'bike' && fw) BIKE.v = BIKE.v > vmax ? Math.max(vmax, BIKE.v - 3 * dt) : Math.min(vmax, BIKE.v + (fast ? 3.2 : 2.4) * dt);
+  else BIKE.v = Math.max(0, BIKE.v - 0.7 * dt);
+  if (ui.mode === 'bike') BIKE.lat = clamp(BIKE.lat + side * 1.8 * dt, -BIKE.route.halfW, BIKE.route.halfW);
+  BIKE.s += BIKE.dir * BIKE.v * dt;
+  bikePlace();
+  const m = BIKE.mesh; for (const w of m.wheels) w.rotation.z -= BIKE.v * dt / m.R; m.crank.rotation.z -= BIKE.v * dt / 0.9;
+  cam.yaw = wrapAngle(cam.yaw + wrapAngle(BIKE.h - cam.yaw) * damp(dt, 0.35)); cam.pitch = lerp(cam.pitch, 0.2, damp(dt, 0.5));
+  const kmh = Math.round(BIKE.v * 3.6);
+  if (kmh !== BIKE.kmh && ui.mode === 'bike') { BIKE.kmh = kmh; $('vehHud').textContent = kmh + ' km/j · ' + BIKE.route.name + ' · W kayuh · S/Spasi rem (diam + S = putar balik) · A D geser · Shift cepat · M peta · E turun'; }
+}
+function bikeRider(dt, t) {                                 // pose pengendara: duduk di sadel, kaki mengayuh, tangan di setang
+  const ch = player, f = [Math.sin(BIKE.h), Math.cos(BIKE.h)];
+  ch.phase += BIKE.v / 0.9 * dt;
+  const p = ch.phase;
+  ch.L.hip.rotation.x = -1.15 + Math.sin(p) * 0.45; ch.L.knee.rotation.x = 1.05 + Math.cos(p) * 0.45;
+  ch.R.hip.rotation.x = -1.15 - Math.sin(p) * 0.45; ch.R.knee.rotation.x = 1.05 - Math.cos(p) * 0.45;
+  for (const [A, sd] of [[ch.L, 1], [ch.R, -1]]) { A.shoulder.rotation.x = -1.2; A.shoulder.rotation.z = sd * 0.08; A.elbow.rotation.x = -0.25; }
+  ch.body.position.y = -0.36; ch.body.rotation.x = 0.22; ch.body.rotation.z = 0; ch.torso.rotation.y = 0; ch.hips.rotation.y = 0; ch.head.rotation.set(0, 0, 0);
+  ch.root.position.set(BIKE.x - f[0] * 0.2, 0.47, BIKE.z - f[1] * 0.2); ch.root.rotation.y = BIKE.h; ch.root.visible = true;
+  P.speed = BIKE.v; P.state = BIKE.v > 0.2 ? 'Walk' : 'Idle';
 }
 
 // ---------- Taksi ----------
@@ -7984,8 +8060,8 @@ function zoomMap(f, sx, sy) {           // perbesar di sekitar titik layar (sx, 
   mapState.zoom = z; clampMapView(); drawFullMap();
 }
 function openMap() {
-  if ((ui.mode !== 'play' && ui.mode !== 'drive') || !started) return false;
-  mapState.prev = ui.mode; if (drive.car) drive.car.v = 0; keys.clear();
+  if ((ui.mode !== 'play' && ui.mode !== 'drive' && ui.mode !== 'bike') || !started) return false;
+  mapState.prev = ui.mode; if (drive.car) drive.car.v = 0; if (BIKE.on) BIKE.v = 0; keys.clear();
   setMode('map'); $('mapModal').hidden = false; mapState.open = true;
   mapState.zoom = 1; mapState.cx = (MAP_AREA.minX + MAP_AREA.maxX) / 2; mapState.cz = (MAP_AREA.minZ + MAP_AREA.maxZ) / 2;
   $('mapStats').textContent = `${CITY_PLACES.length} tempat · ${save.world.visited.length} sudah dikunjungi`;
@@ -7994,7 +8070,7 @@ function openMap() {
   console.log('[Lingo District] Peta dibuka');
   return true;
 }
-function closeMap() { $('mapModal').hidden = true; mapState.open = false; mapState.drag = null; setMode(mapState.prev === 'drive' && drive.car ? 'drive' : 'play'); mapState.prev = null; }
+function closeMap() { $('mapModal').hidden = true; mapState.open = false; mapState.drag = null; setMode(mapState.prev === 'drive' && drive.car ? 'drive' : mapState.prev === 'bike' && BIKE.on ? 'bike' : 'play'); mapState.prev = null; }
 function toggleMinimap() {
   save.settings.minimap = !save.settings.minimap; persist();
   $('mapMini').textContent = 'Minimap: ' + (save.settings.minimap ? 'tampil' : 'sembunyi');
@@ -8071,6 +8147,7 @@ function updateVehicles(dt, t) {
   const obstacles = [footObstacle, taxi, ...npcCars, ...parked, ...BUS.buses];
   if (TRAFFIC) TRAFFIC.update(Math.min(dt, 0.1));        // mobil NPC: lajur, antre, lampu, parkir, pembebasan macet
   if (drive.car) updateDrive(dt);
+  if (BIKE.on) updateBike(dt);
   if (PARK.movers.length && !P.inside) updateParkMovers(dt);
   updateTaxi(dt, obstacles);
   updateWalkers(dt, t);
@@ -8145,6 +8222,7 @@ window.addEventListener('keydown', (e) => {
   if (ui.mode === 'settings') { if (e.code === 'Escape' || e.code === 'KeyP') closeSettings(); return; }
   if (ui.mode === 'book') { if (e.code === 'Escape') closeBook(); return; }
   if (ui.mode === 'drive') { keys.add(e.code); if (e.code === 'KeyE') exitCar(); else if (e.code === 'KeyM' && !e.shiftKey) openMap(); return; }     // mengemudi: E keluar
+  if (ui.mode === 'bike') { keys.add(e.code); if (e.code === 'KeyE') dismountBike(); else if (e.code === 'KeyM' && !e.shiftKey) openMap(); else if ((e.code === 'KeyS' || e.code === 'ArrowDown') && BIKE.v < 0.3) { BIKE.dir = -BIKE.dir; BIKE.v = 0; } return; }   // sepeda: E turun, S saat diam = putar balik
   if (ui.mode === 'ride') return rideKey(e.code);
   if (ui.mode === 'map') return mapKey(e.code);
   keys.add(e.code);
@@ -8222,6 +8300,7 @@ function interact() {
 // ---------- Pemain: gerak, tabrakan, animasi ---------------------------------
 const _target = new THREE.Vector3();
 function updatePlayer(dt, t) {
+  if (BIKE.on) { bikeRider(dt, t); return; }                   // naik sepeda: posisi dari jalur, pose mengayuh
   const fwd = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0);
   const side = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
   const running = keys.has('ShiftLeft') || keys.has('ShiftRight');
@@ -8582,7 +8661,7 @@ window.LINGO = {
   openMissions, closeMissions, openTravel, chooseTravel, closeTravel, travelOptions, useDoor, findDoor, fadeTeleport, normalizeSave, pickConversation,
   get activeDoor() { return activeDoor; }, get activeBoard() { return activeBoard; }, get vocabNear() { return vocabNear; },
   STROLL, RAIL, BUS, ELOOP, get MALL_SKYBRIDGE() { return MALL_SKYBRIDGE; }, MALL_NAME, MALL, MALL_X, MALL_FLOORS, PARK, LIFTP, APARTMENT_FLOORS, VEH, ROADS, TAXI_STOPS, SIG, STOP_LINES, taxi, ride, npcCars, parked, drive, walkers, trafficLights, HADI, LOOP, LOOPS, NEW_ROADS, CITY, filler, RUKO, greetNpc, SEED, PILOT, npcState, pilotGreetLine, pilotPick, pilotEligible, pilotGreet, pilotLocked, pilotReplay, pilotMeet, migrateV4, voice, voiceHeard, voiceMatch, voiceSim, voiceNorm, voiceToggle, TRAFFIC, CITY_PLACES, RE, RN, cityRoute, taxiDest, nearestRoad, openMap, closeMap, mapState, toggleMinimap, markVisited, drawFullMap, zoomMap, mapKey, migrateV3, SAVE_VERSION,
-  callTaxi, chooseTaxiDest, leaveTaxi, enterCar, exitCar, onRoad, carFits, buildRoute, fareFor, updateVehicles,
+  callTaxi, chooseTaxiDest, leaveTaxi, enterCar, exitCar, BIKE, mountBike, dismountBike, onRoad, carFits, buildRoute, fareFor, updateVehicles,
   audio, sfx, audioInit, applyAudioSettings, surfaceAt, voiceFor, openSettings, closeSettings, changeSetting, VOICE_GENDER,
   READ, rd, openReading, closeReading, openStory, answerStory, advanceReading, vocabMatcher, linkWords, speak,
   BRAM, openBram, closeBram, openBramTopic, bramKey, CAMPUS, CAMPUS_W, campusTaxiDests, MAP_AREA, CAMPUS_BLD, CAMPUS_NPCS, vocabFor, openHonor,

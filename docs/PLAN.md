@@ -685,6 +685,12 @@ Taman tengah kota (blok blk_central_park, x -51,8..59,5, z -89,4..89,6) dirombak
 - Pohon acak taman dikurangi jadi ~40: jarak antarpohon >= 9 m, tidak ada pohon dalam r 22 m dari pusat air mancur atau 4 m dari jalur utama, hanya di tepi dan sela zona.
 - Belum ada sepeda yang bisa dinaiki di game; jalur hijau ini disiapkan sebagai lintasannya bila mekanik itu dibuat.
 
+### 7.5c Sepeda yang bisa dinaiki di Grand Square (24 Nov 2026)
+
+- Tiga stasiun sepeda di tepi dalam jalur sepeda hijau (selatan 8, 75,5; timur 47, -40; barat -39, 6,5) dan tiga rak di Cycling Circuit. E di rak = naik sepeda: rak jalur hijau -> jalur hijau (lintasan utama), rak sirkuit -> oval (pilihan kedua).
+- Sepeda mengikuti garis tengah jalur (tanpa fisika baru): W mengayuh (6 m/dtk, Shift 9 m/dtk), S atau Spasi mengerem, S saat berhenti = putar balik, A/D geser kiri-kanan di dalam lebar jalur, M peta, E turun (di sisi dalam jalur, bukan di lintasan jogging).
+- Pemain duduk di sadel dan mengayuh; kamera biasa mengikuti arah sepeda. Mode ui 'bike'; HUD kecepatan di vehHud.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:
