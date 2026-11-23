@@ -1,0 +1,338 @@
+[
+ {
+  "dialog_id": "gs_leo_intro",
+  "npc": "gs_leo",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi there! Could you take a photo of me in front of the monument?",
+    "npc_id": "Hai! Bisa tolong fotokan saya di depan monumen?",
+    "choices": [
+     {
+      "text_en": "Sure, no problem! Stand a little to the left so the fountain is in the picture.",
+      "text_id": "Tentu, tidak masalah! Geser sedikit ke kiri supaya air mancurnya masuk foto.",
+      "rating": "best",
+      "feedback_id": "Ramah, jelas, dan membuka obrolan.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "sure no problem stand a little to the left so the fountain is in the picture"
+      ]
+     },
+     {
+      "text_en": "Sure.",
+      "text_id": "Boleh.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "sure"
+      ]
+     },
+     {
+      "text_en": "I'm busy, ask someone else.",
+      "text_id": "Saya sibuk, minta orang lain saja.",
+      "rating": "rude",
+      "feedback_id": "Ketus; obrolan jadi canggung.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Perfect, thank you! I'm Leo. I'm visiting from out of town. This square is amazing.",
+    "npc_id": "Sempurna, terima kasih! Saya Leo. Saya pengunjung dari luar kota. Alun-alun ini luar biasa.",
+    "choices": [
+     {
+      "text_en": "Nice to meet you, Leo. You should see the fountain lights in the evening!",
+      "text_id": "Senang bertemu, Leo. Kamu harus lihat lampu air mancur di malam hari!",
+      "rating": "best",
+      "feedback_id": "Ramah, jelas, dan membuka obrolan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "nice to meet you leo you should see the fountain lights in the evening"
+      ]
+     },
+     {
+      "text_en": "Yeah, it's nice.",
+      "text_id": "Ya, bagus.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "yeah its nice"
+      ]
+     },
+     {
+      "text_en": "It's just a park.",
+      "text_id": "Cuma taman biasa.",
+      "rating": "rude",
+      "feedback_id": "Ketus; obrolan jadi canggung.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "gs_hana_intro",
+  "npc": "gs_hana",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Phew, I just finished two laps on the jogging track. Do you run here too?",
+    "npc_id": "Fiuh, saya baru selesai dua putaran di lintasan jogging. Kamu juga lari di sini?",
+    "choices": [
+     {
+      "text_en": "Sometimes! I usually walk in the morning when it's cooler.",
+      "text_id": "Kadang-kadang! Biasanya saya jalan pagi waktu udaranya lebih sejuk.",
+      "rating": "best",
+      "feedback_id": "Ramah, jelas, dan membuka obrolan.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "sometimes i usually walk in the morning when its cooler"
+      ]
+     },
+     {
+      "text_en": "Not really.",
+      "text_id": "Tidak juga.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "not really"
+      ]
+     },
+     {
+      "text_en": "Running is boring.",
+      "text_id": "Lari itu membosankan.",
+      "rating": "rude",
+      "feedback_id": "Ketus; obrolan jadi canggung.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Good idea. I'm Hana, by the way. One lap is more than five hundred meters!",
+    "npc_id": "Ide bagus. Saya Hana. Satu putaran lebih dari lima ratus meter!",
+    "choices": [
+     {
+      "text_en": "Nice to meet you, Hana. Maybe we can jog together sometime.",
+      "text_id": "Senang bertemu, Hana. Mungkin kapan-kapan kita bisa jogging bareng.",
+      "rating": "best",
+      "feedback_id": "Ramah, jelas, dan membuka obrolan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "nice to meet you hana maybe we can jog together sometime"
+      ]
+     },
+     {
+      "text_en": "Wow, okay.",
+      "text_id": "Wah, oke.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "wow okay"
+      ]
+     },
+     {
+      "text_en": "That's too far for me, forget it.",
+      "text_id": "Terlalu jauh buat saya, lupakan saja.",
+      "rating": "rude",
+      "feedback_id": "Ketus; obrolan jadi canggung.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "gs_omar_intro",
+  "npc": "gs_omar",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello! I'm Omar. We're rehearsing for the community concert on Saturday.",
+    "npc_id": "Halo! Saya Omar. Kami sedang latihan untuk konser komunitas hari Sabtu.",
+    "choices": [
+     {
+      "text_en": "That sounds fun! What kind of music will you play?",
+      "text_id": "Seru! Musik apa yang akan kalian mainkan?",
+      "rating": "best",
+      "feedback_id": "Ramah, jelas, dan membuka obrolan.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "that sounds fun what kind of music will you play"
+      ]
+     },
+     {
+      "text_en": "Cool.",
+      "text_id": "Keren.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "cool"
+      ]
+     },
+     {
+      "text_en": "Please keep it down.",
+      "text_id": "Tolong jangan berisik.",
+      "rating": "rude",
+      "feedback_id": "Ketus; obrolan jadi canggung.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Mostly acoustic songs, and a few old classics. Everyone is welcome, and it's free.",
+    "npc_id": "Kebanyakan lagu akustik, dan beberapa lagu klasik lama. Semua boleh datang, dan gratis.",
+    "choices": [
+     {
+      "text_en": "Great! I'll bring my friends and sit in the front row.",
+      "text_id": "Bagus! Saya akan ajak teman-teman dan duduk di barisan depan.",
+      "rating": "best",
+      "feedback_id": "Ramah, jelas, dan membuka obrolan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "great ill bring my friends and sit in the front row"
+      ]
+     },
+     {
+      "text_en": "Maybe I will come.",
+      "text_id": "Mungkin saya datang.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "maybe i will come"
+      ]
+     },
+     {
+      "text_en": "Free concerts are never good.",
+      "text_id": "Konser gratis tidak pernah bagus.",
+      "rating": "rude",
+      "feedback_id": "Ketus; obrolan jadi canggung.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "gs_rosa_intro",
+  "npc": "gs_rosa",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Oh, hello! Would you like a sandwich? I made too many for our picnic.",
+    "npc_id": "Oh, halo! Mau roti lapis? Saya bikin kebanyakan untuk piknik kami.",
+    "choices": [
+     {
+      "text_en": "That's very kind of you. Thank you, it looks delicious!",
+      "text_id": "Baik sekali. Terima kasih, kelihatannya enak!",
+      "rating": "best",
+      "feedback_id": "Ramah, jelas, dan membuka obrolan.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "thats very kind of you thank you it looks delicious"
+      ]
+     },
+     {
+      "text_en": "Okay, thanks.",
+      "text_id": "Oke, makasih.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "okay thanks"
+      ]
+     },
+     {
+      "text_en": "No. I don't eat food from strangers.",
+      "text_id": "Tidak. Saya tidak makan makanan dari orang asing.",
+      "rating": "rude",
+      "feedback_id": "Ketus; obrolan jadi canggung.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "You're welcome. I'm Rosa. We come to this lawn every weekend. The weather is perfect today.",
+    "npc_id": "Sama-sama. Saya Rosa. Kami datang ke lapangan rumput ini setiap akhir pekan. Cuacanya pas sekali hari ini.",
+    "choices": [
+     {
+      "text_en": "It really is. Enjoy your picnic, Rosa, and have a lovely afternoon!",
+      "text_id": "Betul sekali. Selamat menikmati piknik, Rosa, semoga sore yang menyenangkan!",
+      "rating": "best",
+      "feedback_id": "Ramah, jelas, dan membuka obrolan.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "it really is enjoy your picnic rosa and have a lovely afternoon"
+      ]
+     },
+     {
+      "text_en": "Yes, nice weather.",
+      "text_id": "Ya, cuacanya bagus.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "yes nice weather"
+      ]
+     },
+     {
+      "text_en": "It is too hot.",
+      "text_id": "Terlalu panas.",
+      "rating": "rude",
+      "feedback_id": "Ketus; obrolan jadi canggung.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ }
+]

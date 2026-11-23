@@ -663,6 +663,20 @@ Rancangan pemilik: gedung pemerintahan modern low-poly, empat lantai yang terlih
 - Parkir City Hall di timur gedung (x 4,2..14,5, z -121,5..-95,2), di antara gedung dan jalur pejalan kaki (x 16,9): masuk dan keluar dari Jalan Akademi, baris barat 7 petak (3 terisi), 2 petak khusus di utara (MAYOR, OFFICIAL; mobil dinas wali kota), pagar tanaman ke jalur pejalan kaki, lampu, papan "P · City Hall Parking". Bisa dimasuki mobil pribadi (ROADS 'Parkir City Hall').
 - Kamera di dalam City Hall (revisi pemilik): kamera orang ketiga biasa yang mengikuti pemain (bukan kamera dari luar gedung); kemiringan dibatasi agar kamera selalu di bawah plafon lantai pemain dan tidak tertutup pelat lantai di atas. Dinding ruang tetap memajukan kamera seperti di ruang lain.
 
+### 7.5a Fluent City Grand Square (24 Nov 2026)
+
+Taman tengah kota (blok blk_central_park, x -51,8..59,5, z -89,4..89,6) dirombak jadi alun-alun 8 zona. Semua dekorasi, dilewati jalan kaki biasa; tanpa kendaraan/skateboard yang bisa dinaiki. Jalur taman lama (x -6 dan z 0), pedestrian spine (x 18,5 dan z 30,5), air mancur, kolam, meja piknik, lampu dan bangku dipertahankan.
+1. Civic Monument Plaza (-6, 0): monumen abstrak dua bilah miring di tengah kolam air mancur (tiang lama diganti), pelataran batu melingkar r 14.
+2. Urban Garden (kolam -32, 42): cincin petak bunga, gazebo (-32, 60), 4 bangku menghadap kolam.
+3. Green Recreation Lawn (x -47..-9, z -82..-6): rumput terbuka tanpa pohon, meja piknik (-38,-50) dan (-26,-62), alas piknik.
+4. Jogging & Walking Track: lintasan merah bata 2,4 m mengelilingi taman 6 m dari tepi (pohon dan lampu trotoar Avenue Tengah di 3,7 m), papan jarak.
+5. Cycling Circuit (oval pusat 38, 58,5; rx 12,5, rz 20): jalur hijau dengan garis putih putus-putus dan simbol sepeda, jalur pejalan kaki x 38 memotongnya di dua zebra, rak sepeda di ujung barat.
+6. Skate & Roller Park (x -2,5..15,5, z -80..-57): 3 ramp, 1 rail, kotak dan ledge beton.
+7. Children's Playground (x 27..51, z 5..25): perosotan, ayunan, rangka panjat, pagar rendah (masuk dari barat).
+8. Community Amphitheater (panggung 38, -77): panggung beratap, tribun 3 tingkat setengah lingkaran menghadap utara.
+- Papan nama dwibahasa di tiap zona, papan CENTRAL PARK diganti FLUENT CITY GRAND SQUARE + gerbang di ujung selatan jalur x -6.
+- NPC (npc_sesi10): Leo dan Hana di Monument Plaza, Omar di Amphitheater, Rosa duduk di meja piknik; 1 pengunjung duduk dekoratif (addCrowd, pagi).
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

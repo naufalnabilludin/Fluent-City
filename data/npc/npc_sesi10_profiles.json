@@ -1,0 +1,137 @@
+[
+ {
+  "npc_id": "gs_leo",
+  "nama": "Leo",
+  "peran": "Wisatawan di Civic Monument Plaza",
+  "sifat": [
+   "ceria",
+   "ramah"
+  ],
+  "gaya_bicara": "santai",
+  "suka": [
+   "foto",
+   "jalan-jalan"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi there.",
+    "Hello!"
+   ],
+   "sedang_2": [
+    "Hey, good to see you again!",
+    "Hello again!"
+   ],
+   "akrab_3_plus": [
+    "Hey, friend!",
+    "Great to see you!"
+   ]
+  },
+  "dialog_ids": [
+   "gs_leo_intro"
+  ]
+ },
+ {
+  "npc_id": "gs_hana",
+  "nama": "Hana",
+  "peran": "Pelari di Grand Square",
+  "sifat": [
+   "sportif",
+   "ramah"
+  ],
+  "gaya_bicara": "bersemangat",
+  "suka": [
+   "jogging",
+   "udara pagi"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi there.",
+    "Hello!"
+   ],
+   "sedang_2": [
+    "Hey, good to see you again!",
+    "Hello again!"
+   ],
+   "akrab_3_plus": [
+    "Hey, friend!",
+    "Great to see you!"
+   ]
+  },
+  "dialog_ids": [
+   "gs_hana_intro"
+  ]
+ },
+ {
+  "npc_id": "gs_omar",
+  "nama": "Omar",
+  "peran": "Musisi komunitas di Amphitheater",
+  "sifat": [
+   "kreatif",
+   "hangat"
+  ],
+  "gaya_bicara": "santai",
+  "suka": [
+   "musik akustik"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi there.",
+    "Hello!"
+   ],
+   "sedang_2": [
+    "Hey, good to see you again!",
+    "Hello again!"
+   ],
+   "akrab_3_plus": [
+    "Hey, friend!",
+    "Great to see you!"
+   ]
+  },
+  "dialog_ids": [
+   "gs_omar_intro"
+  ]
+ },
+ {
+  "npc_id": "gs_rosa",
+  "nama": "Rosa",
+  "peran": "Warga yang piknik di Green Lawn",
+  "sifat": [
+   "murah hati",
+   "ceria"
+  ],
+  "gaya_bicara": "hangat",
+  "suka": [
+   "piknik",
+   "memasak"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Hi there.",
+    "Hello!"
+   ],
+   "sedang_2": [
+    "Hey, good to see you again!",
+    "Hello again!"
+   ],
+   "akrab_3_plus": [
+    "Hey, friend!",
+    "Great to see you!"
+   ]
+  },
+  "dialog_ids": [
+   "gs_rosa_intro"
+  ]
+ }
+]
