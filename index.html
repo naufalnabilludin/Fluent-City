@@ -2346,7 +2346,7 @@ function mallWalker(L, x, z, k) {                       // satu pengunjung yang 
   MALL.walkers.push({ ch, L, node: best, prev: null, next: null, pause: mallRand() * 4, speed: 0.95 + mallRand() * 0.4, blend: 0, k });
 }
 function updateMallWalkers(dt, t) {                     // hanya saat pemain di dalam mall
-  const G = MALL_GRAPH, FH = MALL.FH;
+  const G = MALL_GRAPH, FH = MALL.FH, plv = typeof P.lv === 'number' ? P.lv : Math.round(P.pos.y / FH); MALL.tick = (MALL.tick || 0) + 1;
   for (const w of MALL.walkers) {
     if (w.pause > 0) {
       w.pause -= dt; w.blend = Math.max(0, w.blend - dt * 3);
@@ -2356,9 +2356,11 @@ function updateMallWalkers(dt, t) {                     // hanya saat pemain di 
       const a = w.ch.root.position, n0 = G.N[w.node], n1 = G.N[w.next], sx = n1[0] - n0[0], sz = n1[1] - n0[1], sl = Math.hypot(sx, sz) || 1, ox = -sz / sl * 0.5, oz = sx / sl * 0.5;
       const b = [n1[0] + ox, n1[1] + oz], dx = MALL_X + b[0] - a.x, dz = b[1] - a.z, d = Math.hypot(dx, dz);
       // ada orang (pengunjung lain atau pemain) di depan dalam 1,3 m: tunggu sebentar, lalu tetap jalan agar tidak macet
-      let blocked = false;
-      for (const o of MALL.walkers) { if (o === w || o.L !== w.L) continue; const rx = o.ch.root.position.x - a.x, rz = o.ch.root.position.z - a.z, rd = Math.hypot(rx, rz); if (rd < 1.3 && (rx * dx + rz * dz) > 0.35 * rd * d) { blocked = true; break; } }
+      let blocked = w.blocked || false;
+      if ((MALL.tick + w.k) % 3 === 0) { blocked = false;   // pengecekan orang di depan tiap 3 frame (bergiliran), hasilnya dipakai di antaranya
+      for (const o of MALL.walkers) { if (o === w || o.L !== w.L) continue; const rx = o.ch.root.position.x - a.x, rz = o.ch.root.position.z - a.z; if (rx * rx + rz * rz > 1.69) continue; const rd = Math.hypot(rx, rz); if ((rx * dx + rz * dz) > 0.35 * rd * d) { blocked = true; break; } }
       if (!blocked && P.inside === 'mall' && P.lv === w.L) { const rx = P.pos.x - a.x, rz = P.pos.z - a.z, rd = Math.hypot(rx, rz); if (rd < 1.5 && (rx * dx + rz * dz) > 0.35 * rd * d) blocked = true; }
+      w.blocked = blocked; }
       w.wait = blocked ? (w.wait || 0) + dt : 0;
       const step = blocked && w.wait < 1.6 ? 0 : w.speed * dt;
       w.blend = step ? Math.min(1, w.blend + dt * 3) : Math.max(0, w.blend - dt * 4);
@@ -2372,7 +2374,8 @@ function updateMallWalkers(dt, t) {                     // hanya saat pemain di 
     if (w.pause > 0 && w.face !== undefined) w.ch.root.rotation.y += wrapAngle(w.face - w.ch.root.rotation.y) * damp(dt, 0.4);
     if (w.pause <= 0) w.face = undefined;
     w.ch.phase = (w.ch.phase || 0) + (w.speed * w.blend / 1.45) * Math.PI * 2 * dt;         // langkah kaki maju sesuai kecepatan (dulu diam: kaki terseret)
-    animateCharacter(w.ch, t + w.k * 1.7, w.blend, 0);
+    const far = Math.abs(w.L - plv) > 1 || Math.abs(w.ch.root.position.x - P.pos.x) + Math.abs(w.ch.root.position.z - P.pos.z) > 55;   // jauh/lantai lain: animasi tubuh 1 dari 4 frame (hemat)
+    if (!far || (MALL.tick + w.k) % 4 === 0) animateCharacter(w.ch, t + w.k * 1.7, w.blend, 0);
   }
 }
 function mallBench(x, z, rot, c) { buildPlaceFromData({ key: 'mall', at: [MALL_X, 0], items: [{ p: 'bench', x, z, len: 2.4, c: c || 0x8a6a55, r: !!rot }] }); }
