@@ -171,3 +171,7 @@ Dicatat di `docs/CATATAN.md` (entri Tahap 0). Singkatnya:
 - Di spiral mobil dipandu otomatis di jalur (`helixDrive`/`spiralStep`, pola sama dengan eskalator): W maju, S mundur, setir diabaikan; tahan A (naik) atau D (turun) di persimpangan untuk keluar di lantai itu, ujung atas/bawah selalu keluar. Kamera selama di spiral berada di poros spiral memandang mobil, sehingga tidak menembus pelat.
 - Pejalan kaki memakai lift parkir (panel lift yang sama, daftar `PARK_FLOORS`), tidak berjalan di spiral.
 - Pohon, lampu jalan, dan pengisi tidak dibangun di tapak parkir dan jalan masuk/keluar (keepOut di buildRoads2).
+
+## K68 · Spiral parkir manual (23 Nov 2026)
+- Pemilik minta mobil dibelokkan sendiri. Spiral jadi permukaan helikoid; posisi bebas (2D) dengan tinggi = sudut tempuh / 2pi x 3,6 m. Batas lajur ditegakkan dengan menggeser mobil kembali ke pita lajur (meluncur di dinding), bukan berhenti mati. Ujung bawah/atas dan perpindahan dek <-> spiral hanya di mulut lantai.
+- Pintu antar lantai memakai field `toLv`/`toY` pada interiorDoors (parkir P4 <-> mall lantai 4).
