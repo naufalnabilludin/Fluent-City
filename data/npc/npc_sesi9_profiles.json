@@ -1,0 +1,373 @@
+[
+ {
+  "npc_id": "ch_mayor",
+  "nama": "Mayor Hartono",
+  "peran": "Wali Kota Fluent City",
+  "sifat": [
+   "bijak",
+   "tenang",
+   "visioner"
+  ],
+  "gaya_bicara": "formal dan hangat",
+  "suka": [
+   "kota yang seimbang",
+   "masukan warga"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "ch_mayor_intro",
+   "ch_mayor_policy",
+   "ch_mayor_budget"
+  ]
+ },
+ {
+  "npc_id": "ch_deputy",
+  "nama": "Deputy Mayor Sinta",
+  "peran": "Wakil Wali Kota Fluent City",
+  "sifat": [
+   "sigap",
+   "ramah",
+   "praktis"
+  ],
+  "gaya_bicara": "langsung dan membantu",
+  "suka": [
+   "warga yang aktif melapor"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "ch_deputy_intro",
+   "ch_deputy_complaint",
+   "ch_deputy_districts"
+  ]
+ },
+ {
+  "npc_id": "ch_security",
+  "nama": "Pak Bayu",
+  "peran": "Petugas keamanan City Hall",
+  "sifat": [
+   "tegas",
+   "sopan"
+  ],
+  "gaya_bicara": "singkat dan jelas",
+  "suka": [
+   "tamu yang tertib"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "ch_security_intro"
+  ]
+ },
+ {
+  "npc_id": "ch_finance",
+  "nama": "Bu Ratih",
+  "peran": "Staf Keuangan & Anggaran",
+  "sifat": [
+   "teliti",
+   "sabar"
+  ],
+  "gaya_bicara": "rapi dan jelas",
+  "suka": [
+   "angka yang tepat"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "ch_finance_intro"
+  ]
+ },
+ {
+  "npc_id": "ch_planner",
+  "nama": "Arif",
+  "peran": "Perencana kota",
+  "sifat": [
+   "antusias",
+   "kreatif"
+  ],
+  "gaya_bicara": "bersemangat",
+  "suka": [
+   "peta",
+   "jalur sepeda"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "ch_planner_intro"
+  ]
+ },
+ {
+  "npc_id": "ch_hr",
+  "nama": "Dina",
+  "peran": "Staf Sumber Daya Manusia",
+  "sifat": [
+   "ramah",
+   "teratur"
+  ],
+  "gaya_bicara": "hangat",
+  "suka": [
+   "pelamar yang siap"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "ch_hr_intro"
+  ]
+ },
+ {
+  "npc_id": "ch_service",
+  "nama": "Bu Lestari",
+  "peran": "Petugas Pusat Layanan Publik",
+  "sifat": [
+   "sabar",
+   "sigap"
+  ],
+  "gaya_bicara": "jelas dan membantu",
+  "suka": [
+   "antrean yang tertib"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "ch_service_intro"
+  ]
+ },
+ {
+  "npc_id": "ch_records",
+  "nama": "Yudi",
+  "peran": "Petugas Catatan Sipil",
+  "sifat": [
+   "teliti",
+   "tenang"
+  ],
+  "gaya_bicara": "formal",
+  "suka": [
+   "formulir yang lengkap"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "ch_records_intro"
+  ]
+ },
+ {
+  "npc_id": "ch_licensing",
+  "nama": "Pak Teguh",
+  "peran": "Petugas Perizinan",
+  "sifat": [
+   "teliti",
+   "membantu"
+  ],
+  "gaya_bicara": "formal dan jelas",
+  "suka": [
+   "usaha kecil"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "ch_licensing_intro"
+  ]
+ },
+ {
+  "npc_id": "ch_support",
+  "nama": "Fitri",
+  "peran": "Petugas Layanan Warga",
+  "sifat": [
+   "ramah",
+   "peduli"
+  ],
+  "gaya_bicara": "hangat",
+  "suka": [
+   "saran warga"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "ch_support_intro"
+  ]
+ },
+ {
+  "npc_id": "ch_secretary",
+  "nama": "Lia",
+  "peran": "Sekretaris Wali Kota",
+  "sifat": [
+   "rapi",
+   "sopan"
+  ],
+  "gaya_bicara": "formal",
+  "suka": [
+   "jadwal yang tepat"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "ch_secretary_intro"
+  ]
+ }
+]

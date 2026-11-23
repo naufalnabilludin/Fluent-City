@@ -1,0 +1,1266 @@
+[
+ {
+  "dialog_id": "ch_mayor_intro",
+  "npc": "ch_mayor",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Welcome to my office. I'm Mayor Hartono. It's always good to meet the people of Fluent City.",
+    "npc_id": "Selamat datang di kantor saya. Saya Wali Kota Hartono. Senang selalu bertemu warga Fluent City.",
+    "choices": [
+     {
+      "text_en": "It's an honor to meet you, Mayor. Thank you for making time for me.",
+      "text_id": "Suatu kehormatan bertemu Anda, Pak Wali Kota. Terima kasih sudah meluangkan waktu.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "its an honor to meet you mayor thank you for making time for me"
+      ]
+     },
+     {
+      "text_en": "Nice to meet you, Mayor.",
+      "text_id": "Senang bertemu Anda, Pak Wali Kota.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "nice to meet you mayor"
+      ]
+     },
+     {
+      "text_en": "So you're the boss here?",
+      "text_id": "Jadi Anda bosnya di sini?",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "My door is open to every citizen. Tell me, what do you think our city needs most?",
+    "npc_id": "Pintu saya terbuka untuk setiap warga. Menurut Anda, apa yang paling dibutuhkan kota kita?",
+    "choices": [
+     {
+      "text_en": "I think we need more parks and better public transport.",
+      "text_id": "Menurut saya kita butuh lebih banyak taman dan transportasi umum yang lebih baik.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "i think we need more parks and better public transport"
+      ]
+     },
+     {
+      "text_en": "More parks, maybe.",
+      "text_id": "Mungkin lebih banyak taman.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "more parks maybe"
+      ]
+     },
+     {
+      "text_en": "I don't care, that's your job.",
+      "text_id": "Saya tidak peduli, itu tugas Anda.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_mayor_policy",
+  "npc": "ch_mayor",
+  "kind": "topic",
+  "once": false,
+  "requires": {
+   "minRelasi": 0,
+   "after": "ch_mayor_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "We're writing a new city policy on clean energy. Every new building will need solar panels.",
+    "npc_id": "Kami sedang menyusun kebijakan kota tentang energi bersih. Setiap gedung baru wajib memasang panel surya.",
+    "choices": [
+     {
+      "text_en": "That sounds like a great policy. How will it help small businesses?",
+      "text_id": "Kebijakan yang bagus. Bagaimana kebijakan itu membantu usaha kecil?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "that sounds like a great policy how will it help small businesses"
+      ]
+     },
+     {
+      "text_en": "Sounds good.",
+      "text_id": "Kedengarannya bagus.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "sounds good"
+      ]
+     },
+     {
+      "text_en": "That's just more rules for everyone.",
+      "text_id": "Itu cuma menambah aturan untuk semua orang.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Small businesses will get a subsidy for the first two years. We also want to hear public feedback.",
+    "npc_id": "Usaha kecil mendapat subsidi selama dua tahun pertama. Kami juga ingin mendengar masukan warga.",
+    "choices": [
+     {
+      "text_en": "I would be happy to give feedback at the public hearing.",
+      "text_id": "Saya senang memberi masukan di rapat dengar pendapat.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "i would be happy to give feedback at the public hearing"
+      ]
+     },
+     {
+      "text_en": "Okay, I might give feedback.",
+      "text_id": "Oke, mungkin saya beri masukan.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay i might give feedback"
+      ]
+     },
+     {
+      "text_en": "Nobody reads feedback anyway.",
+      "text_id": "Toh tidak ada yang membaca masukan.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_mayor_budget",
+  "npc": "ch_mayor",
+  "kind": "topic",
+  "once": false,
+  "requires": {
+   "minRelasi": 0,
+   "after": "ch_mayor_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "This year the city budget is tight. We must choose between a new library wing and road repairs.",
+    "npc_id": "Tahun ini anggaran kota terbatas. Kita harus memilih antara sayap baru perpustakaan dan perbaikan jalan.",
+    "choices": [
+     {
+      "text_en": "That is a hard choice. Which project would help more residents?",
+      "text_id": "Pilihan yang sulit. Proyek mana yang membantu lebih banyak warga?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "that is a hard choice which project would help more residents"
+      ]
+     },
+     {
+      "text_en": "Fix the roads first.",
+      "text_id": "Perbaiki jalan dulu.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "fix the roads first"
+      ]
+     },
+     {
+      "text_en": "Just raise taxes, it is easy.",
+      "text_id": "Naikkan saja pajak, gampang.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Road repairs reach more people, but the library builds our future. Development is about balance. That's my vision for Fluent City.",
+    "npc_id": "Perbaikan jalan menjangkau lebih banyak orang, tetapi perpustakaan membangun masa depan. Pembangunan itu soal keseimbangan. Itulah visi saya untuk Fluent City.",
+    "choices": [
+     {
+      "text_en": "I share that vision. A balanced city is a fluent city!",
+      "text_id": "Saya sepakat dengan visi itu. Kota yang seimbang adalah kota yang fasih!",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "i share that vision a balanced city is a fluent city"
+      ]
+     },
+     {
+      "text_en": "Balance makes sense.",
+      "text_id": "Keseimbangan masuk akal.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "balance makes sense"
+      ]
+     },
+     {
+      "text_en": "Visions are just speeches.",
+      "text_id": "Visi itu cuma pidato.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_deputy_intro",
+  "npc": "ch_deputy",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello! I'm Sinta Wijaya, the Deputy Mayor. I work closely with residents and district offices.",
+    "npc_id": "Halo! Saya Sinta Wijaya, Wakil Wali Kota. Saya bekerja dekat dengan warga dan kantor distrik.",
+    "choices": [
+     {
+      "text_en": "Nice to meet you, Ms. Wijaya. What does a typical day look like for you?",
+      "text_id": "Senang bertemu Anda, Bu Wijaya. Seperti apa hari kerja Anda biasanya?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "nice to meet you ms wijaya what does a typical day look like for you"
+      ]
+     },
+     {
+      "text_en": "Hello, nice to meet you.",
+      "text_id": "Halo, senang bertemu Anda.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "hello nice to meet you"
+      ]
+     },
+     {
+      "text_en": "Deputy? So not the real boss.",
+      "text_id": "Wakil? Jadi bukan bos sungguhan.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "I meet district heads, check public services, and solve problems that citizens report.",
+    "npc_id": "Saya bertemu kepala distrik, memeriksa layanan publik, dan menyelesaikan masalah yang dilaporkan warga.",
+    "choices": [
+     {
+      "text_en": "That's important work. I'll report problems in my district too.",
+      "text_id": "Pekerjaan penting. Saya juga akan melaporkan masalah di distrik saya.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thats important work ill report problems in my district too"
+      ]
+     },
+     {
+      "text_en": "Sounds busy.",
+      "text_id": "Kedengarannya sibuk.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "sounds busy"
+      ]
+     },
+     {
+      "text_en": "Problems never get solved here.",
+      "text_id": "Masalah tidak pernah selesai di sini.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_deputy_complaint",
+  "npc": "ch_deputy",
+  "kind": "topic",
+  "once": false,
+  "requires": {
+   "minRelasi": 0,
+   "after": "ch_deputy_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "A resident reported a broken streetlight near the harbor. Have you seen any problems in your area?",
+    "npc_id": "Seorang warga melaporkan lampu jalan rusak dekat pelabuhan. Apakah Anda melihat masalah di daerah Anda?",
+    "choices": [
+     {
+      "text_en": "Yes, there is a pothole on my street. Could someone fix it, please?",
+      "text_id": "Ya, ada jalan berlubang di jalan saya. Bisakah seseorang memperbaikinya?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes there is a pothole on my street could someone fix it please"
+      ]
+     },
+     {
+      "text_en": "Yes, a pothole.",
+      "text_id": "Ya, ada lubang di jalan.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes a pothole"
+      ]
+     },
+     {
+      "text_en": "Everything is broken, as usual.",
+      "text_id": "Semuanya rusak, seperti biasa.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Thank you for reporting it. I'll send it to the district office, and the repair team will come this week.",
+    "npc_id": "Terima kasih sudah melapor. Saya teruskan ke kantor distrik, dan tim perbaikan datang minggu ini.",
+    "choices": [
+     {
+      "text_en": "Thank you for your quick response. I really appreciate it.",
+      "text_id": "Terima kasih atas tanggapan cepatnya. Saya sangat menghargainya.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thank you for your quick response i really appreciate it"
+      ]
+     },
+     {
+      "text_en": "Okay, thanks.",
+      "text_id": "Oke, terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay thanks"
+      ]
+     },
+     {
+      "text_en": "I'll believe it when I see it.",
+      "text_id": "Saya baru percaya kalau sudah lihat.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_deputy_districts",
+  "npc": "ch_deputy",
+  "kind": "topic",
+  "once": false,
+  "requires": {
+   "minRelasi": 0,
+   "after": "ch_deputy_intro"
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Next month we'll hold a meeting with all district heads to coordinate public services.",
+    "npc_id": "Bulan depan kami mengadakan rapat dengan semua kepala distrik untuk mengoordinasikan layanan publik.",
+    "choices": [
+     {
+      "text_en": "Could residents join the meeting and share their ideas?",
+      "text_id": "Bisakah warga ikut rapat dan menyampaikan ide?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "could residents join the meeting and share their ideas"
+      ]
+     },
+     {
+      "text_en": "Can I come?",
+      "text_id": "Boleh saya datang?",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "can i come"
+      ]
+     },
+     {
+      "text_en": "Meetings are a waste of time.",
+      "text_id": "Rapat itu buang waktu.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Of course. Please register at the Citizen Support desk on the third floor.",
+    "npc_id": "Tentu. Silakan daftar di meja Citizen Support di lantai tiga.",
+    "choices": [
+     {
+      "text_en": "Great, I'll register today. Thank you, Ms. Wijaya.",
+      "text_id": "Bagus, saya daftar hari ini. Terima kasih, Bu Wijaya.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "great ill register today thank you ms wijaya"
+      ]
+     },
+     {
+      "text_en": "Okay, third floor.",
+      "text_id": "Oke, lantai tiga.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay third floor"
+      ]
+     },
+     {
+      "text_en": "Too many floors, forget it.",
+      "text_id": "Terlalu banyak lantai, lupakan saja.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_security_intro",
+  "npc": "ch_security",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good day. I'm Bayu from security. Please show your visitor badge.",
+    "npc_id": "Selamat siang. Saya Bayu dari keamanan. Silakan tunjukkan kartu tamu Anda.",
+    "choices": [
+     {
+      "text_en": "Of course, here's my visitor badge.",
+      "text_id": "Tentu, ini kartu tamu saya.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "of course heres my visitor badge"
+      ]
+     },
+     {
+      "text_en": "Here.",
+      "text_id": "Ini.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "here"
+      ]
+     },
+     {
+      "text_en": "Why do you need it?",
+      "text_id": "Untuk apa?",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Thank you. The lift is on the east side. Have a nice visit.",
+    "npc_id": "Terima kasih. Lift ada di sisi timur. Selamat berkunjung.",
+    "choices": [
+     {
+      "text_en": "Thanks for your help. Have a good shift!",
+      "text_id": "Terima kasih bantuannya. Selamat bertugas!",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thanks for your help have a good shift"
+      ]
+     },
+     {
+      "text_en": "Thanks.",
+      "text_id": "Makasih.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thanks"
+      ]
+     },
+     {
+      "text_en": "Finally.",
+      "text_id": "Akhirnya.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_finance_intro",
+  "npc": "ch_finance",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello, this is Finance and Budget. Are you here to pay a city fee?",
+    "npc_id": "Halo, ini Bagian Keuangan dan Anggaran. Anda mau membayar retribusi kota?",
+    "choices": [
+     {
+      "text_en": "Yes, I would like to pay my parking permit fee.",
+      "text_id": "Ya, saya ingin membayar biaya izin parkir.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes i would like to pay my parking permit fee"
+      ]
+     },
+     {
+      "text_en": "Yes, a fee.",
+      "text_id": "Ya, biaya.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes a fee"
+      ]
+     },
+     {
+      "text_en": "Why is everything so expensive?",
+      "text_id": "Kenapa semuanya mahal sekali?",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "That's twenty dollars. You'll get a receipt by email.",
+    "npc_id": "Dua puluh dolar. Kuitansinya dikirim lewat email.",
+    "choices": [
+     {
+      "text_en": "Perfect. Could I pay by card, please?",
+      "text_id": "Baik. Bisakah saya bayar pakai kartu?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "perfect could i pay by card please"
+      ]
+     },
+     {
+      "text_en": "Okay, card.",
+      "text_id": "Oke, kartu.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay card"
+      ]
+     },
+     {
+      "text_en": "Fine, take my money.",
+      "text_id": "Ya sudah, ambil uang saya.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_planner_intro",
+  "npc": "ch_planner",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi! I'm Arif from Urban Planning. This map shows the new bike lanes.",
+    "npc_id": "Hai! Saya Arif dari Perencanaan Kota. Peta ini menunjukkan jalur sepeda baru.",
+    "choices": [
+     {
+      "text_en": "That looks great. Where will the first bike lane be built?",
+      "text_id": "Bagus sekali. Di mana jalur sepeda pertama akan dibangun?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "that looks great where will the first bike lane be built"
+      ]
+     },
+     {
+      "text_en": "Nice map.",
+      "text_id": "Petanya bagus.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "nice map"
+      ]
+     },
+     {
+      "text_en": "Bikes just slow down cars.",
+      "text_id": "Sepeda cuma memperlambat mobil.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Along Central Avenue, from the park to the mall. Construction starts in spring.",
+    "npc_id": "Di sepanjang Avenue Tengah, dari taman ke mall. Pembangunan mulai musim semi.",
+    "choices": [
+     {
+      "text_en": "I can't wait to ride there. Thanks for explaining!",
+      "text_id": "Saya tidak sabar bersepeda di sana. Terima kasih penjelasannya!",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "i cant wait to ride there thanks for explaining"
+      ]
+     },
+     {
+      "text_en": "Cool.",
+      "text_id": "Keren.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "cool"
+      ]
+     },
+     {
+      "text_en": "I won't use it.",
+      "text_id": "Saya tidak akan memakainya.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_hr_intro",
+  "npc": "ch_hr",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello, I'm Dina from Human Resources. Are you interested in working for the city?",
+    "npc_id": "Halo, saya Dina dari Sumber Daya Manusia. Anda tertarik bekerja untuk kota?",
+    "choices": [
+     {
+      "text_en": "Yes! What positions are open right now?",
+      "text_id": "Ya! Posisi apa saja yang sedang dibuka?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes what positions are open right now"
+      ]
+     },
+     {
+      "text_en": "Maybe, yes.",
+      "text_id": "Mungkin, ya.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "maybe yes"
+      ]
+     },
+     {
+      "text_en": "Government jobs are boring.",
+      "text_id": "Kerja di pemerintahan membosankan.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "We need a translator and a park ranger. You can apply online.",
+    "npc_id": "Kami butuh penerjemah dan petugas taman. Anda bisa melamar secara daring.",
+    "choices": [
+     {
+      "text_en": "I'll send my application for the translator position today.",
+      "text_id": "Saya kirim lamaran untuk posisi penerjemah hari ini.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "ill send my application for the translator position today"
+      ]
+     },
+     {
+      "text_en": "Okay, online.",
+      "text_id": "Oke, daring.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay online"
+      ]
+     },
+     {
+      "text_en": "Too much paperwork.",
+      "text_id": "Terlalu banyak berkas.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_service_intro",
+  "npc": "ch_service",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Welcome to the Public Service Center. Please take a number from the machine.",
+    "npc_id": "Selamat datang di Pusat Layanan Publik. Silakan ambil nomor dari mesin.",
+    "choices": [
+     {
+      "text_en": "Thank you. I'd like to renew my ID card.",
+      "text_id": "Terima kasih. Saya ingin memperpanjang kartu identitas.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "thank you id like to renew my id card"
+      ]
+     },
+     {
+      "text_en": "ID card, please.",
+      "text_id": "Kartu identitas.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "id card please"
+      ]
+     },
+     {
+      "text_en": "I don't want to wait in line.",
+      "text_id": "Saya tidak mau antre.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Your number is A-27. Please wait, a staff member will call you soon.",
+    "npc_id": "Nomor Anda A-27. Silakan tunggu, petugas akan segera memanggil.",
+    "choices": [
+     {
+      "text_en": "Thanks. I'll wait in the waiting area.",
+      "text_id": "Terima kasih. Saya tunggu di ruang tunggu.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thanks ill wait in the waiting area"
+      ]
+     },
+     {
+      "text_en": "Okay, A-27.",
+      "text_id": "Oke, A-27.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay a 27"
+      ]
+     },
+     {
+      "text_en": "This always takes forever.",
+      "text_id": "Selalu lama sekali.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_records_intro",
+  "npc": "ch_records",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Civil Records. Do you need a birth certificate or a marriage certificate?",
+    "npc_id": "Catatan Sipil. Anda butuh akta kelahiran atau akta nikah?",
+    "choices": [
+     {
+      "text_en": "I need a copy of my birth certificate, please.",
+      "text_id": "Saya butuh salinan akta kelahiran saya.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "i need a copy of my birth certificate please"
+      ]
+     },
+     {
+      "text_en": "Birth certificate.",
+      "text_id": "Akta kelahiran.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "birth certificate"
+      ]
+     },
+     {
+      "text_en": "Whatever, just give me something.",
+      "text_id": "Terserah, kasih saja apa pun.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Please fill in this form and sign at the bottom. It takes about ten minutes.",
+    "npc_id": "Silakan isi formulir ini dan tanda tangan di bawah. Sekitar sepuluh menit.",
+    "choices": [
+     {
+      "text_en": "No problem. I'll fill it in right now.",
+      "text_id": "Tidak masalah. Saya isi sekarang juga.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "no problem ill fill it in right now"
+      ]
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ]
+     },
+     {
+      "text_en": "Ten minutes? Too long.",
+      "text_id": "Sepuluh menit? Terlalu lama.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_licensing_intro",
+  "npc": "ch_licensing",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good afternoon, this is the Licensing Office. What kind of license do you need?",
+    "npc_id": "Selamat siang, ini Kantor Perizinan. Izin apa yang Anda perlukan?",
+    "choices": [
+     {
+      "text_en": "I'd like to open a small cafe. Which license do I need?",
+      "text_id": "Saya ingin membuka kafe kecil. Izin apa yang saya perlukan?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "id like to open a small cafe which license do i need"
+      ]
+     },
+     {
+      "text_en": "A business license.",
+      "text_id": "Izin usaha.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "a business license"
+      ]
+     },
+     {
+      "text_en": "Do I really need a license?",
+      "text_id": "Memangnya saya perlu izin?",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "You need a business license and a food safety certificate.",
+    "npc_id": "Anda perlu izin usaha dan sertifikat keamanan pangan.",
+    "choices": [
+     {
+      "text_en": "Thank you. Could you give me the application forms?",
+      "text_id": "Terima kasih. Bisa minta formulir pengajuannya?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thank you could you give me the application forms"
+      ]
+     },
+     {
+      "text_en": "Okay, two things.",
+      "text_id": "Oke, dua hal.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay two things"
+      ]
+     },
+     {
+      "text_en": "Ugh, so complicated.",
+      "text_id": "Aduh, ribet sekali.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_support_intro",
+  "npc": "ch_support",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi, I'm Fitri from Citizen Support. How can we make your life in Fluent City better?",
+    "npc_id": "Hai, saya Fitri dari Layanan Warga. Bagaimana kami bisa membuat hidup Anda di Fluent City lebih baik?",
+    "choices": [
+     {
+      "text_en": "I have a suggestion about the bus schedule near my home.",
+      "text_id": "Saya punya saran soal jadwal bus dekat rumah saya.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "i have a suggestion about the bus schedule near my home"
+      ]
+     },
+     {
+      "text_en": "I have a question.",
+      "text_id": "Saya punya pertanyaan.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "i have a question"
+      ]
+     },
+     {
+      "text_en": "Nothing here ever works.",
+      "text_id": "Di sini tidak ada yang beres.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Thank you! I'll write it down and send it to the transport team.",
+    "npc_id": "Terima kasih! Saya catat dan kirim ke tim transportasi.",
+    "choices": [
+     {
+      "text_en": "I appreciate it. Will I get an update by email?",
+      "text_id": "Saya menghargainya. Apakah saya akan dapat kabar lewat email?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "i appreciate it will i get an update by email"
+      ]
+     },
+     {
+      "text_en": "Thanks.",
+      "text_id": "Makasih.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thanks"
+      ]
+     },
+     {
+      "text_en": "They won't read it.",
+      "text_id": "Mereka tidak akan membacanya.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "ch_secretary_intro",
+  "npc": "ch_secretary",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good morning, I'm Lia, the Mayor's secretary. Do you have an appointment?",
+    "npc_id": "Selamat pagi, saya Lia, sekretaris Wali Kota. Anda sudah ada janji?",
+    "choices": [
+     {
+      "text_en": "Yes, I have an appointment with the Mayor at ten.",
+      "text_id": "Ya, saya ada janji dengan Wali Kota jam sepuluh.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes i have an appointment with the mayor at ten"
+      ]
+     },
+     {
+      "text_en": "Yes, at ten.",
+      "text_id": "Ya, jam sepuluh.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [],
+      "accept": [
+       "yes at ten"
+      ]
+     },
+     {
+      "text_en": "I need to see him now.",
+      "text_id": "Saya harus ketemu beliau sekarang.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Thank you. Please wait in the private reception. The Mayor will see you shortly.",
+    "npc_id": "Terima kasih. Silakan tunggu di ruang tamu pribadi. Wali Kota akan segera menemui Anda.",
+    "choices": [
+     {
+      "text_en": "Thank you, I'll wait there.",
+      "text_id": "Terima kasih, saya tunggu di sana.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "thank you ill wait there"
+      ]
+     },
+     {
+      "text_en": "Okay.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [],
+      "accept": [
+       "okay"
+      ]
+     },
+     {
+      "text_en": "Hurry up, please.",
+      "text_id": "Cepat sedikit.",
+      "rating": "rude",
+      "feedback_id": "Ketus; lawan bicara jadi enggan membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ }
+]

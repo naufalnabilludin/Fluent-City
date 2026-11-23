@@ -175,3 +175,8 @@ Dicatat di `docs/CATATAN.md` (entri Tahap 0). Singkatnya:
 ## K68 · Spiral parkir manual (23 Nov 2026)
 - Pemilik minta mobil dibelokkan sendiri. Spiral jadi permukaan helikoid; posisi bebas (2D) dengan tinggi = sudut tempuh / 2pi x 3,6 m. Batas lajur ditegakkan dengan menggeser mobil kembali ke pita lajur (meluncur di dinding), bukan berhenti mati. Ujung bawah/atas dan perpindahan dek <-> spiral hanya di mulut lantai.
 - Pintu antar lantai memakai field `toLv`/`toY` pada interiorDoors (parkir P4 <-> mall lantai 4).
+
+## K69 · Fluent City Hall: interior potongan 4 lantai (23 Nov 2026)
+- Rancangan pemilik minta keempat lantai terlihat sekaligus. Dipilih satu ruang jauh bertingkat (pola Fluent Mall: lantai = P.lv, collider/papan/NPC ber-lv) dengan muka selatan terbuka dan pagar kaca, bukan ruang terpisah per lantai seperti Skyline Tower; kamera di belakang pemain (selatan) langsung melihat potongan gedung.
+- Tangga memakai panel lantai yang sama dengan lift, tetapi hanya lantai bersebelahan (naik/turun satu lantai), agar tidak perlu fisika tangga. Pintu ruang dibuka/ditutup dengan E (engsel berputar 90 derajat, collider mati saat terbuka).
+- Pintu keluar ke kota hanya di lantai 1 (lv 0).

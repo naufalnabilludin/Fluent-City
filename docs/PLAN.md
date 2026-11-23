@@ -644,6 +644,18 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - Tiga petak parkir VIP di dalam lengkung, timur air mancur (dua terisi mobil hias, satu kosong untuk pemain).
 - Air mancur maju ke z -125,6; tiang kanopi pindah ke muka gedung; pohon/pot yang kena jalur dibuang.
 
+### 7.4y Fluent City Hall: interior 4 lantai potongan (23 Nov 2026)
+
+Rancangan pemilik: gedung pemerintahan modern low-poly, empat lantai yang terlihat sekaligus lewat potongan bangunan (muka selatan interior terbuka, pagar kaca tiap lantai).
+- Ruang jauh x 6600, satu kunci tempat 'cityhall', lantai per P.lv (pola Fluent Mall), tinggi lantai 4,2 m. Denah lokal 40 x 16 m: ruang-ruang di utara (z -8..3) berdinding kaca depan dengan pintu E (buka/tutup), koridor di selatan (z 3..8), inti lift + tangga di timur (x 14..20).
+- 1F Public Lobby: Reception & Information Desk, Waiting Area, Council Chamber, Security Office, Restrooms, lift.
+- 2F Administration: General Administration, Finance & Budget, Urban Planning, Human Resources, Staff Meeting Room, Government Archives.
+- 3F Government Services: Public Service Center, Civil Records, Licensing Office, Citizen Support, Consultation Room, Document Storage.
+- 4F Executive Floor: VIP Lounge, Private Reception, Mayor's Office (meja kerja, bendera kota, sofa tamu, meja rapat kecil), Secretary Office, Deputy Mayor's Office (meja kerja, komputer, lemari dokumen, area diskusi), Executive Meeting Room.
+- Lift (pilih lantai) dan tangga (naik/turun satu lantai) di tiap lantai. Papan nama ruangan berbahasa Inggris; label lantai di tepi pelat depan.
+- NPC (npc_sesi9): Mayor Hartono (walikota: kebijakan, pembangunan, anggaran, visi kota) dan Deputy Mayor Sinta Wijaya (wakil: pelayanan warga, koordinasi distrik, masalah warga) masing-masing perkenalan + dua topik; staf: Pak Bayu (Security), Bu Ratih (Finance), Arif (Urban Planning), Dina (HR), Bu Lestari (Public Service Center), Yudi (Civil Records), Pak Teguh (Licensing), Fitri (Citizen Support), Lia (Secretary). Rani tetap di meja resepsionis lantai 1.
+- Gedung luar City Hall tidak diubah (pintu kota tetap).
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:
