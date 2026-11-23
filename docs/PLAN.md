@@ -677,6 +677,14 @@ Taman tengah kota (blok blk_central_park, x -51,8..59,5, z -89,4..89,6) dirombak
 - Papan nama dwibahasa di tiap zona, papan CENTRAL PARK diganti FLUENT CITY GRAND SQUARE + gerbang di ujung selatan jalur x -6.
 - NPC (npc_sesi10): Leo dan Hana di Monument Plaza, Omar di Amphitheater, Rosa duduk di meja piknik; 1 pengunjung duduk dekoratif (addCrowd, pagi).
 
+### 7.5b Grand Square: jalur sepeda hijau dan zona diperbesar (24 Nov 2026)
+
+- Jalur sepeda hijau 2,4 m (0x4f9d6f) di sisi dalam lintasan jogging, mengikuti RINGP pada offset -1,32..-3,72 m (garis tengah -2,52 m), dipisah garis putih 0,12 m, simbol sepeda tiap ~30 m, zebra di setiap tempat jalur pejalan kaki memotongnya (jalur x -6 utara dan selatan, jalur z 0 barat, spine utara dan timur, jalur penghubung x 36). Sirkuit oval tetap sebagai jalur tambahan.
+- Zona digeser agar tidak menimpa jalur baru: kolam Urban Garden pindah ke x -28, oval sepeda ke pusat (36, 58,5) rx 11 rz 19, Amphitheater ke x 35,25.
+- Zona diperbesar: Monument Plaza 1,4x (pelataran r 19,6, monumen 13 m, kolam r 6,2, 8 bangku di r 15,1); Urban Garden (gazebo 1,4x, dua cincin petak bunga); Green Lawn (pavilion piknik 10 x 7 m di sudut barat laut); Skate Park 1,5x (zona z -78,5..-47, beton penuh); Playground 1,4x (zona x 23..48,5, z 3..27, + bak pasir dan komidi putar); Amphitheater (panggung 16 x 7 m, 5 tingkat tribun sampai r 13,3); Cycling Circuit (3 rak sepeda).
+- Pohon acak taman dikurangi jadi ~40: jarak antarpohon >= 9 m, tidak ada pohon dalam r 22 m dari pusat air mancur atau 4 m dari jalur utama, hanya di tepi dan sela zona.
+- Belum ada sepeda yang bisa dinaiki di game; jalur hijau ini disiapkan sebagai lintasannya bila mekanik itu dibuat.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

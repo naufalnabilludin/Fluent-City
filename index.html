@@ -3457,30 +3457,34 @@ function buildWorld2Extras(ctx) {
   const PK = blocks.blk_central_park.world, FX = -6, FZ = 0;
   const parkPaths = [{ x0: PK.x0, x1: 18.5, z0: -1.5, z1: 1.5 }, { x0: FX - 1.5, x1: FX + 1.5, z0: PK.z0, z1: PK.z1 }];
   for (const r of parkPaths) flat(r.x1 - r.x0, r.z1 - r.z0, PATH, (r.x0 + r.x1) / 2, 0.014, (r.z0 + r.z1) / 2);
-  disc(14, 0xe8e0cf, FX, 0.016, FZ); disc(12.6, 0xd9cfbb, FX, 0.0165, FZ); disc(11.4, 0xe8e0cf, FX, 0.017, FZ);   // Civic Monument Plaza: pelataran batu melingkar (PLAN.md 7.5a)
-  cyl(4.4, 4.6, 0.7, 28, STONE, FX, 0.35, FZ); cyl(3.9, 3.9, 0.06, 28, WATER, FX, 0.72, FZ, null, { roughness: 0.15 });
-  { cyl(1.3, 1.5, 1.2, 12, STONE_D, FX, 0.6, FZ);                                          // monumen abstrak: dua bilah miring bertemu di puncak + cincin emas
-    for (const sd of [-1, 1]) { const m = box(0.8, 9.4, 1.5, 0xf1ece2, FX + sd * 0.95, 5.6, FZ); m.rotation.z = sd * 0.13; }
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.12, 8, 24), mat(0xc9a46a, { metalness: 0.4, roughness: 0.4 })); ring.position.set(FX, 7.2, FZ); scene.add(ring);
-    cyl(0.25, 0.25, 0.25, 8, 0xc9a46a, FX, 10.35, FZ);
+  // Civic Monument Plaza 1,4x (PLAN.md 7.5b): pelataran batu r 19,6, kolam r 6,2, monumen 13 m
+  disc(19.6, 0xe8e0cf, FX, 0.016, FZ); disc(17.6, 0xd9cfbb, FX, 0.0165, FZ); disc(16, 0xe8e0cf, FX, 0.017, FZ);
+  cyl(6.2, 6.4, 0.8, 32, STONE, FX, 0.4, FZ); cyl(5.5, 5.5, 0.06, 32, WATER, FX, 0.82, FZ, null, { roughness: 0.15 });
+  { cyl(1.8, 2.1, 1.6, 12, STONE_D, FX, 0.8, FZ);                                          // monumen abstrak: dua bilah miring bertemu di puncak + cincin emas
+    for (const sd of [-1, 1]) { const m = box(1.12, 13.2, 2.1, 0xf1ece2, FX + sd * 1.33, 7.8, FZ); m.rotation.z = sd * 0.13; }
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.47, 0.17, 8, 24), mat(0xc9a46a, { metalness: 0.4, roughness: 0.4 })); ring.position.set(FX, 10.1, FZ); scene.add(ring);
+    cyl(0.35, 0.35, 0.35, 8, 0xc9a46a, FX, 14.5, FZ);
     const jm = mat(0xcdeeff, { transparent: true, opacity: 0.7 });
-    for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3, jet = new THREE.Mesh(new THREE.ConeGeometry(0.16, 1.1, 8), jm); jet.position.set(FX + Math.cos(a) * 2.6, 1.25, FZ + Math.sin(a) * 2.6); scene.add(jet); } }
-  addCircleCol(FX, FZ, 4.6);
-  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + 0.39; flat(2.6, 1.3, [0xf4a6c0, 0xffd166, 0xc8a2e8, 0xf4a6c0][k % 4], FX + Math.cos(a) * 7.6, 0.02, FZ + Math.sin(a) * 7.6); }
-  const POND = { x: -32, z: 42, rx: 11, rz: 7 };
+    for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4, jet = new THREE.Mesh(new THREE.ConeGeometry(0.22, 1.5, 8), jm); jet.position.set(FX + Math.cos(a) * 3.8, 1.6, FZ + Math.sin(a) * 3.8); scene.add(jet); } }
+  addCircleCol(FX, FZ, 6.5);
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + 0.39; flat(3.6, 1.8, [0xf4a6c0, 0xffd166, 0xc8a2e8, 0xf4a6c0][k % 4], FX + Math.cos(a) * 10.6, 0.02, FZ + Math.sin(a) * 10.6).rotation.z = -a; }
+  const POND = { x: -28, z: 42, rx: 11, rz: 7 };                                               // digeser 4 m ke timur: jalur sepeda di sisi dalam lintasan jogging
   disc(1, 0xcdbf9f, POND.x, 0.017, POND.z, null, POND.rx + 1.2, POND.rz + 1.2); disc(1, WATER, POND.x, 0.02, POND.z, { roughness: 0.15 }, POND.rx, POND.rz);
-  const parkOk = (x, z, m = 0) => inR(x, z, PK, -2) && spineDist(x, z) > SW / 2 + 1.6 + m && !parkPaths.some((r) => inR(x, z, r, 1.6 + m)) && Math.hypot(x - FX, z - FZ) > 11.5 + m
+  const parkOk = (x, z, m = 0) => inR(x, z, PK, -2) && spineDist(x, z) > SW / 2 + 1.6 + m && !parkPaths.some((r) => inR(x, z, r, 1.6 + m)) && Math.hypot(x - FX, z - FZ) > 21 + m
     && ((x - POND.x) / (POND.rx + 2.5)) ** 2 + ((z - POND.z) / (POND.rz + 2.5)) ** 2 > 1;
-  // ===== Fluent City Grand Square (PLAN.md 7.5a): delapan zona; semua dekorasi yang dilewati jalan kaki =====
-  const GS = { lawn: { x0: -47, x1: -9, z0: -82, z1: -6 }, garden: { x0: -47, x1: -12, z0: 24, z1: 70 }, skate: { x0: -2.5, x1: 15.5, z0: -80, z1: -57 }, play: { x0: 27, x1: 51, z0: 5, z1: 25 },
-    amphi: { x0: 24, x1: 52, z0: -84, z1: -58 }, cycle: { x0: 21, x1: 54, z0: 33, z1: 84 }, ring: { x0: PK.x0 + 6, x1: PK.x1 - 6, z0: PK.z0 + 6, z1: PK.z1 - 6, r: 8, w: 2.4 }, oval: { x: 38, z: 58.5, rx: 12.5, rz: 20, w: 2.4 } };   // lintasan 6 m dari tepi: pohon dan lampu trotoar jalan ada di 3,7 m
+  // ===== Fluent City Grand Square (PLAN.md 7.5a, 7.5b): delapan zona + jalur sepeda hijau; semua dekorasi yang dilewati jalan kaki =====
+  // lintasan jogging 6 m dari tepi; jalur sepeda di sisi dalamnya (offset BK0..BK1 dari garis tengah lintasan); zona berada di dalam tepi dalam jalur sepeda
+  const BK0 = -1.32, BK1 = -3.72, BKC = (BK0 + BK1) / 2;
+  const GS = { lawn: { x0: -41.4, x1: -9, z0: -79.1, z1: -6 }, garden: { x0: -41.4, x1: -12, z0: 22, z1: 76 }, skate: { x0: -2.5, x1: 15.5, z0: -78.5, z1: -47 }, play: { x0: 23, x1: 48.5, z0: 3, z1: 27 },
+    amphi: { x0: 21.5, x1: 49, z0: -79.1, z1: -55 }, cycle: { x0: 21.4, x1: 49.2, z0: 34, z1: 79.2 }, ring: { x0: PK.x0 + 6, x1: PK.x1 - 6, z0: PK.z0 + 6, z1: PK.z1 - 6, r: 8, w: 2.4 }, oval: { x: 36, z: 58.5, rx: 11, rz: 19, w: 2.4 } };
   const rrect = (q, n = 8) => { const P2 = [], c = [[q.x1 - q.r, q.z1 - q.r, 0], [q.x0 + q.r, q.z1 - q.r, Math.PI / 2], [q.x0 + q.r, q.z0 + q.r, Math.PI], [q.x1 - q.r, q.z0 + q.r, Math.PI * 1.5]];
     for (const [cx, cz, a0] of c) for (let i = 0; i <= n; i++) { const a = a0 + (i / n) * Math.PI / 2; P2.push([cx + Math.cos(a) * q.r, cz + Math.sin(a) * q.r]); } return P2; };
   const RINGP = rrect(GS.ring), OVALP = []; for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2; OVALP.push([GS.oval.x + Math.cos(a) * GS.oval.rx, GS.oval.z + Math.sin(a) * GS.oval.rz]); }
   const loopDist = (x, z, P2) => { let d = 1e9; for (let i = 0; i < P2.length; i++) d = Math.min(d, distSeg(x, z, P2[i], P2[(i + 1) % P2.length])); return d; };
-  const gsBusy = (x, z, m = 0) => Object.entries(GS).some(([k, q]) => k !== 'ring' && k !== 'oval' && inR(x, z, q, m)) || loopDist(x, z, RINGP) < GS.ring.w / 2 + 0.6 + m || Math.hypot(x - FX, z - FZ) < 15 + m;
+  const gsBusy = (x, z, m = 0) => Object.entries(GS).some(([k, q]) => k !== 'ring' && k !== 'oval' && inR(x, z, q, m)) || loopDist(x, z, RINGP) < -BK1 + 0.6 + m || Math.hypot(x - FX, z - FZ) < 21 + m;
+  // pohon acak taman: ~40 pohon, jarak >= 9 m, tidak dalam r 22 m dari air mancur, >= 4 m dari jalur utama (parkOk margin 2,4), hanya di tepi dan sela zona (gsBusy)
   const pTrees = [];
-  for (let n = 0; n < 900 && pTrees.length < 120; n++) { const x = PK.x0 + fr() * (PK.x1 - PK.x0), z = PK.z0 + fr() * (PK.z1 - PK.z0); if (parkOk(x, z, 0.4) && !gsBusy(x, z, 1.2) && !pTrees.some((t) => Math.hypot(t[0] - x, t[1] - z) < 5.5)) pTrees.push([x, z, 0.9 + fr() * 0.5, fr()]); }
+  for (let n = 0; n < 1500 && pTrees.length < 40; n++) { const x = PK.x0 + fr() * (PK.x1 - PK.x0), z = PK.z0 + fr() * (PK.z1 - PK.z0); if (parkOk(x, z, 2.4) && !gsBusy(x, z, 1.2) && Math.hypot(x - FX, z - FZ) > 22 && !pTrees.some((t) => Math.hypot(t[0] - x, t[1] - z) < 9)) pTrees.push([x, z, 0.9 + fr() * 0.5, fr()]); }
   const plant = (list) => {
     for (const t of list) addCircleCol(t[0], t[1], 0.26);
     instanced(new THREE.CylinderGeometry(0.14, 0.2, 1.6, 5), mat(0x8a6a55), list, (it, p, q, s) => { p.set(it[0], 0.8 * it[2], it[1]); s.setScalar(it[2]); });
@@ -3489,18 +3493,19 @@ function buildWorld2Extras(ctx) {
   plant(pTrees);
   const board = (x, z, text, ry) => { cyl(0.07, 0.08, 2.6, 6, PAL.navy, x, 1.3, z); addCircleCol(x, z, 0.14); plaque(text, 2.6, 0.6, x, 2.45, z + Math.cos(ry) * 0.06, ry, '#2A9D8F', '#FFF8EE'); plaque(text, 2.6, 0.6, x, 2.45, z - Math.cos(ry) * 0.06, ry + Math.PI, '#2A9D8F', '#FFF8EE'); };
   board(FX + 4, PK.z0 + 1.2, 'FLUENT CITY GRAND SQUARE', 0); board(FX + 7.5, PK.z1 - 1.4, 'FLUENT CITY GRAND SQUARE', 0);
+  const picTable = (x, z) => { box(2.0, 0.1, 0.9, WOOD, x, 0.8, z); for (const s of [-1, 1]) { box(2.0, 0.1, 0.4, WOOD, x, 0.46, z + s * 0.85); box(0.1, 0.8, 0.8, STONE_D, x + s * 0.8, 0.4, z); } addBoxCol(x - 1.1, x + 1.1, z - 1.3, z + 1.3); };
   const picnic = [[-38, -50], [-26, -62], [38, -20], [-40, 18]].filter(([x, z]) => parkOk(x, z, 1.5));
-  for (const [x, z] of picnic) { box(2.0, 0.1, 0.9, WOOD, x, 0.8, z); for (const s of [-1, 1]) { box(2.0, 0.1, 0.4, WOOD, x, 0.46, z + s * 0.85); box(0.1, 0.8, 0.8, STONE_D, x + s * 0.8, 0.4, z); } addBoxCol(x - 1.1, x + 1.1, z - 1.3, z + 1.3); }
+  for (const [x, z] of picnic) picTable(x, z);
   for (const r of parkPaths) {                                // lampu dan bangku di jalur taman
     const horiz = r.x1 - r.x0 > r.z1 - r.z0, len = horiz ? r.x1 - r.x0 : r.z1 - r.z0;
     for (let t = 10, k = 0; t < len - 6; t += 14, k++) {
       const a = horiz ? r.x0 + t : (r.x0 + r.x1) / 2, b = horiz ? (r.z0 + r.z1) / 2 : r.z0 + t, sd = k % 2 ? 1 : -1;
       const lx = horiz ? a : a + sd * 2.4, lz = horiz ? b + sd * 2.4 : b, bx = horiz ? a + 4 : a - sd * 2.4, bz = horiz ? b - sd * 2.4 : b + 4;
-      if (Math.hypot(lx - FX, lz - FZ) > 15 && spineDist(lx, lz) > 3 && !gsBusy(lx, lz, 0.5)) lamps.push([lx, lz]);
-      if (Math.hypot(bx - FX, bz - FZ) > 15 && spineDist(bx, bz) > 3 && !gsBusy(bx, bz, 0.5)) benches.push({ x: bx, z: bz, fx: horiz ? 0 : -sd, fz: horiz ? sd : 0 });
+      if (Math.hypot(lx - FX, lz - FZ) > 21 && spineDist(lx, lz) > 3 && !gsBusy(lx, lz, 0.5)) lamps.push([lx, lz]);
+      if (Math.hypot(bx - FX, bz - FZ) > 21 && spineDist(bx, bz) > 3 && !gsBusy(bx, bz, 0.5)) benches.push({ x: bx, z: bz, fx: horiz ? 0 : -sd, fz: horiz ? sd : 0 });
     }
   }
-  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + 0.2, bx = FX + Math.cos(a) * 10.8, bz = FZ + Math.sin(a) * 10.8; benches.push({ x: bx, z: bz, fx: -Math.cos(a) > 0.5 ? 1 : -Math.cos(a) < -0.5 ? -1 : 0, fz: -Math.sin(a) > 0.5 ? 1 : -Math.sin(a) < -0.5 ? -1 : 0 }); }
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + Math.PI / 8, bx = FX + Math.cos(a) * 15.1, bz = FZ + Math.sin(a) * 15.1; benches.push({ x: bx, z: bz, fx: -Math.sign(Math.cos(a)), fz: -Math.sign(Math.sin(a)) }); lamps.push([FX + Math.cos(a) * 18.4, FZ + Math.sin(a) * 18.4]); }   // area berkumpul: 8 bangku dan 8 lampu
   {
     const band = (P2, o0, o1, y, color, closed = true) => {                                     // pita mengikuti garis tengah tertutup, offset o0..o1
       const pos = [], idx = [], n = P2.length, N2 = closed ? n + 1 : n;
@@ -3511,86 +3516,110 @@ function buildWorld2Extras(ctx) {
     const lapLen = Math.round(RINGP.reduce((a, p, i) => a + Math.hypot(RINGP[(i + 1) % RINGP.length][0] - p[0], RINGP[(i + 1) % RINGP.length][1] - p[1]), 0));
     const zoneSign = (x, z, en, id, ry = 0, bg = '#2A9D8F') => { cyl(0.07, 0.08, 2.8, 6, PAL.navy, x, 1.4, z); addCircleCol(x, z, 0.14);
       for (const f of [0, Math.PI]) { const ox = Math.sin(ry + f) * 0.06, oz = Math.cos(ry + f) * 0.06; plaque(en, 3.2, 0.55, x + ox, 2.6, z + oz, ry + f, bg, '#FFF8EE'); plaque(id, 3.2, 0.42, x + ox, 2.05, z + oz, ry + f, '#1F2A44', '#FFD166'); } };
+    const bikeGlyph = (x, z, tx, tz, y = 0.03) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = Math.atan2(-tz, tx); scene.add(g);
+      for (const o of [-0.4, 0.4]) { const r = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.28, 14), mat(PAL.cream)); r.rotation.x = -Math.PI / 2; r.position.x = o; g.add(r); } box(0.8, 0.012, 0.06, PAL.cream, 0, 0, 0, g).castShadow = false; };
+    const zebra = (x, z, alongZ, w = 3) => { for (let u = -w / 2 + 0.25; u <= w / 2 - 0.2; u += 0.62) box(alongZ ? 0.38 : 2.2, 0.02, alongZ ? 2.2 : 0.38, PAL.cream, alongZ ? x + u : x, 0.034, alongZ ? z : z + u).castShadow = false; };
     // 4. Jogging & Walking Track: merah bata, garis tepi putih, papan jarak
     band(RINGP, -GS.ring.w / 2, GS.ring.w / 2, 0.012, 0xb5523b); band(RINGP, -GS.ring.w / 2, -GS.ring.w / 2 + 0.12, 0.0125, PAL.cream); band(RINGP, GS.ring.w / 2 - 0.12, GS.ring.w / 2, 0.0125, PAL.cream);
-    zoneSign(GS.ring.x0 + 3.2, -24, 'Jogging Track · 1 lap ' + lapLen + ' m', 'Lintasan Jogging', Math.PI / 2, '#B5523B'); zoneSign(GS.ring.x1 - 3.2, 12, 'Jogging Track · 1 lap ' + lapLen + ' m', 'Lintasan Jogging', Math.PI / 2, '#B5523B');
+    zoneSign(GS.ring.x0 + 5.2, -24, 'Jogging Track · 1 lap ' + lapLen + ' m', 'Lintasan Jogging', Math.PI / 2, '#B5523B'); zoneSign(GS.ring.x1 - 5.2, 33.4, 'Jogging Track · 1 lap ' + lapLen + ' m', 'Lintasan Jogging', Math.PI / 2, '#B5523B');
+    // jalur sepeda hijau di sisi dalam lintasan jogging (PLAN.md 7.5b): jalur utama sepeda taman; garis pemisah putih 0,12 m, simbol sepeda, zebra di persilangan
+    band(RINGP, BK1, BK0, 0.0122, 0x4f9d6f); band(RINGP, BK0, BK0 + 0.12, 0.013, PAL.cream); band(RINGP, BK1, BK1 + 0.1, 0.013, PAL.cream);
+    { const R2 = GS.ring, segs = [[[R2.x0 + R2.r, R2.z0 - BKC], [R2.x1 - R2.r, R2.z0 - BKC]], [[R2.x1 + BKC, R2.z0 + R2.r], [R2.x1 + BKC, R2.z1 - R2.r]], [[R2.x1 - R2.r, R2.z1 + BKC], [R2.x0 + R2.r, R2.z1 + BKC]], [[R2.x0 - BKC, R2.z1 - R2.r], [R2.x0 - BKC, R2.z0 + R2.r]]];
+      const crossX = [FX, 18.5, 36], crossZ = [0, 30.5];
+      for (const [p, q] of segs) { const L2 = Math.hypot(q[0] - p[0], q[1] - p[1]), tx = (q[0] - p[0]) / L2, tz = (q[1] - p[1]) / L2;
+        for (let t = 12; t < L2 - 6; t += 30) { const x = p[0] + tx * t, z = p[1] + tz * t; if ((Math.abs(tz) < 0.5 ? crossX.some((c) => Math.abs(c - x) < 4) : crossZ.some((c) => Math.abs(c - z) < 4))) continue; bikeGlyph(x, z, tx, tz, 0.016); } }
+      zebra(FX, R2.z0 - BKC, true); zebra(FX, R2.z1 + BKC, true); zebra(18.5, R2.z0 - BKC, true, SW); zebra(36, R2.z1 + BKC, true); zebra(R2.x0 - BKC, 0, false); zebra(R2.x1 + BKC, 30.5, false, SW); }
+    zoneSign(GS.ring.x0 + 5.2, 12, 'Bike Lane', 'Jalur Sepeda', Math.PI / 2, '#4F9D6F'); zoneSign(GS.ring.x1 - 5.2, -30, 'Bike Lane', 'Jalur Sepeda', Math.PI / 2, '#4F9D6F');
     // 1. Civic Monument Plaza
-    zoneSign(FX + 4.4, FZ + 13.2, 'Civic Monument Plaza', 'Plaza Monumen Kota');
-    // 2. Urban Garden: cincin petak bunga, gazebo, bangku menghadap kolam
-    for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2; if (POND.x + Math.cos(a) * (POND.rx + 3.6) < GS.ring.x0 + 2.6) continue; flat(2.2, 1.2, [0xf4a6c0, 0xffd166, 0xc8a2e8, 0xf28482, 0x9be7c4][k % 5], POND.x + Math.cos(a) * (POND.rx + 3.6), 0.021, POND.z + Math.sin(a) * (POND.rz + 3.6)).rotation.z = -a; }
-    { const gx = POND.x, gz = POND.z + 18; disc(4.2, 0xd9cfbb, gx, 0.02, gz);
-      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + Math.PI / 8; if (k === 5) continue; cyl(0.12, 0.12, 2.8, 6, PAL.cream, gx + Math.cos(a) * 3.2, 1.4, gz + Math.sin(a) * 3.2); addCircleCol(gx + Math.cos(a) * 3.2, gz + Math.sin(a) * 3.2, 0.16); }   // tiang (celah masuk di utara)
-      const roof = new THREE.Mesh(new THREE.ConeGeometry(4.4, 1.8, 8), mat(0x8a5a44)); roof.position.set(gx, 3.7, gz); roof.rotation.y = Math.PI / 8; roof.castShadow = true; scene.add(roof);
-      const rb = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.22, 4, 16, Math.PI * 1.5), mat(WOOD)); rb.rotation.x = -Math.PI / 2; rb.rotation.z = Math.PI * 0.75; rb.position.set(gx, 0.46, gz); scene.add(rb);   // bangku melingkar di dalam
-      plaque('Gazebo', 1.6, 0.4, gx, 2.6, gz - 3.3, Math.PI, '#2A9D8F', '#FFF8EE'); }
-    for (const [x, z, fx, fz] of [[POND.x, POND.z - POND.rz - 4.6, 0, 1], [POND.x + POND.rx + 4.6, POND.z, -1, 0], [POND.x + 6, POND.z + POND.rz + 4.6, 0, -1], [POND.x - 6, POND.z + POND.rz + 4.6, 0, -1]]) benches.push({ x, z, fx, fz });
-    zoneSign(-14, 27, 'Urban Garden', 'Taman Bunga Kota');
-    // 3. Green Recreation Lawn: rumput terang terbuka, alas piknik
+    zoneSign(FX + 4.6, FZ + 20.6, 'Civic Monument Plaza', 'Plaza Monumen Kota');
+    // 2. Urban Garden: dua cincin petak bunga, gazebo 1,4x, bangku menghadap kolam
+    const FLW = [0xf4a6c0, 0xffd166, 0xc8a2e8, 0xf28482, 0x9be7c4];
+    for (const [off, n, w, d] of [[3.0, 16, 3.0, 1.6], [6.6, 22, 3.2, 1.8]]) for (let k = 0; k < n; k++) { const a = k / n * Math.PI * 2, x = POND.x + Math.cos(a) * (POND.rx + off), z = POND.z + Math.sin(a) * (POND.rz + off);
+      if (x < GS.garden.x0 + 1 || z < GS.garden.z0 + 1 || (Math.abs(Math.cos(a)) > 0.95 && off > 4)) continue; flat(w, d, FLW[k % 5], x, 0.021, z).rotation.z = -a; }
+    { const gx = POND.x, gz = POND.z + 22; disc(5.9, 0xd9cfbb, gx, 0.02, gz);
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4 + Math.PI / 8; if (k === 5) continue; cyl(0.17, 0.17, 3.9, 6, PAL.cream, gx + Math.cos(a) * 4.5, 1.95, gz + Math.sin(a) * 4.5); addCircleCol(gx + Math.cos(a) * 4.5, gz + Math.sin(a) * 4.5, 0.22); }   // tiang (celah masuk di utara)
+      const roof = new THREE.Mesh(new THREE.ConeGeometry(6.2, 2.5, 8), mat(0x8a5a44)); roof.position.set(gx, 5.15, gz); roof.rotation.y = Math.PI / 8; roof.castShadow = true; scene.add(roof);
+      const rb = new THREE.Mesh(new THREE.TorusGeometry(3.4, 0.3, 4, 18, Math.PI * 1.5), mat(WOOD)); rb.rotation.x = -Math.PI / 2; rb.rotation.z = Math.PI * 0.75; rb.position.set(gx, 0.46, gz); scene.add(rb);   // bangku melingkar di dalam
+      plaque('Gazebo', 2.2, 0.5, gx, 3.6, gz - 4.6, Math.PI, '#2A9D8F', '#FFF8EE'); }
+    for (const [x, z, fx, fz] of [[POND.x, POND.z - POND.rz - 4.6, 0, 1], [POND.x + POND.rx + 4.4, POND.z, -1, 0], [POND.x + 6, POND.z + POND.rz + 4.6, 0, -1], [POND.x - 6, POND.z + POND.rz + 4.6, 0, -1], [POND.x - 8, POND.z - POND.rz - 4.2, 0, 1], [POND.x + 8, POND.z - POND.rz - 4.2, 0, 1]]) benches.push({ x, z, fx, fz });
+    zoneSign(-13.6, 24.4, 'Urban Garden', 'Taman Bunga Kota');
+    // 3. Green Recreation Lawn: rumput terbuka luas, alas piknik, pavilion piknik di sudut barat laut
     flat(GS.lawn.x1 - GS.lawn.x0, GS.lawn.z1 - GS.lawn.z0, 0x9fd88a, (GS.lawn.x0 + GS.lawn.x1) / 2, 0.008, (GS.lawn.z0 + GS.lawn.z1) / 2);
     for (const [x, z, c] of [[-20, -40, 0xe63946], [-34, -28, 0x2b6cb0], [-16, -66, 0xffd166]]) { flat(2.2, 1.8, c, x, 0.02, z); flat(2.2, 0.3, 0xfff8ee, x, 0.022, z); box(0.5, 0.35, 0.35, 0x8a5a44, x + 0.6, 0.18, z - 0.4).castShadow = false; }
-    zoneSign(-12.5, -10, 'Green Recreation Lawn', 'Lapangan Rumput Rekreasi');
-    // 5. Cycling Circuit: oval hijau, garis tengah putus-putus, simbol sepeda, jalur pejalan kaki memotong di dua zebra, rak sepeda
+    { const px = GS.lawn.x0 + 6, pz = GS.lawn.z0 + 5.2, PW = 10, PD = 7; flat(PW + 0.6, PD + 0.6, 0xb08a64, px, 0.024, pz);
+      for (const sx of [-1, 0, 1]) for (const sz of [-1, 1]) { cyl(0.18, 0.2, 3.3, 8, PAL.cream, px + sx * PW / 2, 1.65, pz + sz * PD / 2); addCircleCol(px + sx * PW / 2, pz + sz * PD / 2, 0.24); }
+      box(PW + 1, 0.3, PD + 1, 0xc9a46a, px, 3.4, pz); const rf = new THREE.Mesh(new THREE.ConeGeometry(6.6, 1.9, 4), mat(0x2a9d8f)); rf.position.set(px, 4.5, pz); rf.rotation.y = Math.PI / 4; rf.scale.set(1, 1, PD / PW + 0.08); rf.castShadow = true; scene.add(rf);
+      picTable(px - 2.4, pz); picTable(px + 2.4, pz); plaque('Picnic Pavilion', 3, 0.5, px, 3.0, pz + PD / 2 + 0.55, 0, '#2A9D8F', '#FFF8EE'); }
+    zoneSign(-14, -22, 'Green Recreation Lawn', 'Lapangan Rumput Rekreasi');
+    // 5. Cycling Circuit (jalur tambahan): oval hijau, garis tengah putus-putus, simbol sepeda, dua zebra, tiga rak sepeda
     const O = GS.oval; band(OVALP, -O.w / 2, O.w / 2, 0.02, 0x4f9d6f);
     for (let i = 0; i < OVALP.length; i += 2) { const p = OVALP[i], q = OVALP[(i + 1) % OVALP.length]; if (Math.abs((p[0] + q[0]) / 2 - O.x) < 2.5) continue; const m = box(0.12, 0.02, Math.hypot(q[0] - p[0], q[1] - p[1]) * 0.9, PAL.cream, (p[0] + q[0]) / 2, 0.028, (p[1] + q[1]) / 2); m.rotation.y = Math.atan2(q[0] - p[0], q[1] - p[1]); m.castShadow = false; }
-    for (const k of [8, 24, 40, 56]) { const p = OVALP[k]; for (const o of [-0.4, 0.4]) { const r = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.28, 14), mat(PAL.cream)); r.rotation.x = -Math.PI / 2; r.position.set(p[0] + o, 0.03, p[1]); scene.add(r); } box(0.8, 0.012, 0.06, PAL.cream, p[0], 0.03, p[1]).castShadow = false; }
+    for (const k of [8, 24, 40, 56]) { const p = OVALP[k], q = OVALP[k + 1]; bikeGlyph(p[0], p[1], q[0] - p[0], q[1] - p[1]); }
     flat(3, GS.ring.z1 - 1.2 - (30.5 + SW / 2), PATH, O.x, 0.014, (30.5 + SW / 2 + GS.ring.z1 - 1.2) / 2);   // jalur pejalan kaki dari spine ke lintasan jogging
-    for (const zc of [O.z - O.rz, O.z + O.rz]) for (let x = O.x - 1.25; x <= O.x + 1.26; x += 0.62) box(0.38, 0.02, O.w - 0.2, PAL.cream, x, 0.034, zc).castShadow = false;   // zebra
-    { const rx = O.x - O.rx - 3.4; box(0.1, 0.1, 4.6, STONE_D, rx, 0.75, O.z); for (let k = 0; k < 6; k++) { const m = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.04, 4, 12, Math.PI), mat(PAL.navy)); m.position.set(rx, 0.05, O.z - 2 + k * 0.8); m.rotation.y = Math.PI / 2; scene.add(m); } addBoxCol(rx - 0.25, rx + 0.25, O.z - 2.4, O.z + 2.4);
-      for (const [k, c] of [[1, PAL.coral], [3, PAL.teal]]) { const bz = O.z - 2 + k * 0.8; for (const o of [-0.5, 0.5]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.05, 6, 14), mat(0x2b2b2b)); w.position.set(rx + o, 0.34, bz); scene.add(w); } box(0.9, 0.06, 0.06, c, rx, 0.62, bz).castShadow = false; box(0.06, 0.5, 0.06, c, rx + 0.3, 0.6, bz).castShadow = false; } }
-    zoneSign(O.x - 5.5, 34.5, 'Cycling Circuit', 'Sirkuit Sepeda');
-    // 6. Skate & Roller Park: lantai beton, 3 ramp, rail, kotak dan ledge (dekorasi)
-    { const Q = GS.skate, CON = 0xb9b4aa, MET = 0x8a929c; flat(Q.x1 - Q.x0, Q.z1 - Q.z0, CON, (Q.x0 + Q.x1) / 2, 0.02, (Q.z0 + Q.z1) / 2);
+    for (const zc of [O.z - O.rz, O.z + O.rz]) zebra(O.x, zc, true);
+    const bikeRack = (rx, rz) => { box(0.1, 0.1, 4.6, STONE_D, rx, 0.75, rz); for (let k = 0; k < 6; k++) { const m = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.04, 4, 12, Math.PI), mat(PAL.navy)); m.position.set(rx, 0.05, rz - 2 + k * 0.8); m.rotation.y = Math.PI / 2; scene.add(m); } addBoxCol(rx - 0.25, rx + 0.25, rz - 2.4, rz + 2.4);
+      for (const [k, c] of [[1, PAL.coral], [3, PAL.teal], [4, PAL.yellow]]) { const bz = rz - 2 + k * 0.8; for (const o of [-0.5, 0.5]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.05, 6, 14), mat(0x2b2b2b)); w.position.set(rx + o, 0.34, bz); scene.add(w); } box(0.9, 0.06, 0.06, c, rx, 0.62, bz).castShadow = false; box(0.06, 0.5, 0.06, c, rx + 0.3, 0.6, bz).castShadow = false; } };
+    bikeRack(O.x - O.rx - 2.6, O.z); bikeRack(O.x - 5.5, O.z); bikeRack(O.x + 5.5, O.z);
+    zoneSign(O.x - 5.5, 35.6, 'Cycling Circuit', 'Sirkuit Sepeda', 0, '#4F9D6F');
+    // 6. Skate & Roller Park 1,5x: beton sampai tepi zona, 3 ramp, rail 10,5 m, funbox, manual pad, dua ledge (dekorasi)
+    { const Q = GS.skate, CON = 0xb9b4aa, MET = 0x8a929c, cx = (Q.x0 + Q.x1) / 2; flat(Q.x1 - Q.x0, Q.z1 - Q.z0, CON, cx, 0.02, (Q.z0 + Q.z1) / 2);
       const ramp = (x, z, w, len, h, back) => { const g = new THREE.Group(); g.position.set(x, 0, z); if (back) g.rotation.y = Math.PI; scene.add(g);
-        const sl = box(w, 0.16, Math.hypot(len, h), 0xa9a49a, 0, h / 2, 0, g); sl.rotation.x = -Math.atan2(h, len); box(w, h, 0.2, 0x9a948a, 0, h / 2, len / 2, g); box(w + 0.1, 0.06, 0.08, MET, 0, h + 0.03, len / 2 - 0.05, g);
-        for (const sd of [-1, 1]) box(0.12, h * 0.55, len, 0x9a948a, sd * (w / 2 - 0.06), h * 0.27, 0, g); addBoxCol(x - w / 2, x + w / 2, z - len / 2, z + len / 2); };
-      ramp(Q.x0 + 3, Q.z0 + 4, 4, 4, 1.3, false); ramp(Q.x1 - 3, Q.z0 + 4, 4, 4, 1.3, false); ramp((Q.x0 + Q.x1) / 2, Q.z1 - 3.5, 5, 3.6, 0.9, true);
-      { const rz = (Q.z0 + Q.z1) / 2 - 1; const rl = cyl(0.06, 0.06, 7, 8, MET, (Q.x0 + Q.x1) / 2, 0.55, rz); rl.rotation.z = Math.PI / 2; for (const dx of [-3.2, 0, 3.2]) cyl(0.05, 0.05, 0.55, 6, MET, (Q.x0 + Q.x1) / 2 + dx, 0.27, rz); addBoxCol((Q.x0 + Q.x1) / 2 - 3.5, (Q.x0 + Q.x1) / 2 + 3.5, rz - 0.12, rz + 0.12); }
-      { const fx = (Q.x0 + Q.x1) / 2, fz = Q.z0 + 8.5; box(3, 0.5, 2, CON - 0x101010, fx, 0.25, fz); box(3.1, 0.05, 0.08, MET, fx, 0.52, fz - 1); box(3.1, 0.05, 0.08, MET, fx, 0.52, fz + 1); addBoxCol(fx - 1.5, fx + 1.5, fz - 1, fz + 1); }
-      for (const x of [Q.x0 + 1.4, Q.x1 - 1.4]) { box(0.6, 0.45, 5, 0xa9a49a, x, 0.22, Q.z1 - 9); box(0.66, 0.04, 5.05, MET, x, 0.46, Q.z1 - 9); addBoxCol(x - 0.3, x + 0.3, Q.z1 - 11.5, Q.z1 - 6.5); }
-      const cols = [0xe63946, 0xffd166, 0x2b6cb0, 0x2a9d8f, 0xc8a2e8, 0xf28482]; for (let k = 0; k < 6; k++) box(3, 1.3, 0.25, cols[k], Q.x0 + 1.5 + k * 3, 0.65, Q.z0 + 0.3);   // dinding mural di utara
+        const sl = box(w, 0.2, Math.hypot(len, h), 0xa9a49a, 0, h / 2, 0, g); sl.rotation.x = -Math.atan2(h, len); box(w, h, 0.25, 0x9a948a, 0, h / 2, len / 2, g); box(w + 0.1, 0.08, 0.1, MET, 0, h + 0.04, len / 2 - 0.05, g);
+        for (const sd of [-1, 1]) box(0.15, h * 0.55, len, 0x9a948a, sd * (w / 2 - 0.08), h * 0.27, 0, g); addBoxCol(x - w / 2, x + w / 2, z - len / 2, z + len / 2); };
+      ramp(Q.x0 + 3.6, Q.z0 + 4.5, 6, 6, 1.95, false); ramp(Q.x1 - 3.6, Q.z0 + 4.5, 6, 6, 1.95, false); ramp(cx, Q.z1 - 4.5, 7.5, 5.4, 1.35, true);
+      { const rz = (Q.z0 + Q.z1) / 2 - 2; const rl = cyl(0.09, 0.09, 10.5, 8, MET, cx, 0.8, rz); rl.rotation.z = Math.PI / 2; for (const dx of [-4.8, 0, 4.8]) cyl(0.07, 0.07, 0.8, 6, MET, cx + dx, 0.4, rz); addBoxCol(cx - 5.25, cx + 5.25, rz - 0.15, rz + 0.15); }
+      { const fz = Q.z0 + 11; box(4.5, 0.75, 3, CON - 0x101010, cx, 0.37, fz); box(4.6, 0.06, 0.1, MET, cx, 0.77, fz - 1.5); box(4.6, 0.06, 0.1, MET, cx, 0.77, fz + 1.5); addBoxCol(cx - 2.25, cx + 2.25, fz - 1.5, fz + 1.5); }
+      { const mz = Q.z1 - 14; box(3, 0.4, 6, 0xa9a49a, cx, 0.2, mz); box(3.05, 0.05, 6.05, MET, cx, 0.41, mz); addBoxCol(cx - 1.5, cx + 1.5, mz - 3, mz + 3); }
+      for (const x of [Q.x0 + 1.8, Q.x1 - 1.8]) { box(0.9, 0.68, 7.5, 0xa9a49a, x, 0.34, Q.z1 - 11); box(0.96, 0.05, 7.55, MET, x, 0.69, Q.z1 - 11); addBoxCol(x - 0.45, x + 0.45, Q.z1 - 14.75, Q.z1 - 7.25); }
+      const cols = [0xe63946, 0xffd166, 0x2b6cb0, 0x2a9d8f, 0xc8a2e8, 0xf28482]; for (let k = 0; k < 6; k++) box(3, 1.8, 0.3, cols[k], Q.x0 + 1.5 + k * 3, 0.9, Q.z0 + 0.3);   // dinding mural di utara
       addBoxCol(Q.x0, Q.x1, Q.z0 + 0.15, Q.z0 + 0.45);
       zoneSign(Q.x0 + 0.6, Q.z1 + 1.6, 'Skate & Roller Park', 'Taman Skate & Sepatu Roda'); }
-    // 7. Children's Playground: lantai karet, perosotan, ayunan, rangka panjat, pagar rendah (masuk dari barat)
+    // 7. Children's Playground 1,4x: lantai karet, perosotan, ayunan 3 dudukan, rangka panjat, bak pasir, komidi putar, pagar mengikuti zona (masuk dari barat)
     { const Q = GS.play, cx = (Q.x0 + Q.x1) / 2, cz = (Q.z0 + Q.z1) / 2, hw = (Q.x1 - Q.x0) / 2, hd = (Q.z1 - Q.z0) / 2;
       [[0xf28482, -1, -1], [0xffd166, 1, -1], [0x9be7c4, -1, 1], [0xc8a2e8, 1, 1]].forEach(([c, sx, sz]) => flat(hw, hd, c, cx + sx * hw / 2, 0.02, cz + sz * hd / 2));
       const fence = (x0, z0, x1, z1) => { const L2 = Math.hypot(x1 - x0, z1 - z0), m = box(x0 === x1 ? 0.1 : L2, 0.7, x0 === x1 ? L2 : 0.1, PAL.cream, (x0 + x1) / 2, 0.35, (z0 + z1) / 2); m.castShadow = false; addBoxCol(Math.min(x0, x1) - 0.06, Math.max(x0, x1) + 0.06, Math.min(z0, z1) - 0.06, Math.max(z0, z1) + 0.06);
         const n = Math.max(1, Math.round(L2 / 2)); for (let k = 0; k <= n; k++) cyl(0.06, 0.06, 0.9, 6, PAL.coral, x0 + (x1 - x0) * k / n, 0.45, z0 + (z1 - z0) * k / n); };
       fence(Q.x0, Q.z0, Q.x1, Q.z0); fence(Q.x0, Q.z1, Q.x1, Q.z1); fence(Q.x1, Q.z0, Q.x1, Q.z1); fence(Q.x0, Q.z0, Q.x0, cz - 1.6); fence(Q.x0, cz + 1.6, Q.x0, Q.z1);
-      { const tx = Q.x0 + 5, tz = Q.z0 + 4.5; for (const sx of [-0.9, 0.9]) for (const sz of [-0.9, 0.9]) cyl(0.07, 0.07, 2.8, 6, PAL.teal, tx + sx, 1.4, tz + sz);   // menara perosotan
-        box(2, 0.14, 2, PAL.yellow, tx, 1.6, tz); const rf = new THREE.Mesh(new THREE.ConeGeometry(1.6, 1.0, 4), mat(0xe63946)); rf.position.set(tx, 3.3, tz); rf.rotation.y = Math.PI / 4; scene.add(rf);
-        for (let k = 0; k < 5; k++) box(0.08, 0.06, 0.7, STONE_D, tx - 1.0 - k * 0.0, 0.3 + k * 0.3, tz).castShadow = false; for (const s of [-0.38, 0.38]) box(0.06, 1.7, 0.06, STONE_D, tx - 1.05, 0.85, tz + s);   // tangga
-        const sl = box(3.6, 0.08, 0.9, 0x2b6cb0, tx + 1 + 1.55, 0.85, tz); sl.rotation.z = -Math.atan2(1.6, 3.2); for (const s of [-0.45, 0.45]) { const r = box(3.6, 0.2, 0.05, 0x2b6cb0, tx + 2.55, 0.95, tz + s); r.rotation.z = -Math.atan2(1.6, 3.2); }
-        addBoxCol(tx - 1.2, tx + 4.4, tz - 1.0, tz + 1.0); }
-      { const sx = Q.x1 - 6, sz = Q.z0 + 4; for (const s of [-1, 1]) for (const d of [-0.9, 0.9]) { const lg = box(0.1, 2.5, 0.1, STONE_D, sx + s * 1.6, 1.25, sz + d); lg.rotation.z = -s * 0.12; }   // ayunan (pola Pocket Park)
-        box(3.8, 0.12, 0.12, PAL.coral, sx, 2.5, sz); for (const s of [-0.7, 0.7]) { box(0.04, 1.6, 0.04, STONE_D, sx + s, 1.7, sz); box(0.6, 0.08, 0.3, WOOD, sx + s, 0.85, sz); }
-        addBoxCol(sx - 2, sx + 2, sz - 1.3, sz + 1.3); }
-      { const kx = Q.x1 - 7, kz = Q.z1 - 5, W2 = 3, H2 = 2.2;                                  // rangka panjat: kubus batang logam
-        for (const sx of [-1, 0, 1]) for (const sz of [-1, 1]) cyl(0.06, 0.06, H2, 6, sx ? PAL.teal : PAL.coral, kx + sx * W2 / 2, H2 / 2, kz + sz * W2 / 2);
-        for (const y of [0.75, 1.5, H2]) { for (const sz of [-1, 1]) box(W2, 0.07, 0.07, PAL.yellow, kx, y, kz + sz * W2 / 2).castShadow = false; for (const sx of [-1, 0, 1]) box(0.07, 0.07, W2, PAL.yellow, kx + sx * W2 / 2, y, kz).castShadow = false; }
+      { const tx = Q.x0 + 7, tz = Q.z0 + 6.5, S2 = 1.26, DH = 2.24; for (const sx of [-S2, S2]) for (const sz of [-S2, S2]) cyl(0.1, 0.1, 3.9, 6, PAL.teal, tx + sx, 1.95, tz + sz);   // menara perosotan
+        box(2.8, 0.18, 2.8, PAL.yellow, tx, DH, tz); const rf = new THREE.Mesh(new THREE.ConeGeometry(2.24, 1.4, 4), mat(0xe63946)); rf.position.set(tx, 4.6, tz); rf.rotation.y = Math.PI / 4; scene.add(rf);
+        for (let k = 0; k < 7; k++) box(0.1, 0.08, 1.0, STONE_D, tx - 1.47, 0.3 + k * 0.3, tz).castShadow = false; for (const s of [-0.53, 0.53]) box(0.08, 2.4, 0.08, STONE_D, tx - 1.47, 1.2, tz + s);   // tangga
+        const SL = Math.hypot(4.5, DH), ang = -Math.atan2(DH, 4.5); const sl = box(SL, 0.1, 1.26, 0x2b6cb0, tx + 1.4 + 2.25, DH / 2 + 0.05, tz); sl.rotation.z = ang; for (const s of [-0.63, 0.63]) { const r = box(SL, 0.28, 0.07, 0x2b6cb0, tx + 1.4 + 2.25, DH / 2 + 0.18, tz + s); r.rotation.z = ang; }
+        addBoxCol(tx - 1.7, tx + 6.0, tz - 1.4, tz + 1.4); }
+      { const sx = Q.x1 - 8, sz = Q.z0 + 6; for (const s of [-1, 1]) for (const d of [-1.26, 1.26]) { const lg = box(0.14, 3.5, 0.14, STONE_D, sx + s * 2.65, 1.75, sz + d); lg.rotation.z = -s * 0.12; }   // ayunan (pola Pocket Park) 1,4x, 3 dudukan
+        box(5.6, 0.16, 0.16, PAL.coral, sx, 3.5, sz); for (const s of [-1.6, 0, 1.6]) { box(0.05, 2.2, 0.05, STONE_D, sx + s, 2.35, sz); box(0.8, 0.1, 0.4, WOOD, sx + s, 1.2, sz); }
+        addBoxCol(sx - 2.9, sx + 2.9, sz - 1.8, sz + 1.8); }
+      { const kx = Q.x1 - 8, kz = Q.z1 - 7, W2 = 4.2, H2 = 3.1;                                // rangka panjat 1,4x: kubus batang logam
+        for (const sx of [-1, 0, 1]) for (const sz of [-1, 1]) cyl(0.08, 0.08, H2, 6, sx ? PAL.teal : PAL.coral, kx + sx * W2 / 2, H2 / 2, kz + sz * W2 / 2);
+        for (const y of [1.0, 2.05, H2]) { for (const sz of [-1, 1]) box(W2, 0.09, 0.09, PAL.yellow, kx, y, kz + sz * W2 / 2).castShadow = false; for (const sx of [-1, 0, 1]) box(0.09, 0.09, W2, PAL.yellow, kx + sx * W2 / 2, y, kz).castShadow = false; }
         addBoxCol(kx - W2 / 2 - 0.1, kx + W2 / 2 + 0.1, kz - W2 / 2 - 0.1, kz + W2 / 2 + 0.1); }
-      benches.push({ x: Q.x0 + 4, z: Q.z1 - 1.2, fx: 0, fz: -1 }, { x: cx, z: Q.z1 - 1.2, fx: 0, fz: -1 });
-      zoneSign(Q.x0 - 2.4, cz - 3.6, "Children's Playground", 'Taman Bermain Anak', Math.PI / 2); }
-    // 8. Community Amphitheater: panggung beratap menghadap selatan, tribun 3 tingkat setengah lingkaran
-    { const sx = 38, sz = -77, cz2 = -73.2;
-      box(12, 0.8, 6, 0x8a6a55, sx, 0.4, sz); box(12.2, 0.06, 6.2, 0xc9a46a, sx, 0.82, sz).castShadow = false; addBoxCol(sx - 6, sx + 6, sz - 3, sz + 3);
-      box(12.4, 4.2, 0.3, PAL.navy, sx, 2.1, sz - 3.15); addBoxCol(sx - 6.2, sx + 6.2, sz - 3.3, sz - 3.0); plaque('Community Amphitheater', 6, 0.8, sx, 3.4, sz - 2.98, 0, '#1F2A44', '#FFD166');
-      for (const [px, pz] of [[sx - 5.8, sz - 2.8], [sx + 5.8, sz - 2.8], [sx - 5.8, sz + 2.8], [sx + 5.8, sz + 2.8]]) { cyl(0.14, 0.14, 5, 8, PAL.cream, px, 2.5, pz); addCircleCol(px, pz, 0.18); }
-      box(13.4, 0.3, 7.4, 0xe63946, sx, 5.1, sz); box(1.6, 0.4, 0.8, STONE_D, sx, 0.2, sz + 3.4);
-      [[7, 0.35], [9.3, 0.7], [11.6, 1.05]].forEach(([r, h]) => { const n = Math.round(r * 1.25); for (let k = 0; k < n; k++) { const a0 = 0.2 + (Math.PI - 0.4) * k / n, a1 = 0.2 + (Math.PI - 0.4) * (k + 1) / n, a = (a0 + a1) / 2, len = r * (a1 - a0) + 0.05;
+      { const bx = Q.x0 + 7, bz = Q.z1 - 7; flat(5, 5, 0xf2d79b, bx, 0.025, bz); for (const [w, d, ox, oz] of [[5.2, 0.3, 0, -2.6], [5.2, 0.3, 0, 2.6], [0.3, 5.2, -2.6, 0], [0.3, 5.2, 2.6, 0]]) box(w, 0.3, d, WOOD, bx + ox, 0.15, bz + oz).castShadow = false; }   // bak pasir
+      { const mx = cx, mz = cz + 0.5; cyl(1.9, 1.9, 0.25, 16, PAL.coral, mx, 0.2, mz); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; cyl(0.04, 0.04, 1.0, 5, PAL.yellow, mx + Math.cos(a) * 1.5, 0.8, mz + Math.sin(a) * 1.5); } cyl(0.12, 0.12, 1.3, 6, PAL.navy, mx, 0.85, mz); addCircleCol(mx, mz, 2.0); }   // komidi putar
+      benches.push({ x: Q.x0 + 13, z: Q.z1 - 1.2, fx: 0, fz: -1 }, { x: cx + 4, z: Q.z1 - 1.2, fx: 0, fz: -1 });
+      zoneSign(Q.x0 + 1.5, Q.z0 - 1.6, "Children's Playground", 'Taman Bermain Anak'); }
+    // 8. Community Amphitheater: panggung 16 x 7 m beratap, tribun 5 tingkat setengah lingkaran sampai r 13,3 (hampir memenuhi zona)
+    { const sx = 35.25, sz = -74.5, cz2 = sz + 3.8, SWD = 16, SD = 7;
+      box(SWD, 1.0, SD, 0x8a6a55, sx, 0.5, sz); box(SWD + 0.2, 0.06, SD + 0.2, 0xc9a46a, sx, 1.02, sz).castShadow = false; addBoxCol(sx - SWD / 2, sx + SWD / 2, sz - SD / 2, sz + SD / 2);
+      box(SWD + 0.4, 5.2, 0.3, PAL.navy, sx, 2.6, sz - SD / 2 - 0.3); addBoxCol(sx - SWD / 2 - 0.2, sx + SWD / 2 + 0.2, sz - SD / 2 - 0.45, sz - SD / 2 - 0.15); plaque('Community Amphitheater', 8, 1.0, sx, 4.2, sz - SD / 2 - 0.13, 0, '#1F2A44', '#FFD166');
+      for (const [px, pz] of [[sx - 7.8, sz - 3.3], [sx + 7.8, sz - 3.3], [sx - 7.8, sz + 3.3], [sx + 7.8, sz + 3.3]]) { cyl(0.18, 0.18, 5.6, 8, PAL.cream, px, 2.8, pz); addCircleCol(px, pz, 0.22); }
+      box(17.6, 0.35, 8.4, 0xe63946, sx, 5.75, sz); box(2.2, 0.5, 1.0, STONE_D, sx, 0.25, sz + SD / 2 + 0.5);
+      [[6.5, 0.35], [8.2, 0.7], [9.9, 1.05], [11.6, 1.4], [13.3, 1.75]].forEach(([r, h]) => { const n = Math.round(r * 1.25); for (let k = 0; k < n; k++) { const a0 = 0.2 + (Math.PI - 0.4) * k / n, a1 = 0.2 + (Math.PI - 0.4) * (k + 1) / n, a = (a0 + a1) / 2, len = r * (a1 - a0) + 0.05;
         const x = sx + Math.cos(a) * r, z = cz2 + Math.sin(a) * r, m = box(len, h, 1.5, k % 2 ? 0xd8d0c4 : 0xcfc6b8, x, h / 2, z); m.rotation.y = -(a + Math.PI / 2); addCircleCol(x, z, 0.75); } });
-      zoneSign(sx - 13.5, sz + 14, 'Community Amphitheater', 'Panggung Komunitas', Math.PI / 2); }
+      zoneSign(21.4, -57, 'Community Amphitheater', 'Panggung Komunitas', Math.PI / 2); }
     // gerbang utama di ujung selatan jalur x -6
     { const gz = PK.z1 - 1.0; for (const sd of [-1, 1]) { box(1.2, 4.6, 1.2, 0xf1ece2, FX + sd * 4.4, 2.3, gz); addBoxCol(FX + sd * 4.4 - 0.6, FX + sd * 4.4 + 0.6, gz - 0.6, gz + 0.6); box(1.5, 0.3, 1.5, 0xc9a46a, FX + sd * 4.4, 4.75, gz); }
       box(10, 1.1, 0.6, PAL.navy, FX, 5.2, gz); for (const f of [0, Math.PI]) plaque('FLUENT CITY GRAND SQUARE', 8.6, 0.8, FX, 5.2, gz + Math.cos(f) * 0.32, f, '#1F2A44', '#FFD166'); }
     // NPC pengunjung (dialog sesi 10) + teman piknik dekoratif (addCrowd, pagi)
     MALL_NPC_QUEUE.push(
-      { id: 'gs_leo', name: 'Leo', role: 'Wisatawan', place: 'Civic Monument Plaza', x: FX + 7.6, z: FZ + 8.2, home: Math.atan2(-7.6, -8.2), voicePitch: 1.05, look: { skin: 0xf0c4a0, hair: 0x8a5a2b, shirt: PAL.yellow, pants: 0x4a5878, shoes: PAL.cream, pack: PAL.teal } },
-      { id: 'gs_hana', name: 'Hana', role: 'Pelari', place: 'Civic Monument Plaza', x: FX - 8.4, z: FZ - 8.0, home: Math.atan2(8.4, 8.0), voicePitch: 1.25, look: { skin: 0xc98e6b, hair: 0x1b1b24, shirt: 0xe63946, pants: 0x1b1b24, shoes: PAL.cream, bun: true } },
-      { id: 'gs_omar', name: 'Omar', role: 'Musisi komunitas', place: 'Community Amphitheater', x: 35.4, z: -72.6, home: 0, voicePitch: 0.9, look: { skin: 0xa8734f, hair: 0x1b1b24, shirt: 0x2a9d8f, pants: PAL.navy, shoes: PAL.navy, guitar: true } },
+      { id: 'gs_leo', name: 'Leo', role: 'Wisatawan', place: 'Civic Monument Plaza', x: FX + 8.8, z: FZ + 9.6, home: Math.atan2(-8.8, -9.6), voicePitch: 1.05, look: { skin: 0xf0c4a0, hair: 0x8a5a2b, shirt: PAL.yellow, pants: 0x4a5878, shoes: PAL.cream, pack: PAL.teal } },
+      { id: 'gs_hana', name: 'Hana', role: 'Pelari', place: 'Civic Monument Plaza', x: FX - 9.4, z: FZ - 9.0, home: Math.atan2(9.4, 9.0), voicePitch: 1.25, look: { skin: 0xc98e6b, hair: 0x1b1b24, shirt: 0xe63946, pants: 0x1b1b24, shoes: PAL.cream, bun: true } },
+      { id: 'gs_omar', name: 'Omar', role: 'Musisi komunitas', place: 'Community Amphitheater', x: 32.6, z: -69.6, home: 0, voicePitch: 0.9, look: { skin: 0xa8734f, hair: 0x1b1b24, shirt: 0x2a9d8f, pants: PAL.navy, shoes: PAL.navy, guitar: true } },
       { id: 'gs_rosa', name: 'Rosa', role: 'Warga yang piknik', place: 'Green Recreation Lawn', x: -38.3, z: -49.2, home: Math.PI, voicePitch: 1.2, look: { skin: 0xe2b08c, hair: 0x2a1c14, shirt: 0xf28482, pants: 0x4a5878, shoes: PAL.cream, longHair: true, sit: true } });
     MALL_NPC_QUEUE.push({ crowd: true, x: -25.6, z: -61.2, home: Math.PI, look: { skin: 0xf3cfae, hair: 0x2b2018, shirt: 0x84a59d, pants: PAL.navy, shoes: PAL.cream, sit: true } });   // teman piknik (addCrowd, muncul pagi)
+    { const onTrack = (x, z) => { const d = loopDist(x, z, RINGP); return inR(x, z, GS.ring) ? d < -BK1 + 0.45 : d < GS.ring.w / 2 + 0.45; };   // lampu/bangku/tempat sampah (termasuk dari spine) tidak boleh berdiri di lintasan jogging atau jalur sepeda
+      for (const arr of [lamps, bins]) for (let i = arr.length - 1; i >= 0; i--) if (onTrack(arr[i][0], arr[i][1])) arr.splice(i, 1);
+      for (let i = benches.length - 1; i >= 0; i--) if (onTrack(benches[i].x, benches[i].z)) benches.splice(i, 1); }
     PLACE_NAME_EXTRA.grandsquare = 'Fluent City Grand Square';   // tempat dialog NPC taman, selalu terbuka
-    console.log('[Lingo District] Fluent City Grand Square: 8 zona, lintasan jogging ' + lapLen + ' m');
+    console.log('[Lingo District] Fluent City Grand Square: 8 zona + jalur sepeda hijau, lintasan jogging ' + lapLen + ' m, ' + pTrees.length + ' pohon');
   }
   // ================= 5. Pocket Park =================
   const pz = blocks.blk_west_res_b.plazas.find((p) => p.kind === 'pocket_park').world, pcx = (pz.x0 + pz.x1) / 2, pcz = (pz.z0 + pz.z1) / 2;
@@ -4847,7 +4876,7 @@ buildFountain();
 buildBench(-6.5, 8.5);
 buildLamp(5.5, 9.5);
 buildBicycle(8.3, -11.55);   // di depan gedung kuning, sebelah kanan kafe
-for (const [x, z, s] of [[-17, -6, 1.1], [14.5, -2.5, 1], [-17, 17, 1], [-12.5, -2.5, 0.9], [-7.5, 19, 0.9], [-1.5, 13, 1], [-11, 13, 0.95]]) addTree(x, z, s);
+if (!WORLD2) for (const [x, z, s] of [[-17, -6, 1.1], [14.5, -2.5, 1], [-17, 17, 1], [-12.5, -2.5, 0.9], [-7.5, 19, 0.9], [-1.5, 13, 1], [-11, 13, 0.95]]) addTree(x, z, s);   // dunia 2.0: pusat Grand Square bebas pohon (PLAN.md 7.5b)
 buildDistrict();
 inBuilding('school', buildSchoolInterior);               // ruangnya jauh (tidak ikut gedung); hanya penanda pintu luar yang ikut
 buildSchoolFloor2();
