@@ -2363,6 +2363,7 @@ function updateMallWalkers(dt, t) {                     // hanya saat pemain di 
     }
     if (w.pause > 0 && w.face !== undefined) w.ch.root.rotation.y += wrapAngle(w.face - w.ch.root.rotation.y) * damp(dt, 0.4);
     if (w.pause <= 0) w.face = undefined;
+    w.ch.phase = (w.ch.phase || 0) + (w.speed * w.blend / 1.45) * Math.PI * 2 * dt;         // langkah kaki maju sesuai kecepatan (dulu diam: kaki terseret)
     animateCharacter(w.ch, t + w.k * 1.7, w.blend, 0);
   }
 }
