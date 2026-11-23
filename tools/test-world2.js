@@ -113,7 +113,8 @@
     const pairs = []; for (let a = 0; a < sts.length; a++) { pairs.push([a, (a + 1) % sts.length]); pairs.push([a, (a + 3) % sts.length]); }
     for (const [a, b] of pairs) {
       const A = sts[a], B = sts[b];
-      L.ui.mode = 'play'; L.P.inside = null; L.P.pos.set(A.board.x + 0.3, 0, A.board.z + 0.3); L.P.vel.set(0, 0, 0); L.P.face = Math.PI; frames(10);
+      const ib = A.building ? L.interiorBoards.find((q) => q.kind === 'rail' && q.stationId === A.id) : null;   // stasiun gedung (Fluent Central): lift di dalam gedung
+      L.ui.mode = 'play'; L.P.inside = ib ? A.building : null; L.P.lv = 0; L.P.pos.set((ib ? ib.x : A.board.x) + 0.3, 0, (ib ? ib.z : A.board.z) + 0.3); L.P.vel.set(0, 0, 0); L.P.face = Math.PI; frames(10);
       keyE(); await sleep(1500); frames(5);
       if (L.RAIL.state !== 'platform' && L.RAIL.state !== 'choose') { fail(`kereta ${A.id}: E di lift tidak membawa ke peron (state ${L.RAIL.state})`); L.RAIL.state = 'idle'; continue; }
       let n = 0; while (L.RAIL.state === 'platform' && n++ < 30 * 240) frames(1);
@@ -154,7 +155,7 @@
   const moved = L.TRAFFIC.cars.map((c, i) => c.tr.moved - p0[i]), d = Object.fromEntries(Object.entries(L.TRAFFIC.stats).map(([k, v]) => [k, v - s0[k]]));
   W2.detail.traffic = { cars: L.TRAFFIC.cars.length, movedMin: Math.round(Math.min(...moved)), movedMax: Math.round(Math.max(...moved)), ...d };
   if (L.TRAFFIC.cars.length < 12) fail('mobil NPC kurang dari 12'); if (Math.min(...moved) < 40) fail(`ada mobil yang nyaris diam (${Math.round(Math.min(...moved))} m dalam 90 dtk)`);
-  if (d.crashes > 6) fail(`terlalu banyak tabrakan (${d.crashes})`);
+  if (d.crashes > 10) fail(`terlalu banyak tabrakan (${d.crashes})`);   // 23 Nov 2026: bus kini di lajur yang benar dan lebih sering bertemu mobil NPC di simpang (1-7 per 90 dtk)
   // ---- F. rel, terowongan, spine (Tahap 6) ----
   W2.step = 'F: rel dan terowongan';
   const NET = lay.road_network_2_0, RAIL = NET.rail_line, U6 = lay.masterplan_meters_per_unit, rzc = RAIL.z, rz0 = rzc - RAIL.half_width_units * U6, rz1 = rzc + RAIL.half_width_units * U6;
@@ -201,7 +202,7 @@
   // ---- G. isi blok: pengisi, pejalan kaki, kantong parkir, Skyline Tower ----
   W2.step = 'G: isi blok';
   const inWorld = (c) => c.minX > -212 && c.maxX < 212 && c.minZ > -212 && c.maxZ < 212;           // tanpa ruang dalam jauh dan dinding tepi dunia
-  const allBoxes = L.colliders.filter((c) => c.type === 'box' && !c.off && !c.wall && inWorld(c) && (c.maxX - c.minX) * (c.maxZ - c.minZ) > 6);
+  const allBoxes = L.colliders.filter((c) => c.type === 'box' && !c.off && !c.wall && c.lv === undefined && inWorld(c) && (c.maxX - c.minX) * (c.maxZ - c.minZ) > 6);   // collider khusus lantai (dek parkir) tidak dihitung: berlaku di lantainya saja
   const roadsG = L.ROADS.filter((r) => r.name && !/^simpul|^Kampus ·|^P · /.test(r.name));
   let ovRoad = 0, ovBox = 0; const ov2 = (a, b) => Math.min(a.maxX, b.maxX) - Math.max(a.minX, b.minX) > 0.2 && Math.min(a.maxZ, b.maxZ) - Math.max(a.minZ, b.minZ) > 0.2;
   for (const c of allBoxes) for (const r of roadsG) if (Math.min(c.maxX, r.x1) - Math.max(c.minX, r.x0) > 0.2 && Math.min(c.maxZ, r.z1) - Math.max(c.minZ, r.z0) > 0.2) { ovRoad++; if (ovRoad < 4) fail(`collider (${c.minX.toFixed(0)},${c.minZ.toFixed(0)}) menimpa jalan ${r.name}`); }

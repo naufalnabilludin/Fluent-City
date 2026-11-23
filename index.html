@@ -6885,7 +6885,7 @@ function initBus() {
   const crowdTor = [], crowdHead = [];
   for (const r of D.routes) {
     const n = r.nodes.length, cl = [], edges = [];
-    for (let i = 0; i < n; i++) { const a = r.nodes[i], b = r.nodes[(i + 1) % n], e = edgeOf(a, b); if (!e) { console.warn('[Lingo District] rute bus', r.id, 'putus di', a, b); return; } edges.push(e); cl.push({ p: RN[a], o: e.a === a ? e.o : -e.o }); }
+    for (let i = 0; i < n; i++) { const a = r.nodes[i], b = r.nodes[(i + 1) % n], e = edgeOf(a, b); if (!e) { console.warn('[Lingo District] rute bus', r.id, 'putus di', a, b); return; } edges.push(e); cl.push({ p: RN[a], o: e.o }); }   // lajur kanan arah jalan bus, ke arah mana pun ruasnya dilalui (dulu tanda dibalik: bus berlawanan arah bisa di lajur sama dan macet)
     const path = makePath(laneOffsetLoop(cl), true), cum = [0];
     const R = { id: r.id, name: r.name, color: r.color, path, len: path.len, stops: [], buses: [] };
     for (const st of r.stops) {                           // posisi halte: lintasan lajur dekat simpul wp, lalu 'after' m ke depan
@@ -7174,7 +7174,7 @@ const CITY_PLACES = [
   ...RUKO.filter((r) => r.arrive).map((r) => ({ key: r.key, name: r.name, arrive: r.arrive })),
   ...(MALL_PLACE ? [MALL_PLACE] : []),
 ].map((p, i) => {
-  const door = DOORS.find((d) => d.inside === p.key);
+  const door = DOORS.find((d) => d.inside === p.key && Math.abs(d.x) < 300 && Math.abs(d.z) < 300 && d.toLv === undefined);   // pintu depan di kota (bukan pintu antar gedung/lantai seperti skybridge)
   return { ...p, no: i + 1, district: DISTRICT[p.key] || 'Pinggiran', en: PLACE_EN[p.key] || p.name, icon: PLACE_ICON[p.key] || '📍',
     x: door ? door.x : p.arrive[0], z: door ? door.z : p.arrive[1], door: door || null };
 });
