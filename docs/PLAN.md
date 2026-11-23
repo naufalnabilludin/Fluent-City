@@ -310,7 +310,7 @@ Masih terbuka (kampus):
   - Kedelapan NPC berdiri di gedungnya.
   - Intro dimuat lewat mesin NPC pilot (sumber ke-7 di `NPC_SOURCES`).
   - Papan penghormatan berupa objek yang bisa dibaca dengan E, di luar dan di dalam tiap gedung.
-- Dialog topik dan deep (23 Nov 2026): 18 dialog, tiga per dosen, ditambahkan ke `npc_kampus_dialog_intro.json`. Riset dan sumber: Project `claude/riset-keilmuan-dosen.md`.
+- Dialog topik dan deep (23 Nov 2026): 18 dialog, tiga per dosen, ditambahkan ke `npc_kampus_dialog_intro.json`. Riset dan sumber: Project `claude/riset-keilmuan-dosen.md`. Di game, E pada dosen setelah perkenalan membuka menu pembahasan seperti Bram (panel #bram): topik terkunci sesuai relasi, topik yang sudah dibahas bisa diulang.
 - **Sinkronisasi 19 Nov 2026 (sudah ada di game, belum tercatat di sini):** enam dosen pengajar, satu per jurusan (`pengajar_komunikasi_dimas`, `pengajar_psikologi_rina`, `pengajar_antropologi_galih`, `pengajar_ekonomi_citra`, `pengajar_budaya_bayu`, `pengajar_filsafat_laras`), berdiri di lantai 2 gedung jurusan. Data: `data/campus/npc_kampus_pengajar_profiles.json` dan `npc_kampus_pengajar_dialog.json` (6 profil, 6 dialog). Lantai 2 juga ada di Language Academy (tutor Bu Ratna). Interior lantai 2 berada di koordinat x 6200 ke atas. Isi lantai 2 belum diaudit untuk PLAN ini.
 
 **Berkas baru dan berubah (kampus Tahap 2):**
@@ -594,6 +594,13 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - **Turun = ramp lurus** di lajur timur (x 180,6..184,3), satu ramp per lantai (18 m, turun 3,6 m), masuk dari mulut di utara (z -172..-169) dan tiba di selatan (z -151). Hanya bisa dimasuki dari atas.
 - **Pejalan kaki:** lift parkir di sudut barat daya (P1-P4). Tidak berjalan di spiral atau ramp turun.
 - **Isi:** mobil terparkir di baris tengah tiap lantai; satu mobil hiasan terus naik di spiral dan satu terus turun di ramp.
+
+### 7.4q Revisi gedung parkir: spiral lebih lebar, kamera kejar (permintaan pemilik 23 Nov 2026)
+
+- **Spiral naik** dipindah ke seluruh sisi utara tapak: jari-jari lajur 7,0 m (sebelumnya 3,7), lebar lajur 3,6 m, satu putaran 44 m per lantai. Mulut di sisi selatan spiral, masuk dari lajur timur dek (menuju utara), keluar ke lajur barat (menuju selatan).
+- **Spiral turun** dipindah ke depan gedung parkir, di antara dek dan Jalan Niaga (pusat x 177,5 z -128,5), jari-jari lajur 5,2 m, lebar 3,4 m. Mulut di tiap lantai ada di tepi selatan dek (masuk menghadap selatan). Dari P1 dan dari lantai mana pun yang tidak keluar lebih awal, mobil turun sampai dasar lalu setengah putaran ke EXIT langsung ke Jalan Niaga.
+- **Jalan masuk** (ENTRANCE) pindah ke barat (x 163,4..170) karena depan tapak dipakai spiral turun.
+- **Kamera di spiral:** mengejar 6 m di belakang-atas mobil dengan posisi sendiri yang dihaluskan (dulu dari poros spiral, terasa aneh di mulut). Pemain disembunyikan selama di spiral (dulu kepala tembus atap mobil).
 
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
