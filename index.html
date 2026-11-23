@@ -2708,7 +2708,7 @@ function buildMallParking(PK, BAND, FRAME) {
   // --- lantai dasar dan gerbang masuk/keluar (barat) ---
   flat(X1 - X0, Z1 - Z0, ASPH, (X0 + X1) / 2, 0.022, (Z0 + Z1) / 2); flat(E.x1 - E.x0, E.z1 - E.z0, ASPH, (E.x0 + E.x1) / 2, 0.022, (E.z0 + E.z1) / 2);
   disc(dn.Rout + 0.3, ASPH, dn.C.x, 0.023, dn.C.z);
-  ROADS.push({ x0: X0 + 0.3, x1: X1 - 0.3, z0: DZ, z1: Z1, name: 'Parkir ' + MALL_NAME }, { x0: E.x0, x1: E.x1, z0: E.z0 - 0.6, z1: E.z1 + 0.6, name: 'Parkir ' + MALL_NAME + ' · masuk/keluar' }, { x0: E.x0 - 5, x1: E.x1 + 4, z0: E.z1 - 4, z1: E.z1 + 0.6, name: 'Parkir ' + MALL_NAME + ' · mulut gerbang' }, { x0: E.x0, x1: E.x1 + 2.5, z0: Z1 - 0.6, z1: Z1 + 5, name: 'Parkir ' + MALL_NAME + ' · gerbang lebar' },
+  ROADS.push({ x0: X0 + 0.3, x1: X1 - 0.3, z0: DZ, z1: Z1, name: 'Parkir ' + MALL_NAME }, { x0: E.x0, x1: E.x1, z0: E.z0 - 0.6, z1: E.z1 + 0.6, name: 'Parkir ' + MALL_NAME + ' · masuk/keluar' }, { x0: E.x0 - 5, x1: E.x1 + 4, z0: E.z1 - 4, z1: E.z1 + 0.6, name: 'Parkir ' + MALL_NAME + ' · mulut gerbang' }, { x0: E.x0, x1: E.x1 + 2.5, z0: Z1 - 0.6, z1: Z1 + 5, name: 'Parkir ' + MALL_NAME + ' · gerbang lebar' }, { x0: E.x0, x1: E.x1 + 1, z0: Z1 + 5, z1: E.z1 + 0.6, name: 'Parkir ' + MALL_NAME + ' · gerbang lebar 2' },
     { x0: UX - 5.2, x1: UX + 5.2, z0: DZ - 3.2, z1: DZ + 0.5, name: 'Parkir ' + MALL_NAME + ' · mulut spiral naik' }, { x0: DXm - 4.8, x1: DXm + 4.8, z0: Z1 - 0.5, z1: Z1 + 2.8, name: 'Parkir ' + MALL_NAME + ' · mulut spiral turun' });
   { const gx1 = E.x1 + 2.9, cx = (E.x0 + gx1) / 2, gz = Z1 + 1.2;   // gerbang dilebarkan ke timur (di samping spiral turun)
     box(gx1 - E.x0 + 0.7, 0.35, 2.2, FRAME, cx, 4.0, gz); for (const x of [E.x0 - 0.35, gx1]) { box(0.35, 4.0, 0.35, PAL.cream, x, 2.0, gz); addCircleCol(x, gz, 0.2); }   // tiang gerbang di luar lajur
@@ -2956,6 +2956,36 @@ function buildCivic(C) {
 }
 function makePoliceCar() { const v = makeCar(0xf4f4f0, false); box(1.82, 0.16, 4.22, 0x2b6cb0, 0, 0.62, 0, v.mesh).castShadow = false; box(0.5, 0.14, 0.24, 0x2b6cb0, -0.28, 1.6, -0.2, v.mesh, { emissive: 0x2b6cb0, emissiveIntensity: 0.9 }); box(0.5, 0.14, 0.24, 0xe63946, 0.28, 1.6, -0.2, v.mesh, { emissive: 0xe63946, emissiveIntensity: 0.9 }); return v; }
 function makeAmbulance() { const v = makeCar(0xf4f4f0, false); box(1.82, 0.2, 4.22, 0xe63946, 0, 0.62, 0, v.mesh).castShadow = false; box(1.0, 0.14, 0.26, 0xe63946, 0, 1.6, -0.2, v.mesh, { emissive: 0xe63946, emissiveIntensity: 0.9 }); return v; }
+// ---------- Pengembangan kampus (PLAN.md 7.4v): lahan kosong utara blok kampus (x -184..-70, z -184..-124), >= 11 m dari kereta layang ----------
+function buildCampusExpansion() {
+  const B = (x0, x1, z0, z1, h, color, name, face, trim) => {
+    addBuildingRaw({ x0, x1, z0, z1, h, color, face: 'nsew', trim: trim || PAL.navy });
+    const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, f = { s: [cx, z1 + 0.22, 0, 0, 1], e: [x1 + 0.22, cz, Math.PI / 2, 1, 0], n: [cx, z0 - 0.22, Math.PI, 0, -1] }[face];
+    plaque(name, Math.min(12, (face === 'e' ? z1 - z0 : x1 - x0) - 3), 1.0, f[0], h - 1.6, f[1], f[2], '#9B6BD6', '#FFF8EE');
+    const dx = f[0] + f[3] * 0.3, dz = f[1] + f[4] * 0.3; box(face === 'e' ? 0.15 : 2.4, 2.8, face === 'e' ? 2.4 : 0.15, PAL.navy, dx, 1.4, dz).castShadow = false;
+    interiorBoards.push({ place: 'campus_exp', x: f[0] + f[3] * 1.2, z: f[1] + f[4] * 1.2, label: name + ' · Tekan E', kind: 'locked', msg: name + ' segera dibuka', range: 2.0 });
+    marker(f[0] + f[3] * 1.0, 3.3, f[1] + f[4] * 1.0);
+  };
+  B(-182, -167, -182, -152, 15, 0xe7c9b0, 'Asrama Mahasiswa A', 's'); B(-162, -147, -182, -152, 15, 0xe7c9b0, 'Asrama Mahasiswa B', 's');
+  B(-140, -112, -182, -160, 12, 0xcbd5e1, 'Gedung Olahraga', 's', 0x2b6cb0);
+  B(-140, -114, -152, -132, 10, 0xd9c7e6, 'Student Center', 'e', 0x9b6bd6);
+  B(-100, -76, -146, -128, 11, 0xf0dba8, 'Perpustakaan Kampus', 's', 0x6b4a32);
+  // lapangan sepak bola dengan garis, gawang, dan tribun
+  const fx0 = -106, fx1 = -72, fz0 = -182, fz1 = -152, fcx = (fx0 + fx1) / 2, fcz = (fz0 + fz1) / 2;
+  flat(fx1 - fx0, fz1 - fz0, 0x6fbf73, fcx, 0.025, fcz);
+  for (const [w, d, x, z] of [[fx1 - fx0 - 2, 0.15, fcx, fz0 + 1], [fx1 - fx0 - 2, 0.15, fcx, fz1 - 1], [0.15, fz1 - fz0 - 2, fx0 + 1, fcz], [0.15, fz1 - fz0 - 2, fx1 - 1, fcz], [0.15, fz1 - fz0 - 2, fcx, fcz]]) box(w, 0.02, d, 0xffffff, x, 0.04, z).castShadow = false;
+  for (const gx of [fx0 + 1.2, fx1 - 1.2]) { box(0.15, 2.2, 0.15, 0xffffff, gx, 1.1, fcz - 3); box(0.15, 2.2, 0.15, 0xffffff, gx, 1.1, fcz + 3); box(0.15, 0.15, 6, 0xffffff, gx, 2.2, fcz); addCircleCol(gx, fcz - 3, 0.15); addCircleCol(gx, fcz + 3, 0.15); }
+  for (let i = 0; i < 3; i++) box(fx1 - fx0 - 6, 0.5, 1.2, PAL.teal, fcx, 0.25 + i * 0.5, fz1 + 1.5 + i * 1.2);
+  addBoxCol(fx0 + 3, fx1 - 3, fz1 + 0.9, fz1 + 5);
+  plaque('Lapangan Sepak Bola', 4.4, 0.7, fcx, 2.8, fz1 + 5.2, 0, '#9B6BD6', '#FFF8EE');
+  // jalan setapak penghubung dan pohon
+  flat(4, 50, 0xe6dfd0, -108.5, 0.02, -157); flat(68, 4, 0xe6dfd0, -142, 0.02, -128.5);
+  for (let x = -180; x <= -76; x += 9) addFillTree(x, -125.8);
+  // mahasiswa yang berjalan di lapangan dan di depan asrama (hiasan)
+  const pts = [[-170, -149, 0], [-155, -148.5, 0.4], [-126, -157.5, 3], [-123, -157, 2.6], [-90, -166, 1.2], [-85, -170, -2], [-80, -160, 2], [-111.5, -142, -1.6], [-88, -126.5, 3.1]];
+  pts.forEach(([x, z, yaw], i) => addExtra(x, z, yaw, mallLook(200 + i)));
+  console.log('[Lingo District] Pengembangan kampus: 2 asrama, gedung olahraga, student center, perpustakaan kampus, lapangan sepak bola');
+}
 function buildFluentMall(M) {
   const B = M.body, A = M.atrium, H = M.height_m, FH = M.floor_h_m, cx = (B.x0 + B.x1) / 2, cz = (B.z0 + B.z1) / 2;
   const WALL = 0xe8dccb, BAND = PAL.teal, FRAME = PAL.navy, PAVE = 0xe6dfd0, WALK = 0xd8c8ad, ASPH = 0x4a556f;
@@ -4557,7 +4587,8 @@ buildCentralFronts();
 buildRoadsAndStands();                                   // Fase 2c
 buildExpansion();                                        // Fase 2d
 buildRuko();                                             // Fase 3f
-buildCampus();                                           // Kampus Tahap 1
+buildCampus();
+if (WORLD2) buildCampusExpansion();                    // pengembangan kampus di utara blok kampus (PLAN.md 7.4v)                                           // Kampus Tahap 1
 if (WORLD2) buildJuniorHigh();                           // Fluent Junior High School (#21, kerangka)
 // pengaman (Fase 2d): dinding tak terlihat di tepi kota yang baru. Dinding lama di tepi lapangan dan distrik dilepas;
 // lapangan tetap dikelilingi gedung, kecuali gerbang timur.

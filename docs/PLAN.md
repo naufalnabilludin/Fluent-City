@@ -626,6 +626,10 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 - Interior sederhana (ruang jauh x 6600/6650/6700) dengan petugas berdialog: Rani (Balai Kota), Bu Sari (polisi piket), Suster Nina (RS); Pak Joko (polisi lalu lintas) di pelataran parkir polisi. Ketiga tempat masuk daftar tempat (peta, taksi) dan selalu terbuka.
 - Sisa lahan: Taman Kota di barat RS, jalur hijau di bekas koridor rel lama, pohon di tepi plaza.
 
+### 7.4v Pengembangan kampus (23 Nov 2026)
+
+- Lahan kosong di utara blok kampus (x -184..-70, z -184..-124): Asrama Mahasiswa A dan B, Gedung Olahraga, Student Center, Perpustakaan Kampus (bangunan luar, pintu "segera dibuka"), Lapangan Sepak Bola dengan gawang dan tribun, jalan setapak, deretan pohon, dan mahasiswa (hiasan).
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:
