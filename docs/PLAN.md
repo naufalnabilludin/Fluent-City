@@ -299,7 +299,7 @@ Kampus, diputuskan 17 Nov 2026 (lihat 2b):
 
 Masih terbuka (kampus):
 - Nama universitas: "Fluent University" masih nama kerja.
-- Dialog topik dan deep kampus: sengaja belum dibuat. Hanya intro yang ada. (Dosen kedua per jurusan sudah ada di game, lihat 2c.)
+- Dialog topik dan deep kampus: sudah dibuat untuk enam dosen (23 Nov 2026), tiga per dosen (topik_1 relasi 1, topik_2 relasi 2, deep relasi 3). Lihat 2c.
 - Fakta papan penghormatan perlu dicek ulang ke sumber resmi sebelum rilis, sesuai catatan di `kampus_dosen_dan_papan_penghormatan.md` bagian 5.
 
 ## 2c. NPC kampus dan papan penghormatan (17 Nov 2026)
@@ -310,7 +310,7 @@ Masih terbuka (kampus):
   - Kedelapan NPC berdiri di gedungnya.
   - Intro dimuat lewat mesin NPC pilot (sumber ke-7 di `NPC_SOURCES`).
   - Papan penghormatan berupa objek yang bisa dibaca dengan E, di luar dan di dalam tiap gedung.
-- Belum dibuat (sengaja, sesuai prompt): dialog topik dan deep.
+- Dialog topik dan deep (23 Nov 2026): 18 dialog, tiga per dosen, ditambahkan ke `npc_kampus_dialog_intro.json`. Riset dan sumber: Project `claude/riset-keilmuan-dosen.md`.
 - **Sinkronisasi 19 Nov 2026 (sudah ada di game, belum tercatat di sini):** enam dosen pengajar, satu per jurusan (`pengajar_komunikasi_dimas`, `pengajar_psikologi_rina`, `pengajar_antropologi_galih`, `pengajar_ekonomi_citra`, `pengajar_budaya_bayu`, `pengajar_filsafat_laras`), berdiri di lantai 2 gedung jurusan. Data: `data/campus/npc_kampus_pengajar_profiles.json` dan `npc_kampus_pengajar_dialog.json` (6 profil, 6 dialog). Lantai 2 juga ada di Language Academy (tutor Bu Ratna). Interior lantai 2 berada di koordinat x 6200 ke atas. Isi lantai 2 belum diaudit untuk PLAN ini.
 
 **Berkas baru dan berubah (kampus Tahap 2):**
@@ -585,6 +585,15 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 
 - **Parkir mall:** ramp sungguhan di lajur timur dek (x 178,4..182,4), satu ramp per lantai (panjang 11 m, naik 3,2 m), searah ke utara: P1 -> P2 -> P3 -> P4. Pelat tiap lantai berlubang tempat ramp dari bawah muncul. Mobil dan pejalan kaki punya lantai (`lv`, atau 'r' saat di ramp) dan tinggi; ketinggian mengikuti posisi di ramp (`parkRamp`). Penghalang per lantai: tepi dek, separuh rendah lubang ramp, dan kolong separuh tinggi ramp. Jalan masuk dari Jalan Niaga dilebarkan ke timur (x 170..182,4) supaya mobil bisa langsung masuk lajur ramp. Tidak bisa keluar mobil di tengah ramp.
 - **Pengunjung mall:** pengunjung dekoratif (sekitar 65 orang di 4 lantai) berjalan di graf jalur yang sama untuk tiap lantai: koridor di sekeliling void, masuk toko lewat pintunya, berhenti 3-9 dtk melihat-lihat di dalam toko, kadang berhenti sebentar di koridor. Penjual stand, orang yang duduk di food court, dan penjaga toko tetap di tempatnya.
+
+### 7.4p Gedung parkir mall dirancang ulang: spiral naik, ramp turun terpisah (permintaan pemilik 23 Nov 2026, dengan foto rujukan)
+
+- **Masalah lama:** hanya P1 -> P2 yang terasa aman; setelah itu kamera menembus pelat dan langsung ke lantai berikutnya, satu lajur dipakai naik dan turun, dan ada pohon di jalan masuk.
+- **Tapak** diperlebar: x 163..184,3, z -184,5..-136 (masih >= 11 m dari kereta layang), 4 lantai (P1 dasar, P2-P4 dek), tinggi per lantai 3,6 m. Masuk (ENTRANCE, x 170..176,4) dan keluar (EXIT, x 177,6..184,3) terpisah dari Jalan Niaga. Pohon, lampu, dan pengisi tidak boleh di tapak parkir, jalan masuk/keluar, dan plaza.
+- **Naik = spiral** (pusat x 171,6 z -175,9, jari-jari lajur 6,6 m, searah jarum jam, satu putaran = satu lantai) di sisi utara. Mobil masuk spiral dari lajur timur dek (menuju utara), lalu dipandu otomatis di spiral (W maju, S mundur). Di tiap lantai pemain bisa keluar (tahan A di persimpangan), kalau tidak, terus naik; di P4 selalu keluar. Keluar ke lajur barat dek (menuju selatan). Kamera selama di spiral: dari tengah spiral memandang mobil.
+- **Turun = ramp lurus** di lajur timur (x 180,6..184,3), satu ramp per lantai (18 m, turun 3,6 m), masuk dari mulut di utara (z -172..-169) dan tiba di selatan (z -151). Hanya bisa dimasuki dari atas.
+- **Pejalan kaki:** lift parkir di sudut barat daya (P1-P4). Tidak berjalan di spiral atau ramp turun.
+- **Isi:** mobil terparkir di baris tengah tiap lantai; satu mobil hiasan terus naik di spiral dan satu terus turun di ramp.
 
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 

@@ -165,3 +165,9 @@ Dicatat di `docs/CATATAN.md` (entri Tahap 0). Singkatnya:
 ## K66 · Ramp parkir dan pengunjung yang berjalan (23 Nov 2026)
 - Ramp parkir memakai pola lantai yang sama dengan mall (collider ber-`lv`), diperluas ke mobil: `parkRamp(o)` dipanggil untuk mobil (sebelum `carFits`, dengan `P.lv` = lantai mobil) dan untuk pemain berjalan di luar ruangan. Collider mobil yang diparkir di lantai atas hanya berlaku di lantai itu.
 - Pengunjung mall berjalan di graf simpul tetap (bukan pencarian jalur), tanpa collider; hanya diperbarui saat pemain di dalam mall.
+
+## K67 · Gedung parkir mall: dua spiral terpandu (23 Nov 2026)
+- Ramp lurus lama (satu lajur naik-turun) dibuang. Spiral naik (barat) dan spiral turun (timur) di sisi utara tapak, jari-jari lajur 3,7 m, satu putaran per lantai (3,6 m). Tapak tidak cukup lebar untuk spiral jari-jari besar karena harus tetap 11 m dari kereta layang dan tidak menyentuh mall.
+- Di spiral mobil dipandu otomatis di jalur (`helixDrive`/`spiralStep`, pola sama dengan eskalator): W maju, S mundur, setir diabaikan; tahan A (naik) atau D (turun) di persimpangan untuk keluar di lantai itu, ujung atas/bawah selalu keluar. Kamera selama di spiral berada di poros spiral memandang mobil, sehingga tidak menembus pelat.
+- Pejalan kaki memakai lift parkir (panel lift yang sama, daftar `PARK_FLOORS`), tidak berjalan di spiral.
+- Pohon, lampu jalan, dan pengisi tidak dibangun di tapak parkir dan jalan masuk/keluar (keepOut di buildRoads2).

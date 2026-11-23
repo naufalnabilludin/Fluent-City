@@ -239,7 +239,8 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
     fountain: { x: cx, z: r2((body.z1 + ROAD_Z) / 2 + 0.4), r: 3.2 },
     walkway: { x0: cx - 3, x1: cx + 3, z0: body.z1, z1: r2(ROAD_Z) },
     door: { x: cx, z: body.z1, face: 0 }, arrive: [cx, -133.6, Math.PI],
-    parking: { x0: 166, x1: r2(Math.min(183, RAIL_IN)), z0: body.z0, z1: body.z1, levels: 3, level_h_m: 3.2, entry: { x0: 170, x1: 182.4, z0: body.z1, z1: r2(ROAD_Z) } },
+    parking: { x0: 163, x1: r2(Math.min(184.3, RAIL_IN - 0.3)), z0: -184.5, z1: body.z1, levels: 3, level_h_m: 3.6,   // P1 (dasar) + 3 dek; spiral naik di utara, ramp turun di lajur timur (PLAN.md 7.4p)
+      entry: { x0: 170, x1: 176.4, z0: body.z1, z1: r2(ROAD_Z) }, exit: { x0: 177.6, x1: 184.3, z0: body.z1, z1: r2(ROAD_Z) } },
     skybridge_anchor: { side: 's', x: r2(body.x0 + 8), z: body.z1, y: 12, toward: 'office', note: 'Ujung skybridge ke Skyline Tower (tahap akhir, belum dibangun)' },
   };
   obst.push([body.x0 - CLEAR, NET.mall.parking.x1 + CLEAR, body.z0 - CLEAR, ROAD_Z, 'mall']);
