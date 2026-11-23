@@ -1073,3 +1073,4 @@ Dikerjakan bersama perbaikan sisa Tahap 5b (T13). Semua hanya di dunia 2.0 (`?wo
 - 23 Nov 2026: pengunjung mall berjalan di lajur kanan (geser 0,5 m) dan menunggu sebentar bila ada orang/pemain di depan (maks 1,6 dtk, lalu jalan agar tidak macet). Uji 30 dtk: tumpang-tindih 0,03 per pengecekan, median 23 m.
 - 23 Nov 2026: kelancaran mall: pengecekan orang di depan tiap 3 frame bergiliran, animasi tubuh pengunjung jauh/lantai lain 1 dari 4 frame. Ukur (simulasi step): mall 10,1 -> 3,4 ms per frame; kota sekitar 2-4,7 ms; draw call mall 747, kota 979.
 - 23 Nov 2026: bantuan setir di spiral parkir: tanpa A/D mobil mengikuti lengkungan dan kembali ke tengah lajur (A/D tetap mengalahkan bantuan). Uji: hanya W dari mulut P1 sampai hampir P4, 0 tabrakan, jari-jari stabil 7,4 m.
+- 23 Nov 2026: tiang kereta layang: pencarian geser diperluas sampai 8 m, dan tiang portal di samping lintasan bila perlu. Hasil: 114 tiang, 0 gagal, bentang maks 20,5 m (dulu 27 m).
