@@ -2930,7 +2930,26 @@ function buildCivic(C) {
     for (let x = c.body.x0 + 4; x <= c.body.x1 - 4; x += 4.5) if (Math.abs(x - c.door.x) > 3) { cyl(0.45, 0.5, 8, 10, PAL.cream, x, 4, fz); addCircleCol(x, fz, 0.5); }
     box(c.body.x1 - c.body.x0, 0.6, 2.8, 0xc9a46a, (c.body.x0 + c.body.x1) / 2, 8.3, fz);
     for (const fx of [-6, 0, 6]) { cyl(0.07, 0.09, 9, 6, PAL.navy, c.door.x + fx, 4.5, pz); box(1.6, 1.0, 0.05, fx === 0 ? 0xe63946 : PAL.teal, c.door.x + fx + 0.8, 8.4, pz).castShadow = false; addCircleCol(c.door.x + fx, pz, 0.15); }
-    cyl(5, 5, 3, 24, 0xc9a46a, (c.body.x0 + c.body.x1) / 2, c.h + 1.5, (c.body.z0 + c.body.z1) / 2); }   // kubah rendah
+    cyl(5, 5, 3, 24, 0xc9a46a, (c.body.x0 + c.body.x1) / 2, c.h + 1.5, (c.body.z0 + c.body.z1) / 2);   // kubah rendah
+    // parkir City Hall (PLAN.md 7.4z): baris barat 7 petak menghadap gedung, 2 petak khusus di utara, lorong 5,7 m; bisa dimasuki mobil pribadi seperti parkir kampus
+    const PL = { x0: c.body.x1 + 2.2, x1: c.body.x1 + 12.5, z0: c.body.z0 - 6.5, z1: P0.z1 + 0.2 }, SX = PL.x0 + 4.6, ASP = 0x4a556f;
+    flat(PL.x1 - PL.x0, PL.z1 - PL.z0, ASP, (PL.x0 + PL.x1) / 2, 0.024, (PL.z0 + PL.z1) / 2);
+    ROADS.push({ x0: PL.x0, x1: PL.x1, z0: PL.z0, z1: PL.z1 + 0.4, name: 'Parkir City Hall' });
+    const W0 = c.body.z0 - 0.5;                                                                   // baris barat: z W0 .. W0 + 7 x 2,6
+    for (let i = 0; i <= 7; i++) box(SX - PL.x0, 0.02, 0.12, 0xffffff, (PL.x0 + SX) / 2, 0.045, W0 + i * 2.6).castShadow = false;
+    for (let i = 0; i < 7; i++) box(0.18, 0.12, 1.4, PAL.yellow, PL.x0 + 0.6, 0.06, W0 + 1.3 + i * 2.6).castShadow = false;   // penahan roda
+    const NZ = PL.z0 + 4.5, NW = (PL.x1 - SX) / 2;                                                 // baris utara: 2 petak khusus
+    for (let i = 0; i <= 2; i++) box(0.12, 0.02, 4.4, PAL.yellow, SX + i * NW, 0.045, PL.z0 + 2.25).castShadow = false;
+    box(PL.x1 - SX, 0.02, 0.12, PAL.yellow, (SX + PL.x1) / 2, 0.045, NZ).castShadow = false;
+    for (const [i, t] of [[0, 'MAYOR'], [1, 'OFFICIAL']]) plaque(t, 1.6, 0.36, SX + (i + 0.5) * NW, 1.2, PL.z0 + 0.12, 0, '#1F2A44', '#FFD166');
+    for (let k = 0; k < 6; k++) box(0.5, 0.02, 1.4, 0xffffff, (SX + PL.x1) / 2 + (k % 2 ? 1.1 : -1.1), 0.046, -100 - k * 3).castShadow = false;   // panah lorong (garis putus)
+    box(PL.x1 - PL.x0, 0.25, 0.3, PAL.cream, (PL.x0 + PL.x1) / 2, 0.12, PL.z0 - 0.15); addBoxCol(PL.x0, PL.x1, PL.z0 - 0.3, PL.z0);   // tepi utara
+    box(1.2, 0.8, PL.z1 - PL.z0 - 1.6, 0x3f8f5a, PL.x1 + 0.8, 0.4, (PL.z0 + PL.z1) / 2 - 0.8); addBoxCol(PL.x1 + 0.2, PL.x1 + 1.4, PL.z0, PL.z1 - 1.6);   // pagar tanaman ke jalur pejalan kaki
+    for (const z of [PL.z0 + 7, PL.z0 + 17]) { cyl(0.07, 0.09, 5, 6, PAL.navy, PL.x1 + 0.8, 3.3, z); box(0.9, 0.12, 0.3, 0xfff2d8, PL.x1 + 0.4, 5.8, z, null, { emissive: 0xfff2d8, emissiveIntensity: 0.8 }).castShadow = false; }
+    cyl(0.05, 0.06, 2.4, 6, PAL.navy, PL.x1 + 0.8, 1.2, PL.z1 - 0.9); plaque('P · City Hall Parking', 2.4, 0.5, PL.x1 + 0.8, 2.3, PL.z1 - 0.85, 0, '#2B6CB0', '#FFF8EE');
+    for (const [i, col] of [[1, 0xc9ced6], [3, 0xe63946], [4, 0x34507a]]) { const v = makeCar(col, false); v.pos = { x: PL.x0 + 2.4, z: W0 + 1.3 + i * 2.6, y: 0 }; v.h = -Math.PI / 2; placeVeh(v); }
+    { const v = makeCar(0x1b1b24, false); v.pos = { x: SX + 0.5 * NW, z: PL.z0 + 2.3, y: 0 }; v.h = Math.PI; placeVeh(v); }   // mobil dinas wali kota
+  }
   // Kantor Polisi: pelataran parkir dengan mobil polisi
   { const c = C.police, Lt = c.lot; flat(Lt.x1 - Lt.x0, Lt.z1 - Lt.z0, 0x4a556f, (Lt.x0 + Lt.x1) / 2, 0.022, (Lt.z0 + Lt.z1) / 2);
     for (let i = 0; i < 4; i++) { const v = makePoliceCar(); v.pos = { x: Lt.x0 + 4 + i * 4.6, z: Lt.z0 + 5, y: 0 }; v.h = 0; placeVeh(v); }
@@ -2982,8 +3001,9 @@ function buildCityHallInterior(D) {
   // pagar kaca depan lantai 2-4; lantai 1: dinding kaca rendah dan pintu utama
   for (let L = 1; L < NF; L++) { box(40, 1.05, 0.06, PAL.sky, X, L * FH + 0.55, 7.95, null, GLT).castShadow = false; box(40, 0.08, 0.12, PAL.navy, X, L * FH + 1.1, 7.95).castShadow = false; colliders.push({ type: 'box', minX: X - 20.2, maxX: X + 20.2, minZ: 7.8, maxZ: 8.15, lv: L }); }
   for (const [a, b] of [[-20, -2.6], [0.6, 20]]) { box(b - a, 2.7, 0.08, PAL.sky, X + (a + b) / 2, 1.35, 7.95, null, GLT).castShadow = false; box(b - a, 0.12, 0.14, PAL.navy, X + (a + b) / 2, 2.75, 7.95).castShadow = false; }
-  for (const t of [-2.6, -1, 0.6]) box(0.12, 2.9, 0.14, PAL.navy, X + t, 1.45, 7.98).castShadow = false; box(3.32, 0.16, 0.14, PAL.navy, X - 1, 2.9, 7.98).castShadow = false; box(3.1, 2.75, 0.06, PAL.sky, X - 1, 1.38, 7.95, null, GLT).castShadow = false;   // pintu kaca utama (tembus pandang) plaque('Main Entrance', 2.6, 0.38, X - 1, 3.2, 8.06, Math.PI, '#1F2A44', '#FFD166');
+  for (const t of [-2.6, 0.6]) box(0.08, 2.9, 0.1, PAL.navy, X + t, 1.45, 7.98).castShadow = false; box(3.32, 0.12, 0.1, PAL.navy, X - 1, 2.9, 7.98).castShadow = false; box(3.1, 2.75, 0.06, PAL.sky, X - 1, 1.38, 7.95, null, GLT).castShadow = false;   // pintu kaca utama (tembus pandang) plaque('Main Entrance', 2.6, 0.38, X - 1, 3.2, 8.06, Math.PI, '#1F2A44', '#FFD166');
   colliders.push({ type: 'box', minX: X - 20.2, maxX: X + 20.2, minZ: 7.8, maxZ: 8.15, lv: 0 });
+  flat(70, 26, 0xe6dfd0, X, -0.32, 21.3); flat(70, 40, 0x9ccf8f, X, -0.34, 54); for (const x of [-24, -12, 12, 24]) { cyl(0.18, 0.22, 1.6, 6, 0x8a6a55, X + x, 0.5, 36); ico(1.6, PAL.teal, X + x, 2.2, 36); }   // pelataran dan taman di depan potongan gedung (pemandangan kamera)
   box(6, 0.18, 1.6, 0xd8d0c4, X - 1, 0.09 - 0.3, 9.1); flat(2.2, 5.1, 0xb23a3a, X - 1, 0.03, 5.4);   // tangga luar (pemandangan) dan karpet merah ke Council Chamber
   registerInterior({ key: 'cityhall', outDoor: D.out, outArrive: D.outArrive, inDoor: [X - 1, 7.3], inArrive: [X - 1, 5.8, Math.PI], markerOut: D.marker, markerIn: [X - 1, 2.85, 7.3] });
   interiorDoors.find((d) => d.id === 'cityhall_out').lv = 0;                    // pintu keluar hanya di lantai 1
@@ -8220,13 +8240,16 @@ function updateCamera(dt, snap) {
   _want.set(P.pos.x, CFG.camFocusY + P.pos.y, P.pos.z);
   if (snap) cam.focus.copy(_want); else cam.focus.lerp(_want, damp(dt, CFG.camDamp));
 
+  const CHV = P.inside === 'cityhall' && !dlg.active, chH = Math.max(10, 14.5 - cam.focus.z);   // kamera potongan City Hall (PLAN.md 7.4z)
+  if (CHV) { cam.yaw = Math.PI + clamp(wrapAngle(cam.yaw - Math.PI), -0.28, 0.28); cam.pitch = clamp(cam.pitch, 0.03, Math.atan2(1.7, chH)); }
   const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
   _back.set(-Math.sin(cam.yaw) * cp, sp, -Math.cos(cam.yaw) * cp);   // dari fokus ke kamera
   _right.set(-Math.cos(cam.yaw), 0, Math.sin(cam.yaw));
 
   // tertabrak dinding: langsung maju (tidak pernah menembus), mundur lagi dengan halus
-  const free = clearDistance();
-  if (snap || free < cam.dist) cam.dist = free; else cam.dist = lerp(cam.dist, free, damp(dt, 0.22));
+  if (CHV) { const want = chH / Math.max(0.5, cp * Math.cos(cam.yaw - Math.PI)); cam.dist = snap ? want : lerp(cam.dist, want, damp(dt, 0.15)); }   // di luar muka gedung: dinding ruang tidak menghalangi
+  else { const free = clearDistance();
+  if (snap || free < cam.dist) cam.dist = free; else cam.dist = lerp(cam.dist, free, damp(dt, 0.22)); }
 
   _camPos.copy(cam.focus).addScaledVector(_back, cam.dist);
   _look.copy(cam.focus);
