@@ -8240,16 +8240,14 @@ function updateCamera(dt, snap) {
   _want.set(P.pos.x, CFG.camFocusY + P.pos.y, P.pos.z);
   if (snap) cam.focus.copy(_want); else cam.focus.lerp(_want, damp(dt, CFG.camDamp));
 
-  const CHV = P.inside === 'cityhall' && !dlg.active, chH = Math.max(10, 14.5 - cam.focus.z);   // kamera potongan City Hall (PLAN.md 7.4z)
-  if (CHV) { cam.yaw = Math.PI + clamp(wrapAngle(cam.yaw - Math.PI), -0.28, 0.28); cam.pitch = clamp(cam.pitch, 0.03, Math.atan2(1.7, chH)); }
+  if (P.inside === 'cityhall' && !dlg.active) cam.pitch = clamp(cam.pitch, -0.12, Math.asin(clamp((CH.FH - 0.6 - CFG.camFocusY) / CFG.camDist, 0, 1)));   // City Hall: kamera ikut pemain, tetap di bawah plafon lantainya (PLAN.md 7.4z)
   const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
   _back.set(-Math.sin(cam.yaw) * cp, sp, -Math.cos(cam.yaw) * cp);   // dari fokus ke kamera
   _right.set(-Math.cos(cam.yaw), 0, Math.sin(cam.yaw));
 
   // tertabrak dinding: langsung maju (tidak pernah menembus), mundur lagi dengan halus
-  if (CHV) { const want = chH / Math.max(0.5, cp * Math.cos(cam.yaw - Math.PI)); cam.dist = snap ? want : lerp(cam.dist, want, damp(dt, 0.15)); }   // di luar muka gedung: dinding ruang tidak menghalangi
-  else { const free = clearDistance();
-  if (snap || free < cam.dist) cam.dist = free; else cam.dist = lerp(cam.dist, free, damp(dt, 0.22)); }
+  const free = clearDistance();
+  if (snap || free < cam.dist) cam.dist = free; else cam.dist = lerp(cam.dist, free, damp(dt, 0.22));
 
   _camPos.copy(cam.focus).addScaledVector(_back, cam.dist);
   _look.copy(cam.focus);

@@ -659,7 +659,7 @@ Rancangan pemilik: gedung pemerintahan modern low-poly, empat lantai yang terlih
 ### 7.4z Parkir City Hall dan kamera potongan (23 Nov 2026)
 
 - Parkir City Hall di timur gedung (x 4,2..14,5, z -121,5..-95,2), di antara gedung dan jalur pejalan kaki (x 16,9): masuk dan keluar dari Jalan Akademi, baris barat 7 petak (3 terisi), 2 petak khusus di utara (MAYOR, OFFICIAL; mobil dinas wali kota), pagar tanaman ke jalur pejalan kaki, lampu, papan "P · City Hall Parking". Bisa dimasuki mobil pribadi (ROADS 'Parkir City Hall').
-- Kamera di dalam City Hall: selalu di luar muka selatan yang terbuka (z >= 14,5), menghadap utara (putar kiri-kanan maks 16 derajat), tinggi kamera maks 1,7 m di atas bahu agar tidak tertutup pelat lantai di atas; jarak menyesuaikan posisi pemain sehingga seluruh lantai terlihat seperti potongan gedung. Dialog tetap memakai kamera bahu.
+- Kamera di dalam City Hall (revisi pemilik): kamera orang ketiga biasa yang mengikuti pemain (bukan kamera dari luar gedung); kemiringan dibatasi agar kamera selalu di bawah plafon lantai pemain dan tidak tertutup pelat lantai di atas. Dinding ruang tetap memajukan kamera seperti di ruang lain.
 
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
