@@ -1049,5 +1049,2400 @@
         ]
       }
     }
+  },
+  {
+    "dialog_id": "dosen_komunikasi_reza_topik_1",
+    "title": "Lima pertanyaan komunikasi",
+    "npc": "dosen_komunikasi_reza",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 1
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Today's lesson is a simple model. Every message answers five questions: who says it, what they say, through which channel, to whom, and with what effect. Which question do you think matters most?",
+        "npc_id": "Materi hari ini adalah sebuah model sederhana. Setiap pesan menjawab lima pertanyaan: siapa yang berbicara, apa yang disampaikan, lewat saluran apa, kepada siapa, dan dengan efek apa. Menurut Anda, pertanyaan mana yang paling penting?",
+        "choices": [
+          {
+            "text_en": "They are all linked. If I change one part, like the channel, the effect can change too.",
+            "text_id": "Semuanya saling terkait. Jika saya mengubah satu bagian, misalnya saluran, efeknya juga bisa berubah.",
+            "rating": "best",
+            "feedback_id": "Tepat. Kelima pertanyaan saling memengaruhi, tidak berdiri sendiri.",
+            "next": "n2",
+            "new_words": [
+              "fkom_013"
+            ],
+            "accept": [
+              "they are all linked if i change one part like the channel the effect can change too"
+            ]
+          },
+          {
+            "text_en": "The audience, because they receive the message.",
+            "text_id": "Audiens, karena merekalah yang menerima pesan.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi jawabannya perlu alasan yang menghubungkan dengan pertanyaan lain.",
+            "next": "n2",
+            "new_words": [
+              "fkom_012"
+            ],
+            "accept": [
+              "the audience because they receive the message"
+            ]
+          },
+          {
+            "text_en": "They are all obvious. Can we skip to the exam?",
+            "text_id": "Semuanya sudah jelas. Bisa langsung ke ujian saja?",
+            "rating": "rude",
+            "feedback_id": "Terdengar meremehkan. Setiap pertanyaan punya fungsi dalam analisis komunikasi.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. Now imagine a short ad for a new drink. The company posts it on Instagram, but the target is office workers. What is the channel in this case?",
+        "npc_id": "Bagus. Sekarang bayangkan iklan pendek untuk minuman baru. Perusahaan mengunggahnya di Instagram, tetapi sasarannya pekerja kantoran. Apa saluran dalam kasus ini?",
+        "choices": [
+          {
+            "text_en": "The channel is Instagram, but I would check whether office workers really scroll there.",
+            "text_id": "Salurannya Instagram, tapi saya akan cek apakah pekerja kantoran benar-benar membukanya di sana.",
+            "rating": "best",
+            "feedback_id": "Berpikir dari sisi audiens. Itu inti komunikasi yang baik.",
+            "next": "n3",
+            "new_words": [
+              "fkom_025",
+              "fkom_023"
+            ],
+            "accept": [
+              "the channel is instagram but i would check whether office workers really scroll there"
+            ]
+          },
+          {
+            "text_en": "Instagram.",
+            "text_id": "Instagram.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi belum menjelaskan mengapa saluran itu cocok atau tidak.",
+            "next": "n3",
+            "new_words": [
+              "fkom_023"
+            ],
+            "accept": [
+              "instagram"
+            ]
+          },
+          {
+            "text_en": "Ads are useless. Nobody watches them.",
+            "text_id": "Iklan itu tidak berguna. Tidak ada yang menontonnya.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan ini menutup diskusi dan kurang berdasar.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Excellent. Even the best message fails if the audience cannot understand it. Write a two-sentence ad for those office workers, and bring it to class.",
+        "npc_id": "Bagus sekali. Bahkan pesan terbaik pun gagal jika audiens tidak memahaminya. Tulis iklan dua kalimat untuk pekerja kantoran itu, dan bawa ke kelas.",
+        "choices": [
+          {
+            "text_en": "Thank you, Dr. Pradipta. I'll write it, then read it aloud to check if it's clear.",
+            "text_id": "Terima kasih, Dr. Pradipta. Saya akan menulisnya, lalu membacakannya keras-keras untuk memastikan jelas.",
+            "rating": "best",
+            "feedback_id": "Cara cek yang bagus: dengarkan sendiri sebelum orang lain mendengarnya.",
+            "next": "end",
+            "new_words": [
+              "fkom_018",
+              "fkom_046"
+            ],
+            "accept": [
+              "thank you dr pradipta ill write it then read it aloud to check if its clear"
+            ]
+          },
+          {
+            "text_en": "Okay, I'll write it.",
+            "text_id": "Oke, saya akan menulisnya.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih spesifik soal cara mengeceknya.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "okay ill write it"
+            ]
+          },
+          {
+            "text_en": "Two sentences? That's too much work.",
+            "text_id": "Dua kalimat? Terlalu banyak kerjaan.",
+            "rating": "rude",
+            "feedback_id": "Menolak tugas dengan nada meremehkan.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_komunikasi_reza_topik_2",
+    "title": "Gangguan dan umpan balik",
+    "npc": "dosen_komunikasi_reza",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 2
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Today we talk about noise. In communication, noise is anything that disturbs the message, not only loud sound. Have you ever been misunderstood in a conversation?",
+        "npc_id": "Hari ini kita bahas gangguan. Dalam komunikasi, gangguan adalah apa pun yang mengacaukan pesan, bukan hanya suara keras. Pernahkah Anda salah dipahami dalam sebuah percakapan?",
+        "choices": [
+          {
+            "text_en": "Yes. I was speaking quickly, and my friend was distracted, so he misunderstood my plan.",
+            "text_id": "Pernah. Saya bicara terlalu cepat, dan teman saya sedang tidak fokus, jadi dia salah paham dengan rencana saya.",
+            "rating": "best",
+            "feedback_id": "Contoh yang jelas: kecepatan bicara dan perhatian yang terbagi sebagai gangguan.",
+            "next": "n2",
+            "new_words": [
+              "fkom_045"
+            ],
+            "accept": [
+              "yes i was speaking quickly and my friend was distracted so he misunderstood my plan"
+            ]
+          },
+          {
+            "text_en": "Yes, once.",
+            "text_id": "Pernah, sekali.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi contohnya belum dijelaskan.",
+            "next": "n2",
+            "new_words": [
+              "fkom_045"
+            ],
+            "accept": [
+              "yes once"
+            ]
+          },
+          {
+            "text_en": "No. And I don't care about noise.",
+            "text_id": "Tidak. Dan saya tidak peduli soal gangguan.",
+            "rating": "rude",
+            "feedback_id": "Menolak diskusi, padahal contoh pribadi membantu belajar.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. The listener should always send a signal back to the speaker, such as a nod or a question. We call this feedback. Why is feedback important?",
+        "npc_id": "Bagus. Pendengar sebaiknya selalu memberi sinyal balik kepada pembicara, seperti anggukan atau pertanyaan. Ini disebut umpan balik. Mengapa umpan balik penting?",
+        "choices": [
+          {
+            "text_en": "Feedback shows whether the message was understood, so the speaker can correct it.",
+            "text_id": "Umpan balik menunjukkan apakah pesan dipahami, sehingga pembicara bisa memperbaikinya.",
+            "rating": "best",
+            "feedback_id": "Tepat. Komunikasi menjadi dua arah.",
+            "next": "n3",
+            "new_words": [
+              "fkom_019",
+              "fkom_046"
+            ],
+            "accept": [
+              "feedback shows whether the message was understood so the speaker can correct it"
+            ]
+          },
+          {
+            "text_en": "It is polite.",
+            "text_id": "Itu sopan.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi fungsinya lebih penting daripada sekadar sopan santun.",
+            "next": "n3",
+            "new_words": [
+              "fkom_019"
+            ],
+            "accept": [
+              "it is polite"
+            ]
+          },
+          {
+            "text_en": "Feedback is for teachers only.",
+            "text_id": "Umpan balik hanya untuk guru.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan ini keliru. Setiap orang dalam percakapan bisa memberi umpan balik.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Exactly. In a presentation, a speaker who notices confused faces can slow down or give an example. Your task: explain one idea from today in one minute, then ask the class for feedback.",
+        "npc_id": "Tepat. Dalam presentasi, pembicara yang melihat wajah bingung bisa melambat atau memberi contoh. Tugas Anda: jelaskan satu gagasan dari hari ini dalam satu menit, lalu minta umpan balik dari kelas.",
+        "choices": [
+          {
+            "text_en": "I'll explain it clearly, then ask my friends what they understood.",
+            "text_id": "Saya akan menjelaskannya dengan jelas, lalu bertanya kepada teman-teman apa yang mereka pahami.",
+            "rating": "best",
+            "feedback_id": "Rencana yang tepat: jelaskan, lalu cek pemahaman.",
+            "next": "end",
+            "new_words": [
+              "fkom_047"
+            ],
+            "accept": [
+              "ill explain it clearly then ask my friends what they understood"
+            ]
+          },
+          {
+            "text_en": "Okay, I'll try it.",
+            "text_id": "Oke, saya akan mencobanya.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi belum jelas kapan dan bagaimana.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "okay ill try it"
+            ]
+          },
+          {
+            "text_en": "One minute? Impossible.",
+            "text_id": "Satu menit? Tidak mungkin.",
+            "rating": "rude",
+            "feedback_id": "Menolak tantangan dengan cepat. Latihan singkat justru membantu.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_komunikasi_reza_deep",
+    "title": "Pembaca yang aktif",
+    "npc": "dosen_komunikasi_reza",
+    "kind": "deep",
+    "once": true,
+    "requires": {
+      "minRelasi": 3
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Here is a deeper idea. A message is encoded by its maker, but people decode it with their own experience. Take one TV ad about a perfect family. One viewer accepts it fully. Another adjusts it. A third rejects it. What does this tell us?",
+        "npc_id": "Ini gagasan yang lebih dalam. Sebuah pesan disandi oleh pembuatnya, tetapi orang menguraikannya dengan pengalaman mereka sendiri. Ambil satu iklan TV tentang keluarga yang sempurna. Satu penonton menerimanya sepenuhnya. Yang lain menyesuaikannya. Yang ketiga menolaknya. Apa yang bisa kita pelajari dari ini?",
+        "choices": [
+          {
+            "text_en": "The audience is active. Meaning depends on how each person decodes the message.",
+            "text_id": "Audiens itu aktif. Makna bergantung pada cara setiap orang menguraikan pesan.",
+            "rating": "best",
+            "feedback_id": "Tepat. Makna tidak hanya ada di pesan, tetapi juga di diri penerimanya.",
+            "next": "n2",
+            "new_words": [
+              "fkom_012",
+              "fkom_013"
+            ],
+            "accept": [
+              "the audience is active meaning depends on how each person decodes the message"
+            ]
+          },
+          {
+            "text_en": "Different people see things differently.",
+            "text_id": "Orang yang berbeda melihat hal yang berbeda.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa dijelaskan lewat konsep decoding.",
+            "next": "n2",
+            "new_words": [
+              "fkom_012"
+            ],
+            "accept": [
+              "different people see things differently"
+            ]
+          },
+          {
+            "text_en": "Ads don't matter. Everyone sees the same thing.",
+            "text_id": "Iklan tidak penting. Semua orang melihat hal yang sama.",
+            "rating": "rude",
+            "feedback_id": "Keliru. Perbedaan cara menerima justru inti kajian media.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Right. Researchers describe three readings: the dominant reading, where you accept the message as intended; the negotiated reading, where you accept part of it; and the oppositional reading, where you reject it. Which reading do you usually take?",
+        "npc_id": "Benar. Peneliti menjelaskan tiga cara membaca: pembacaan dominan, saat Anda menerima pesan sesuai maksudnya; pembacaan negosiasi, saat Anda menerima sebagiannya; dan pembacaan oposisi, saat Anda menolaknya. Biasanya Anda membaca dengan cara yang mana?",
+        "choices": [
+          {
+            "text_en": "Usually negotiated. I like the product, but I don't trust the perfect image.",
+            "text_id": "Biasanya negosiasi. Saya suka produknya, tapi tidak percaya pada citra sempurna itu.",
+            "rating": "best",
+            "feedback_id": "Jawaban reflektif. Anda mengenali cara sendiri membaca media.",
+            "next": "n3",
+            "new_words": [
+              "fkom_023"
+            ],
+            "accept": [
+              "usually negotiated i like the product but i dont trust the perfect image"
+            ]
+          },
+          {
+            "text_en": "Usually I accept the ad.",
+            "text_id": "Biasanya saya menerima iklannya.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi jawaban akan lebih kuat jika disertai alasan.",
+            "next": "n3",
+            "new_words": [
+              "fkom_023"
+            ],
+            "accept": [
+              "usually i accept the ad"
+            ]
+          },
+          {
+            "text_en": "I never read ads. They're all lies.",
+            "text_id": "Saya tidak pernah membaca iklan. Semuanya bohong.",
+            "rating": "rude",
+            "feedback_id": "Sikap ini menutup analisis. Kritik yang beralasan justru membantu.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Good reflection. Next week, bring one ad from your phone. Write down three readings of it, and we'll discuss them in class. Are you ready?",
+        "npc_id": "Refleksi yang bagus. Minggu depan, bawa satu iklan dari ponsel Anda. Tuliskan tiga cara membacanya, lalu kita bahas di kelas. Siap?",
+        "choices": [
+          {
+            "text_en": "Yes, I'm ready. I'll analyze an ad and note how I decode it.",
+            "text_id": "Siap. Saya akan menganalisis satu iklan dan mencatat cara saya menguraikannya.",
+            "rating": "best",
+            "feedback_id": "Persiapan yang matang. Analisis pribadi adalah cara belajar terbaik.",
+            "next": "end",
+            "new_words": [
+              "fkom_018"
+            ],
+            "accept": [
+              "yes im ready ill analyze an ad and note how i decode it"
+            ]
+          },
+          {
+            "text_en": "Okay, I'll bring one.",
+            "text_id": "Oke, saya akan membawanya.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih jelas tentang apa yang dianalisis.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "okay ill bring one"
+            ]
+          },
+          {
+            "text_en": "Homework again? Forget it.",
+            "text_id": "Pekerjaan rumah lagi? Lupakan saja.",
+            "rating": "rude",
+            "feedback_id": "Menolak tugas tanpa alasan. Di kelas komunikasi, latihan menganalisis itu wajar.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_psikologi_nadia_topik_1",
+    "title": "Cepat dan lambat",
+    "npc": "dosen_psikologi_nadia",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 1
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Let me give you a quick puzzle. A bat and a ball cost 1.10 dollars in total. The bat costs 1 dollar more than the ball. How much does the ball cost? Give me your first answer, and tell me how you feel about it.",
+        "npc_id": "Saya beri teka-teki singkat. Sebuah pemukul dan sebuah bola berharga 1,10 dolar seluruhnya. Pemukul itu 1 dolar lebih mahal daripada bola. Berapa harga bola? Sebutkan jawaban pertama Anda, dan ceritakan bagaimana perasaan Anda tentang jawaban itu.",
+        "choices": [
+          {
+            "text_en": "My first thought was 10 cents, but then the total would be 1.20, not 1.10. So the ball must be 5 cents.",
+            "text_id": "Pikiran pertama saya 10 sen, tapi kalau begitu totalnya jadi 1,20, bukan 1,10. Jadi bolanya pasti 5 sen.",
+            "rating": "best",
+            "feedback_id": "Tepat. Anda memeriksa jawaban intuitif dengan logika.",
+            "next": "n2",
+            "new_words": [
+              "fpsy_046"
+            ],
+            "accept": [
+              "my first thought was 10 cents but then the total would be 120 not 110 so the ball must be 5 cents"
+            ]
+          },
+          {
+            "text_en": "10 cents.",
+            "text_id": "10 sen.",
+            "rating": "ok",
+            "feedback_id": "Itu jawaban intuitif yang sering meleset. Coba cek lagi totalnya.",
+            "next": "n2",
+            "new_words": [
+              "fpsy_046"
+            ],
+            "accept": [
+              "10 cents"
+            ]
+          },
+          {
+            "text_en": "It's obvious. This puzzle is stupid.",
+            "text_id": "Sudah jelas. Teka-teki ini bodoh.",
+            "rating": "rude",
+            "feedback_id": "Menolak latihan dengan nada meremehkan. Justru kesalahan intuitif itulah yang ingin kita pelajari.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Excellent. That's the trap. The fast, automatic part of the mind gives a quick answer, and the slow, careful part must check it. Psychologists call them System 1 and System 2. Which one do you use when you solve a math problem slowly?",
+        "npc_id": "Bagus sekali. Itulah jebakannya. Bagian pikiran yang cepat dan otomatis memberi jawaban cepat, dan bagian yang lambat dan teliti harus memeriksanya. Para psikolog menyebutnya Sistem 1 dan Sistem 2. Yang mana Anda pakai saat mengerjakan soal matematika dengan pelan?",
+        "choices": [
+          {
+            "text_en": "System 2, the slow and careful one. It takes effort, so I need to focus.",
+            "text_id": "Sistem 2, yang lambat dan teliti. Butuh usaha, jadi saya harus fokus.",
+            "rating": "best",
+            "feedback_id": "Tepat. Sistem 2 butuh energi, jadi kita sering malas memakainya.",
+            "next": "n3",
+            "new_words": [
+              "fpsy_028"
+            ],
+            "accept": [
+              "system 2 the slow and careful one it takes effort so i need to focus"
+            ]
+          },
+          {
+            "text_en": "System 2, I think.",
+            "text_id": "Sistem 2, menurut saya.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa dijelaskan alasannya.",
+            "next": "n3",
+            "new_words": [],
+            "accept": [
+              "system 2 i think"
+            ]
+          },
+          {
+            "text_en": "I don't think about systems. I just answer.",
+            "text_id": "Saya tidak memikirkan sistem. Saya langsung menjawab.",
+            "rating": "rude",
+            "feedback_id": "Justru itu contoh Sistem 1 yang bekerja. Kebiasaan berpikir lambat bisa dilatih.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Good. Many of our mistakes come from fast thinking, especially under stress. Next time you feel pressure, pause for three breaths before you decide. How will you use that?",
+        "npc_id": "Bagus. Banyak kesalahan kita berasal dari berpikir cepat, terutama saat tertekan. Lain kali Anda merasa tertekan, berhenti sejenak dan tarik napas tiga kali sebelum memutuskan. Bagaimana Anda akan memakainya?",
+        "choices": [
+          {
+            "text_en": "I'll pause, breathe three times, and check my first answer before I decide.",
+            "text_id": "Saya akan berhenti sejenak, tarik napas tiga kali, dan memeriksa jawaban pertama sebelum memutuskan.",
+            "rating": "best",
+            "feedback_id": "Strategi sederhana yang kuat untuk mengurangi keputusan impulsif.",
+            "next": "end",
+            "new_words": [
+              "fpsy_030",
+              "fpsy_032"
+            ],
+            "accept": [
+              "ill pause breathe three times and check my first answer before i decide"
+            ]
+          },
+          {
+            "text_en": "I'll try to pause.",
+            "text_id": "Saya akan mencoba berhenti sejenak.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih konkret.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "ill try to pause"
+            ]
+          },
+          {
+            "text_en": "Breathing exercises are silly.",
+            "text_id": "Latihan napas itu konyol.",
+            "rating": "rude",
+            "feedback_id": "Penolakan yang menutup kesempatan. Latihan sederhana sering membantu mengendalikan stres.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_psikologi_nadia_topik_2",
+    "title": "Keyakinan pada kemampuan diri",
+    "npc": "dosen_psikologi_nadia",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 2
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Let's talk about belief. Imagine you must give a presentation, and you have never done one before. Do you think you can do it? What makes you think so?",
+        "npc_id": "Mari bicara tentang keyakinan. Bayangkan Anda harus presentasi, padahal belum pernah melakukannya. Menurut Anda, apakah Anda bisa? Apa yang membuat Anda berpikir begitu?",
+        "choices": [
+          {
+            "text_en": "I'm not sure yet, but I have spoken in small groups before, so I believe I can learn step by step.",
+            "text_id": "Saya belum yakin, tapi saya pernah bicara di kelompok kecil, jadi saya percaya bisa belajar selangkah demi selangkah.",
+            "rating": "best",
+            "feedback_id": "Keyakinan yang realistis, dibangun dari pengalaman kecil.",
+            "next": "n2",
+            "new_words": [
+              "fpsy_025"
+            ],
+            "accept": [
+              "im not sure yet but i have spoken in small groups before so i believe i can learn step by step"
+            ]
+          },
+          {
+            "text_en": "Yes, I can do it.",
+            "text_id": "Ya, saya bisa.",
+            "rating": "ok",
+            "feedback_id": "Positif, tapi akan lebih kuat jika ada alasannya.",
+            "next": "n2",
+            "new_words": [
+              "fpsy_025"
+            ],
+            "accept": [
+              "yes i can do it"
+            ]
+          },
+          {
+            "text_en": "Presentations are pointless. I won't try.",
+            "text_id": "Presentasi itu tidak ada gunanya. Saya tidak akan mencoba.",
+            "rating": "rude",
+            "feedback_id": "Menyerah sebelum mencoba. Sikap ini menutup peluang belajar.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. Psychologists call this self-efficacy: your belief that you can succeed in a specific situation. What do you think builds this belief?",
+        "npc_id": "Bagus. Para psikolog menyebutnya efikasi diri, yaitu keyakinan bahwa kita bisa berhasil dalam situasi tertentu. Menurut Anda, apa yang membangun keyakinan ini?",
+        "choices": [
+          {
+            "text_en": "Small successes and practice. Each small win makes the next step feel possible.",
+            "text_id": "Keberhasilan kecil dan latihan. Setiap kemenangan kecil membuat langkah berikutnya terasa mungkin.",
+            "rating": "best",
+            "feedback_id": "Tepat. Pengalaman berhasil adalah sumber utama efikasi diri.",
+            "next": "n3",
+            "new_words": [
+              "fpsy_048",
+              "fpsy_049"
+            ],
+            "accept": [
+              "small successes and practice each small win makes the next step feel possible"
+            ]
+          },
+          {
+            "text_en": "Practice.",
+            "text_id": "Latihan.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi jelaskan juga bagaimana hasil latihan itu dirasakan.",
+            "next": "n3",
+            "new_words": [
+              "fpsy_048"
+            ],
+            "accept": [
+              "practice"
+            ]
+          },
+          {
+            "text_en": "Luck. Success is just luck.",
+            "text_id": "Keberuntungan. Sukses itu cuma soal untung-untungan.",
+            "rating": "rude",
+            "feedback_id": "Pandangan ini mengabaikan peran usaha dan pengalaman.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Exactly. We also learn from watching others, hearing encouragement, and noticing our own calm. This week, set one small goal you are sure you can reach. Which goal will you choose?",
+        "npc_id": "Tepat. Kita juga belajar dari melihat orang lain, mendengar dukungan, dan menyadari ketenangan diri sendiri. Minggu ini, tetapkan satu tujuan kecil yang Anda yakin bisa dicapai. Tujuan apa yang akan Anda pilih?",
+        "choices": [
+          {
+            "text_en": "I'll choose one goal: practice a two-minute speech in front of my mirror.",
+            "text_id": "Saya pilih satu tujuan: berlatih pidato dua menit di depan cermin.",
+            "rating": "best",
+            "feedback_id": "Tujuan kecil, spesifik, dan terukur. Itu langkah yang tepat.",
+            "next": "end",
+            "new_words": [
+              "fpsy_049"
+            ],
+            "accept": [
+              "ill choose one goal practice a two minute speech in front of my mirror"
+            ]
+          },
+          {
+            "text_en": "I'll set a goal soon.",
+            "text_id": "Saya akan menetapkan tujuan segera.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi tujuan yang jelas lebih mudah dicapai.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "ill set a goal soon"
+            ]
+          },
+          {
+            "text_en": "Goals never work for me.",
+            "text_id": "Tujuan tidak pernah berhasil untuk saya.",
+            "rating": "rude",
+            "feedback_id": "Menolak pendekatan ini tanpa mencobanya dulu. Latihan kecil bisa mengubah pandangan itu.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_psikologi_nadia_deep",
+    "title": "Kebutuhan sebelum belajar",
+    "npc": "dosen_psikologi_nadia",
+    "kind": "deep",
+    "once": true,
+    "requires": {
+      "minRelasi": 3
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Here is a model many students know. Picture a pyramid of needs. At the bottom are basic needs like food, sleep, and safety. Higher up are belonging, self-esteem, and finally self-actualization. Why do you think a hungry student finds it hard to focus in class?",
+        "npc_id": "Ini model yang sering dikenal mahasiswa. Bayangkan piramida kebutuhan. Di dasarnya ada kebutuhan dasar seperti makanan, tidur, dan rasa aman. Lebih tinggi ada rasa diterima, harga diri, dan akhirnya aktualisasi diri. Menurut Anda, mengapa mahasiswa yang lapar sulit fokus di kelas?",
+        "choices": [
+          {
+            "text_en": "Because the body focuses on food first. Basic needs come before learning.",
+            "text_id": "Karena tubuh lebih dulu fokus pada makanan. Kebutuhan dasar datang sebelum belajar.",
+            "rating": "best",
+            "feedback_id": "Tepat. Kebutuhan dasar perlu terpenuhi sebelum kebutuhan yang lebih tinggi.",
+            "next": "n2",
+            "new_words": [
+              "fpsy_017"
+            ],
+            "accept": [
+              "because the body focuses on food first basic needs come before learning"
+            ]
+          },
+          {
+            "text_en": "Hunger is distracting.",
+            "text_id": "Lapar itu mengganggu.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa dijelaskan dengan konsep kebutuhan dasar.",
+            "next": "n2",
+            "new_words": [
+              "fpsy_028"
+            ],
+            "accept": [
+              "hunger is distracting"
+            ]
+          },
+          {
+            "text_en": "Hungry students should just eat faster.",
+            "text_id": "Mahasiswa yang lapar seharusnya makan lebih cepat.",
+            "rating": "rude",
+            "feedback_id": "Jawaban ini mengabaikan kebutuhan dasar dan kurang empatik.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Yes. Now think about belonging and self-esteem. When a student feels left out or unsure of their worth, what can help them move upward?",
+        "npc_id": "Ya. Sekarang pikirkan rasa diterima dan harga diri. Ketika mahasiswa merasa tersisih atau ragu akan nilai dirinya, apa yang bisa membantu mereka naik ke tingkat berikutnya?",
+        "choices": [
+          {
+            "text_en": "A supportive friend or mentor who notices their effort. Support makes people feel safe to grow.",
+            "text_id": "Teman atau mentor yang mendukung dan menghargai usahanya. Dukungan membuat orang merasa aman untuk tumbuh.",
+            "rating": "best",
+            "feedback_id": "Jawaban yang empatik. Dukungan sosial memperkuat rasa diterima dan harga diri.",
+            "next": "n3",
+            "new_words": [
+              "fpsy_047",
+              "fpsy_036"
+            ],
+            "accept": [
+              "a supportive friend or mentor who notices their effort support makes people feel safe to grow"
+            ]
+          },
+          {
+            "text_en": "A friend.",
+            "text_id": "Seorang teman.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi jelaskan mengapa teman itu membantu.",
+            "next": "n3",
+            "new_words": [
+              "fpsy_047"
+            ],
+            "accept": [
+              "a friend"
+            ]
+          },
+          {
+            "text_en": "They should toughen up and stop complaining.",
+            "text_id": "Mereka seharusnya lebih kuat dan berhenti mengeluh.",
+            "rating": "rude",
+            "feedback_id": "Pandangan ini menyepelekan perasaan. Dengarkan dulu sebelum menilai.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "That's the heart of it. Each level needs enough security before the next one can grow. Think about your own studies. Which need is hardest to meet right now, and how could you meet it this week?",
+        "npc_id": "Itulah intinya. Setiap tingkat perlu cukup rasa aman sebelum tingkat berikutnya bisa tumbuh. Pikirkan studi Anda sendiri. Kebutuhan mana yang paling sulit dipenuhi sekarang, dan bagaimana Anda bisa memenuhinya minggu ini?",
+        "choices": [
+          {
+            "text_en": "Probably rest. I'll plan an earlier bedtime so I can focus better.",
+            "text_id": "Mungkin istirahat. Saya akan merencanakan tidur lebih awal agar bisa lebih fokus.",
+            "rating": "best",
+            "feedback_id": "Contoh konkret dan realistis. Kebutuhan dasar adalah pijakan belajar.",
+            "next": "end",
+            "new_words": [
+              "fpsy_016"
+            ],
+            "accept": [
+              "probably rest ill plan an earlier bedtime so i can focus better"
+            ]
+          },
+          {
+            "text_en": "Sleep, I guess.",
+            "text_id": "Tidur, kira-kira.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi rencananya bisa lebih spesifik.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "sleep i guess"
+            ]
+          },
+          {
+            "text_en": "Nothing. Psychology is just guessing.",
+            "text_id": "Tidak ada. Psikologi itu hanya tebakan.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan ini meremehkan bidang yang dipelajari dan menutup refleksi.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_antropologi_teguh_topik_1",
+    "title": "Tujuh unsur kebudayaan",
+    "npc": "dosen_antropologi_teguh",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 1
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Every society, from a big city to a small village, shares seven universal elements of culture. One of them is language. Can you name another element that all communities share?",
+        "npc_id": "Setiap masyarakat, dari kota besar sampai desa kecil, memiliki tujuh unsur kebudayaan universal. Salah satunya adalah bahasa. Bisakah Anda menyebut unsur lain yang dimiliki setiap komunitas?",
+        "choices": [
+          {
+            "text_en": "Religion or belief systems, because every community has its own way of understanding the world.",
+            "text_id": "Sistem religi atau kepercayaan, karena setiap komunitas punya caranya sendiri memahami dunia.",
+            "rating": "best",
+            "feedback_id": "Tepat. Religi adalah salah satu unsur universal.",
+            "next": "n2",
+            "new_words": [
+              "fant_019",
+              "fant_011"
+            ],
+            "accept": [
+              "religion or belief systems because every community has its own way of understanding the world"
+            ]
+          },
+          {
+            "text_en": "Art.",
+            "text_id": "Kesenian.",
+            "rating": "ok",
+            "feedback_id": "Benar, kesenian memang salah satu unsur. Coba jelaskan mengapa ia universal.",
+            "next": "n2",
+            "new_words": [
+              "fant_011"
+            ],
+            "accept": [
+              "art"
+            ]
+          },
+          {
+            "text_en": "Only language matters. Everything else is decoration.",
+            "text_id": "Hanya bahasa yang penting. Yang lain hanya hiasan.",
+            "rating": "rude",
+            "feedback_id": "Pandangan ini meremehkan unsur lain. Setiap unsur saling berkaitan.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. Here is a question from the field. Suppose you visit a village and see a house, a farm tool, and a song sung at harvest time. Which element does each one belong to?",
+        "npc_id": "Bagus. Ini pertanyaan dari lapangan. Bayangkan Anda mengunjungi sebuah desa dan melihat rumah, alat bertani, dan lagu yang dinyanyikan saat panen. Setiap hal ini termasuk unsur yang mana?",
+        "choices": [
+          {
+            "text_en": "The house and the farm tool are part of the material system, and the harvest song is art.",
+            "text_id": "Rumah dan alat bertani termasuk sistem peralatan hidup, dan lagu panen termasuk kesenian.",
+            "rating": "best",
+            "feedback_id": "Tepat. Rumah dan alat bertani sama-sama bagian dari peralatan hidup.",
+            "next": "n3",
+            "new_words": [
+              "fant_016"
+            ],
+            "accept": [
+              "the house and the farm tool are part of the material system and the harvest song is art"
+            ]
+          },
+          {
+            "text_en": "The song is art.",
+            "text_id": "Lagu itu kesenian.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi rumah dan alat bertani juga perlu dijelaskan.",
+            "next": "n3",
+            "new_words": [
+              "fant_011"
+            ],
+            "accept": [
+              "the song is art"
+            ]
+          },
+          {
+            "text_en": "A village is just a bunch of houses.",
+            "text_id": "Desa itu hanya kumpulan rumah.",
+            "rating": "rude",
+            "feedback_id": "Pandangan ini terlalu sederhana. Kebudayaan terlihat dari cara orang hidup bersama.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Excellent observation. In fieldwork, we start from what we can see, then ask what it means. What is the first thing you would do when you arrive in a village?",
+        "npc_id": "Pengamatan yang bagus. Dalam kerja lapangan, kita mulai dari apa yang bisa dilihat, lalu bertanya apa maknanya. Apa hal pertama yang akan Anda lakukan saat tiba di sebuah desa?",
+        "choices": [
+          {
+            "text_en": "I would greet the elders politely and ask for permission before I observe.",
+            "text_id": "Saya akan menyapa para tetua dengan sopan dan meminta izin sebelum mengamati.",
+            "rating": "best",
+            "feedback_id": "Sikap yang tepat. Izin dan hormat adalah dasar etika lapangan.",
+            "next": "end",
+            "new_words": [
+              "fant_030",
+              "fant_023"
+            ],
+            "accept": [
+              "i would greet the elders politely and ask for permission before i observe"
+            ]
+          },
+          {
+            "text_en": "I would observe quietly.",
+            "text_id": "Saya akan mengamati dengan tenang.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi izin dan sapaan sebaiknya didahulukan.",
+            "next": "end",
+            "new_words": [
+              "fant_023"
+            ],
+            "accept": [
+              "i would observe quietly"
+            ]
+          },
+          {
+            "text_en": "I would take photos of everything.",
+            "text_id": "Saya akan memotret semuanya.",
+            "rating": "rude",
+            "feedback_id": "Tindakan ini bisa melanggar privasi dan kepercayaan warga. Hormati dulu sebelum mendokumentasikan.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_antropologi_teguh_topik_2",
+    "title": "Tiga wujud kebudayaan",
+    "npc": "dosen_antropologi_teguh",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 2
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Culture appears in three forms: ideas and values in people's minds, patterned actions, and physical objects. Let's test it. A traditional house is an idea, an action, or an object?",
+        "npc_id": "Kebudayaan hadir dalam tiga wujud: gagasan dan nilai di dalam pikiran manusia, tindakan yang berpola, dan benda-benda fisik. Mari kita uji. Rumah adat termasuk gagasan, tindakan, atau benda?",
+        "choices": [
+          {
+            "text_en": "It is an object, but its design comes from ideas, and building it follows patterned actions.",
+            "text_id": "Itu benda, tetapi desainnya berasal dari gagasan, dan membangunnya mengikuti tindakan yang berpola.",
+            "rating": "best",
+            "feedback_id": "Tepat. Ketiga wujud saling terkait, dan satu benda bisa memuat semuanya.",
+            "next": "n2",
+            "new_words": [
+              "fant_017",
+              "fant_035"
+            ],
+            "accept": [
+              "it is an object but its design comes from ideas and building it follows patterned actions"
+            ]
+          },
+          {
+            "text_en": "It is an object.",
+            "text_id": "Itu benda.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi wujud lain juga ada di balik benda itu.",
+            "next": "n2",
+            "new_words": [
+              "fant_017"
+            ],
+            "accept": [
+              "it is an object"
+            ]
+          },
+          {
+            "text_en": "It doesn't matter what it is.",
+            "text_id": "Tidak penting itu apa.",
+            "rating": "rude",
+            "feedback_id": "Pertanyaan ini penting untuk memahami kebudayaan. Jangan dilewatkan.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Very good. Now a custom in a village: everyone helps build a neighbor's house without payment. Which form of culture is this?",
+        "npc_id": "Sangat bagus. Sekarang sebuah kebiasaan di desa: semua warga membantu membangun rumah tetangga tanpa dibayar. Ini termasuk wujud kebudayaan yang mana?",
+        "choices": [
+          {
+            "text_en": "It is an action. It is patterned, and it shows values such as togetherness.",
+            "text_id": "Itu tindakan. Polanya berulang, dan itu menunjukkan nilai kebersamaan.",
+            "rating": "best",
+            "feedback_id": "Tepat. Gotong royong adalah tindakan berpola yang lahir dari nilai.",
+            "next": "n3",
+            "new_words": [
+              "fant_014"
+            ],
+            "accept": [
+              "it is an action it is patterned and it shows values such as togetherness"
+            ]
+          },
+          {
+            "text_en": "It is a tradition.",
+            "text_id": "Itu tradisi.",
+            "rating": "ok",
+            "feedback_id": "Benar secara umum, tapi jelaskan bagian mana yang berupa tindakan.",
+            "next": "n3",
+            "new_words": [
+              "fant_012"
+            ],
+            "accept": [
+              "it is a tradition"
+            ]
+          },
+          {
+            "text_en": "It's just free labor.",
+            "text_id": "Itu cuma kerja gratis.",
+            "rating": "rude",
+            "feedback_id": "Sudut pandang ini melewatkan nilai sosial di balik kegiatan itu.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "You are starting to see it clearly. Now practice: pick one object from your daily life. Which forms of culture does it contain?",
+        "npc_id": "Anda mulai melihatnya dengan jelas. Sekarang latihan: pilih satu benda dari kehidupan sehari-hari Anda. Wujud kebudayaan apa saja yang ada di dalamnya?",
+        "choices": [
+          {
+            "text_en": "My phone. The object is the phone, the idea is how we value speed, and the action is how we use it every day.",
+            "text_id": "Ponsel saya. Bendanya ponsel, gagasannya cara kita menghargai kecepatan, dan tindakannya cara kita memakainya setiap hari.",
+            "rating": "best",
+            "feedback_id": "Latihan yang kuat. Ponsel tampak sebagai benda, tetapi juga menyimpan nilai dan kebiasaan.",
+            "next": "end",
+            "new_words": [
+              "fant_040"
+            ],
+            "accept": [
+              "my phone the object is the phone the idea is how we value speed and the action is how we use it every day"
+            ]
+          },
+          {
+            "text_en": "My phone, it's an object.",
+            "text_id": "Ponsel saya, itu benda.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi coba lihat juga gagasan dan kebiasaan di baliknya.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "my phone its an object"
+            ]
+          },
+          {
+            "text_en": "Nothing. Modern life has no culture.",
+            "text_id": "Tidak ada. Kehidupan modern tidak punya kebudayaan.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan ini keliru. Kehidupan modern juga punya gagasan, tindakan, dan benda.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_antropologi_teguh_deep",
+    "title": "Deskripsi tebal",
+    "npc": "dosen_antropologi_teguh",
+    "kind": "deep",
+    "once": true,
+    "requires": {
+      "minRelasi": 3
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Here is a classic idea. Imagine someone rapidly closes one eye. That is a thin description: only what the body does. But if he is winking at a friend to share a private joke, that is a thick description: the meaning inside the action. Which one helps us understand a culture?",
+        "npc_id": "Ini gagasan klasik. Bayangkan seseorang cepat-cepat menutup satu matanya. Itu deskripsi tipis: hanya apa yang dilakukan tubuhnya. Tetapi jika ia sedang mengedipkan mata kepada temannya untuk berbagi lelucon rahasia, itu deskripsi tebal: makna di balik tindakan itu. Mana yang membantu kita memahami sebuah kebudayaan?",
+        "choices": [
+          {
+            "text_en": "The thick description, because it explains the meaning people give to their actions.",
+            "text_id": "Deskripsi tebal, karena ia menjelaskan makna yang diberikan orang pada tindakan mereka.",
+            "rating": "best",
+            "feedback_id": "Tepat. Antropologi mencari makna, bukan sekadar gerakan.",
+            "next": "n2",
+            "new_words": [
+              "fant_039",
+              "fant_040"
+            ],
+            "accept": [
+              "the thick description because it explains the meaning people give to their actions"
+            ]
+          },
+          {
+            "text_en": "The thick one is better.",
+            "text_id": "Yang tebal lebih baik.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi sebutkan alasannya.",
+            "next": "n2",
+            "new_words": [
+              "fant_039"
+            ],
+            "accept": [
+              "the thick one is better"
+            ]
+          },
+          {
+            "text_en": "Both are the same. Winking is just winking.",
+            "text_id": "Keduanya sama. Mengedip ya mengedip.",
+            "rating": "rude",
+            "feedback_id": "Pandangan ini melewatkan inti antropologi: makna yang hidup di komunitas.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Exactly. Now, during fieldwork, you visit a village where people gather for a ceremony. Someone offers you a bag of rice as a gift. What should you ask first to understand its meaning?",
+        "npc_id": "Tepat. Sekarang, dalam kerja lapangan, Anda mengunjungi desa tempat warga berkumpul untuk upacara. Seseorang menawarkan sekantong beras sebagai hadiah. Apa yang sebaiknya Anda tanyakan dulu untuk memahami maknanya?",
+        "choices": [
+          {
+            "text_en": "I would ask what the gift means in their tradition, and who may give it.",
+            "text_id": "Saya akan bertanya apa arti hadiah itu dalam tradisi mereka, dan siapa yang boleh memberikannya.",
+            "rating": "best",
+            "feedback_id": "Pertanyaan yang tepat. Makna lokal menentukan cara kita memahami hadiah.",
+            "next": "n3",
+            "new_words": [
+              "fant_036"
+            ],
+            "accept": [
+              "i would ask what the gift means in their tradition and who may give it"
+            ]
+          },
+          {
+            "text_en": "I would say thank you.",
+            "text_id": "Saya akan mengucapkan terima kasih.",
+            "rating": "ok",
+            "feedback_id": "Sopan, tapi itu belum menjawab pertanyaan tentang makna.",
+            "next": "n3",
+            "new_words": [],
+            "accept": [
+              "i would say thank you"
+            ]
+          },
+          {
+            "text_en": "I would refuse it, because I don't need rice.",
+            "text_id": "Saya akan menolaknya, karena saya tidak butuh beras.",
+            "rating": "rude",
+            "feedback_id": "Penolakan ini bisa menyinggung. Dalam lapangan, kesopanan dan rasa ingin tahu lebih penting.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "That is the right curiosity. Thick description means listening patiently and comparing what people say with what they do. Why is it important not to judge a practice by your own rules?",
+        "npc_id": "Itulah rasa ingin tahu yang tepat. Deskripsi tebal berarti mendengarkan dengan sabar, dan membandingkan apa yang orang katakan dengan apa yang mereka lakukan. Mengapa penting untuk tidak menilai sebuah praktik dengan aturan sendiri?",
+        "choices": [
+          {
+            "text_en": "Because every practice makes sense inside its own context, and judging it too fast can hide its meaning.",
+            "text_id": "Karena setiap praktik masuk akal dalam konteksnya sendiri, dan menilainya terlalu cepat bisa menyembunyikan maknanya.",
+            "rating": "best",
+            "feedback_id": "Tepat. Ini disebut relativisme budaya: memahami dulu, menilai belakangan.",
+            "next": "end",
+            "new_words": [
+              "fant_046",
+              "fant_030"
+            ],
+            "accept": [
+              "because every practice makes sense inside its own context and judging it too fast can hide its meaning"
+            ]
+          },
+          {
+            "text_en": "Because it might be unfair.",
+            "text_id": "Karena bisa jadi tidak adil.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi sebutkan konteks budayanya.",
+            "next": "end",
+            "new_words": [
+              "fant_030"
+            ],
+            "accept": [
+              "because it might be unfair"
+            ]
+          },
+          {
+            "text_en": "My rules are the only correct rules.",
+            "text_id": "Aturan saya satu-satunya yang benar.",
+            "rating": "rude",
+            "feedback_id": "Sikap ini menutup pemahaman lintas budaya. Antropologi justru menuntut sebaliknya.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_ekonomi_yuliana_topik_1",
+    "title": "Biaya kesempatan",
+    "npc": "dosen_ekonomi_yuliana",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 1
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Every choice has a hidden price. Suppose you skip a part-time job to study for an exam. What is the real cost of studying?",
+        "npc_id": "Setiap pilihan punya harga tersembunyi. Misalkan Anda melewatkan pekerjaan paruh waktu untuk belajar ujian. Apa biaya sebenarnya dari belajar itu?",
+        "choices": [
+          {
+            "text_en": "The money I could have earned from the job, which is the second-best option I gave up.",
+            "text_id": "Uang yang bisa saya dapatkan dari pekerjaan itu, yaitu pilihan terbaik kedua yang saya tinggalkan.",
+            "rating": "best",
+            "feedback_id": "Tepat. Itulah biaya kesempatan: nilai dari pilihan yang dikorbankan.",
+            "next": "n2",
+            "new_words": [
+              "fecon_039",
+              "fecon_026"
+            ],
+            "accept": [
+              "the money i could have earned from the job which is the second best option i gave up"
+            ]
+          },
+          {
+            "text_en": "The time I spend studying.",
+            "text_id": "Waktu yang saya habiskan untuk belajar.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi waktu itu juga punya nilai dari pilihan lain.",
+            "next": "n2",
+            "new_words": [
+              "fecon_039"
+            ],
+            "accept": [
+              "the time i spend studying"
+            ]
+          },
+          {
+            "text_en": "Studying has no cost. It's free.",
+            "text_id": "Belajar tidak ada biayanya. Gratis.",
+            "rating": "rude",
+            "feedback_id": "Keliru. Setiap pilihan punya biaya kesempatan, walaupun tidak dibayar dengan uang.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Correct. Economists say the cost of something is what you give up to get it. Now, if the job pays 50 dollars and the exam is tomorrow, would you still study?",
+        "npc_id": "Benar. Ekonom mengatakan biaya sesuatu adalah apa yang harus Anda korbankan untuk mendapatkannya. Sekarang, jika pekerjaan itu membayar 50 dolar dan ujiannya besok, apakah Anda tetap belajar?",
+        "choices": [
+          {
+            "text_en": "I would study, because the exam result may be worth more than 50 dollars in the long run.",
+            "text_id": "Saya tetap belajar, karena hasil ujian bisa bernilai lebih dari 50 dolar dalam jangka panjang.",
+            "rating": "best",
+            "feedback_id": "Penalaran yang jelas. Anda membandingkan dua pilihan dengan nilai masing-masing.",
+            "next": "n3",
+            "new_words": [
+              "fecon_019"
+            ],
+            "accept": [
+              "i would study because the exam result may be worth more than 50 dollars in the long run"
+            ]
+          },
+          {
+            "text_en": "Yes, I would study.",
+            "text_id": "Ya, saya akan belajar.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi sebutkan alasan membandingkan nilainya.",
+            "next": "n3",
+            "new_words": [],
+            "accept": [
+              "yes i would study"
+            ]
+          },
+          {
+            "text_en": "Who cares about 50 dollars?",
+            "text_id": "Siapa yang peduli dengan 50 dolar?",
+            "rating": "rude",
+            "feedback_id": "Jawaban ini tidak membandingkan pilihan. Ekonomi mengajarkan kita menimbang biaya.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Good. Next, we'll study how people react when prices change. Bring one example of an opportunity cost from your own life.",
+        "npc_id": "Bagus. Berikutnya, kita akan belajar bagaimana orang bereaksi saat harga berubah. Bawa satu contoh biaya kesempatan dari kehidupan Anda sendiri.",
+        "choices": [
+          {
+            "text_en": "Thank you, Dr. Hartono. I'll read about it and bring an example from my own life.",
+            "text_id": "Terima kasih, Dr. Hartono. Saya akan membacanya dan membawa contoh dari kehidupan saya.",
+            "rating": "best",
+            "feedback_id": "Persiapan yang baik. Contoh pribadi membuat konsep lebih melekat.",
+            "next": "end",
+            "new_words": [
+              "fecon_021"
+            ],
+            "accept": [
+              "thank you dr hartono ill read about it and bring an example from my own life"
+            ]
+          },
+          {
+            "text_en": "Okay, I'll read it.",
+            "text_id": "Oke, saya akan membacanya.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi contohnya juga penting.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "okay ill read it"
+            ]
+          },
+          {
+            "text_en": "I'm done with economics.",
+            "text_id": "Saya sudah selesai dengan ekonomi.",
+            "rating": "rude",
+            "feedback_id": "Menolak belajar dengan nada final. Coba cari satu contoh dulu.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_ekonomi_yuliana_topik_2",
+    "title": "Insentif",
+    "npc": "dosen_ekonomi_yuliana",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 2
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "A city wants fewer plastic bags. It adds a small fee for each bag at the store. What do you predict will happen?",
+        "npc_id": "Sebuah kota ingin mengurangi kantong plastik. Kota itu menambahkan biaya kecil untuk setiap kantong di toko. Menurut Anda, apa yang akan terjadi?",
+        "choices": [
+          {
+            "text_en": "People will bring their own bags more often, because the fee changes the cost of using plastic.",
+            "text_id": "Orang akan lebih sering membawa tas sendiri, karena biaya itu mengubah harga memakai plastik.",
+            "rating": "best",
+            "feedback_id": "Tepat. Orang merespons insentif, dan biaya adalah insentif yang paling mendasar.",
+            "next": "n2",
+            "new_words": [
+              "fecon_025"
+            ],
+            "accept": [
+              "people will bring their own bags more often because the fee changes the cost of using plastic"
+            ]
+          },
+          {
+            "text_en": "Fewer bags will be used.",
+            "text_id": "Kantong yang dipakai akan berkurang.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi jelaskan mengapa perilakunya berubah.",
+            "next": "n2",
+            "new_words": [
+              "fecon_025"
+            ],
+            "accept": [
+              "fewer bags will be used"
+            ]
+          },
+          {
+            "text_en": "Nothing. People don't care about money.",
+            "text_id": "Tidak ada. Orang tidak peduli dengan uang.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan ini bertentangan dengan dasar ekonomi: orang merespons insentif.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. Economists call this an incentive. Now the opposite case: a shop offers a discount only for early payment. Why might this work even if the discount is small?",
+        "npc_id": "Bagus. Ekonom menyebutnya insentif. Sekarang kasus sebaliknya: sebuah toko memberi diskon hanya untuk pembayaran lebih awal. Mengapa ini bisa berhasil meskipun diskonnya kecil?",
+        "choices": [
+          {
+            "text_en": "Because people respond to the reward of saving money, so even a small change in cost can matter.",
+            "text_id": "Karena orang merespons imbalan berupa hemat, jadi perubahan biaya yang kecil pun bisa berpengaruh.",
+            "rating": "best",
+            "feedback_id": "Penjelasan yang kuat. Insentif tidak harus besar, tetapi harus terasa.",
+            "next": "n3",
+            "new_words": [
+              "fecon_048",
+              "fecon_020"
+            ],
+            "accept": [
+              "because people respond to the reward of saving money so even a small change in cost can matter"
+            ]
+          },
+          {
+            "text_en": "Because people like discounts.",
+            "text_id": "Karena orang suka diskon.",
+            "rating": "ok",
+            "feedback_id": "Benar, tetapi jelaskan mengapa diskon itu memengaruhi keputusan.",
+            "next": "n3",
+            "new_words": [
+              "fecon_048"
+            ],
+            "accept": [
+              "because people like discounts"
+            ]
+          },
+          {
+            "text_en": "Discounts are a scam.",
+            "text_id": "Diskon itu penipuan.",
+            "rating": "rude",
+            "feedback_id": "Pandangan ini terlalu cepat menyimpulkan. Diskon bisa menjadi insentif yang sah.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Yes. Here is your task. Think of one policy in your own city. Predict one result using the idea of incentives, and be ready to explain your reasoning next class.",
+        "npc_id": "Ya. Ini tugas Anda. Pikirkan satu kebijakan di kota Anda. Prediksi satu akibatnya dengan gagasan insentif, dan siap menjelaskan alasan Anda di kelas berikutnya.",
+        "choices": [
+          {
+            "text_en": "I'll look at a parking fee and predict that people will use public transport more.",
+            "text_id": "Saya akan melihat tarif parkir dan memprediksi orang akan lebih sering memakai transportasi umum.",
+            "rating": "best",
+            "feedback_id": "Contoh yang jelas. Tarif mengubah biaya, dan biaya mengubah perilaku.",
+            "next": "end",
+            "new_words": [
+              "fecon_031"
+            ],
+            "accept": [
+              "ill look at a parking fee and predict that people will use public transport more"
+            ]
+          },
+          {
+            "text_en": "I'll think of a policy.",
+            "text_id": "Saya akan memikirkan satu kebijakan.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih spesifik soal prediksinya.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "ill think of a policy"
+            ]
+          },
+          {
+            "text_en": "Policies are not my problem.",
+            "text_id": "Kebijakan bukan urusan saya.",
+            "rating": "rude",
+            "feedback_id": "Menolak tugas dengan nada acuh. Ekonomi memang berkaitan dengan kehidupan sehari-hari.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_ekonomi_yuliana_deep",
+    "title": "Inflasi dan daya beli",
+    "npc": "dosen_ekonomi_yuliana",
+    "kind": "deep",
+    "once": true,
+    "requires": {
+      "minRelasi": 3
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Last week we studied demand and price. Now let's study inflation, as I promised. Suppose all prices rise by 10 percent, but your salary stays the same. What happens to your buying power?",
+        "npc_id": "Minggu lalu kita belajar permintaan dan harga. Sekarang kita pelajari inflasi, seperti yang saya janjikan. Misalkan semua harga naik 10 persen, tetapi gaji Anda tetap. Apa yang terjadi pada daya beli Anda?",
+        "choices": [
+          {
+            "text_en": "My buying power falls, because the same salary buys fewer goods.",
+            "text_id": "Daya beli saya turun, karena gaji yang sama hanya bisa membeli lebih sedikit barang.",
+            "rating": "best",
+            "feedback_id": "Tepat. Inflasi mengikis daya beli, meski jumlah uang di rekening tetap sama.",
+            "next": "n2",
+            "new_words": [
+              "fecon_011",
+              "fecon_026"
+            ],
+            "accept": [
+              "my buying power falls because the same salary buys fewer goods"
+            ]
+          },
+          {
+            "text_en": "I have less money.",
+            "text_id": "Saya punya lebih sedikit uang.",
+            "rating": "ok",
+            "feedback_id": "Benar secara sederhana, tapi yang berkurang adalah daya belinya, bukan jumlah uangnya.",
+            "next": "n2",
+            "new_words": [
+              "fecon_011"
+            ],
+            "accept": [
+              "i have less money"
+            ]
+          },
+          {
+            "text_en": "Prices are not my problem.",
+            "text_id": "Harga bukan urusan saya.",
+            "rating": "rude",
+            "feedback_id": "Menolak materi yang langsung berkaitan dengan keuangan pribadi.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Correct. Now, what happens when there is too much money chasing the same amount of goods?",
+        "npc_id": "Benar. Sekarang, apa yang terjadi ketika uang terlalu banyak beredar, sementara jumlah barang tetap?",
+        "choices": [
+          {
+            "text_en": "Demand rises faster than supply, so sellers raise their prices.",
+            "text_id": "Permintaan naik lebih cepat daripada penawaran, sehingga penjual menaikkan harga.",
+            "rating": "best",
+            "feedback_id": "Penjelasan yang tepat dengan mekanisme permintaan dan penawaran.",
+            "next": "n3",
+            "new_words": [
+              "fecon_012",
+              "fecon_013"
+            ],
+            "accept": [
+              "demand rises faster than supply so sellers raise their prices"
+            ]
+          },
+          {
+            "text_en": "Prices go up.",
+            "text_id": "Harga naik.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi jelaskan mengapa harga naik.",
+            "next": "n3",
+            "new_words": [
+              "fecon_014"
+            ],
+            "accept": [
+              "prices go up"
+            ]
+          },
+          {
+            "text_en": "Money is magic. It doesn't follow any rules.",
+            "text_id": "Uang itu sihir. Tidak mengikuti aturan apa pun.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan ini mengabaikan dasar permintaan dan penawaran.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Very good. Inflation is a sustained rise in the general price level. Demand running ahead of supply is one cause, and central banks often respond with interest rates. Give me one reason a person might still save money when prices rise.",
+        "npc_id": "Sangat baik. Inflasi adalah kenaikan harga umum yang terus-menerus. Permintaan yang melampaui penawaran adalah salah satu penyebabnya, dan bank sentral sering merespons dengan suku bunga. Sebutkan satu alasan mengapa orang tetap menabung ketika harga naik.",
+        "choices": [
+          {
+            "text_en": "Savings can cover future needs, and I can compare interest rates to protect their value.",
+            "text_id": "Tabungan bisa menutup kebutuhan masa depan, dan saya bisa membandingkan suku bunga untuk menjaga nilainya.",
+            "rating": "best",
+            "feedback_id": "Jawaban yang matang. Menabung tetap penting, tetapi perlu strategi melawan inflasi.",
+            "next": "end",
+            "new_words": [
+              "fecon_018",
+              "fecon_020"
+            ],
+            "accept": [
+              "savings can cover future needs and i can compare interest rates to protect their value"
+            ]
+          },
+          {
+            "text_en": "To prepare for emergencies.",
+            "text_id": "Untuk bersiap menghadapi keadaan darurat.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa dijelaskan bagaimana nilainya tetap terjaga.",
+            "next": "end",
+            "new_words": [
+              "fecon_020"
+            ],
+            "accept": [
+              "to prepare for emergencies"
+            ]
+          },
+          {
+            "text_en": "Saving is pointless now.",
+            "text_id": "Menabung sekarang tidak ada gunanya.",
+            "rating": "rude",
+            "feedback_id": "Kesimpulan ini terlalu cepat. Ada strategi yang bisa dipakai.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_budaya_sekar_topik_1",
+    "title": "Unsur cerita",
+    "npc": "dosen_budaya_sekar",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 1
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Let's read a short story together. Every story has a plot, a setting, and characters. Imagine a girl who leaves her village to find work in the city. What is the setting of this story?",
+        "npc_id": "Mari membaca cerita pendek bersama. Setiap cerita punya alur, latar, dan tokoh. Bayangkan seorang gadis yang meninggalkan desanya untuk mencari kerja di kota. Apa latar dari cerita ini?",
+        "choices": [
+          {
+            "text_en": "The setting is the city, because that is where the story takes place.",
+            "text_id": "Latarnya adalah kota, karena di situlah cerita berlangsung.",
+            "rating": "best",
+            "feedback_id": "Tepat. Latar menjawab pertanyaan di mana dan kapan cerita terjadi.",
+            "next": "n2",
+            "new_words": [
+              "fbud_036",
+              "fbud_034"
+            ],
+            "accept": [
+              "the setting is the city because that is where the story takes place"
+            ]
+          },
+          {
+            "text_en": "The city.",
+            "text_id": "Kota.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi jelaskan mengapa kota menjadi latar.",
+            "next": "n2",
+            "new_words": [
+              "fbud_036"
+            ],
+            "accept": [
+              "the city"
+            ]
+          },
+          {
+            "text_en": "Cities are boring. Nobody cares about the setting.",
+            "text_id": "Kota itu membosankan. Tidak ada yang peduli pada latar.",
+            "rating": "rude",
+            "feedback_id": "Pandangan ini meremehkan unsur cerita. Latar sering membentuk makna.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. The girl's struggle forms the plot. What is the theme? In one sentence, tell me what the story seems to say about life.",
+        "npc_id": "Bagus. Perjuangan gadis itu membentuk alurnya. Apa temanya? Dalam satu kalimat, ceritakan apa yang tampaknya ingin dikatakan cerita ini tentang kehidupan.",
+        "choices": [
+          {
+            "text_en": "It seems to say that leaving home is hard, but it can help a person grow stronger.",
+            "text_id": "Tampaknya cerita ini mengatakan bahwa meninggalkan rumah itu sulit, tetapi bisa membantu seseorang tumbuh lebih kuat.",
+            "rating": "best",
+            "feedback_id": "Tema yang jelas dan didukung alur. Tema adalah pesan yang lebih luas daripada kejadian.",
+            "next": "n3",
+            "new_words": [
+              "fbud_037",
+              "fbud_035"
+            ],
+            "accept": [
+              "it seems to say that leaving home is hard but it can help a person grow stronger"
+            ]
+          },
+          {
+            "text_en": "It's about moving to the city.",
+            "text_id": "Ceritanya tentang pindah ke kota.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi itu alur atau latar, bukan tema.",
+            "next": "n3",
+            "new_words": [
+              "fbud_035"
+            ],
+            "accept": [
+              "its about moving to the city"
+            ]
+          },
+          {
+            "text_en": "The story has no meaning.",
+            "text_id": "Cerita itu tidak punya makna.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan ini menutup analisis. Hampir setiap cerita menyimpan tema.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Wonderful. Bring a short paragraph to our next class. Mark the plot, the setting, and the theme, then we'll compare it with a classmate's paragraph.",
+        "npc_id": "Luar biasa. Bawa satu paragraf pendek ke kelas berikutnya. Tandai alur, latar, dan tema, lalu kita bandingkan dengan paragraf teman sekelas.",
+        "choices": [
+          {
+            "text_en": "I'll mark all three, then compare my paragraph with a classmate's.",
+            "text_id": "Saya akan menandai ketiganya, lalu membandingkan paragraf saya dengan paragraf teman sekelas.",
+            "rating": "best",
+            "feedback_id": "Latihan yang rapi. Membandingkan karya membuat analisis lebih tajam.",
+            "next": "end",
+            "new_words": [
+              "fbud_041"
+            ],
+            "accept": [
+              "ill mark all three then compare my paragraph with a classmates"
+            ]
+          },
+          {
+            "text_en": "Okay, I'll bring one.",
+            "text_id": "Oke, saya akan membawanya.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih spesifik soal apa yang ditandai.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "okay ill bring one"
+            ]
+          },
+          {
+            "text_en": "A paragraph? Too much.",
+            "text_id": "Satu paragraf? Terlalu banyak.",
+            "rating": "rude",
+            "feedback_id": "Menolak tugas kecil dengan nada meremehkan.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_budaya_sekar_topik_2",
+    "title": "Metafora dan simbol",
+    "npc": "dosen_budaya_sekar",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 2
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "A writer says, 'Her heart was a closed door.' This is a metaphor. What does she mean?",
+        "npc_id": "Seorang penulis menulis, 'Hatinya adalah pintu yang tertutup.' Ini metafora. Apa maksudnya?",
+        "choices": [
+          {
+            "text_en": "She means she does not let others understand her feelings or come close to her.",
+            "text_id": "Maksudnya, dia tidak membiarkan orang lain memahami perasaannya atau mendekat padanya.",
+            "rating": "best",
+            "feedback_id": "Tepat. Metafora memindahkan makna dari satu hal ke hal lain untuk menjelaskan emosi.",
+            "next": "n2",
+            "new_words": [
+              "fbud_020",
+              "fbud_022"
+            ],
+            "accept": [
+              "she means she does not let others understand her feelings or come close to her"
+            ]
+          },
+          {
+            "text_en": "She is sad.",
+            "text_id": "Dia sedih.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi metafora itu menggambarkan jarak emosional, bukan sekadar kesedihan.",
+            "next": "n2",
+            "new_words": [
+              "fbud_020"
+            ],
+            "accept": [
+              "she is sad"
+            ]
+          },
+          {
+            "text_en": "It's just a broken door.",
+            "text_id": "Itu hanya pintu rusak.",
+            "rating": "rude",
+            "feedback_id": "Pembacaan literal ini melewatkan makna metafora.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. Now a symbol. In many stories, a river can stand for time, change, or life. In your favorite film, which object carries a meaning beyond itself?",
+        "npc_id": "Bagus. Sekarang simbol. Dalam banyak cerita, sungai bisa melambangkan waktu, perubahan, atau kehidupan. Dalam film favorit Anda, benda apa yang membawa makna lebih dari dirinya sendiri?",
+        "choices": [
+          {
+            "text_en": "The old watch in the film. It stands for the past that the main character cannot let go.",
+            "text_id": "Jam tua di film itu. Ia melambangkan masa lalu yang tidak bisa dilepaskan tokoh utama.",
+            "rating": "best",
+            "feedback_id": "Analisis simbol yang tepat. Simbol menghubungkan benda dengan gagasan.",
+            "next": "n3",
+            "new_words": [
+              "fbud_021",
+              "fbud_044"
+            ],
+            "accept": [
+              "the old watch in the film it stands for the past that the main character cannot let go"
+            ]
+          },
+          {
+            "text_en": "The car.",
+            "text_id": "Mobil.",
+            "rating": "ok",
+            "feedback_id": "Benar, tetapi jelaskan apa yang dilambangkan mobil itu.",
+            "next": "n3",
+            "new_words": [
+              "fbud_021"
+            ],
+            "accept": [
+              "the car"
+            ]
+          },
+          {
+            "text_en": "Objects don't mean anything.",
+            "text_id": "Benda tidak punya makna.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan ini bertentangan dengan kajian budaya: benda sehari-hari sering membawa makna.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Good analysis. Let's practice by writing one metaphor about your city. Keep it short, and make it honest, not just pretty.",
+        "npc_id": "Analisis yang baik. Mari berlatih dengan menulis satu metafora tentang kota Anda. Buat singkat, dan jujur, bukan sekadar indah.",
+        "choices": [
+          {
+            "text_en": "My city is a crowded market, full of noise and small kindness.",
+            "text_id": "Kota saya adalah pasar yang ramai, penuh kebisingan dan kebaikan-kebaikan kecil.",
+            "rating": "best",
+            "feedback_id": "Metafora yang hidup dan punya dua sisi, sesuai dengan kenyataan kota.",
+            "next": "end",
+            "new_words": [
+              "fbud_018"
+            ],
+            "accept": [
+              "my city is a crowded market full of noise and small kindness"
+            ]
+          },
+          {
+            "text_en": "My city is big.",
+            "text_id": "Kota saya besar.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi itu deskripsi, bukan metafora.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "my city is big"
+            ]
+          },
+          {
+            "text_en": "Metaphors are for poets only.",
+            "text_id": "Metafora hanya untuk penyair.",
+            "rating": "rude",
+            "feedback_id": "Pandangan ini menyempitkan bahasa. Metafora juga dipakai dalam percakapan sehari-hari.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_budaya_sekar_deep",
+    "title": "Budaya populer dan kritik",
+    "npc": "dosen_budaya_sekar",
+    "kind": "deep",
+    "once": true,
+    "requires": {
+      "minRelasi": 3
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Let's talk about culture. Some people think only opera and classic poetry count as real art. Others think a folk song or a popular film is culture too. Which view do you agree with, and why?",
+        "npc_id": "Mari bicara tentang budaya. Sebagian orang berpikir hanya opera dan puisi klasik yang benar-benar seni. Yang lain berpikir lagu rakyat atau film populer juga kebudayaan. Pandangan mana yang Anda setujui, dan mengapa?",
+        "choices": [
+          {
+            "text_en": "Both are culture. Popular and traditional forms show what ordinary people value.",
+            "text_id": "Keduanya kebudayaan. Bentuk populer dan tradisional menunjukkan apa yang dihargai orang biasa.",
+            "rating": "best",
+            "feedback_id": "Pandangan yang inklusif dan berdasar. Budaya populer juga layak dianalisis.",
+            "next": "n2",
+            "new_words": [
+              "fbud_032",
+              "fbud_048"
+            ],
+            "accept": [
+              "both are culture popular and traditional forms show what ordinary people value"
+            ]
+          },
+          {
+            "text_en": "A folk song is art too.",
+            "text_id": "Lagu rakyat juga seni.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa dijelaskan lebih lanjut.",
+            "next": "n2",
+            "new_words": [
+              "fbud_048"
+            ],
+            "accept": [
+              "a folk song is art too"
+            ]
+          },
+          {
+            "text_en": "Popular films are trash.",
+            "text_id": "Film populer itu sampah.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan ini merendahkan karya tanpa analisis. Kritik yang baik selalu punya alasan.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "That's a fair answer. Critics often ask who decides what counts as art. Why might such decisions be unfair?",
+        "npc_id": "Jawaban yang adil. Para kritikus sering bertanya siapa yang memutuskan apa yang dianggap seni. Mengapa keputusan seperti itu bisa tidak adil?",
+        "choices": [
+          {
+            "text_en": "Because a small group of experts may ignore the taste and experience of ordinary people.",
+            "text_id": "Karena sekelompok kecil ahli bisa mengabaikan selera dan pengalaman orang biasa.",
+            "rating": "best",
+            "feedback_id": "Kritik yang tajam. Siapa yang menilai selalu terkait dengan kekuasaan dan kelas.",
+            "next": "n3",
+            "new_words": [
+              "fbud_025",
+              "fbud_050"
+            ],
+            "accept": [
+              "because a small group of experts may ignore the taste and experience of ordinary people"
+            ]
+          },
+          {
+            "text_en": "Because experts are not always right.",
+            "text_id": "Karena ahli tidak selalu benar.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa dilengkapi dengan contoh.",
+            "next": "n3",
+            "new_words": [
+              "fbud_025"
+            ],
+            "accept": [
+              "because experts are not always right"
+            ]
+          },
+          {
+            "text_en": "Experts are always right.",
+            "text_id": "Ahli selalu benar.",
+            "rating": "rude",
+            "feedback_id": "Sikap ini menutup diskusi. Dalam kajian budaya, penilaian selalu perlu ditinjau ulang.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Exactly. A good critique gives reasons, not only opinions. Write a short critique of a film or song you love, with one reason for each opinion. Ready?",
+        "npc_id": "Tepat. Kritik yang baik memberi alasan, bukan hanya opini. Tulis kritik singkat tentang film atau lagu yang Anda sukai, dengan satu alasan untuk setiap opini. Siap?",
+        "choices": [
+          {
+            "text_en": "Ready. I'll praise the music and explain why the story still touches me.",
+            "text_id": "Siap. Saya akan memuji musiknya dan menjelaskan mengapa ceritanya masih menyentuh saya.",
+            "rating": "best",
+            "feedback_id": "Kritik yang seimbang dan beralasan. Itu contoh kritik yang sehat.",
+            "next": "end",
+            "new_words": [
+              "fbud_050",
+              "fbud_043"
+            ],
+            "accept": [
+              "ready ill praise the music and explain why the story still touches me"
+            ]
+          },
+          {
+            "text_en": "Yes, I'll write one.",
+            "text_id": "Ya, saya akan menulisnya.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih antusias dan lebih spesifik.",
+            "next": "end",
+            "new_words": [],
+            "accept": [
+              "yes ill write one"
+            ]
+          },
+          {
+            "text_en": "Critiques are useless.",
+            "text_id": "Kritik itu tidak berguna.",
+            "rating": "rude",
+            "feedback_id": "Penolakan ini menutup kesempatan berpikir kritis. Kritik yang beralasan justru membantu karya berkembang.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_filsafat_arman_topik_1",
+    "title": "Hidup yang diperiksa",
+    "npc": "dosen_filsafat_arman",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 1
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "A famous thinker from ancient Greece once said that an unexamined life is not worth living. What do you think he meant? Take your time.",
+        "npc_id": "Seorang pemikir Yunani kuno yang terkenal pernah berkata bahwa hidup yang tidak diperiksa tidak layak dijalani. Menurut Anda, apa maksudnya? Silakan pikirkan dulu.",
+        "choices": [
+          {
+            "text_en": "It means we should question our beliefs and reasons, instead of living on autopilot.",
+            "text_id": "Maksudnya, kita perlu mempertanyakan keyakinan dan alasan kita, bukan hidup begitu saja.",
+            "rating": "best",
+            "feedback_id": "Tepat. Refleksi kritis adalah inti filsafat.",
+            "next": "n2",
+            "new_words": [
+              "ffil_019",
+              "ffil_049"
+            ],
+            "accept": [
+              "it means we should question our beliefs and reasons instead of living on autopilot"
+            ]
+          },
+          {
+            "text_en": "It means we should think about our life.",
+            "text_id": "Maksudnya kita harus memikirkan hidup kita.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa dijelaskan apa yang perlu diperiksa.",
+            "next": "n2",
+            "new_words": [
+              "ffil_019"
+            ],
+            "accept": [
+              "it means we should think about our life"
+            ]
+          },
+          {
+            "text_en": "It's just a silly quote.",
+            "text_id": "Itu hanya kutipan konyol.",
+            "rating": "rude",
+            "feedback_id": "Menolak sebelum berpikir. Filsafat dimulai dari pertanyaan.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. Now let me test your reasoning. Suppose someone says, 'I'm always right, because I never doubt myself.' Is this a strong argument? Why or why not?",
+        "npc_id": "Bagus. Sekarang saya uji penalaran Anda. Misalkan seseorang berkata, 'Saya selalu benar, karena saya tidak pernah meragukan diri sendiri.' Apakah ini argumen yang kuat? Mengapa atau mengapa tidak?",
+        "choices": [
+          {
+            "text_en": "No, because not doubting yourself does not prove you are right. It may be an unexamined assumption.",
+            "text_id": "Tidak, karena tidak meragukan diri sendiri tidak membuktikan bahwa kita benar. Itu bisa jadi hanya asumsi yang belum diuji.",
+            "rating": "best",
+            "feedback_id": "Tepat. Pernyataan ini bertumpu pada asumsi yang tidak pernah diuji.",
+            "next": "n3",
+            "new_words": [
+              "ffil_035",
+              "ffil_034"
+            ],
+            "accept": [
+              "no because not doubting yourself does not prove you are right it may be an unexamined assumption"
+            ]
+          },
+          {
+            "text_en": "No, it's weak.",
+            "text_id": "Tidak, argumennya lemah.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi jelaskan kelemahannya di mana.",
+            "next": "n3",
+            "new_words": [
+              "ffil_032"
+            ],
+            "accept": [
+              "no its weak"
+            ]
+          },
+          {
+            "text_en": "Yes, obviously. Stop asking questions.",
+            "text_id": "Ya, jelas. Berhenti bertanya.",
+            "rating": "rude",
+            "feedback_id": "Menolak diskusi. Di kelas filsafat, pertanyaan justru dihargai.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Excellent. Now write one belief you hold, and one question that would test it. We will examine both next time.",
+        "npc_id": "Sangat bagus. Sekarang tulis satu keyakinan yang Anda pegang, dan satu pertanyaan yang bisa mengujinya. Kita periksa keduanya minggu depan.",
+        "choices": [
+          {
+            "text_en": "I believe people can change. My test question is: what evidence would change my mind?",
+            "text_id": "Saya percaya orang bisa berubah. Pertanyaan ujinya: bukti apa yang bisa mengubah pikiran saya?",
+            "rating": "best",
+            "feedback_id": "Pertanyaan yang tajam. Kesediaan mengubah pendapat adalah tanda berpikir kritis.",
+            "next": "end",
+            "new_words": [
+              "ffil_036",
+              "ffil_037"
+            ],
+            "accept": [
+              "i believe people can change my test question is what evidence would change my mind"
+            ]
+          },
+          {
+            "text_en": "I believe in kindness.",
+            "text_id": "Saya percaya pada kebaikan.",
+            "rating": "ok",
+            "feedback_id": "Benar, tetapi keyakinan itu perlu diuji dengan pertanyaan.",
+            "next": "end",
+            "new_words": [
+              "ffil_037"
+            ],
+            "accept": [
+              "i believe in kindness"
+            ]
+          },
+          {
+            "text_en": "I believe nothing, and I won't test anything.",
+            "text_id": "Saya tidak percaya apa-apa, dan tidak akan menguji apa pun.",
+            "rating": "rude",
+            "feedback_id": "Sikap ini menutup diskusi. Berpikir kritis berarti tetap terbuka pada bukti.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_filsafat_arman_topik_2",
+    "title": "Angsa hitam",
+    "npc": "dosen_filsafat_arman",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 2
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Imagine you have seen a thousand white swans. Can you conclude that all swans are white? Think carefully.",
+        "npc_id": "Bayangkan Anda sudah melihat seribu angsa putih. Bisakah Anda menyimpulkan bahwa semua angsa itu putih? Pikirkan dengan hati-hati.",
+        "choices": [
+          {
+            "text_en": "No. Many observations cannot prove a general rule, but one black swan can disprove it.",
+            "text_id": "Tidak. Banyak pengamatan tidak bisa membuktikan aturan umum, tetapi satu angsa hitam bisa membantahnya.",
+            "rating": "best",
+            "feedback_id": "Tepat. Ini inti dari masalah induksi dan gagasan falsifikasi.",
+            "next": "n2",
+            "new_words": [
+              "ffil_042",
+              "ffil_036"
+            ],
+            "accept": [
+              "no many observations cannot prove a general rule but one black swan can disprove it"
+            ]
+          },
+          {
+            "text_en": "Probably, but I'm not sure.",
+            "text_id": "Mungkin, tapi saya tidak yakin.",
+            "rating": "ok",
+            "feedback_id": "Kehati-hatian yang baik. Sekarang pikirkan mengapa pengamatan saja belum cukup.",
+            "next": "n2",
+            "new_words": [
+              "ffil_042"
+            ],
+            "accept": [
+              "probably but im not sure"
+            ]
+          },
+          {
+            "text_en": "Yes, of course. Swans are always white.",
+            "text_id": "Ya, tentu. Angsa selalu putih.",
+            "rating": "rude",
+            "feedback_id": "Kesimpulan ini terlalu cepat. Kita belum tentu sudah melihat semua angsa.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Exactly. A well-known idea in the philosophy of science says a good scientific theory must be falsifiable, meaning it can be proven wrong by evidence. Can you think of a claim that cannot be tested at all?",
+        "npc_id": "Tepat. Sebuah gagasan terkenal dalam filsafat sains menyatakan bahwa teori ilmiah yang baik harus bisa difalsifikasi, artinya bisa terbukti salah oleh bukti. Bisakah Anda memikirkan klaim yang sama sekali tidak bisa diuji?",
+        "choices": [
+          {
+            "text_en": "A claim like 'an invisible force controls everything' cannot be tested, because no evidence could prove it wrong.",
+            "text_id": "Klaim seperti 'sebuah kekuatan tak terlihat mengendalikan segalanya' tidak bisa diuji, karena tidak ada bukti yang bisa membuktikannya salah.",
+            "rating": "best",
+            "feedback_id": "Contoh yang tajam. Klaim yang kebal bantahan tidak termasuk ilmu pengetahuan.",
+            "next": "n3",
+            "new_words": [
+              "ffil_030",
+              "ffil_031"
+            ],
+            "accept": [
+              "a claim like an invisible force controls everything cannot be tested because no evidence could prove it wrong"
+            ]
+          },
+          {
+            "text_en": "Ghosts.",
+            "text_id": "Hantu.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi jelaskan mengapa klaim itu tidak bisa diuji.",
+            "next": "n3",
+            "new_words": [],
+            "accept": [
+              "ghosts"
+            ]
+          },
+          {
+            "text_en": "Everything can be tested, so there is no need to think.",
+            "text_id": "Semua bisa diuji, jadi tidak perlu berpikir.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan ini mengabaikan batas uji ilmiah. Berpikir tetap penting.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Good. So a good theory is not one that is always confirmed, but one that risks being wrong. Apply this to one of your own beliefs: what result would show you that you are wrong?",
+        "npc_id": "Bagus. Jadi teori yang baik bukan yang selalu dibenarkan, tetapi yang berani salah. Terapkan ini pada salah satu keyakinan Anda: hasil apa yang bisa menunjukkan bahwa Anda keliru?",
+        "choices": [
+          {
+            "text_en": "If I see strong evidence against my belief, I should change it. That is a risk I must accept.",
+            "text_id": "Jika saya melihat bukti kuat yang bertentangan dengan keyakinan saya, saya harus mengubahnya. Itulah risiko yang harus saya terima.",
+            "rating": "best",
+            "feedback_id": "Sikap yang rendah hati dan terbuka. Berani salah adalah bagian dari berpikir ilmiah.",
+            "next": "end",
+            "new_words": [
+              "ffil_013",
+              "ffil_034"
+            ],
+            "accept": [
+              "if i see strong evidence against my belief i should change it that is a risk i must accept"
+            ]
+          },
+          {
+            "text_en": "I would look at new evidence.",
+            "text_id": "Saya akan melihat bukti baru.",
+            "rating": "ok",
+            "feedback_id": "Benar, tetapi tegaskan apa yang harus saya lakukan dengan bukti itu.",
+            "next": "end",
+            "new_words": [
+              "ffil_036"
+            ],
+            "accept": [
+              "i would look at new evidence"
+            ]
+          },
+          {
+            "text_en": "Nothing could change my mind.",
+            "text_id": "Tidak ada yang bisa mengubah pikiran saya.",
+            "rating": "rude",
+            "feedback_id": "Ini klaim yang kebal bantahan. Filsafat justru menuntut keterbukaan.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dosen_filsafat_arman_deep",
+    "title": "Cogito",
+    "npc": "dosen_filsafat_arman",
+    "kind": "deep",
+    "once": true,
+    "requires": {
+      "minRelasi": 3
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Let's do a thought experiment. Imagine you doubt everything you see, hear, and remember. Perhaps your senses are fooling you. Is there anything you still cannot doubt?",
+        "npc_id": "Mari lakukan eksperimen pikiran. Bayangkan Anda meragukan semua yang Anda lihat, dengar, dan ingat. Mungkin indra Anda sedang menipu. Adakah sesuatu yang masih tidak bisa Anda ragukan?",
+        "choices": [
+          {
+            "text_en": "Yes. The fact that I am doubting means I am thinking, so something must exist.",
+            "text_id": "Ada. Fakta bahwa saya sedang meragukan berarti saya sedang berpikir, jadi sesuatu pasti ada.",
+            "rating": "best",
+            "feedback_id": "Tepat. Dari keraguan lahir kepastian tentang keberadaan diri yang berpikir.",
+            "next": "n2",
+            "new_words": [
+              "ffil_020",
+              "ffil_028"
+            ],
+            "accept": [
+              "yes the fact that i am doubting means i am thinking so something must exist"
+            ]
+          },
+          {
+            "text_en": "Myself, I think.",
+            "text_id": "Diri saya, saya rasa.",
+            "rating": "ok",
+            "feedback_id": "Benar, tetapi jelaskan mengapa diri itu tidak bisa diragukan.",
+            "next": "n2",
+            "new_words": [
+              "ffil_049"
+            ],
+            "accept": [
+              "myself i think"
+            ]
+          },
+          {
+            "text_en": "Nothing. Everything is a lie.",
+            "text_id": "Tidak ada. Semuanya bohong.",
+            "rating": "rude",
+            "feedback_id": "Klaim ini sendiri tidak bisa diuji. Coba lihat apakah ada yang masih pasti.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. A famous phrase from a thinker of the early modern era states: I think, therefore I am. What do you think this idea teaches us about knowing ourselves?",
+        "npc_id": "Bagus. Sebuah frasa terkenal dari pemikir era modern awal berbunyi: saya berpikir, maka saya ada. Menurut Anda, apa yang diajarkan gagasan ini tentang mengenal diri sendiri?",
+        "choices": [
+          {
+            "text_en": "It shows that thinking is the starting point of knowledge, so reflection helps us understand who we are.",
+            "text_id": "Ini menunjukkan bahwa berpikir adalah titik awal pengetahuan, sehingga refleksi membantu kita memahami siapa diri kita.",
+            "rating": "best",
+            "feedback_id": "Tepat. Kesadaran diri sebagai titik berangkat berpikir filosofis.",
+            "next": "n3",
+            "new_words": [
+              "ffil_014",
+              "ffil_045"
+            ],
+            "accept": [
+              "it shows that thinking is the starting point of knowledge so reflection helps us understand who we are"
+            ]
+          },
+          {
+            "text_en": "It helps us start from certainty.",
+            "text_id": "Ini membantu kita mulai dari kepastian.",
+            "rating": "ok",
+            "feedback_id": "Benar, tetapi jelaskan kepastian apa yang dimaksud.",
+            "next": "n3",
+            "new_words": [
+              "ffil_014"
+            ],
+            "accept": [
+              "it helps us start from certainty"
+            ]
+          },
+          {
+            "text_en": "It's just an old phrase, not useful.",
+            "text_id": "Itu hanya frasa lama, tidak berguna.",
+            "rating": "rude",
+            "feedback_id": "Penilaian cepat seperti ini melewatkan argumen di baliknya.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Interesting. Now the final challenge: name one thing you know, and explain how you know it. Tell me your evidence and your reasoning.",
+        "npc_id": "Menarik. Sekarang tantangan terakhir: sebutkan satu hal yang Anda ketahui, dan jelaskan bagaimana Anda tahu. Ceritakan bukti dan penalaran Anda.",
+        "choices": [
+          {
+            "text_en": "I know that water boils at 100 degrees Celsius at sea level, because I have seen it and experiments confirm it.",
+            "text_id": "Saya tahu air mendidih pada 100 derajat Celsius di permukaan laut, karena saya pernah melihatnya dan eksperimen membuktikannya.",
+            "rating": "best",
+            "feedback_id": "Sumber pengetahuan yang kuat: didukung pengalaman dan bukti yang bisa diuji ulang.",
+            "next": "end",
+            "new_words": [
+              "ffil_036",
+              "ffil_014"
+            ],
+            "accept": [
+              "i know that water boils at 100 degrees celsius at sea level because i have seen it and experiments confirm it"
+            ]
+          },
+          {
+            "text_en": "I know my name, because people call me by it.",
+            "text_id": "Saya tahu nama saya, karena orang memanggil saya dengan nama itu.",
+            "rating": "ok",
+            "feedback_id": "Benar, tetapi cobalah contoh yang bisa diuji dengan bukti.",
+            "next": "end",
+            "new_words": [
+              "ffil_014"
+            ],
+            "accept": [
+              "i know my name because people call me by it"
+            ]
+          },
+          {
+            "text_en": "I know nothing. Why ask?",
+            "text_id": "Saya tidak tahu apa-apa. Kenapa bertanya?",
+            "rating": "rude",
+            "feedback_id": "Menutup diskusi. Refleksi tentang pengetahuan adalah awal filsafat.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
   }
 ]

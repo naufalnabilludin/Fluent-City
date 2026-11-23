@@ -654,6 +654,8 @@ Rancangan pemilik: gedung pemerintahan modern low-poly, empat lantai yang terlih
 - 4F Executive Floor: VIP Lounge, Private Reception, Mayor's Office (meja kerja, bendera kota, sofa tamu, meja rapat kecil), Secretary Office, Deputy Mayor's Office (meja kerja, komputer, lemari dokumen, area diskusi), Executive Meeting Room.
 - Lift (pilih lantai) dan tangga (naik/turun satu lantai) di tiap lantai. Papan nama ruangan berbahasa Inggris; label lantai di tepi pelat depan.
 - NPC (npc_sesi9): Mayor Hartono (walikota: kebijakan, pembangunan, anggaran, visi kota) dan Deputy Mayor Sinta Wijaya (wakil: pelayanan warga, koordinasi distrik, masalah warga) masing-masing perkenalan + dua topik; staf: Pak Bayu (Security), Bu Ratih (Finance), Arif (Urban Planning), Dina (HR), Bu Lestari (Public Service Center), Yudi (Civil Records), Pak Teguh (Licensing), Fitri (Citizen Support), Lia (Secretary). Rani tetap di meja resepsionis lantai 1.
+- Kosakata per lantai (data/npc/cityhall_vocab.json, digabung ke vocab.json): tempat cityhall_1f..cityhall_4f, 50 kata per lantai (200 kata), 10 benda berlabel per lantai (anchor c1_..c4_). Papan kata di koridor tiap lantai (tekan E) hanya memuat kata lantai itu; benda berlabel hanya berlaku di lantainya (filter lv pada vocabNear).
+- Menu topik untuk 11 NPC City Hall (pola Bram dan dosen). Wali Kota: kebijakan kota, pembangunan, anggaran, visi. Wakil Wali Kota: pelayanan masyarakat, koordinasi distrik, penyelesaian masalah warga. Staf: dua topik per orang sesuai perannya. new_words tiap dialog berasal dari lantai NPC itu. Sapaan per relasi disesuaikan karakter. Pemeriksa: tools/check-cityhall.js.
 - Gedung luar City Hall tidak diubah (pintu kota tetap).
 
 ### 7.4z Parkir City Hall dan kamera potongan (23 Nov 2026)

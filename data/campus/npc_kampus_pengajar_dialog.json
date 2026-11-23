@@ -1,6 +1,7 @@
 [
   {
     "dialog_id": "pengajar_komunikasi_dimas_kelas",
+    "title": "Teknik presentasi",
     "npc": "pengajar_komunikasi_dimas",
     "kind": "kelas",
     "once": false,
@@ -136,6 +137,7 @@
   },
   {
     "dialog_id": "pengajar_psikologi_rina_kelas",
+    "title": "Stres dan kesejahteraan",
     "npc": "pengajar_psikologi_rina",
     "kind": "kelas",
     "once": false,
@@ -269,6 +271,7 @@
   },
   {
     "dialog_id": "pengajar_antropologi_galih_kelas",
+    "title": "Ritual dan budaya lokal",
     "npc": "pengajar_antropologi_galih",
     "kind": "kelas",
     "once": false,
@@ -404,6 +407,7 @@
   },
   {
     "dialog_id": "pengajar_ekonomi_citra_kelas",
+    "title": "Ekonomi makro",
     "npc": "pengajar_ekonomi_citra",
     "kind": "kelas",
     "once": false,
@@ -539,6 +543,7 @@
   },
   {
     "dialog_id": "pengajar_budaya_bayu_kelas",
+    "title": "Puisi dan kritik sastra",
     "npc": "pengajar_budaya_bayu",
     "kind": "kelas",
     "once": false,
@@ -674,6 +679,7 @@
   },
   {
     "dialog_id": "pengajar_filsafat_laras_kelas",
+    "title": "Logika dan berpikir kritis",
     "npc": "pengajar_filsafat_laras",
     "kind": "kelas",
     "once": false,

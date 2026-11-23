@@ -107,7 +107,10 @@
       ]
     },
     "dialog_ids": [
-      "dosen_komunikasi_reza_intro"
+      "dosen_komunikasi_reza_intro",
+      "dosen_komunikasi_reza_topik_1",
+      "dosen_komunikasi_reza_topik_2",
+      "dosen_komunikasi_reza_deep"
     ]
   },
   {
@@ -144,7 +147,10 @@
       ]
     },
     "dialog_ids": [
-      "dosen_psikologi_nadia_intro"
+      "dosen_psikologi_nadia_intro",
+      "dosen_psikologi_nadia_topik_1",
+      "dosen_psikologi_nadia_topik_2",
+      "dosen_psikologi_nadia_deep"
     ]
   },
   {
@@ -181,7 +187,10 @@
       ]
     },
     "dialog_ids": [
-      "dosen_antropologi_teguh_intro"
+      "dosen_antropologi_teguh_intro",
+      "dosen_antropologi_teguh_topik_1",
+      "dosen_antropologi_teguh_topik_2",
+      "dosen_antropologi_teguh_deep"
     ]
   },
   {
@@ -218,7 +227,10 @@
       ]
     },
     "dialog_ids": [
-      "dosen_ekonomi_yuliana_intro"
+      "dosen_ekonomi_yuliana_intro",
+      "dosen_ekonomi_yuliana_topik_1",
+      "dosen_ekonomi_yuliana_topik_2",
+      "dosen_ekonomi_yuliana_deep"
     ]
   },
   {
@@ -255,7 +267,10 @@
       ]
     },
     "dialog_ids": [
-      "dosen_budaya_sekar_intro"
+      "dosen_budaya_sekar_intro",
+      "dosen_budaya_sekar_topik_1",
+      "dosen_budaya_sekar_topik_2",
+      "dosen_budaya_sekar_deep"
     ]
   },
   {
@@ -292,7 +307,10 @@
       ]
     },
     "dialog_ids": [
-      "dosen_filsafat_arman_intro"
+      "dosen_filsafat_arman_intro",
+      "dosen_filsafat_arman_topik_1",
+      "dosen_filsafat_arman_topik_2",
+      "dosen_filsafat_arman_deep"
     ]
   }
 ]
