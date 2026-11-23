@@ -630,6 +630,14 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 
 - Lahan kosong di utara blok kampus (x -184..-70, z -184..-124): Asrama Mahasiswa A dan B, Gedung Olahraga, Student Center, Perpustakaan Kampus (bangunan luar, pintu "segera dibuka"), Lapangan Sepak Bola dengan gawang dan tribun, jalan setapak, deretan pohon, dan mahasiswa (hiasan).
 
+### 7.4w Revisi gedung kota (23 Nov 2026)
+
+- Balai Kota bernama Inggris: **Fluent City Hall**, pindah ke utara Central Park (bekas Perpustakaan + Language Academy), menghadap taman.
+- Language Academy dan Perpustakaan pindah ke sisi utara blok hunian barat A (dekat Rumah Tetangga), menghadap Jalan Gerbang Kampus. Interior, NPC, dan dialog tetap. Aturan masterplan lama (dekat Junior High, menghadap plaza pendidikan) dicabut.
+- **Police Station** di selatan Central Park (blok bekas stasiun), menghadap Boulevard Utama, pelataran 7 mobil polisi. Dua mobil lalu lintas berwarna polisi berpatroli keliling kota.
+- RS Fluent City maju ke depan, rapat ke Avenue Tengah.
+- Blok barat daya utara kembali diisi gedung pengisi.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

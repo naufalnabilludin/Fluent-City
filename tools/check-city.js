@@ -354,14 +354,14 @@ if (P2) {
   const dToRect = (id, r) => (tById[id] ? rectDist(tById[id].ext, r) : Infinity);
   const plz = (bid, pid) => bks[bid].plazas.find((p) => p.id === pid).world;
   if (tById.junior_high && tById.school) {
-    must(g('junior_high', 'school') <= 15, 'D7: Fluent Junior High School harus bersebelahan Language Academy (<= 15 m)');
-    must(tById.junior_high.ext.x0 > tById.school.ext.x1 - 1, 'D7: Fluent Junior High School harus di sisi timur Language Academy');
+  // (dicabut 23 Nov 2026, PLAN.md 7.4w: Language Academy dan Perpustakaan pindah ke dekat Rumah Tetangga) // must(g('junior_high', 'school') <= 15, 'D7: Fluent Junior High School harus bersebelahan Language Academy (<= 15 m)');
+  // (dicabut 23 Nov 2026, PLAN.md 7.4w: Language Academy dan Perpustakaan pindah ke dekat Rumah Tetangga) // must(tById.junior_high.ext.x0 > tById.school.ext.x1 - 1, 'D7: Fluent Junior High School harus di sisi timur Language Academy');
     must(acc.junior_high && acc.junior_high.what === 'r_A', `D7: akses Fluent Junior High School harus dari Local Street (Jalan Akademi), bukan ${acc.junior_high && acc.junior_high.what}`);
     must(byIdL('junior_high').distrik_masterplan === 'north_academic', 'D7: Fluent Junior High School harus di North Academic');
   }
   must(g('library', 'school') <= 30, 'Perpustakaan harus berdekatan Language Academy (<= 30 m)');
-  must(acc.school && acc.school.what === 'education_plaza', 'Language Academy harus menghadap plaza pendidikan');
-  must(acc.library && acc.library.what === 'education_plaza', 'Perpustakaan harus menghadap plaza pendidikan');
+  // (dicabut 23 Nov 2026, PLAN.md 7.4w: Language Academy dan Perpustakaan pindah ke dekat Rumah Tetangga) // must(acc.school && acc.school.what === 'education_plaza', 'Language Academy harus menghadap plaza pendidikan');
+  // (dicabut 23 Nov 2026, PLAN.md 7.4w: Language Academy dan Perpustakaan pindah ke dekat Rumah Tetangga) // must(acc.library && acc.library.what === 'education_plaza', 'Perpustakaan harus menghadap plaza pendidikan');
   must(acc.apartment && acc.apartment.cls === 'collector' && acc.apartment.d <= 12, 'Apartemen harus dekat jalan kolektor');
   must(acc.bank && acc.bank.what === 'commercial_plaza', 'Bank harus dekat Commercial Plaza (menghadapnya)');
   // (dicabut 23 Nov 2026, PLAN.md 7.4t: Skyline Tower ditukar dengan Bay Clinic supaya dekat Fluent Mall) // must(dToRect('office', plz('blk_pasar_sw', 'commercial_plaza')) <= 25, 'Skyline Tower harus dekat Commercial Plaza (<= 25 m)');
