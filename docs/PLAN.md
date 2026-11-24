@@ -708,6 +708,12 @@ Bangunan luar, mobil polisi, Pak Joko di pelataran, dan pintu dari jalan tetap. 
 - NPC: Bu Sari (Reception, dialog baru), Officer Rizal (Patrol), Detective Arman (Detective Office), Chief Surya (Chief's Office), dua warga melapor (Bu Wati di Citizen Service, Pak Rudi di Reception). Pak Joko tetap di pelataran.
 - Kosakata: tempat police_1f dan police_2f, 50 kata per lantai (data/npc/police_vocab.json digabung ke vocab.json, id pol1_/pol2_), 10 benda berlabel per lantai, papan kata di dinding timur koridor dekat tangga. Validasi: tools/check-police.js.
 
+### 7.4ac Jalan Akademi jadi jalan besar 2 lajur per arah (24 Nov 2026)
+
+- Jalan Akademi (r_A, Avenue Tengah AV sampai Jalan Timur Tengah AE) naik kelas dari local (6 m, 1 lajur per arah) ke boulevard (14 m, 2 lajur per arah, median), seperti Avenue Tengah. Melebar ke utara saja: simpul AV dan AE pindah dari z -92,4 ke z -96,4, sehingga tepi selatan tetap z -89,4 dan Grand Square tidak berubah. Tepi utara jalan z -103,4 (blok blk_north_academic z1 -103,38).
+- Yang mundur 8 m: Fluent City Hall (badan z -130,4..-118,4, pintu -118,4, pelataran 15 m tetap), parkir City Hall (z -129,5..-103,6, semua petak tetap), Fluent Junior High (extent z -122,38..-106,38).
+- Spine di belakang City Hall pindah lagi ke z -133,5 (bangunan pengisi blok menghindari spine). Zebra spine di Jalan Akademi otomatis 14 m.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

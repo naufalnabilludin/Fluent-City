@@ -1636,7 +1636,7 @@
    },
    "target": {
     "x": 32.21,
-    "z": -106.38,
+    "z": -114.38,
     "rotation": 0,
     "block": "blk_north_academic",
     "edge": "south",
@@ -1646,12 +1646,12 @@
     "extent": {
      "x0": 21.21,
      "x1": 43.21,
-     "z0": -114.38,
-     "z1": -98.38
+     "z0": -122.38,
+     "z1": -106.38
     },
     "door": {
      "x": 32.21,
-     "z": -99.38
+     "z": -107.38
     }
    }
   }
@@ -1958,7 +1958,7 @@
    },
    "r_A": {
     "name": "Jalan Akademi",
-    "class": "local"
+    "class": "boulevard"
    },
    "r_P": {
     "name": "Jalan Niaga Tengah",
@@ -2035,9 +2035,9 @@
    },
    "AV": {
     "gx": 36,
-    "gz": 28,
+    "gz": 27.048,
     "x": -58.8,
-    "z": -92.4
+    "z": -96.4
    },
    "BV": {
     "gx": 36,
@@ -2067,9 +2067,9 @@
    },
    "AE": {
     "gx": 65,
-    "gz": 28,
+    "gz": 27.048,
     "x": 63,
-    "z": -92.4
+    "z": -96.4
    },
    "PE": {
     "gx": 65,
@@ -2332,7 +2332,7 @@
     "a": "AV",
     "b": "AE",
     "road": "r_A",
-    "class": "local",
+    "class": "boulevard",
     "name": "Jalan Akademi"
    },
    {
@@ -2553,31 +2553,31 @@
      "gx0": 37.67,
      "gx1": 64.17,
      "gz0": 2.83,
-     "gz1": 27.29
+     "gz1": 25.386
     },
     "note": "Language Academy, Perpustakaan, Fluent Junior High School (akses Local Street = Jalan Akademi), plaza pendidikan di tengah",
     "world": {
      "x0": -51.79,
      "x1": 59.51,
      "z0": -198.11,
-     "z1": -95.38
+     "z1": -103.38
     },
     "plazas": [
      {
       "id": "education_plaza",
       "kind": "plaza",
-      "note": "Plaza pendidikan: Perpustakaan dan Language Academy menghadapnya",
+      "note": "Plaza pendidikan: Perpustakaan dan Language Academy menghadapnya (24 Nov 2026, 7.4ac: tepi selatan -116 -> -124 karena Junior High mundur)",
       "world": {
        "x0": -35,
        "x1": 35,
        "z0": -166,
-       "z1": -116
+       "z1": -124
       },
       "grid": {
        "gx0": 41.67,
        "gx1": 58.33,
        "gz0": 10.48,
-       "gz1": 22.38
+       "gz1": 20.476
       },
       "land_status": "public_facility"
      }
@@ -3054,11 +3054,11 @@
     ],
     [
      -69.5,
-     -125
+     -133.5
     ],
     [
      0.5,
-     -125
+     -133.5
     ],
     [
      0.5,
@@ -3132,7 +3132,7 @@
    "crossings": [
     {
      "x": -58.87,
-     "z": -125,
+     "z": -133.5,
      "dir": "x",
      "length_m": 14,
      "road": "r_V",
@@ -3141,9 +3141,9 @@
     },
     {
      "x": 18.5,
-     "z": -92.37,
+     "z": -96.37,
      "dir": "z",
-     "length_m": 6,
+     "length_m": 14,
      "road": "r_A",
      "name": "Jalan Akademi",
      "segment": 5
@@ -3405,7 +3405,7 @@
       },
       {
        "wp": 1,
-       "after": 47,
+       "after": 51,
        "name": "Central Park Utara"
       },
       {
@@ -3816,20 +3816,20 @@
     "body": {
      "x0": -40,
      "x1": 2,
-     "z0": -122.4,
-     "z1": -110.4
+     "z0": -130.4,
+     "z1": -118.4
     },
     "h": 14,
     "face": "s",
     "door": {
      "x": -19,
-     "z": -110.4
+     "z": -118.4
     },
     "plaza": {
      "x0": -42,
      "x1": 4,
-     "z0": -110.4,
-     "z1": -95.6
+     "z0": -118.4,
+     "z1": -103.6
     }
    },
    "police": {
