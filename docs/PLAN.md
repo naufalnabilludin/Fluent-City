@@ -691,6 +691,15 @@ Taman tengah kota (blok blk_central_park, x -51,8..59,5, z -89,4..89,6) dirombak
 - Sepeda mengikuti garis tengah jalur (tanpa fisika baru): W mengayuh (6 m/dtk, Shift 9 m/dtk), S atau Spasi mengerem, S saat berhenti = putar balik, A/D geser kiri-kanan di dalam lebar jalur, M peta, E turun (di sisi dalam jalur, bukan di lintasan jogging).
 - Pemain duduk di sadel dan mengayuh; kamera biasa mengikuti arah sepeda. Mode ui 'bike'; HUD kecepatan di vehHud.
 
+### 7.4aa City Hall mundur, teras dan jalur lobi (24 Nov 2026)
+
+- Fluent City Hall mundur ke belakang: badan x -40..2, z -122,4..-110,4 (dalam 12 m, dulu 16 m), pintu (-19, -110,4). Pelataran depan jadi 15 m (z -110,4..-95,6), sama dengan Fluent Mall.
+- Pedestrian spine di belakang City Hall digeser dari z -119,5 ke z -125 (bersama zebra Avenue Tengah); tidak bisa lebih jauh karena bangunan pengisi di x -47..-39, z -136..-127.
+- Teras/lobi seperti mall: kanopi 22 x 6,5 m di atas pintu dengan dua tiang di muka gedung, kolom depan dirapatkan ke muka gedung, papan Lobby.
+- Jalur lobi setengah elips (lebar 6 m, a 18 m, b 11,4 m) dari Jalan Akademi: masuk di barat, lewat bawah kanopi (zebra, garis kuning drop-off), keluar di timur, sebelum parkir City Hall.
+- 3 petak parkir VIP di dalam lengkung timur sumbu pintu (2 terisi mobil dinas), tiang bendera pindah ke barat sumbu pintu.
+- Parkir City Hall di timur gedung tetap di tempatnya (z -121,5..-95,2).
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

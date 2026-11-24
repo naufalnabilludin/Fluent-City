@@ -252,10 +252,14 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
   for (const id of ['blk_sw_reserved_n', 'blk_sw_reserved_s']) { const b = NET.blocks.find((q) => q.id === id); b.kind = 'developed'; b.district = null; b.note = 'Lahan kota: gedung pemerintahan dan layanan (PLAN.md 7.4u)'; }
   NET.civic = {
     note: 'Revisi pemilik 23 Nov 2026: City Hall di utara Central Park (bekas Perpustakaan + Language Academy, menghadap taman), Police Station di selatan Central Park (blok bekas stasiun, menghadap Boulevard Utama), RS maju ke Avenue Tengah. Interior ruang jauh x 6600+.',
-    cityhall: { key: 'cityhall', name: 'Fluent City Hall', en: 'Fluent City Hall', body: { x0: -40, x1: 2, z0: -115, z1: -99 }, h: 14, face: 's', door: { x: -19, z: -99 }, plaza: { x0: -42, x1: 4, z0: -99, z1: -95.6 } },
+    cityhall: { key: 'cityhall', name: 'Fluent City Hall', en: 'Fluent City Hall', body: { x0: -40, x1: 2, z0: -122.4, z1: -110.4 }, h: 14, face: 's', door: { x: -19, z: -110.4 }, plaza: { x0: -42, x1: 4, z0: -110.4, z1: -95.6 } },   // revisi 24 Nov: mundur, pelataran 15 m untuk teras + jalur lobi setengah lingkaran + 3 parkir VIP (PLAN.md 7.4aa)
     police: { key: 'police', name: 'Police Station', en: 'Police Station', body: { x0: -40, x1: -14, z0: 107.5, z1: 124.5 }, h: 9, face: 'n', door: { x: -27, z: 107.5 }, lot: { x0: -9, x1: 13, z0: 106, z1: 134 } },
     hospital: { key: 'hospital', name: 'RS Fluent City', en: 'Fluent City Hospital', body: { x0: -132, x1: -78, z0: 152, z1: 184 }, h: 18, face: 'e', door: { x: -78, z: 168 }, plaza: { x0: -78, x1: -66.5, z0: 156, z1: 180 } },
   };
+  // spine di belakang City Hall digeser ke z -125 (gedung mundur; bangunan pengisi di x -47..-39, z -136..-127 membatasi): titik dan penyeberangan Avenue Tengah
+  { const SPN = NET.pedestrian_spine; for (const p of SPN.points) if (p[1] === -119.5 && p[0] >= -69.5 && p[0] <= 0.5) p[1] = -125;
+    for (const c of SPN.crossings) if (c.z === -119.5 && c.x > -70 && c.x < 1) c.z = -125;
+    SPN.length_m = Math.round(SPN.points.reduce((s, p, k) => k ? s + Math.hypot(p[0] - SPN.points[k - 1][0], p[1] - SPN.points[k - 1][1]) : 0, 0) * 100) / 100; }
 
 }
 
