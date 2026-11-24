@@ -700,6 +700,14 @@ Taman tengah kota (blok blk_central_park, x -51,8..59,5, z -89,4..89,6) dirombak
 - 3 petak parkir VIP di dalam lengkung timur sumbu pintu (2 terisi mobil dinas), tiang bendera pindah ke barat sumbu pintu.
 - Parkir City Hall di timur gedung tetap di tempatnya (z -121,5..-95,2).
 
+### 7.4ab Police Station: interior dua lantai (24 Nov 2026)
+
+Bangunan luar, mobil polisi, Pak Joko di pelataran, dan pintu dari jalan tetap. Ruang jauh x 6650 dibangun ulang dengan pola buildCityHallInterior: dua lantai potongan (tinggi lantai 4,2 m, muka selatan terbuka, pagar kaca), denah lokal 32 x 16 m (x -16..16, z -8..8), ruang di utara (z -8..3) dengan dinding kaca depan dan pintu E, koridor di selatan, tangga di timur (x 12,5..16) dengan pagar pegangan, dipakai dari kedua lantai (panel naik/turun).
+- 1F Public Service & Patrol: Reception (x -16..-6, meja melengkung, logo Fluent City Police, kursi tunggu, tanaman), Citizen Service (x -6..2, loket Lost Property Report dan Complaints, komputer, rak formulir), Holding Room (x 2..7, jeruji lantai-plafon, pintu jeruji terkunci, bangku), Patrol Office (x 7..12, meja patroli, komputer, radio).
+- 2F Operations & Investigation: Investigation Room (x -16..-8,5, papan kasus, 2 meja), Evidence Room (x -8,5..-4, lemari barang bukti terkunci, rak kotak), Briefing Room (x -4..3, meja panjang, layar), Detective Office (x 3..7,5, meja, komputer, lemari arsip), Chief's Office (x 7,5..12, tambahan: meja besar, kursi kulit, rak).
+- NPC: Bu Sari (Reception, dialog baru), Officer Rizal (Patrol), Detective Arman (Detective Office), Chief Surya (Chief's Office), dua warga melapor (Bu Wati di Citizen Service, Pak Rudi di Reception). Pak Joko tetap di pelataran.
+- Kosakata: tempat police_1f dan police_2f, 50 kata per lantai (data/npc/police_vocab.json digabung ke vocab.json, id pol1_/pol2_), 10 benda berlabel per lantai, papan kata di dinding timur koridor dekat tangga. Validasi: tools/check-police.js.
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:

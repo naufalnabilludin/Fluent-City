@@ -1,0 +1,758 @@
+[
+ {
+  "dialog_id": "pol_patrol_intro",
+  "npc": "pol_patrol",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hi, I'm Officer Rizal from the patrol team. I just came back from the night patrol.",
+    "npc_id": "Hai, saya Petugas Rizal dari tim patroli. Saya baru kembali dari patroli malam.",
+    "choices": [
+     {
+      "text_en": "Nice to meet you, Officer Rizal. Was everything safe last night?",
+      "text_id": "Senang bertemu, Petugas Rizal. Apakah semuanya aman tadi malam?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [
+       "pol1_028"
+      ],
+      "accept": [
+       "nice to meet you officer rizal was everything safe last night"
+      ]
+     },
+     {
+      "text_en": "Hello, officer.",
+      "text_id": "Halo, Pak petugas.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [
+       "pol1_028"
+      ],
+      "accept": [
+       "hello officer"
+      ]
+     },
+     {
+      "text_en": "You look tired. Don't you sleep?",
+      "text_id": "Anda kelihatan capek. Tidak tidur ya?",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Mostly safe. Just one stolen bicycle near the park. I marked it on the patrol map.",
+    "npc_id": "Sebagian besar aman. Hanya satu sepeda dicuri dekat taman. Saya tandai di peta patroli.",
+    "choices": [
+     {
+      "text_en": "Thank you for keeping our neighborhood safe.",
+      "text_id": "Terima kasih sudah menjaga lingkungan kita tetap aman.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [
+       "pol1_024",
+       "pol1_010",
+       "pol1_049"
+      ],
+      "accept": [
+       "thank you for keeping our neighborhood safe"
+      ]
+     },
+     {
+      "text_en": "Okay, good.",
+      "text_id": "Oke, bagus.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [
+       "pol1_024"
+      ],
+      "accept": [
+       "okay good"
+      ]
+     },
+     {
+      "text_en": "Only one? Boring night.",
+      "text_id": "Cuma satu? Malam yang membosankan.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "pol_patrol_patrol",
+  "npc": "pol_patrol",
+  "kind": "topic",
+  "once": false,
+  "requires": {
+   "minRelasi": 0,
+   "after": "pol_patrol_intro"
+  },
+  "start": "n1",
+  "title": "Misi patroli",
+  "nodes": {
+   "n1": {
+    "npc_en": "Want to help with today's patrol? Walk around the Grand Square and tell me if you see anything strange.",
+    "npc_id": "Mau bantu patroli hari ini? Keliling Grand Square dan beri tahu saya kalau ada yang aneh.",
+    "choices": [
+     {
+      "text_en": "Sure! I'll walk around the square and report back.",
+      "text_id": "Tentu! Saya akan keliling alun-alun dan melapor kembali.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [
+       "pol1_033"
+      ],
+      "accept": [
+       "sure ill walk around the square and report back"
+      ]
+     },
+     {
+      "text_en": "Okay, I will look.",
+      "text_id": "Oke, saya lihat-lihat.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [
+       "pol1_033"
+      ],
+      "accept": [
+       "okay i will look"
+      ]
+     },
+     {
+      "text_en": "That's your job, not mine.",
+      "text_id": "Itu tugas Anda, bukan saya.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Great. If anything happens, call me on the radio or come back here. Stay safe!",
+    "npc_id": "Bagus. Kalau ada apa-apa, hubungi saya lewat radio atau kembali ke sini. Hati-hati!",
+    "choices": [
+     {
+      "text_en": "Got it. I'll stay calm and call you if I see anything.",
+      "text_id": "Siap. Saya akan tetap tenang dan menghubungi Anda kalau melihat sesuatu.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [
+       "pol1_009",
+       "pol1_046"
+      ],
+      "accept": [
+       "got it ill stay calm and call you if i see anything"
+      ]
+     },
+     {
+      "text_en": "Got it.",
+      "text_id": "Siap.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [
+       "pol1_009"
+      ],
+      "accept": [
+       "got it"
+      ]
+     },
+     {
+      "text_en": "Whatever.",
+      "text_id": "Terserah.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "pol_detective_intro",
+  "npc": "pol_detective",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Good afternoon. I'm Detective Arman. Sorry about the mess, I'm working on a new case.",
+    "npc_id": "Selamat siang. Saya Detektif Arman. Maaf berantakan, saya sedang menangani kasus baru.",
+    "choices": [
+     {
+      "text_en": "No problem, Detective. What kind of case is it?",
+      "text_id": "Tidak apa-apa, Pak Detektif. Kasus apa itu?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [
+       "pol2_015"
+      ],
+      "accept": [
+       "no problem detective what kind of case is it"
+      ]
+     },
+     {
+      "text_en": "Hello, detective.",
+      "text_id": "Halo, Pak Detektif.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [
+       "pol2_015"
+      ],
+      "accept": [
+       "hello detective"
+      ]
+     },
+     {
+      "text_en": "Your office is really messy.",
+      "text_id": "Kantor Anda berantakan sekali.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "A theft at the market. We have a footprint and some CCTV footage, but no suspect yet.",
+    "npc_id": "Pencurian di pasar. Kami punya jejak kaki dan rekaman CCTV, tapi belum ada tersangka.",
+    "choices": [
+     {
+      "text_en": "That sounds interesting. I hope you find out who did it soon.",
+      "text_id": "Menarik. Semoga Anda segera tahu siapa pelakunya.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [
+       "pol2_021",
+       "pol2_028",
+       "pol2_018"
+      ],
+      "accept": [
+       "that sounds interesting i hope you find out who did it soon"
+      ]
+     },
+     {
+      "text_en": "Good luck.",
+      "text_id": "Semoga berhasil.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [
+       "pol2_021"
+      ],
+      "accept": [
+       "good luck"
+      ]
+     },
+     {
+      "text_en": "You'll never solve it.",
+      "text_id": "Anda tidak akan bisa memecahkannya.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "pol_detective_case",
+  "npc": "pol_detective",
+  "kind": "topic",
+  "once": false,
+  "requires": {
+   "minRelasi": 0,
+   "after": "pol_detective_intro"
+  },
+  "start": "n1",
+  "title": "Petunjuk kasus",
+  "nodes": {
+   "n1": {
+    "npc_en": "Let's look at the case board together. The thief wore a red jacket and ran toward the station.",
+    "npc_id": "Mari lihat papan kasus bersama. Pencurinya memakai jaket merah dan lari ke arah stasiun.",
+    "choices": [
+     {
+      "text_en": "Maybe we should check the CCTV footage near the station.",
+      "text_id": "Mungkin kita perlu memeriksa rekaman CCTV dekat stasiun.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [
+       "pol2_001",
+       "pol2_037"
+      ],
+      "accept": [
+       "maybe we should check the cctv footage near the station"
+      ]
+     },
+     {
+      "text_en": "A red jacket?",
+      "text_id": "Jaket merah?",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [
+       "pol2_001"
+      ],
+      "accept": [
+       "a red jacket"
+      ]
+     },
+     {
+      "text_en": "I hate puzzles.",
+      "text_id": "Saya benci teka-teki.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Good idea! That gives us a new lead. Keep your eyes open, and report back if you see a red jacket.",
+    "npc_id": "Ide bagus! Itu petunjuk baru. Tetap waspada, dan lapor kalau melihat jaket merah.",
+    "choices": [
+     {
+      "text_en": "I will. Let's solve this case together!",
+      "text_id": "Pasti. Ayo kita pecahkan kasus ini bersama!",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [
+       "pol2_034",
+       "pol2_024"
+      ],
+      "accept": [
+       "i will lets solve this case together"
+      ]
+     },
+     {
+      "text_en": "Okay, I will.",
+      "text_id": "Oke.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [
+       "pol2_034"
+      ],
+      "accept": [
+       "okay i will"
+      ]
+     },
+     {
+      "text_en": "Do it yourself.",
+      "text_id": "Kerjakan sendiri.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "pol_chief_intro",
+  "npc": "pol_chief",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Welcome. I'm Chief Surya, the chief of police of Fluent City. Please, have a seat.",
+    "npc_id": "Selamat datang. Saya Kepala Polisi Surya, kepala polisi Fluent City. Silakan duduk.",
+    "choices": [
+     {
+      "text_en": "Thank you, Chief. It is an honor to meet you.",
+      "text_id": "Terima kasih, Pak Kepala. Suatu kehormatan bertemu Anda.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [
+       "pol2_016"
+      ],
+      "accept": [
+       "thank you chief it is an honor to meet you"
+      ]
+     },
+     {
+      "text_en": "Thanks, Chief.",
+      "text_id": "Terima kasih, Pak.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [
+       "pol2_016"
+      ],
+      "accept": [
+       "thanks chief"
+      ]
+     },
+     {
+      "text_en": "I'll stand, I'm in a hurry.",
+      "text_id": "Saya berdiri saja, saya buru-buru.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Our team works hard so every resident feels safe. Safety is everyone's responsibility.",
+    "npc_id": "Tim kami bekerja keras supaya setiap warga merasa aman. Keselamatan adalah tanggung jawab semua orang.",
+    "choices": [
+     {
+      "text_en": "I agree. I will do my part and report anything strange.",
+      "text_id": "Saya setuju. Saya akan ikut berperan dan melaporkan hal yang aneh.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [
+       "pol2_040",
+       "pol2_032"
+      ],
+      "accept": [
+       "i agree i will do my part and report anything strange"
+      ]
+     },
+     {
+      "text_en": "I agree.",
+      "text_id": "Saya setuju.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [
+       "pol2_040"
+      ],
+      "accept": [
+       "i agree"
+      ]
+     },
+     {
+      "text_en": "Safety is your job.",
+      "text_id": "Keamanan itu tugas Anda.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "pol_chief_safety",
+  "npc": "pol_chief",
+  "kind": "topic",
+  "once": false,
+  "requires": {
+   "minRelasi": 0,
+   "after": "pol_chief_intro"
+  },
+  "start": "n1",
+  "title": "Program keamanan",
+  "nodes": {
+   "n1": {
+    "npc_en": "Next month we start a neighborhood safety program. Officers will visit every district.",
+    "npc_id": "Bulan depan kami memulai program keamanan lingkungan. Petugas akan mengunjungi setiap distrik.",
+    "choices": [
+     {
+      "text_en": "That is a great plan. Can residents join the program?",
+      "text_id": "Rencana bagus. Bisakah warga ikut program itu?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [
+       "pol2_033"
+      ],
+      "accept": [
+       "that is a great plan can residents join the program"
+      ]
+     },
+     {
+      "text_en": "Nice plan.",
+      "text_id": "Rencana bagus.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [
+       "pol2_033"
+      ],
+      "accept": [
+       "nice plan"
+      ]
+     },
+     {
+      "text_en": "Sounds like more paperwork.",
+      "text_id": "Kedengarannya cuma tambah berkas.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Of course. Talk to Officer Rizal downstairs. Good job for asking. Any questions?",
+    "npc_id": "Tentu. Bicaralah dengan Petugas Rizal di bawah. Bagus sudah bertanya. Ada pertanyaan?",
+    "choices": [
+     {
+      "text_en": "No questions. Thank you, Chief. Keep me updated!",
+      "text_id": "Tidak ada. Terima kasih, Pak. Kabari saya terus!",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [
+       "pol2_043",
+       "pol2_044"
+      ],
+      "accept": [
+       "no questions thank you chief keep me updated"
+      ]
+     },
+     {
+      "text_en": "No, thanks.",
+      "text_id": "Tidak, terima kasih.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [
+       "pol2_043"
+      ],
+      "accept": [
+       "no thanks"
+      ]
+     },
+     {
+      "text_en": "No. Bye.",
+      "text_id": "Tidak. Dah.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "pol_wati_intro",
+  "npc": "pol_wati",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Excuse me, is this the counter for lost property? I lost my wallet on the bus.",
+    "npc_id": "Permisi, apakah ini loket barang hilang? Dompet saya hilang di bus.",
+    "choices": [
+     {
+      "text_en": "Yes, it is. Don't worry, the officer will help you fill in the form.",
+      "text_id": "Ya, betul. Jangan khawatir, petugas akan membantu Anda mengisi formulir.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [
+       "pol1_015",
+       "pol1_016",
+       "pol1_018"
+      ],
+      "accept": [
+       "yes it is dont worry the officer will help you fill in the form"
+      ]
+     },
+     {
+      "text_en": "Yes, this counter.",
+      "text_id": "Ya, loket ini.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [
+       "pol1_015"
+      ],
+      "accept": [
+       "yes this counter"
+      ]
+     },
+     {
+      "text_en": "I don't work here.",
+      "text_id": "Saya tidak kerja di sini.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Thank you. My ID card was in the wallet too. I hope someone finds it.",
+    "npc_id": "Terima kasih. Kartu identitas saya juga ada di dompet itu. Semoga ada yang menemukannya.",
+    "choices": [
+     {
+      "text_en": "I hope so too. Write your phone number on the form so they can call you.",
+      "text_id": "Semoga. Tulis nomor telepon Anda di formulir supaya mereka bisa menelepon.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [
+       "pol1_017",
+       "pol1_020"
+      ],
+      "accept": [
+       "i hope so too write your phone number on the form so they can call you"
+      ]
+     },
+     {
+      "text_en": "Good luck.",
+      "text_id": "Semoga berhasil.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [
+       "pol1_017"
+      ],
+      "accept": [
+       "good luck"
+      ]
+     },
+     {
+      "text_en": "You should be more careful.",
+      "text_id": "Harusnya lebih hati-hati.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ },
+ {
+  "dialog_id": "pol_rudi_intro",
+  "npc": "pol_rudi",
+  "kind": "intro",
+  "once": true,
+  "requires": {
+   "minRelasi": 0
+  },
+  "start": "n1",
+  "nodes": {
+   "n1": {
+    "npc_en": "Hello. I'm waiting to report a stolen bicycle. It was locked outside my house!",
+    "npc_id": "Halo. Saya sedang menunggu untuk melaporkan sepeda yang dicuri. Padahal dikunci di depan rumah!",
+    "choices": [
+     {
+      "text_en": "Oh no, I'm sorry to hear that. When did it happen?",
+      "text_id": "Aduh, saya ikut prihatin. Kapan itu terjadi?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [
+       "pol1_024",
+       "pol1_038"
+      ],
+      "accept": [
+       "oh no im sorry to hear that when did it happen"
+      ]
+     },
+     {
+      "text_en": "That is bad.",
+      "text_id": "Itu buruk.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [
+       "pol1_024"
+      ],
+      "accept": [
+       "that is bad"
+      ]
+     },
+     {
+      "text_en": "Buy a new one.",
+      "text_id": "Beli saja yang baru.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Last night, around midnight. The officer says I will get a case number and a receipt.",
+    "npc_id": "Tadi malam, sekitar tengah malam. Petugas bilang saya akan dapat nomor kasus dan tanda terima.",
+    "choices": [
+     {
+      "text_en": "Good. Keep your case number safe. I hope they find your bike.",
+      "text_id": "Bagus. Simpan nomor kasusnya baik-baik. Semoga sepedanya ketemu.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [
+       "pol1_039",
+       "pol1_040"
+      ],
+      "accept": [
+       "good keep your case number safe i hope they find your bike"
+      ]
+     },
+     {
+      "text_en": "I hope they find it.",
+      "text_id": "Semoga ketemu.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [
+       "pol1_039"
+      ],
+      "accept": [
+       "i hope they find it"
+      ]
+     },
+     {
+      "text_en": "Bikes never come back.",
+      "text_id": "Sepeda tidak pernah kembali.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
+ }
+]

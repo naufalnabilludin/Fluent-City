@@ -334,5 +334,102 @@
     ]
    }
   }
+ },
+ {
+  "dialog_id": "sari_polisi_report",
+  "npc": "sari_polisi",
+  "kind": "topic",
+  "once": false,
+  "requires": {
+   "minRelasi": 0,
+   "after": "sari_polisi_intro"
+  },
+  "start": "n1",
+  "title": "Membuat laporan",
+  "nodes": {
+   "n1": {
+    "npc_en": "Welcome to the Fluent City Police. I'm at the reception desk today. Do you need to make a report?",
+    "npc_id": "Selamat datang di Kepolisian Fluent City. Hari ini saya di meja resepsionis. Anda perlu membuat laporan?",
+    "choices": [
+     {
+      "text_en": "Yes, please. I'd like to report a lost phone. What should I do?",
+      "text_id": "Ya. Saya ingin melaporkan ponsel yang hilang. Apa yang harus saya lakukan?",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "n2",
+      "new_words": [
+       "pol1_042",
+       "pol1_013"
+      ],
+      "accept": [
+       "yes please id like to report a lost phone what should i do"
+      ]
+     },
+     {
+      "text_en": "Yes, a report.",
+      "text_id": "Ya, laporan.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "n2",
+      "new_words": [
+       "pol1_042"
+      ],
+      "accept": [
+       "yes a report"
+      ]
+     },
+     {
+      "text_en": "Just do it for me.",
+      "text_id": "Kerjakan saja untuk saya.",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "n2",
+      "new_words": []
+     }
+    ]
+   },
+   "n2": {
+    "npc_en": "Please take a form from the rack, then go to the service counter. Write your address and phone number.",
+    "npc_id": "Silakan ambil formulir dari rak, lalu ke loket pelayanan. Tulis alamat dan nomor telepon Anda.",
+    "choices": [
+     {
+      "text_en": "Thank you, officer. I will fill it in now.",
+      "text_id": "Terima kasih, Bu petugas. Saya isi sekarang.",
+      "rating": "best",
+      "feedback_id": "Sopan, jelas, dan lengkap.",
+      "next": "end",
+      "new_words": [
+       "pol1_005",
+       "pol1_004",
+       "pol1_021"
+      ],
+      "accept": [
+       "thank you officer i will fill it in now"
+      ]
+     },
+     {
+      "text_en": "Okay, thanks.",
+      "text_id": "Oke, makasih.",
+      "rating": "ok",
+      "feedback_id": "Bisa dipahami, tetapi singkat.",
+      "next": "end",
+      "new_words": [
+       "pol1_005"
+      ],
+      "accept": [
+       "okay thanks"
+      ]
+     },
+     {
+      "text_en": "So many forms!",
+      "text_id": "Banyak sekali formulirnya!",
+      "rating": "rude",
+      "feedback_id": "Ketus; petugas jadi sulit membantu.",
+      "next": "end",
+      "new_words": []
+     }
+    ]
+   }
+  }
  }
 ]

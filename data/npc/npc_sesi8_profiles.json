@@ -36,7 +36,7 @@
  {
   "npc_id": "sari_polisi",
   "nama": "Bu Sari",
-  "peran": "Polisi piket di Kantor Polisi",
+  "peran": "Petugas resepsionis Police Station",
   "sifat": [
    "sigap",
    "sopan",
@@ -64,7 +64,8 @@
    ]
   },
   "dialog_ids": [
-   "sari_polisi_intro"
+   "sari_polisi_intro",
+   "sari_polisi_report"
   ]
  },
  {

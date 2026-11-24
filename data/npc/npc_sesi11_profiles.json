@@ -1,0 +1,179 @@
+[
+ {
+  "npc_id": "pol_patrol",
+  "nama": "Officer Rizal",
+  "peran": "Petugas patroli Police Station",
+  "sifat": [
+   "sigap",
+   "ramah"
+  ],
+  "gaya_bicara": "santai dan jelas",
+  "suka": [
+   "patroli malam",
+   "peta"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain",
+   "detail kasus yang masih rahasia"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "pol_patrol_intro",
+   "pol_patrol_patrol"
+  ]
+ },
+ {
+  "npc_id": "pol_detective",
+  "nama": "Detective Arman",
+  "peran": "Kepala detektif Police Station",
+  "sifat": [
+   "teliti",
+   "tenang",
+   "cerdas"
+  ],
+  "gaya_bicara": "pelan dan analitis",
+  "suka": [
+   "teka-teki",
+   "kopi hitam"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain",
+   "detail kasus yang masih rahasia"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "pol_detective_intro",
+   "pol_detective_case"
+  ]
+ },
+ {
+  "npc_id": "pol_chief",
+  "nama": "Chief Surya",
+  "peran": "Kepala Polisi Fluent City",
+  "sifat": [
+   "tegas",
+   "bijak"
+  ],
+  "gaya_bicara": "formal dan hangat",
+  "suka": [
+   "kota yang aman",
+   "kerja tim"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain",
+   "detail kasus yang masih rahasia"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Welcome."
+   ],
+   "sedang_2": [
+    "Good to see you again.",
+    "Welcome back."
+   ],
+   "akrab_3_plus": [
+    "Ah, my friend!",
+    "Come in, come in!"
+   ]
+  },
+  "dialog_ids": [
+   "pol_chief_intro",
+   "pol_chief_safety"
+  ]
+ },
+ {
+  "npc_id": "pol_wati",
+  "nama": "Bu Wati",
+  "peran": "Warga yang melapor kehilangan",
+  "sifat": [
+   "cemas",
+   "sopan"
+  ],
+  "gaya_bicara": "cepat",
+  "suka": [
+   "bus kota"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain",
+   "detail kasus yang masih rahasia"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "pol_wati_intro"
+  ]
+ },
+ {
+  "npc_id": "pol_rudi",
+  "nama": "Pak Rudi",
+  "peran": "Warga yang melapor pencurian sepeda",
+  "sifat": [
+   "kesal",
+   "jujur"
+  ],
+  "gaya_bicara": "bersemangat",
+  "suka": [
+   "bersepeda"
+  ],
+  "tidak_tahu_atau_tidak_mau_bahas": [
+   "data pribadi orang lain",
+   "detail kasus yang masih rahasia"
+  ],
+  "relasi_sapaan": {
+   "rendah_0_1": [
+    "Good day.",
+    "Hello."
+   ],
+   "sedang_2": [
+    "Hello again!",
+    "Nice to see you."
+   ],
+   "akrab_3_plus": [
+    "Hey, good to see you!",
+    "Hi, friend!"
+   ]
+  },
+  "dialog_ids": [
+   "pol_rudi_intro"
+  ]
+ }
+]
