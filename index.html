@@ -2236,6 +2236,8 @@ function buildRoads2() {
   if (PCA) { keepOut.push({ x0: PCA.pocket.x0 - 1.5, x1: PCA.pocket.x1 + 1.5, z0: PCA.pocket.z0 - 6, z1: PCA.pocket.z1 + 1.5 }); const q = PCA.pocket; flat(q.x1 - q.x0, q.z1 - q.z0, ASPHALT, (q.x0 + q.x1) / 2, 0.022, (q.z0 + q.z1) / 2); ROADS.push({ ...q, name: 'Parkir Apartemen' }); }
   for (const t of (NET.apartment_complex || { towers: [] }).towers) keepOut.push({ x0: t.extent.x0 - 2, x1: t.extent.x1 + 2, z0: t.extent.z0 - 2, z1: t.extent.z1 + 2 });   // tower 2 dan 3
   const bikeRd = new Set(NET.bike_lanes.roads);          // di boulevard, lampu dan pohon bergeser ke luar jalur sepeda
+  if (NET.civic && NET.civic.cityhall) { const c = NET.civic.cityhall, P0 = c.plaza; keepOut.push({ x0: P0.x0 - 1, x1: c.body.x1 + 14.2, z0: P0.z0, z1: P0.z1 + 0.6 }); }   // pelataran lobi City Hall dan parkirnya: tanpa pohon/lampu trotoar (Jalan Akademi kini boulevard, 7.4ac)
+  { const jh = CITY_LAYOUT.buildings.find((b) => b.id === 'junior_high'); if (jh && jh.target) { const e = jh.target.extent; keepOut.push({ x0: e.x0 - 1, x1: e.x1 + 1, z0: e.z0, z1: e.z1 + 1.2 }); } }   // muka Fluent Junior High terlalu dekat garis pohon trotoar
   const free = (x, z) => !keepOut.some((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1) && !Object.entries(N).some(([k, n]) => Math.hypot(n.x - x, n.z - z) < maxw[k] / 2 + 5);
   const lamps = [], trees = [];
   let flip = 1;
@@ -3195,7 +3197,7 @@ function buildCityHallInterior(D) {
     { place: 'cityhall_3f', L: 2, name: '3F · Government Services', items: [['c3_counter_01', -15.5, 1.05, -4.2], ['c3_ticket_machine_01', -11.6, 1.5, -6.6], ['c3_application_desk_01', -8, 0.8, -4], ['c3_licensing_desk_01', -2, 0.8, -4], ['c3_document_rack_01', -8, 1.1, -7.4], ['c3_consultation_table_01', 8.8, 0.76, -3.8], ['c3_citizen_sofa_01', 3.6, 0.4, -1.4], ['c3_notice_board_01', 3.6, 2.1, -7.9], ['c3_license_board_01', -2, 2.1, -7.9], ['c3_receipt_printer_01', 0.5, 1.6, -6.2]] },
     { place: 'cityhall_4f', L: 3, name: '4F · Executive Floor', items: [['c4_vip_sofa_01', -17, 0.4, -6.8], ['c4_coffee_table_01', -17, 0.4, -4.2], ['c4_mayor_desk_01', -5.5, 0.8, -5.2], ['c4_mayor_chair_01', -5.5, 0.6, -6.6], ['c4_city_flag_01', -7.8, 2.5, -7.3], ['c4_city_painting_01', -5.5, 2.4, -7.9], ['c4_exec_table_01', -3, 0.76, -1.6], ['c4_secretary_desk_01', 0.7, 0.8, -3.6], ['c4_bookshelf_01', 2.05, 1.0, -6.6], ['c4_plant_01', -19.3, 0.9, -3.6]] },
   ];
-  const TX = 13.95, TZ = -4.2;                      // papan kata: menempel di sisi timur dinding WC (x 13,9), menghadap belokan ke lift
+  const TX = 14.11, TZ = -2.4;                      // papan kata: rata di muka timur dinding sekat x 14 (muka 14,09), di belokan menuju lift; z -2,4 agar tidak tertutup sudut poros lift (PLAN.md 7.4ad)
   for (const F of CH_VOCAB) {
     for (const [a, x, y, z] of F.items) { addVocabObject(F.place, a, X + x, F.L * FH + y, z); interiorObjects[interiorObjects.length - 1].lv = F.L; }
     addVocabBoard(F.place, X + TX, TZ, 'Tekan E untuk membuka papan kata · ' + F.name, 'Papan kata');

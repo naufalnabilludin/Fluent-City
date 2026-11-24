@@ -714,6 +714,11 @@ Bangunan luar, mobil polisi, Pak Joko di pelataran, dan pintu dari jalan tetap. 
 - Yang mundur 8 m: Fluent City Hall (badan z -130,4..-118,4, pintu -118,4, pelataran 15 m tetap), parkir City Hall (z -129,5..-103,6, semua petak tetap), Fluent Junior High (extent z -122,38..-106,38).
 - Spine di belakang City Hall pindah lagi ke z -133,5 (bangunan pengisi blok menghindari spine). Zebra spine di Jalan Akademi otomatis 14 m.
 
+### 7.4ad Perbaikan kecil City Hall (24 Nov 2026)
+
+- Pohon dan lampu trotoar Jalan Akademi (kini boulevard) tidak ditanam di pelataran lobi City Hall dan parkirnya, dan tidak di muka Fluent Junior High.
+- Papan kosakata City Hall rata di muka timur dinding sekat x 14 (x 14,11, z -2,4), di belokan menuju lift, di keempat lantai (sebelumnya x 13,95 sehingga terbenam di dinding dan sebagian tertutup poros lift).
+
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
 Dilakukan di Tahap 1 setelah membandingkan PLAN.md dengan `docs/baseline/npc.json`:
