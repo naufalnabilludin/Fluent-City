@@ -100,7 +100,7 @@
   "landmarks": [
     {
       "id": "rektorat",
-      "name": "Rektorat",
+      "name": "Rectorate",
       "type": "building",
       "x": 333.33,
       "y": 275,
@@ -119,7 +119,7 @@
     },
     {
       "id": "plaza",
-      "name": "Plaza Utama",
+      "name": "Main Plaza",
       "type": "plaza",
       "x": 283.33,
       "y": 1016.67,
@@ -128,7 +128,7 @@
     },
     {
       "id": "lapangan",
-      "name": "Lapangan Sepak Bola",
+      "name": "Football Field",
       "type": "field",
       "x": 83.33,
       "y": 25,
@@ -138,7 +138,7 @@
     },
     {
       "id": "taman",
-      "name": "Taman Tengah",
+      "name": "Central Garden",
       "type": "garden",
       "shape": "ellipse",
       "cx": 458.33,
@@ -149,7 +149,7 @@
     },
     {
       "id": "parkir_mobil",
-      "name": "Parkir Mobil",
+      "name": "Car Park",
       "type": "parking_car",
       "x": 891.67,
       "y": 616.67,
@@ -162,7 +162,7 @@
     {
       "slot_id": "komunikasi",
       "name_id": "Komunikasi",
-      "faculty": "Jurusan Komunikasi",
+      "faculty": "Dept. of Communication",
       "side": "west",
       "position": {
         "x": 75,
@@ -177,12 +177,13 @@
       "honor": {
         "name": "Muhammad Alwi Dahlan (1933-2024)",
         "text": "Dikenal sebagai bapak ilmu komunikasi Indonesia. Doktor komunikasi pertama di Indonesia. Menteri Penerangan, 16 Maret - 21 Mei 1998."
-      }
+      },
+      "name_en": "Communication"
     },
     {
       "slot_id": "psikologi",
       "name_id": "Psikologi",
-      "faculty": "Jurusan Psikologi",
+      "faculty": "Dept. of Psychology",
       "side": "west",
       "position": {
         "x": 75,
@@ -197,12 +198,13 @@
       "honor": {
         "name": "Fuad Hassan (1929-2007)",
         "text": "Psikolog. Menteri Pendidikan dan Kebudayaan, 3 Juni 1985 - 17 Maret 1993."
-      }
+      },
+      "name_en": "Psychology"
     },
     {
       "slot_id": "antropologi",
       "name_id": "Antropologi",
-      "faculty": "Jurusan Antropologi",
+      "faculty": "Dept. of Anthropology",
       "side": "west",
       "position": {
         "x": 75,
@@ -217,12 +219,13 @@
       "honor": {
         "name": "Koentjaraningrat (1923-1999)",
         "text": "Dikenal sebagai bapak antropologi Indonesia. Mengajar di Universitas Indonesia sejak 1956."
-      }
+      },
+      "name_en": "Anthropology"
     },
     {
       "slot_id": "ekonomi",
       "name_id": "Ekonomi",
-      "faculty": "Jurusan Ekonomi",
+      "faculty": "Dept. of Economics",
       "side": "east",
       "position": {
         "x": 633.33,
@@ -237,12 +240,13 @@
       "honor": {
         "name": "Emil Salim",
         "text": "Ekonom. Menteri pertama yang menangani lingkungan hidup di Indonesia, 1978-1993 (dengan beberapa nama jabatan)."
-      }
+      },
+      "name_en": "Economics"
     },
     {
       "slot_id": "ilmu_budaya",
       "name_id": "Ilmu Budaya",
-      "faculty": "Jurusan Ilmu Budaya",
+      "faculty": "Dept. of Cultural Studies",
       "side": "east",
       "position": {
         "x": 633.33,
@@ -257,12 +261,13 @@
       "honor": {
         "name": "Kuntowijoyo (1943-2005)",
         "text": "Sejarawan, budayawan, dan sastrawan. Guru besar sejarah Universitas Gadjah Mada."
-      }
+      },
+      "name_en": "Cultural Studies"
     },
     {
       "slot_id": "filsafat",
       "name_id": "Filsafat",
-      "faculty": "Jurusan Filsafat",
+      "faculty": "Dept. of Philosophy",
       "side": "east",
       "position": {
         "x": 633.33,
@@ -277,7 +282,8 @@
       "honor": {
         "name": "Nurcholish Madjid (1939-2005)",
         "text": "Cendekiawan muslim, dikenal sebagai Cak Nur."
-      }
+      },
+      "name_en": "Philosophy"
     }
   ],
   "honor_source": "kampus_dosen_dan_papan_penghormatan.md, tabel bagian 1 (17 Nov 2026). Teks dipakai apa adanya; catatan penulis untuk Emil Salim (\"Masih hidup per 2026...\") tidak ditulis di papan.",
