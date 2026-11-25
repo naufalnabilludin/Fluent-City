@@ -2,11 +2,11 @@
   "campus_id": "fluent_university",
   "name": "Fluent University",
   "stage": 2,
-  "note": "Kawasan kampus (Tahap 1: kerangka, fase-kampus-tahap1.md; Tahap 2: interior, kosakata, dosen, papan penghormatan). Bukan tempat ke-21. Tujuh gedung bisa dimasuki: enam jurusan + Rektorat. Koordinat dalam ruang SVG denah 680 x 740 (denah_kampus_humaniora_v5); konversi ke dunia game lewat 'world'. Setelah mengubah file ini jalankan: node tools/sync-dialog.js",
+  "note": "Kawasan kampus (Tahap 1: kerangka, fase-kampus-tahap1.md; Tahap 2: interior, kosakata, dosen, papan penghormatan). Bukan tempat ke-21. Tujuh gedung bisa dimasuki: enam jurusan + Rektorat. Koordinat dalam ruang SVG denah 680 x 740 (denah_kampus_humaniora_v5); konversi ke dunia game lewat 'world'. Setelah mengubah file ini jalankan: node tools/sync-dialog.js Kampus v2 (25 Nov 2026): tata letak mengikuti masterplan-kampus-v2.md.",
   "world": {
     "svg_size": [
-      680,
-      740
+      1034.25,
+      1291.67
     ],
     "scale": 0.12,
     "origin_x": -150,
@@ -22,38 +22,30 @@
   },
   "gate": {
     "name": "Fluent University",
-    "x": 282,
-    "y": 672,
-    "w": 116,
-    "h": 22,
+    "x": 466.67,
+    "y": 1254.17,
+    "w": 150,
+    "h": 33.33,
     "pillars": 2,
     "faces": "south",
     "entry_direction": "north"
   },
   "roads": [
     {
-      "id": "main",
-      "name": "Jalan utama kampus",
-      "x": 310,
-      "y": 220,
-      "w": 60,
-      "h": 450
-    },
-    {
-      "id": "cross",
-      "name": "Jalan melintang",
-      "x": 30,
-      "y": 400,
-      "w": 620,
-      "h": 40
-    },
-    {
       "id": "gate_link",
       "name": "Jalan gerbang",
-      "x": 310,
-      "y": 670,
-      "w": 60,
-      "h": 33
+      "x": 500,
+      "y": 1204.17,
+      "w": 83.33,
+      "h": 87.5
+    },
+    {
+      "id": "parking_way",
+      "name": "Jalan parkir",
+      "x": 400,
+      "y": 1204.17,
+      "w": 283.33,
+      "h": 45.83
     }
   ],
   "link_to_city": {
@@ -93,49 +85,51 @@
     },
     {
       "id": "plaza",
-      "name": "Plaza utama",
+      "name": "Plaza Utama",
       "type": "plaza",
-      "x": 270,
-      "y": 192,
-      "w": 140,
-      "h": 26
+      "x": 350,
+      "y": 1066.67,
+      "w": 383.33,
+      "h": 133.33
     },
     {
       "id": "lapangan",
-      "name": "Lapangan utama",
+      "name": "Lapangan Sepak Bola",
       "type": "field",
-      "x": 40,
-      "y": 250,
-      "w": 200,
-      "h": 120
+      "x": 425,
+      "y": 91.67,
+      "w": 366.67,
+      "h": 220.83,
+      "note": "Kampus v2: rumput lapangan sepak bola di zona Sports (tribun di utara digambar di buildCampusExpansion)"
     },
     {
       "id": "taman",
-      "name": "Taman tengah",
+      "name": "Taman Tengah",
       "type": "garden",
       "shape": "ellipse",
-      "cx": 500,
-      "cy": 300,
-      "rx": 90,
-      "ry": 55
+      "cx": 541.67,
+      "cy": 658.33,
+      "rx": 158.33,
+      "ry": 141.67,
+      "note": "Kampus v2: persegi u 46..84, v 62..96 (elips ini = batasnya) dengan setapak dan dua gazebo"
     },
     {
       "id": "parkir_mobil",
-      "name": "Parkir mobil",
+      "name": "Parkir Mobil",
       "type": "parking_car",
-      "x": 540,
-      "y": 438,
-      "w": 110,
-      "h": 56
+      "x": 50,
+      "y": 1200,
+      "w": 350,
+      "h": 91.67
     },
     {
       "id": "parkir_motor",
-      "name": "Parkir motor",
+      "name": "Parkir Motor",
       "type": "parking_motor",
-      "x": 540,
-      "y": 494,
-      "w": 110,
-      "h": 56
+      "x": 683.33,
+      "y": 1200,
+      "w": 350,
+      "h": 91.67
     }
   ],
   "faculty_slots": [
