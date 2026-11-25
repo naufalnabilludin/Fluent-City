@@ -4637,6 +4637,29 @@ function buildCampus() {
     const pts = [[52, 60, 0], [62, 82, 1.6], [48, 96, -1.6], [55, 120, 3.1], [70, 128, 2], [40, 130, -2], [24, 78, 1.6], [86, 100, -1.6]];
     pts.forEach(([u, v, yaw], i) => addExtra(CU(u), CV(v), yaw, mallLook(220 + i)));
   } else for (const [dx, dz] of [[-16, -14], [16, -14], [-16, 14], [16, 14]]) addTree(tm.cx + dx, tm.cz + dz, 0.85);
+  // kampus v3: jalur sepeda hijau 1,2 m mengelilingi Taman Tengah (u 36 dan u 74, v 54..120), garis tengah putus putih; dua pos sepeda di Plaza Utama
+  if (WORLD2) {
+    const BW = 1.2, GRN = 0x4f9d6f, lane = (u0, u1, v0, v1) => {
+      flat(CU(u1) - CU(u0), CV(v1) - CV(v0), GRN, CU((u0 + u1) / 2), 0.034, CV((v0 + v1) / 2));
+      const horiz = u1 - u0 > v1 - v0, len = horiz ? u1 - u0 : v1 - v0;
+      for (let s = 1.2; s < len - 0.8; s += 2.4) { if (horiz) box(1.0, 0.012, 0.08, 0xffffff, CU(u0 + s), 0.037, CV((v0 + v1) / 2)).castShadow = false; else box(0.08, 0.012, 1.0, 0xffffff, CU((u0 + u1) / 2), 0.037, CV(v0 + s)).castShadow = false; } };
+    lane(36 - BW / 2, 36 + BW / 2, 54 - BW / 2, 120 + BW / 2); lane(74 - BW / 2, 74 + BW / 2, 54 - BW / 2, 120 + BW / 2);   // barat dan timur
+    lane(36 + BW / 2, 74 - BW / 2, 54 - BW / 2, 54 + BW / 2); lane(36 + BW / 2, 74 - BW / 2, 120 - BW / 2, 120 + BW / 2);   // penutup utara dan selatan
+    const blk = CITY_LAYOUT.road_network_2_0.blocks.find((b) => b.id === 'blk_campus').world;
+    BIKE.routes.campus = { id: 'campus', name: 'Kampus Fluent University', free: true, area: { x0: blk.x0 + 0.4, x1: blk.x1 - 0.4, z0: blk.z0 + 0.4, z1: blk.z1 - 0.4 }, center: [CU(55), CV(86)] };
+    for (const [u0, u1] of [[36, 41.5], [68.5, 74]]) {                                                                // pos sepeda: lantai, rak, 4 sepeda, papan
+      const v0 = 123.5, v1 = 127.5, x = CU((u0 + u1) / 2), z = CV((v0 + v1) / 2);
+      flat(u1 - u0, v1 - v0, 0xcfe8d4, x, 0.035, z);
+      box(u1 - u0 - 0.8, 0.1, 0.1, 0x9a948a, x, 0.75, CV(v0 + 0.5)); for (const s of [-1, 1]) cyl(0.05, 0.05, 0.75, 6, 0x9a948a, x + s * ((u1 - u0) / 2 - 0.5), 0.37, CV(v0 + 0.5));
+      addBoxCol(CU(u0 + 0.3), CU(u1 - 0.3), CV(v0 + 0.3), CV(v0 + 0.7));
+      for (let k = 0; k < 4; k++) { const bx = CU(u0 + 1.0 + k * ((u1 - u0 - 2) / 3)), bz = CV(v0 + 1.6), c = [PAL.coral, PAL.teal, PAL.yellow, GRN][k];
+        for (const o of [-0.5, 0.5]) { const w = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.05, 6, 14), mat(0x2b2b2b)); w.position.set(bx, 0.34, bz + o); w.rotation.y = Math.PI / 2; scene.add(w); }
+        box(0.06, 0.06, 0.9, c, bx, 0.62, bz).castShadow = false; box(0.06, 0.5, 0.06, c, bx, 0.6, bz - 0.3).castShadow = false; }
+      plaque('Pos Sepeda · Bike Station', 2.6, 0.45, x, 1.5, CV(v0 + 0.62), 0, '#4F9D6F', '#FFF8EE');
+      interiorBoards.push({ place: 'campus_exp', x, z: CV(v1 + 0.4), label: 'Tekan E untuk naik sepeda · Kampus (bebas di seluruh kampus)', kind: 'bike', route: 'campus', range: 2.4, any: true });
+      marker(x, 2.0, CV(v1 + 0.4));
+    }
+  }
   // kampus v3: satu parkir mobil (u 107..123, v 74..104) di timur Ekonomi dan Ilmu Budaya; masuk dari jalan timur (u 123..124, v 80..98); bisa dimasuki mobil pemain
   { const pk = C.lm.parkir_mobil, pw = pk.x1 - pk.x0, pd = pk.z1 - pk.z0, ms = C.roads.find((q) => q.id === 'parkir_masuk');
     flat(pw, pd, ASPHALT, (pk.x0 + pk.x1) / 2, 0.024, (pk.z0 + pk.z1) / 2);
@@ -7599,6 +7622,7 @@ function updateDrive(dt) {
 }
 
 // ---------- Sepeda Grand Square (PLAN.md 7.5c): mengikuti garis tengah jalur, tanpa fisika baru ----------
+// Kampus v3 (PLAN.md 7.4ag): rute 'free' (area persegi) memakai fungsi yang sama; A D membelokkan arah seperti mobil, tabrakan lewat resolveCollisions
 function makeRideBike() {
   const g = new THREE.Group(), R = 0.34, wb = 0.52; scene.add(g); g.visible = false;
   const wheels = [];
@@ -7613,7 +7637,9 @@ function makeRideBike() {
 function bikeNearestS(path, x, z) { let best = 0, bd = 1e9; for (const q of path.seg) { const dx = q.b[0] - q.a[0], dz = q.b[1] - q.a[1], u = clamp(((x - q.a[0]) * dx + (z - q.a[1]) * dz) / (q.len * q.len), 0, 1), d = Math.hypot(q.a[0] + dx * u - x, q.a[1] + dz * u - z); if (d < bd) { bd = d; best = q.s0 + u * q.len; } } return best; }
 const _bk = { x: 0, z: 0, h: 0 };
 function bikePlace() {
-  const R2 = BIKE.route; pathAt(R2.path, BIKE.s, _bk);
+  const R2 = BIKE.route;
+  if (R2.free) { const m = BIKE.mesh; m.g.position.set(BIKE.x, 0, BIKE.z); m.g.rotation.y = BIKE.h - Math.PI / 2; P.pos.set(BIKE.x, 0, BIKE.z); P.vel.set(0, 0, 0); P.face = BIKE.h; return; }
+  pathAt(R2.path, BIKE.s, _bk);
   const H = wrapAngle(_bk.h + (BIKE.dir < 0 ? Math.PI : 0)), rx = -Math.cos(H), rz = Math.sin(H);     // kanan = (-cos, sin)
   BIKE.h = H; BIKE.x = _bk.x + rx * BIKE.lat; BIKE.z = _bk.z + rz * BIKE.lat;
   const m = BIKE.mesh; m.g.position.set(BIKE.x, 0, BIKE.z); m.g.rotation.y = H - Math.PI / 2;
@@ -7623,10 +7649,12 @@ function mountBike(b) {
   if (ui.mode !== 'play' || P.inside || BIKE.on) return false;
   const R2 = BIKE.routes[b.route]; if (!R2) return false;
   if (!BIKE.mesh) BIKE.mesh = makeRideBike();
-  BIKE.route = R2; BIKE.s = bikeNearestS(R2.path, P.pos.x, P.pos.z); BIKE.v = 0; BIKE.lat = 0; pathAt(R2.path, BIKE.s, _bk);
-  BIKE.dir = Math.cos(wrapAngle(P.face - _bk.h)) >= 0 ? 1 : -1; BIKE.on = true; BIKE.kmh = -1; BIKE.mesh.g.visible = true;
+  BIKE.route = R2; BIKE.v = 0; BIKE.lat = 0;
+  if (R2.free) { BIKE.x = P.pos.x; BIKE.z = P.pos.z; BIKE.h = P.face; BIKE.dir = 1; }
+  else { BIKE.s = bikeNearestS(R2.path, P.pos.x, P.pos.z); pathAt(R2.path, BIKE.s, _bk); BIKE.dir = Math.cos(wrapAngle(P.face - _bk.h)) >= 0 ? 1 : -1; }
+  BIKE.on = true; BIKE.kmh = -1; BIKE.mesh.g.visible = true;
   bikePlace(); cam.yaw = BIKE.h; cam.snap = true; setMode('bike'); sfx('ok');
-  toast('Naik sepeda · ' + R2.name + '. W kayuh, E turun.', 2600);
+  toast('Naik sepeda · ' + R2.name + (R2.free ? '. W kayuh, A D belok, E turun.' : '. W kayuh, E turun.'), 2600);
   console.log('[Lingo District] Naik sepeda: ' + R2.id);
   return true;
 }
@@ -7642,17 +7670,26 @@ function dismountBike() {
 function updateBike(dt) {
   const fw = keys.has('KeyW') || keys.has('ArrowUp'), br = keys.has('KeyS') || keys.has('ArrowDown') || keys.has('Space');
   const side = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0);
-  const fast = keys.has('ShiftLeft') || keys.has('ShiftRight'), vmax = fast ? 9 : 6;
+  const fast = keys.has('ShiftLeft') || keys.has('ShiftRight'), vmax = Math.min(fast ? 9 : 6, CFG.runSpeed * 2);   // batas: 2 x kecepatan lari (masterplan kampus v3)
   if (ui.mode === 'bike' && br) BIKE.v = Math.max(0, BIKE.v - 7 * dt);
   else if (ui.mode === 'bike' && fw) BIKE.v = BIKE.v > vmax ? Math.max(vmax, BIKE.v - 3 * dt) : Math.min(vmax, BIKE.v + (fast ? 3.2 : 2.4) * dt);
   else BIKE.v = Math.max(0, BIKE.v - 0.7 * dt);
-  if (ui.mode === 'bike') BIKE.lat = clamp(BIKE.lat + side * 1.8 * dt, -BIKE.route.halfW, BIKE.route.halfW);
-  BIKE.s += BIKE.dir * BIKE.v * dt;
+  if (BIKE.route.free) {                                       // rute bebas: belok seperti mobil, tetap di dalam area, berhenti saat menabrak
+    const A = BIKE.route.area;
+    if (ui.mode === 'bike') BIKE.h = wrapAngle(BIKE.h - side * (1.2 + 1.6 / (1 + BIKE.v)) * dt);
+    const ox = BIKE.x, oz = BIKE.z; _cp.set(clamp(ox + Math.sin(BIKE.h) * BIKE.v * dt, A.x0, A.x1), 0, clamp(oz + Math.cos(BIKE.h) * BIKE.v * dt, A.z0, A.z1)); _cv.set(0, 0, 0);
+    resolveCollisions(_cp, _cv, CFG.radius);
+    const want = BIKE.v * dt, got = Math.hypot(_cp.x - ox, _cp.z - oz); if (want > 1e-4 && got < want * 0.5) BIKE.v *= 0.3;
+    BIKE.x = _cp.x; BIKE.z = _cp.z;
+  } else {
+    if (ui.mode === 'bike') BIKE.lat = clamp(BIKE.lat + side * 1.8 * dt, -BIKE.route.halfW, BIKE.route.halfW);
+    BIKE.s += BIKE.dir * BIKE.v * dt;
+  }
   bikePlace();
   const m = BIKE.mesh; for (const w of m.wheels) w.rotation.z -= BIKE.v * dt / m.R; m.crank.rotation.z -= BIKE.v * dt / 0.9;
   cam.yaw = wrapAngle(cam.yaw + wrapAngle(BIKE.h - cam.yaw) * damp(dt, 0.35)); cam.pitch = lerp(cam.pitch, 0.2, damp(dt, 0.5));
   const kmh = Math.round(BIKE.v * 3.6);
-  if (kmh !== BIKE.kmh && ui.mode === 'bike') { BIKE.kmh = kmh; $('vehHud').textContent = kmh + ' km/j · ' + BIKE.route.name + ' · W kayuh · S/Spasi rem (diam + S = putar balik) · A D geser · Shift cepat · M peta · E turun'; }
+  if (kmh !== BIKE.kmh && ui.mode === 'bike') { BIKE.kmh = kmh; $('vehHud').textContent = kmh + ' km/j · ' + BIKE.route.name + ' · W kayuh · S/Spasi rem (diam + S = putar balik) · A D ' + (BIKE.route.free ? 'belok' : 'geser') + ' · Shift cepat · M peta · E turun'; }
 }
 function bikeRider(dt, t) {                                 // pose pengendara: duduk di sadel, kaki mengayuh, tangan di setang
   const ch = player, f = [Math.sin(BIKE.h), Math.cos(BIKE.h)];
@@ -8595,7 +8632,7 @@ window.addEventListener('keydown', (e) => {
   if (ui.mode === 'settings') { if (e.code === 'Escape' || e.code === 'KeyP') closeSettings(); return; }
   if (ui.mode === 'book') { if (e.code === 'Escape') closeBook(); return; }
   if (ui.mode === 'drive') { keys.add(e.code); if (e.code === 'KeyE') exitCar(); else if (e.code === 'KeyM' && !e.shiftKey) openMap(); return; }     // mengemudi: E keluar
-  if (ui.mode === 'bike') { keys.add(e.code); if (e.code === 'KeyE') dismountBike(); else if (e.code === 'KeyM' && !e.shiftKey) openMap(); else if ((e.code === 'KeyS' || e.code === 'ArrowDown') && BIKE.v < 0.3) { BIKE.dir = -BIKE.dir; BIKE.v = 0; } return; }   // sepeda: E turun, S saat diam = putar balik
+  if (ui.mode === 'bike') { keys.add(e.code); if (e.code === 'KeyE') dismountBike(); else if (e.code === 'KeyM' && !e.shiftKey) openMap(); else if ((e.code === 'KeyS' || e.code === 'ArrowDown') && BIKE.v < 0.3) { if (BIKE.route && BIKE.route.free) BIKE.h = wrapAngle(BIKE.h + Math.PI); else BIKE.dir = -BIKE.dir; BIKE.v = 0; } return; }   // sepeda: E turun, S saat diam = putar balik
   if (ui.mode === 'ride') return rideKey(e.code);
   if (ui.mode === 'map') return mapKey(e.code);
   keys.add(e.code);
