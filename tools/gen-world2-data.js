@@ -226,7 +226,7 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
     { id: 'harbor', name: 'Stasiun Harbor', en: 'Harbor Station', side: 's', pos: 121 },
     { id: 'central', name: 'Stasiun Fluent Central', en: 'Fluent Central Station', side: 's', pos: 30, building: 'station' },
     { id: 'hunian', name: 'Stasiun Hunian Barat', en: 'West Residential Station', side: 'w', pos: 50 },
-    { id: 'kampus', name: 'Stasiun Kampus', en: 'Campus Station', side: 'w', pos: -60 } ], train: { cars: 3, speed_m_s: 15, call_speed_m_s: 40, ride_speed_m_s: 26, dwell_s: 8 } };
+    { id: 'kampus', name: 'Stasiun Kampus', en: 'Campus Station', side: 'w', pos: -46.6 } ], train: { cars: 3, speed_m_s: 15, call_speed_m_s: 40, ride_speed_m_s: 26, dwell_s: 8 } };
 }
 
 // ---------- 13. Fluent Mall tahap 1 (PLAN.md 7.4k): blok cadangan timur laut menjadi lahan mall ----------

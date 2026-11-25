@@ -34,18 +34,19 @@
     {
       "id": "jalan_utara",
       "name": "Jalur utara",
-      "x": 8.33,
+      "x": 33.33,
       "y": 225,
-      "w": 1066.67,
+      "w": 1041.67,
       "h": 33.33
     },
     {
       "id": "jalan_barat",
       "name": "Jalan barat",
-      "x": 8.33,
+      "x": 33.33,
       "y": 258.33,
-      "w": 41.67,
-      "h": 883.33
+      "w": 33.33,
+      "h": 883.33,
+      "note": "u 4..8 (masterplan u 1..6): digeser ke timur agar tidak menabrak tiang kereta layang di u 2,5 (revisi pengguna 25 Nov 2026)"
     },
     {
       "id": "jalan_timur",
@@ -58,9 +59,9 @@
     {
       "id": "jalan_selatan",
       "name": "Jalan selatan",
-      "x": 8.33,
+      "x": 33.33,
       "y": 1141.67,
-      "w": 1066.67,
+      "w": 1041.67,
       "h": 50
     },
     {

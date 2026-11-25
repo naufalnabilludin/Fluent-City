@@ -737,6 +737,7 @@ Sumber kebenaran: masterplan-kampus-v3.md (folder proyek), revisi di atas v2 (7.
 - Tahap 4 (sepeda): jalur sepeda hijau 1,2 m mengelilingi taman (u 36 dan u 74, v 54..120), dua pos sepeda (4 sepeda tiap pos) di u 36..41,5 dan u 68,5..74, v 123,5..127,5, memakai mekanik sepeda Grand Square (mountBike); sepeda bebas di seluruh kampus.
 - Tahap 5 (Language Academy): bangunan luar dan pintu masuk pindah ke kampus u 107..123 v 32..68 (kunci ruang `school`, interior, lift, tutor Jejak, NPC tetap). Keputusan (pengguna): lahan lama di kota menjadi taman kecil dengan bangku, pohon, dan papan "Language Academy pindah ke kampus".
 - Tahap 6: peta mini/penuh, CAMPUS_BLD, data tempat `school` (tiba, pintu, taksi), campus_layout.json tanpa label lama.
+- Revisi 1 (pengguna, 25 Nov 2026, setelah uji browser): jalan barat kampus u 4..8 (tabel u 1..6 menabrak tiang kereta layang di u 2,5); jalur utara dan jalan selatan mulai u 4. Language Academy u 109..123 (jarak 5 m dari Perpustakaan Kampus dan Student Center; badan dasar z 34..48). Kios Stasiun Kampus (kereta layang) pindah dari z -60 ke z -46,6 (u 6..10, v 146,5..151,5) karena menimpa jalan barat/selatan. Pohon dan lampu kota tidak ditanam di seluruh blok kampus.
 
 ### 7.4ae Semua jalan 2 lajur per arah, belokan bus/taksi mulus (24 Nov 2026)
 

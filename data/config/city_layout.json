@@ -459,10 +459,10 @@
      "x0": -70.7,
      "x1": -32.8,
      "z0": 33.9,
-     "z1": 50.1
+     "z1": 48.1
     },
     "extent": {
-     "x0": -88.71,
+     "x0": -86.71,
      "x1": -72.51,
      "z0": -163.81,
      "z1": -125.91
@@ -471,7 +471,7 @@
      "x": -78.61,
      "z": -127.61
     },
-    "note": "Kampus v3 (masterplan-kampus-v3.md, PLAN.md 7.4ag, 25 Nov 2026): Language Academy di dalam kampus, u 107..123, v 32..68, tinggi 12 m, pintu ke selatan. base_extent = jejak dasar dunia 2.0 (badan 36 m; dunia 1.0 tetap 13,5 m). Interior, lift, tutor Jejak, NPC tidak berubah. Pose lama: blk_west_res_a x -178..-161,8 z -17,4..-2 (kini taman kecil)."
+    "note": "Kampus v3 (masterplan-kampus-v3.md, PLAN.md 7.4ag, 25 Nov 2026): Language Academy di dalam kampus, u 109..123, v 32..68 (revisi pengguna: jarak 5 m dari Perpustakaan Kampus dan Student Center; masterplan u 107), tinggi 12 m, pintu ke selatan. base_extent = jejak dasar dunia 2.0 (badan 36 m; dunia 1.0 tetap 13,5 m). Interior, lift, tutor Jejak, NPC tidak berubah. Pose lama: blk_west_res_a x -178..-161,8 z -17,4..-2 (kini taman kecil)."
    }
   },
   {
@@ -3740,7 +3740,7 @@
      "name": "Stasiun Kampus",
      "en": "Campus Station",
      "side": "w",
-     "pos": -60
+     "pos": -46.6
     }
    ],
    "train": {
