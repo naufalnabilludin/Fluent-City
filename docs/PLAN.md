@@ -726,14 +726,15 @@ Sumber kebenaran: masterplan-kampus-v2.md (folder proyek). Blok blk_campus dipak
 - Tahap 2: enam gedung jurusan 34 x 16 m (tinggi 13 m, pintu menghadap sumbu tengah) dan Rektorat 38 x 20 m (tinggi 14 m, pintu ke selatan).
 - Tahap 3: Taman Tengah dengan setapak dan dua gazebo, Plaza Utama dengan air mancur dan tiang bendera, jalur pejalan kaki, gerbang, parkir.
 - Penyimpangan dari tabel karena pedestrian spine kota di z -37,5 (v 158,1): gerbang di v 150,5..154,5 (tabel 156..160) dan parkir mobil/motor di v 144..155 (tabel 146..160); area kampus di data berhenti di v 155 agar spine tetap di luar area kampus.
-### 7.4ah Student Dormitory A, Tahap 1 (25 Nov 2026)
+### 7.4ah Student Dormitory A, Tahap 1-2 (25 Nov 2026)
 
-Sumber: rancangan-asrama-a.md (folder proyek). Hanya Tahap 1. Semua teks di dalam game bahasa Inggris.
+Sumber: rancangan-asrama-a.md (folder proyek). Semua teks di dalam game bahasa Inggris.
 - Eksterior: Asrama A (u 10..21,5 v 32..52) bisa dimasuki dari pintu muka selatan (ke jalur depan asrama v 52..55); papan "segera dibuka" hanya dihapus untuk Asrama A. Asrama B tetap terkunci.
 - Interior pola apartemen: satu ruang jauh per lantai (x 9000 + (lantai-1) x 60, kunci dorm_a, dorm_a_f2..f4), lift pilih lantai ke 4 lantai, tangga (panel lantai yang sama, hanya lantai bersebelahan). Inti lift/tangga di ujung timur.
-- Lantai 1: Lobby + Reception (meja resepsionis, rak kunci, bangku, papan Directory), Cafeteria (meja kasir, mesin kasir, papan menu, 4 meja makan), Common Room (TV, 2 sofa, meja kopi, Notice Board).
-- Lantai 2-4: lorong tengah kosong (kamar menyusul di Tahap 2), papan "Rooms opening soon".
-- Belum: kamar, Shared Kitchen, NPC dan dialog (Tahap 2-5).
+- Lantai 1 (Tahap 1): Lobby + Reception (meja resepsionis, rak kunci, bangku, papan Directory), Cafeteria (meja kasir, mesin kasir, papan menu, 4 meja makan), Common Room (TV, 2 sofa, meja kopi, Notice Board).
+- Lantai 2 (Tahap 2): Shared Kitchen di ujung barat (kompor, kulkas, wastafel, meja makan bersama), lorong dengan 6 pintu kamar (201-206, papan nama dua penghuni tiap pintu). Room 202 bisa dimasuki (ruang jauh tersendiri x 9300: bunk bed, 2 meja belajar + kursi, lemari, rak buku kecil, jendela); 201/203-206 terkunci.
+- Lantai 3-4: masih kerangka (lorong kosong, papan "Rooms opening soon"); kamar 302/402, Prayer Room, Study Room, Mini Library menyusul di Tahap 4.
+- Belum: NPC dan dialog (Tahap 3), lantai 3-4 isi (Tahap 4), Asrama B (Tahap 5).
 
 ### 7.4ag Tata letak kampus v3 (25 Nov 2026)
 

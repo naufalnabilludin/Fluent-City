@@ -3385,17 +3385,18 @@ const CAMPUS_PATHS = [[57, 61, 49, 127], [50, 64, 49, 54],          // sumbu ten
   [34, 76, 135, 137],                                                // Plaza Utama -> jalan selatan
   [101, 124, 70, 73], [101, 104, 73, 80]];                           // depan pintu Language Academy -> jalan timur dan penghubung gedung jurusan timur
 // ---------- Student Dormitory A (rancangan-asrama-a.md, Tahap 1): 4 lantai, pola apartemen (satu ruang jauh per lantai, lift pilih lantai) + tangga ----------
-// Lantai 1: Lobby + Reception, Cafeteria, Common Room. Lantai 2-4: lorong kosong + inti lift/tangga (kamar menyusul di Tahap 2). Semua teks di dalam game bahasa Inggris.
+// Lantai 1: Lobby + Reception, Cafeteria, Common Room. Lantai 2: lorong, Shared Kitchen, 6 pintu kamar (Room 202 bisa dimasuki, Tahap 2). Lantai 3-4: lorong kosong + inti lift/tangga (kamar menyusul). Semua teks di dalam game bahasa Inggris.
 // Denah lokal tiap lantai: x -14..14, z -6..6; inti lift/tangga di ujung timur (tangga x 10,5..14 z -6..-0,6, pintu lift di dinding timur z 2,5).
 const DORM_NAME = 'Student Dormitory A';
 const DORM_FLOORS = [
   { floor: 1, name: '1F · Lobby & Cafeteria', built: true, note: 'Reception · Cafeteria · Common Room' },
-  { floor: 2, name: '2F · Rooms', built: true, note: 'Rooms opening soon' },
+  { floor: 2, name: '2F · Rooms & Kitchen', built: true, note: 'Shared Kitchen · Room 202' },
   { floor: 3, name: '3F · Rooms', built: true, note: 'Rooms opening soon' },
   { floor: 4, name: '4F · Rooms', built: true, note: 'Rooms opening soon' },
 ];
 const dormX = (f) => 9000 + (f - 1) * 60, dormKey = (f) => (f === 1 ? 'dorm_a' : 'dorm_a_f' + f);
 const dormArrive = (f, stairs) => (stairs ? [dormX(f) + 12.25, 0.9, 0] : [dormX(f) + 12.9, 2.5, -Math.PI / 2]);
+const ROOM202_X = 9300;                                        // Room 202 (2 orang): ruang jauh tersendiri, dimasuki dari pintu kamar lantai 2
 function buildDormA(ox, oz) {                                  // ox, oz: titik pintu luar di muka selatan gedung
   const WALL = [0xf3ead8, 0xe9e2f0, 0xe6ecdf, 0xece6f2], FLOOR = [0xc8a27a, 0xb89b7a, 0xa8b9a0, 0xb0a3c4], H = 3.6, PART = 0xf7f1e6;
   const wall = (X, x0, x1, z0, z1) => campusPartition(X + x0, X + x1, z0, z1, H, PART);
@@ -3415,7 +3416,43 @@ function buildDormA(ox, oz) {                                  // ox, oz: titik 
     aptLiftDoorEast(X + 13.98, 2.5); marker(X + 13.2, 3.2, 2.5);
     interiorBoards.push({ place: key, x: X + 13.4, z: 2.5, label: 'Press E to call the lift', kind: 'lift', dorm: true, floor: f, range: 2.4, any: true });
     plaque(f + 'F', 0.9, 0.5, X + 13.95, 3.1, 4.4, -Math.PI / 2, '#1F2A44', '#FFD166');
-    if (f > 1) {                                             // --- lantai 2-4: lorong tengah kosong (dinding kamar menyusul) ---
+    if (f === 2) {                                           // --- lantai 2: Shared Kitchen (barat) + lorong + 6 pintu kamar (utara/selatan), Room 202 bisa dimasuki ---
+      wall(X, -8.1, -7.9, -6, 1);                             // sekat Shared Kitchen | lorong, bukaan di z 1..6
+      flat(24, 3.4, PAL.teal, X - 2, 0.02, 0);
+      plaque('2F · Rooms & Kitchen', 3.2, 0.5, X - 13.95, 2.6, 0, Math.PI / 2, '#1F2A44', '#FFD166');
+      plaque('Shared Kitchen · Rooms 201-206', 2.8, 0.4, X - 13.95, 1.9, 0, Math.PI / 2, '#5B3D96', '#FFF8EE');
+      // --- Shared Kitchen: kompor + wastafel + kulkas di dinding utara, meja makan bersama di tengah ---
+      plaque('Shared Kitchen', 2.4, 0.42, X - 11, 2.95, -5.97, 0, '#2A9D8F', '#FFF8EE');
+      box(2.2, 0.9, 0.7, 0x8a6a55, X - 12.6, 0.45, -4.6); box(2.2, 0.06, 0.7, 0xe8eef5, X - 12.6, 0.93, -4.6); addBoxCol(X - 13.8, X - 11.4, -5.0, -4.2);
+      for (let i = 0; i < 3; i++) box(0.3, 0.03, 0.3, 0x2b2b2b, X - 13.2 + i * 0.6, 0.97, -4.6);       // tungku (3 kompor)
+      box(1.0, 1.3, 0.7, 0xd8d8d8, X - 10.6, 0.65, -4.6); box(0.9, 0.04, 0.6, 0xaab4c0, X - 10.6, 1.33, -4.6); addBoxCol(X - 11.1, X - 10.1, -5.0, -4.2);   // kulkas
+      plaque('Fridge', 0.8, 0.2, X - 10.6, 1.5, -4.25, 0, '#1F2A44', '#FFF8EE');
+      box(1.0, 0.85, 0.6, 0xe8eef5, X - 9.3, 0.425, -4.6); box(0.6, 0.12, 0.45, 0xaab4c0, X - 9.3, 0.86, -4.6); addBoxCol(X - 9.8, X - 8.8, -5.0, -4.2);   // wastafel
+      flat(3.0, 2.0, 0xe6dfd0, X - 10.5, 0.02, -1.2);
+      box(2.2, 0.76, 1.1, 0x8a6a55, X - 10.5, 0.38, -1.2); addBoxCol(X - 11.6, X - 9.4, -1.75, -0.65);
+      for (const [dx, dz] of [[-0.85, -0.65], [0.85, -0.65], [-0.85, 0.65], [0.85, 0.65]]) { box(0.45, 0.45, 0.45, PAL.coral, X - 10.5 + dx, 0.225, -1.2 + dz); addCircleCol(X - 10.5 + dx, -1.2 + dz, 0.28); }
+      addExtra(X - 9.4, -0.65, Math.PI / 2, mallLook(243)); addExtra(X - 11.7, 0.65, -Math.PI / 2, mallLook(244));
+      // --- 6 pintu kamar: selatan (z 6) Room 201/203/205, utara (z -6) Room 202/204/206; dua nama penghuni di tiap papan ---
+      const RD = [[-5, 1, '201', 'Andi & Bagus', false], [-5, -1, '202', 'Kevin & Candra', true],
+        [1, 1, '203', 'Deni & Eko', false], [1, -1, '204', 'Farhan & Gilang', false],
+        [7, 1, '205', 'Hadi & Ivan', false], [7, -1, '206', 'Joko & Krisna', false]];
+      for (const [dx, side, no, names, enter] of RD) {
+        const zf = side * 5.96, zi = side * 5.92, zp = side * 5.9, ry = side > 0 ? Math.PI : 0;
+        box(1.4, 2.5, 0.08, PAL.navy, X + dx, 1.25, zf); box(1.14, 2.3, 0.1, enter ? PAL.coral : 0x8a6a55, X + dx, 1.17, zi);
+        plaque('Room ' + no, 1.1, 0.3, X + dx, 2.65, zp, ry, '#1F2A44', '#FFD166');
+        plaque(names, 1.2, 0.22, X + dx, 2.3, zp, ry, '#5B3D96', '#FFF8EE');
+        if (!enter) interiorBoards.push({ place: key, x: X + dx, z: side * 5.3, label: 'Room ' + no + ' · Press E', kind: 'locked', msg: 'Room ' + no + ' (' + names + ') · Locked', range: 1.9 });
+        else {
+          interiorDoors.push({ id: 'dorm_a_202_in', x: X + dx, z: side * 5.3, label: 'Press E to enter Room 202', inside: 'dorm_room_202', to: [ROOM202_X, -1.4, Math.PI] },
+            { id: 'dorm_a_202_out', x: ROOM202_X, z: -2.3, label: 'Press E to go outside', inside: null, to: [X + dx, side * 4.6, 0] });
+          marker(X + dx, 2.4, side * 5.3);
+        }
+      }
+      planter(X - 13.2, -1.3, PAL.mint); planter(X + 8.8, 1.3, PAL.yellow);
+      buildDormRoom202();
+      continue;
+    }
+    if (f > 2) {                                             // --- lantai 3-4: lorong tengah kosong (dinding kamar menyusul) ---
       wall(X, -14, 10, -2.1, -1.9); wall(X, -14, 10, 1.9, 2.1);
       flat(24, 3.4, [PAL.teal, PAL.lavender, PAL.coral][f - 2], X - 2, 0.02, 0);
       plaque(DORM_FLOORS[f - 1].name, 3.2, 0.5, X - 13.95, 2.6, 0, Math.PI / 2, '#1F2A44', '#FFD166');
@@ -3439,7 +3476,7 @@ function buildDormA(ox, oz) {                                  // ox, oz: titik 
     plaque('Keys', 0.7, 0.2, X - 2.8, 2.45, -5.9, 0, '#1F2A44', '#FFF8EE');
     for (const sx of [-3.4, 3.4]) { box(2.0, 0.45, 0.8, PAL.coral, X + sx, 0.225, 4.6); box(2.0, 0.5, 0.18, 0xe2664f, X + sx, 0.7, 5.05); addBoxCol(X + sx - 1.0, X + sx + 1.0, 4.2, 5.15); }
     box(0.08, 1.3, 1.5, PAL.navy, X - 4.86, 1.6, -0.1); plaque('Directory', 1.2, 0.26, X - 4.81, 2.45, -0.1, Math.PI / 2, '#1F2A44', '#FFD166');
-    for (const [i, s] of ['1F  Lobby · Cafeteria · Common Room', '2F  Rooms (opening soon)', '3F  Rooms (opening soon)', '4F  Rooms (opening soon)'].entries()) plaque(s, 1.35, 0.2, X - 4.81, 2.1 - i * 0.26, -0.1, Math.PI / 2, '#FFF8EE', '#1F2A44');
+    for (const [i, s] of ['1F  Lobby · Cafeteria · Common Room', '2F  Shared Kitchen · Room 202', '3F  Rooms (opening soon)', '4F  Rooms (opening soon)'].entries()) plaque(s, 1.35, 0.2, X - 4.81, 2.1 - i * 0.26, -0.1, Math.PI / 2, '#FFF8EE', '#1F2A44');
     interiorBoards.push({ place: 'dorm_a', x: X - 4.4, z: -0.1, label: 'Press E to read the directory', kind: 'locked', msg: 'Student Dormitory A · 1F Lobby, Reception, Cafeteria, Common Room · 2F-4F Rooms (opening soon). Lift and stairs are at the east end.', range: 1.8, any: true });
     planter(X - 4.3, -5.3, PAL.mint); planter(X + 4.3, -5.3, PAL.yellow);
     // Cafeteria: kasir di dinding utara (meja kasir + mesin kasir + papan menu), empat meja makan bundar
@@ -3467,7 +3504,42 @@ function buildDormA(ox, oz) {                                  // ox, oz: titik 
     const din = interiorDoors.find((d) => d.id === 'dorm_a_in'), dout = interiorDoors.find((d) => d.id === 'dorm_a_out');
     delete din.place; din.label = 'Press E to enter ' + DORM_NAME; din.campusName = DORM_NAME; dout.label = 'Press E to go outside';
   }
-  console.log('[Lingo District] ' + DORM_NAME + ': 4 lantai (lobi, kafetaria, ruang bersama; lantai 2-4 lorong), lift + tangga');
+  console.log('[Lingo District] ' + DORM_NAME + ': 4 lantai (lobi, kafetaria, ruang bersama; lantai 2 Shared Kitchen + Room 202; lantai 3-4 lorong), lift + tangga');
+}
+// Room 202 (2 orang, Tahap 2): ruang jauh tersendiri, dimasuki dari pintu kamar lantai 2. Bunk bed, 2 meja belajar + kursi, lemari, rak buku kecil, jendela.
+function buildDormRoom202() {
+  const X = ROOM202_X, H = 3.0, WALL = 0xeef0e8, FLOOR = 0xd8c7a8;
+  INTERIOR.dorm_room_202 = { x: X, z: 0 }; PLACE_NAME_EXTRA.dorm_room_202 = DORM_NAME + ' · Room 202';
+  roomShell(X - 4, X + 4, -3, 3, H, WALL, FLOOR);
+  roomLight(X, H - 0.4, 0);
+  // bunk bed (dinding barat)
+  box(1.0, 0.5, 2.2, PAL.lavender, X - 3.3, 0.25, -0.9); box(1.0, 0.12, 2.2, PAL.cream, X - 3.3, 0.52, -0.9);
+  box(1.0, 0.5, 2.2, PAL.lavender, X - 3.3, 1.5, -0.9); box(1.0, 0.12, 2.2, PAL.cream, X - 3.3, 1.77, -0.9);
+  for (const dz of [-1.9, 0.1]) box(0.08, 2.0, 0.08, 0x8a6a55, X - 3.75, 1.0, -0.9 + dz);
+  box(0.3, 1.6, 0.35, 0x8a6a55, X - 2.75, 0.8, -1.8);                                          // tangga bunk kecil
+  addBoxCol(X - 3.85, X - 2.75, -2.05, 0.25);
+  // 2 meja belajar + kursi (dinding timur)
+  for (const z of [-1.4, 1.4]) {
+    box(1.1, 0.74, 0.6, 0x8a6a55, X + 3.2, 0.37, z); box(0.5, 0.5, 0.5, PAL.teal, X + 2.5, 0.25, z);
+    box(0.08, 0.4, 0.5, 0x5b4a3c, X + 3.73, 0.94, z);                                          // rak kecil di atas meja
+    addBoxCol(X + 2.65, X + 3.75, z - 0.35, z + 0.35);
+  }
+  // lemari (dinding selatan lokal, dekat pintu)
+  box(1.6, 2.0, 0.5, 0x6b4a32, X - 1.0, 1.0, -2.7); box(0.04, 1.8, 0.02, 0x3a2a1c, X - 1.0, 1.0, -2.46);
+  addBoxCol(X - 1.8, X - 0.2, -2.95, -2.45);
+  // rak buku kecil
+  box(0.4, 1.4, 0.9, 0x8a6a55, X + 2.8, 0.7, 2.4); for (const y of [0.4, 0.8, 1.2]) box(0.42, 0.03, 0.92, 0x6b4a32, X + 2.8, y, 2.4);
+  addBoxCol(X + 2.6, X + 3.0, 1.95, 2.85);
+  // jendela (dinding utara lokal, berhadapan dengan pintu)
+  box(1.6, 1.0, 0.06, PAL.sky, X, 1.6, 2.97, null, GLOW_SKY);
+  box(1.76, 1.16, 0.1, PAL.navy, X, 1.6, 2.98).castShadow = false;
+  // pintu keluar (dinding selatan lokal)
+  box(1.4, 2.5, 0.08, PAL.navy, X, 1.25, -2.96); box(1.14, 2.3, 0.1, PAL.coral, X, 1.17, -2.92);
+  plaque('Room 202', 1.0, 0.3, X, 2.65, -2.9, 0, '#1F2A44', '#FFD166');
+  plaque('EXIT', 0.7, 0.22, X, 2.3, -2.9, 0, '#E63946', '#FFF8EE');
+  marker(X, 2.8, -2.3);
+  addExtra(X - 2.0, -1.4, Math.PI / 2, mallLook(245)); addExtra(X + 0.4, 0.6, 0, mallLook(246));   // Kevin & teman sekamar (dekoratif; dialog di Tahap 3)
+  console.log('[Lingo District] ' + DORM_NAME + ' · Room 202: bunk bed, 2 meja belajar, lemari, rak buku');
 }
 function buildCampusExpansion() {
   const B = (u0, u1, v0, v1, h, color, name, face, trim, open) => {   // open(x, z): gedung bisa dimasuki (tanpa papan 'segera dibuka')
