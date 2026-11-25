@@ -17,35 +17,68 @@
   "area": {
     "x": 0.92,
     "y": 0.92,
-    "w": 1033.33,
-    "h": 1290.75
+    "w": 1079.83,
+    "h": 1292.42
   },
   "gate": {
     "name": "Fluent University",
-    "x": 466.67,
-    "y": 1254.17,
-    "w": 150,
-    "h": 33.33,
+    "x": 370.83,
+    "y": 1241.67,
+    "w": 175,
+    "h": 50,
     "pillars": 2,
     "faces": "south",
     "entry_direction": "north"
   },
   "roads": [
     {
-      "id": "gate_link",
-      "name": "Jalan gerbang",
-      "x": 500,
-      "y": 1204.17,
-      "w": 83.33,
-      "h": 87.5
+      "id": "jalan_utara",
+      "name": "Jalur utara",
+      "x": 8.33,
+      "y": 225,
+      "w": 1066.67,
+      "h": 33.33
     },
     {
-      "id": "parking_way",
-      "name": "Jalan parkir",
-      "x": 400,
-      "y": 1204.17,
-      "w": 283.33,
-      "h": 45.83
+      "id": "jalan_barat",
+      "name": "Jalan barat",
+      "x": 8.33,
+      "y": 258.33,
+      "w": 41.67,
+      "h": 883.33
+    },
+    {
+      "id": "jalan_timur",
+      "name": "Jalan timur",
+      "x": 1033.33,
+      "y": 258.33,
+      "w": 41.67,
+      "h": 883.33
+    },
+    {
+      "id": "jalan_selatan",
+      "name": "Jalan selatan",
+      "x": 8.33,
+      "y": 1141.67,
+      "w": 1066.67,
+      "h": 50
+    },
+    {
+      "id": "gate_link",
+      "name": "Jalan masuk gerbang",
+      "lanes": 2,
+      "x": 416.67,
+      "y": 1191.67,
+      "w": 83.33,
+      "h": 164.33
+    },
+    {
+      "id": "parkir_masuk",
+      "name": "Jalan masuk parkir",
+      "x": 1025,
+      "y": 666.67,
+      "w": 8.33,
+      "h": 150
     }
   ],
   "link_to_city": {
@@ -117,19 +150,11 @@
       "id": "parkir_mobil",
       "name": "Parkir Mobil",
       "type": "parking_car",
-      "x": 50,
-      "y": 1200,
-      "w": 350,
-      "h": 83.33
-    },
-    {
-      "id": "parkir_motor",
-      "name": "Parkir Motor",
-      "type": "parking_motor",
-      "x": 683.33,
-      "y": 1200,
-      "w": 350,
-      "h": 83.33
+      "x": 891.67,
+      "y": 616.67,
+      "w": 133.33,
+      "h": 250,
+      "note": "Kampus v3: satu parkir mobil di timur Ekonomi dan Ilmu Budaya, masuk dari tepi barat jalan timur (u 123..124, v 80..98)"
     }
   ],
   "faculty_slots": [
@@ -254,5 +279,21 @@
       }
     }
   ],
-  "honor_source": "kampus_dosen_dan_papan_penghormatan.md, tabel bagian 1 (17 Nov 2026). Teks dipakai apa adanya; catatan penulis untuk Emil Salim (\"Masih hidup per 2026...\") tidak ditulis di papan."
+  "honor_source": "kampus_dosen_dan_papan_penghormatan.md, tabel bagian 1 (17 Nov 2026). Teks dipakai apa adanya; catatan penulis untuk Emil Salim (\"Masih hidup per 2026...\") tidak ditulis di papan.",
+  "sidewalks": [
+    {
+      "id": "trotoar_barat",
+      "x": 391.67,
+      "y": 1191.67,
+      "w": 25,
+      "h": 164.33
+    },
+    {
+      "id": "trotoar_timur",
+      "x": 500,
+      "y": 1191.67,
+      "w": 25,
+      "h": 164.33
+    }
+  ]
 }

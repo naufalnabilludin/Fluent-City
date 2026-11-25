@@ -31,6 +31,8 @@ const CLEAR = 2.2, CLEAR_TIGHT = 0.6;                              // gedung ber
 const clearOf = (b) => (b.target.setback_m < 2 ? CLEAR_TIGHT : CLEAR);
 for (const b of L.buildings) if (b.target && b.target.extent) { const e = b.target.extent, c = clearOf(b); obst.push([e.x0 - c, e.x1 + c, e.z0 - c, e.z1 + c, b.id]); }
 const ca = L.campus.target.area; obst.push([ca.x0 - 0.5, ca.x1 + 0.5, ca.z0 - 0.5, ca.z1 + 0.5, 'campus']);
+// Grand Square: spine dari kampus menyusuri tepi barat taman (x -49,5) di luar lintasan jogging (6 m dari tepi); bagian dalam sisi barat taman tertutup
+{ const pk = NET.blocks.find((b) => b.id === 'blk_central_park').world; obst.push([pk.x0 + 3.2, -9, pk.z0 + 3.2, pk.z1 - 3.2, 'taman_barat'], [pk.x0 + 3.2, pk.x0 + 10, -133, pk.z0 + 3.2, 'spine_lurus']); }   // spine_lurus: tetap di x -49,5 sampai belakang City Hall
 // tanggul rel: seluruh lebar kecuali celah terowongan pejalan kaki (jalan kendaraan tidak untuk spine)
 const ped = rail.tunnels.find((t) => t.kind === 'pedestrian');
 obst.push([-211, ped.x - ped.width_m / 2 + 0.8, railZ0 - 0.5, railZ1 + 0.5, 'rel']);
@@ -90,7 +92,7 @@ function front(id, dist = 3.2) {                                      // titik d
   for (let k = 0; k < 200; k++) { if (x < e.x0 - CLEAR || x > e.x1 + CLEAR || z < e.z0 - CLEAR || z > e.z1 + CLEAR) break; x += f[0] * 0.5; z += f[1] * 0.5; }
   return [x + f[0] * dist, z + f[1] * dist];
 }
-const cg = (() => { const t = L.campus.target, s = CAMPUS.world.scale, g = CAMPUS.gate; return [t.origin_x + (g.x + g.w / 2) * s, t.area.z1 + 1.6]; })();
+const cg = (() => { const t = L.campus.target, tr = (CAMPUS.sidewalks || []).find((q) => q.id === 'trotoar_timur'), s = CAMPUS.world.scale; return tr ? [t.origin_x + (tr.x + tr.w / 2) * s, t.area.z1 + 1.0] : [t.origin_x + (CAMPUS.gate.x + CAMPUS.gate.w / 2) * s, t.area.z1 + 1.6]; })();   // kampus v3: trotoar timur jalan masuk gerbang
 const plazaC = (id) => { const p = plazas.find((q) => q[4] === id); return [(p[0] + p[1]) / 2, (p[2] + p[3]) / 2]; };
 const snap = (v) => Math.floor(v) + 0.5;                            // pusat sel grid
 const sn = (p) => [snap(p[0]), snap(p[1])];
@@ -113,7 +115,7 @@ function leg(a, b, via) {
   for (const p of pts.slice(1, -1)) cost[idx(Math.floor(p[0] - X0), Math.floor(p[1] - X0))] += 30;   // jangan menapak ulang jalur yang sudah dipakai
   return pts;
 }
-const legs = [[0, 1], [1, 2, [[18.5, -110.5], [18.5, -85.5]]], [2, 3], [3, 4], [4, 5]];   // 7.4ac: spine tetap menyeberang Jalan Akademi di x 18,5 (jalan kini boulevard 14 m)
+const legs = [[0, 1, [[-49.5, -55.5], [-49.5, -133.5]]], [1, 2, [[18.5, -110.5], [18.5, -85.5]]], [2, 3], [3, 4], [4, 5]];   // 7.4ac: spine tetap menyeberang Jalan Akademi di x 18,5 (jalan kini boulevard 14 m); 7.4ag: dari gerbang kampus lewat tepi barat Grand Square
 const nodeIdx = [];
 for (const [a, b, via] of legs) { const p = leg(nodes[a].at, nodes[b].at, via); if (!poly.length) nodeIdx.push(0); poly = poly.length ? poly.concat(p.slice(1)) : p; nodeIdx.push(poly.length - 1); }
 // sederhanakan: buang titik segaris
