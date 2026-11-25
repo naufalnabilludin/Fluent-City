@@ -726,6 +726,17 @@ Sumber kebenaran: masterplan-kampus-v2.md (folder proyek). Blok blk_campus dipak
 - Tahap 2: enam gedung jurusan 34 x 16 m (tinggi 13 m, pintu menghadap sumbu tengah) dan Rektorat 38 x 20 m (tinggi 14 m, pintu ke selatan).
 - Tahap 3: Taman Tengah dengan setapak dan dua gazebo, Plaza Utama dengan air mancur dan tiang bendera, jalur pejalan kaki, gerbang, parkir.
 - Penyimpangan dari tabel karena pedestrian spine kota di z -37,5 (v 158,1): gerbang di v 150,5..154,5 (tabel 156..160) dan parkir mobil/motor di v 144..155 (tabel 146..160); area kampus di data berhenti di v 155 agar spine tetap di luar area kampus.
+### 7.4ag Tata letak kampus v3 (25 Nov 2026)
+
+Sumber kebenaran: masterplan-kampus-v3.md (folder proyek), revisi di atas v2 (7.4af). Kerangka lokal sama: u = x + 195,61, v = z + 195,61. Interior (x 1400+) tidak diubah; hanya bangunan luar, pintu luar, jalan, jalur, peta.
+- Tahap 1 (bangunan): lapangan sepak bola u 10..66 v 3..26, Gedung Olahraga u 74..122 v 3..26, Asrama A/B u 10..21,5 / 23,5..35 v 32..52, Rektorat u 40..70 v 33..49 (pintu ke selatan), Perpustakaan Kampus u 76..104 v 32..41, Student Center u 76..104 v 45..54, enam gedung jurusan 25 x 14 m (barat u 9..34, timur u 76..101; v 60..74 / 82..96 / 104..118), Taman Tengah u 38..72 v 54..118, Plaza Utama u 34..76 v 122..135. Taman kecil v2 dihapus.
+- Tahap 2 (jalan): jalan keliling dalam kampus (barat u 1..6, timur u 124..129, utara v 27..31, selatan v 137..143), jalan masuk gerbang u 50..60 v 143..163 dua lajur dengan trotoar, gerbang u 44,5..65,5 v 149..155, satu parkir mobil u 107..123 v 74..104 (masuk dari jalan timur). Parkir motor dan parkir/lahan hijau sisi gerbang dihapus. Area kampus = seluruh blok.
+- Keputusan (pengguna, 25 Nov 2026): pedestrian spine kota keluar dari blok kampus. Node "Gerbang Kampus" di trotoar timur jalan masuk gerbang; generator mencari jalur baru lewat blok tetangga (kampus seluruhnya rintangan).
+- Tahap 3 (jalur): sumbu tengah u 57..61 v 49..127, jalur samping taman u 34..38 / 72..76, penghubung antar gedung jurusan v 76..80 / 98..102, setapak asrama u 21,5..23,5 v 52..60; Taman Tengah dengan air mancur di u 55 v 86; pohon dan mahasiswa hiasan mengikuti zona baru.
+- Tahap 4 (sepeda): jalur sepeda hijau 1,2 m mengelilingi taman (u 36 dan u 74, v 54..120), dua pos sepeda (4 sepeda tiap pos) di u 36..41,5 dan u 68,5..74, v 123,5..127,5, memakai mekanik sepeda Grand Square (mountBike); sepeda bebas di seluruh kampus.
+- Tahap 5 (Language Academy): bangunan luar dan pintu masuk pindah ke kampus u 107..123 v 32..68 (kunci ruang `school`, interior, lift, tutor Jejak, NPC tetap). Keputusan (pengguna): lahan lama di kota menjadi taman kecil dengan bangku, pohon, dan papan "Language Academy pindah ke kampus".
+- Tahap 6: peta mini/penuh, CAMPUS_BLD, data tempat `school` (tiba, pintu, taksi), campus_layout.json tanpa label lama.
+
 ### 7.4ae Semua jalan 2 lajur per arah, belokan bus/taksi mulus (24 Nov 2026)
 
 - Kelas collector dan local: lebar 12 m, 2 lajur per arah (lajur 3 m), lane_offset 4,5 (lajur luar). Boulevard tetap 14 m dengan median, lane_offset 5,4 (lajur luar). Garis pemisah lajur putus-putus di kedua arah.

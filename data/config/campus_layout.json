@@ -2,7 +2,7 @@
   "campus_id": "fluent_university",
   "name": "Fluent University",
   "stage": 2,
-  "note": "Kawasan kampus (Tahap 1: kerangka, fase-kampus-tahap1.md; Tahap 2: interior, kosakata, dosen, papan penghormatan). Bukan tempat ke-21. Tujuh gedung bisa dimasuki: enam jurusan + Rektorat. Koordinat dalam ruang SVG denah 680 x 740 (denah_kampus_humaniora_v5); konversi ke dunia game lewat 'world'. Setelah mengubah file ini jalankan: node tools/sync-dialog.js Kampus v2 (25 Nov 2026): tata letak mengikuti masterplan-kampus-v2.md.",
+  "note": "Kawasan kampus (Tahap 1: kerangka, fase-kampus-tahap1.md; Tahap 2: interior, kosakata, dosen, papan penghormatan). Bukan tempat ke-21. Tujuh gedung bisa dimasuki: enam jurusan + Rektorat. Koordinat dalam ruang SVG denah 680 x 740 (denah_kampus_humaniora_v5); konversi ke dunia game lewat 'world'. Setelah mengubah file ini jalankan: node tools/sync-dialog.js Kampus v3 (25 Nov 2026): tata letak mengikuti masterplan-kampus-v3.md.",
   "world": {
     "svg_size": [
       1034.25,
@@ -68,10 +68,10 @@
       "id": "rektorat",
       "name": "Rektorat",
       "type": "building",
-      "x": 383.33,
-      "y": 866.67,
-      "w": 316.67,
-      "h": 166.67,
+      "x": 333.33,
+      "y": 275,
+      "w": 250,
+      "h": 133.33,
       "enterable": true,
       "vocab_place": "rectorate",
       "npcs": [
@@ -87,19 +87,19 @@
       "id": "plaza",
       "name": "Plaza Utama",
       "type": "plaza",
-      "x": 350,
-      "y": 1066.67,
-      "w": 383.33,
-      "h": 133.33
+      "x": 283.33,
+      "y": 1016.67,
+      "w": 350,
+      "h": 108.33
     },
     {
       "id": "lapangan",
       "name": "Lapangan Sepak Bola",
       "type": "field",
-      "x": 425,
-      "y": 91.67,
-      "w": 366.67,
-      "h": 220.83,
+      "x": 83.33,
+      "y": 25,
+      "w": 466.67,
+      "h": 191.67,
       "note": "Kampus v2: rumput lapangan sepak bola di zona Sports (tribun di utara digambar di buildCampusExpansion)"
     },
     {
@@ -107,11 +107,11 @@
       "name": "Taman Tengah",
       "type": "garden",
       "shape": "ellipse",
-      "cx": 541.67,
-      "cy": 658.33,
-      "rx": 158.33,
-      "ry": 141.67,
-      "note": "Kampus v2: persegi u 46..84, v 62..96 (elips ini = batasnya) dengan setapak dan dua gazebo"
+      "cx": 458.33,
+      "cy": 716.67,
+      "rx": 141.67,
+      "ry": 266.67,
+      "note": "Kampus v3: persegi u 38..72, v 54..118 (elips ini = batasnya), air mancur di u 55, v 86"
     },
     {
       "id": "parkir_mobil",
@@ -139,10 +139,10 @@
       "faculty": "Jurusan Komunikasi",
       "side": "west",
       "position": {
-        "x": 66.67,
-        "y": 516.67,
-        "w": 283.33,
-        "h": 133.33
+        "x": 75,
+        "y": 500,
+        "w": 208.33,
+        "h": 116.67
       },
       "status": "open",
       "unlock_phase": 2,
@@ -159,10 +159,10 @@
       "faculty": "Jurusan Psikologi",
       "side": "west",
       "position": {
-        "x": 66.67,
-        "y": 700,
-        "w": 283.33,
-        "h": 133.33
+        "x": 75,
+        "y": 683.33,
+        "w": 208.33,
+        "h": 116.67
       },
       "status": "open",
       "unlock_phase": 2,
@@ -179,10 +179,10 @@
       "faculty": "Jurusan Antropologi",
       "side": "west",
       "position": {
-        "x": 66.67,
-        "y": 883.33,
-        "w": 283.33,
-        "h": 133.33
+        "x": 75,
+        "y": 866.67,
+        "w": 208.33,
+        "h": 116.67
       },
       "status": "open",
       "unlock_phase": 2,
@@ -199,10 +199,10 @@
       "faculty": "Jurusan Ekonomi",
       "side": "east",
       "position": {
-        "x": 733.33,
-        "y": 516.67,
-        "w": 283.33,
-        "h": 133.33
+        "x": 633.33,
+        "y": 500,
+        "w": 208.33,
+        "h": 116.67
       },
       "status": "open",
       "unlock_phase": 2,
@@ -219,10 +219,10 @@
       "faculty": "Jurusan Ilmu Budaya",
       "side": "east",
       "position": {
-        "x": 733.33,
-        "y": 700,
-        "w": 283.33,
-        "h": 133.33
+        "x": 633.33,
+        "y": 683.33,
+        "w": 208.33,
+        "h": 116.67
       },
       "status": "open",
       "unlock_phase": 2,
@@ -239,10 +239,10 @@
       "faculty": "Jurusan Filsafat",
       "side": "east",
       "position": {
-        "x": 733.33,
-        "y": 883.33,
-        "w": 283.33,
-        "h": 133.33
+        "x": 633.33,
+        "y": 866.67,
+        "w": 208.33,
+        "h": 116.67
       },
       "status": "open",
       "unlock_phase": 2,
