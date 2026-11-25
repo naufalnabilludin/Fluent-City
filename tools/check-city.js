@@ -302,12 +302,12 @@ else {
   infos.push(`rancangan 2.0 (${P2.status}): ${ids.length} simpul, ${P2.edges.length} ruas (${Object.entries(byClass).map(([k, v]) => k + ' ' + v).join(', ')}), ${km.toFixed(1)} km, ${blocks.length} blok, ${(rail && rail.crossings || []).length} perlintasan rel`);
 }
 
-// ---- penempatan target (Tahap 5): tiap gedung punya pose target di blok yang benar ----
+// ---- penempatan target (Tahap 5): tiap gedung punya pose target di blok yang benar (target.base_extent: jejak dasar khusus dunia 2.0, Language Academy di kampus 7.4ag) ----
 if (P2) {
   const rot = (x, z, th) => [x * Math.cos(th) + z * Math.sin(th), -x * Math.sin(th) + z * Math.cos(th)];
   const U = L.masterplan_meters_per_unit, O = L.world_origin_nw, bks = Object.fromEntries((P2.blocks || []).map((b) => [b.id, b]));
   const frame = (b) => b.id === 'junior_high' ? { px: 0, pz: 0, rot0: 0, ext: b.local_frame && b.local_frame.extent, door: b.local_frame && b.local_frame.door }
-    : { px: b.baseline_pose && b.baseline_pose.x, pz: b.baseline_pose && b.baseline_pose.z, rot0: b.baseline_pose && b.baseline_pose.rotation, ext: b.extent && [b.extent.x0, b.extent.x1, b.extent.z0, b.extent.z1], door: b.door ? [b.door.x, b.door.z] : null };
+    : { px: b.baseline_pose && b.baseline_pose.x, pz: b.baseline_pose && b.baseline_pose.z, rot0: b.baseline_pose && b.baseline_pose.rotation, ext: (b.target && b.target.base_extent && [b.target.base_extent.x0, b.target.base_extent.x1, b.target.base_extent.z0, b.target.base_extent.z1]) || (b.extent && [b.extent.x0, b.extent.x1, b.extent.z0, b.extent.z1]), door: b.door ? [b.door.x, b.door.z] : null };
   const rectDist = (a, b) => Math.hypot(Math.max(a.x0 - b.x1, 0, b.x0 - a.x1), Math.max(a.z0 - b.z1, 0, b.z0 - a.z1));
   const grow = (r, m) => ({ x0: r.x0 - m, x1: r.x1 + m, z0: r.z0 - m, z1: r.z1 + m });
   const inside = (p, r) => p.x >= r.x0 && p.x <= r.x1 && p.z >= r.z0 && p.z <= r.z1;
@@ -321,7 +321,7 @@ if (P2) {
     if (![0, Math.PI, Math.PI / 2, -Math.PI / 2].some((r) => close(r, t.rotation, 1e-6))) err(`${tag}: target.rotation harus kelipatan 90°`);
     const blk = bks[t.block];
     if (!blk) { err(`${tag}: target.block "${t.block}" tidak ada`); continue; }
-    if (blk.kind !== 'developed') err(`${tag}: target di blok ${t.block} yang bukan blok terbangun (kind ${blk.kind})`);
+    if (blk.kind !== 'developed' && !(blk.kind === 'campus' && b.id === 'school')) err(`${tag}: target di blok ${t.block} yang bukan blok terbangun (kind ${blk.kind})`);   // 7.4ag: Language Academy di dalam kampus (masterplan-kampus-v3.md)
     if (blk.district !== b.distrik_masterplan) err(`${tag}: distrik_masterplan ${b.distrik_masterplan} beda dengan distrik blok ${t.block} (${blk.district})`);
     const fr = frame(b); if (!fr.ext || fr.px === undefined) { err(`${tag}: extent/baseline_pose tidak lengkap`); continue; }
     const dy = t.rotation - fr.rot0;                        // hitung ulang extent dan pintu dari pose target; harus sama dengan yang tersimpan
@@ -344,7 +344,9 @@ if (P2) {
   const tById = Object.fromEntries(T.map((q) => [q.id, q]));
   for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const g = rectDist(T[i].ext, T[j].ext); if (g < 2) err(`${T[i].tag} dan ${T[j].tag}: jarak extent ${g.toFixed(1)} m < 2 m`); }
   // akses: pintu punya jalan (<= 12 m dari koridor) atau plaza (<= 4 m) di depannya
-  const accessOf = (q) => { let best = { d: 1e9, what: null }; for (const c of corW) { const d = rectDist({ x0: q.front.x, x1: q.front.x, z0: q.front.z, z1: q.front.z }, c.r); if (d < best.d) best = { d, what: c.road, cls: c.cls }; }
+  const CAMP = JSON.parse(fs.readFileSync(path.join(root, L.campus.ref), 'utf8')), cs0 = CAMP.world.scale, ctg = L.campus.target;   // jalan kampus (7.4ag): akses gedung di dalam kampus
+  const campRoads = CAMP.roads.map((r) => ({ road: 'kampus:' + r.id, cls: 'campus', r: { x0: ctg.origin_x + r.x * cs0, x1: ctg.origin_x + (r.x + r.w) * cs0, z0: ctg.origin_z + r.y * cs0, z1: ctg.origin_z + (r.y + r.h) * cs0 } }));
+  const accessOf = (q) => { let best = { d: 1e9, what: null }; if (q.block.kind === 'campus') for (const c of campRoads) { const d = rectDist({ x0: q.front.x, x1: q.front.x, z0: q.front.z, z1: q.front.z }, c.r); if (d < best.d) best = { d, what: c.road, cls: c.cls }; } for (const c of corW) { const d = rectDist({ x0: q.front.x, x1: q.front.x, z0: q.front.z, z1: q.front.z }, c.r); if (d < best.d) best = { d, what: c.road, cls: c.cls }; }
     for (const pz of q.block.plazas || []) if (inside(q.front, grow(pz.world, 4))) return { d: 0, what: pz.id, plaza: true }; return best; };
   const acc = {};
   for (const q of T) if (q.front) { const a = accessOf(q); acc[q.id] = a; if (!a.plaza && a.d > 12) err(`${q.tag}: pintu tidak punya akses (jalan terdekat ${a.what} ${a.d.toFixed(1)} m > 12 m)`); }
@@ -359,7 +361,7 @@ if (P2) {
     must(acc.junior_high && acc.junior_high.what === 'r_A', `D7: akses Fluent Junior High School harus dari Local Street (Jalan Akademi), bukan ${acc.junior_high && acc.junior_high.what}`);
     must(byIdL('junior_high').distrik_masterplan === 'north_academic', 'D7: Fluent Junior High School harus di North Academic');
   }
-  must(g('library', 'school') <= 30, 'Perpustakaan harus berdekatan Language Academy (<= 30 m)');
+  // (dicabut 25 Nov 2026, PLAN.md 7.4ag: Language Academy pindah ke dalam kampus, di samping Perpustakaan Kampus) // must(g('library', 'school') <= 30, 'Perpustakaan harus berdekatan Language Academy (<= 30 m)');
   // (dicabut 23 Nov 2026, PLAN.md 7.4w: Language Academy dan Perpustakaan pindah ke dekat Rumah Tetangga) // must(acc.school && acc.school.what === 'education_plaza', 'Language Academy harus menghadap plaza pendidikan');
   // (dicabut 23 Nov 2026, PLAN.md 7.4w: Language Academy dan Perpustakaan pindah ke dekat Rumah Tetangga) // must(acc.library && acc.library.what === 'education_plaza', 'Perpustakaan harus menghadap plaza pendidikan');
   must(acc.apartment && acc.apartment.cls === 'collector' && acc.apartment.d <= 12, 'Apartemen harus dekat jalan kolektor');
