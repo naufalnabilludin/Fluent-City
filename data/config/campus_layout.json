@@ -11,13 +11,14 @@
     "scale": 0.12,
     "origin_x": -150,
     "origin_z": -59.28,
-    "formula": "x_dunia = origin_x + x_svg * scale; z_dunia = origin_z + y_svg * scale (atas denah = utara = -z)"
+    "formula": "x_dunia = origin_x + x_svg * scale; z_dunia = origin_z + y_svg * scale (atas denah = utara = -z)",
+    "note_v2": "Dunia 2.0: titik asal dari city_layout.json campus.target (sudut barat laut blok kampus, -195,61 / -195,61); denah 1 unit = 0,12 m."
   },
   "area": {
-    "x": 30,
-    "y": 30,
-    "w": 620,
-    "h": 680
+    "x": 0,
+    "y": 0,
+    "w": 1034.25,
+    "h": 1291.67
   },
   "gate": {
     "name": "Fluent University",
@@ -75,10 +76,10 @@
       "id": "rektorat",
       "name": "Rektorat",
       "type": "building",
-      "x": 250,
-      "y": 95,
-      "w": 180,
-      "h": 90,
+      "x": 383.33,
+      "y": 866.67,
+      "w": 316.67,
+      "h": 166.67,
       "enterable": true,
       "vocab_place": "rectorate",
       "npcs": [
@@ -141,13 +142,13 @@
     {
       "slot_id": "komunikasi",
       "name_id": "Komunikasi",
-      "faculty": "Fak. FISIP",
+      "faculty": "Jurusan Komunikasi",
       "side": "west",
       "position": {
-        "x": 40,
-        "y": 450,
-        "w": 200,
-        "h": 56
+        "x": 66.67,
+        "y": 516.67,
+        "w": 283.33,
+        "h": 133.33
       },
       "status": "open",
       "unlock_phase": 2,
@@ -161,13 +162,13 @@
     {
       "slot_id": "psikologi",
       "name_id": "Psikologi",
-      "faculty": "Fak. Sosial",
+      "faculty": "Jurusan Psikologi",
       "side": "west",
       "position": {
-        "x": 40,
-        "y": 527,
-        "w": 200,
-        "h": 56
+        "x": 66.67,
+        "y": 700,
+        "w": 283.33,
+        "h": 133.33
       },
       "status": "open",
       "unlock_phase": 2,
@@ -181,13 +182,13 @@
     {
       "slot_id": "antropologi",
       "name_id": "Antropologi",
-      "faculty": "Fak. Humaniora",
+      "faculty": "Jurusan Antropologi",
       "side": "west",
       "position": {
-        "x": 40,
-        "y": 604,
-        "w": 200,
-        "h": 56
+        "x": 66.67,
+        "y": 883.33,
+        "w": 283.33,
+        "h": 133.33
       },
       "status": "open",
       "unlock_phase": 2,
@@ -201,13 +202,13 @@
     {
       "slot_id": "ekonomi",
       "name_id": "Ekonomi",
-      "faculty": "Fak. Ekonomi",
+      "faculty": "Jurusan Ekonomi",
       "side": "east",
       "position": {
-        "x": 390,
-        "y": 450,
-        "w": 130,
-        "h": 56
+        "x": 733.33,
+        "y": 516.67,
+        "w": 283.33,
+        "h": 133.33
       },
       "status": "open",
       "unlock_phase": 2,
@@ -221,13 +222,13 @@
     {
       "slot_id": "ilmu_budaya",
       "name_id": "Ilmu Budaya",
-      "faculty": "Fak. Humaniora",
+      "faculty": "Jurusan Ilmu Budaya",
       "side": "east",
       "position": {
-        "x": 390,
-        "y": 527,
-        "w": 130,
-        "h": 56
+        "x": 733.33,
+        "y": 700,
+        "w": 283.33,
+        "h": 133.33
       },
       "status": "open",
       "unlock_phase": 2,
@@ -241,13 +242,13 @@
     {
       "slot_id": "filsafat",
       "name_id": "Filsafat",
-      "faculty": "Fak. Humaniora",
+      "faculty": "Jurusan Filsafat",
       "side": "east",
       "position": {
-        "x": 390,
-        "y": 604,
-        "w": 130,
-        "h": 56
+        "x": 733.33,
+        "y": 883.33,
+        "w": 283.33,
+        "h": 133.33
       },
       "status": "open",
       "unlock_phase": 2,

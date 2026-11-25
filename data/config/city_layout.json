@@ -146,19 +146,19 @@
   "may_move": true,
   "note": "Koordinat kampus TIDAK diduplikasi di sini. Satu-satunya sumber: campus_layout.json (denah SVG 680 x 740, skala 0,12, titik asal ke dunia di dalamnya). Kampus boleh bergeser ke Campus District (D12); dikerjakan di Tahap 5.",
   "target": {
-   "note": "Posisi target kampus (D12): tengah blok kampus, sisi selatan 6 m dari Jalan Gerbang Kampus. Dipakai sebagai pengganti world.origin_x/z di campus_layout.json saat dunia 2.0 aktif; campus_layout.json tidak diubah.",
+   "note": "Kampus v2 (masterplan-kampus-v2.md, 25 Nov 2026): titik asal = sudut barat laut blok kampus, jadi unit denah x 0,12 = u (meter dari barat), y x 0,12 = v (meter dari utara). Area berhenti di u 124,1 dan v 155 agar pedestrian spine (x -69,5 dan z -37,5) di luar area kampus. campus_layout.json memakai titik asal ini.",
    "block": "blk_campus",
-   "origin_x": -172.76,
-   "origin_z": -124.09,
+   "origin_x": -195.61,
+   "origin_z": -195.61,
    "area": {
-    "x0": -169.16,
-    "x1": -94.76,
-    "z0": -120.49,
-    "z1": -38.89
+    "x0": -195.61,
+    "x1": -71.5,
+    "z0": -195.61,
+    "z1": -40.61
    },
    "shift": {
-    "dx": -22.76,
-    "dz": -64.81
+    "dx": -45.61,
+    "dz": -136.33
    }
   }
  },
