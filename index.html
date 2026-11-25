@@ -4612,6 +4612,7 @@ function buildCampus() {
     PR(42, 88, 80, 82);                    // pedestrian barat-timur v 80..82 (lewat taman)
     PR(42, 46, 60, 128); PR(84, 88, 60, 128);   // depan pintu gedung jurusan barat dan timur, sampai Plaza Utama
     PR(63, 67, 96, 104);                   // sumbu: taman -> Rektorat
+    PR(61, 69, 124, 128);                  // pelataran pintu Rektorat -> Plaza Utama
     PR(24, 28, 54, 62);                    // asrama -> akademik barat
   }
   // parkir mobil dan motor (timur, dekat gerbang): juga bisa dimasuki mobil pemain
@@ -8156,7 +8157,11 @@ function mapBase() {                    // lapisan diam: tanah, jalan, gedung (s
   if (CAMPUS_W) {                                         // kawasan kampus (bukan tempat): latar, lapangan, taman
     const A = CAMPUS_W.area, lp = CAMPUS_W.lm.lapangan, tm = CAMPUS_W.lm.taman;
     rect(A.x0, A.x1, A.z0, A.z1, '#e4dcf2'); rect(lp.x0, lp.x1, lp.z0, lp.z1, '#8fd19e');
-    g.fillStyle = '#bfe6c4'; g.beginPath(); g.ellipse((tm.cx - MAPB.x0) * R, (tm.cz - MAPB.z0) * R, tm.rx * R, tm.rz * R, 0, 0, Math.PI * 2); g.fill();
+    if (WORLD2) {                                         // kampus v2: Taman Tengah persegi, Plaza Utama, parkir, jalur pejalan kaki
+      rect(tm.cx - tm.rx, tm.cx + tm.rx, tm.cz - tm.rz, tm.cz + tm.rz, '#bfe6c4');
+      const pl = CAMPUS_W.lm.plaza; rect(pl.x0, pl.x1, pl.z0, pl.z1, '#f6ecd8');
+      const W0 = -195.61; for (const [u0, u1, v0, v1] of [[63, 67, 38, 62], [6, 124, 56, 60], [42, 88, 80, 82], [42, 46, 60, 128], [84, 88, 60, 128], [63, 67, 96, 104], [61, 69, 124, 128], [24, 28, 54, 62], [6, 50, 29, 35]]) rect(W0 + u0, W0 + u1, W0 + v0, W0 + v1, '#e9d9a8');
+    } else { g.fillStyle = '#bfe6c4'; g.beginPath(); g.ellipse((tm.cx - MAPB.x0) * R, (tm.cz - MAPB.z0) * R, tm.rx * R, tm.rz * R, 0, 0, Math.PI * 2); g.fill(); }
   }
   rect(PLAZA.minX, PLAZA.maxX, PLAZA.minZ, PLAZA.maxZ, '#f6ecd8');
   if (!WORLD2) { rect(-34.5, -14, 45, 60.3, '#bfe6c4'); rect(-48, -11, 60.5, 72, '#8ccbf2'); }   // taman dan sungai 1.0
