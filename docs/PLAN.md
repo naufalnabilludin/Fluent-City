@@ -1,4 +1,4 @@
-# PLAN.md — Lingo District / Fluent City
+# PLAN.md â€” Lingo District / Fluent City
 Dokumen acuan tunggal. Jika sebuah tempat, NPC, atau objek tidak tercantum di sini, berarti belum ada di game. Setiap sesi Claude Code/Fable membaca file ini sebelum bekerja, bersama CATATAN.md (status build terbaru).
 
 **Jangan edit daftar ini dari chat atau dari dalam kode.** Edit di sini dulu, baru minta model mengerjakan sesuai perubahan.
@@ -8,9 +8,9 @@ Dokumen acuan tunggal. Jika sebuah tempat, NPC, atau objek tidak tercantum di si
 ## 1. Ringkasan
 
 - Total tempat bernomor: **21** (11 awal + 9 ruko baru, ditambahkan Nov 2026, + Fluent Junior High School untuk 2.0, lihat bagian 7). Kampus, ruang publik, dan infrastruktur 2.0 tidak bernomor.
-- Total kosakata: **550 kata** aktif (11 tempat × 50); 9 ruko baru **kerangka dulu**, kosakata menyusul
+- Total kosakata: **550 kata** aktif (11 tempat Ã— 50); 9 ruko baru **kerangka dulu**, kosakata menyusul
 - Ruko baru: interior + objek anchor sudah ada di game, vocab.json diisi bertahap per 3 tempat
-- Setiap tempat punya **interior** yang bisa dimasuki (mekanik dari bagian 04 PDF: E di pintu → fade 0,4 detik → muncul di dalam)
+- Setiap tempat punya **interior** yang bisa dimasuki (mekanik dari bagian 04 PDF: E di pintu â†’ fade 0,4 detik â†’ muncul di dalam)
 - Sumber kosakata: `vocab.json` (lihat bagian 3)
 - Sumber dialog: `dialog.json` per tempat (ditulis bertahap per fase; `dialog_seed.json` adalah contoh gaya/template)
 
@@ -20,9 +20,9 @@ Dokumen acuan tunggal. Jika sebuah tempat, NPC, atau objek tidak tercantum di si
 
 | # | Tempat | Distrik | Level buka | Status | Fase build |
 |---|---|---|---|---|---|
-| 1 | Apartemen | Pinggiran | A0 | Ada (Fase 1) | — |
-| 2 | Kafe Blue Heron | Pusat | A1 | Ada (Fase 1) | — |
-| 3 | Pasar Harbor Market | Pusat | A1 | Ada (Fase 1) | — |
+| 1 | Apartemen | Pinggiran | A0 | Ada (Fase 1) | â€” |
+| 2 | Kafe Blue Heron | Pusat | A1 | Ada (Fase 1) | â€” |
+| 3 | Pasar Harbor Market | Pusat | A1 | Ada (Fase 1) | â€” |
 | 4 | Sekolah Language Academy | Pinggiran | A1 | Ada | 2b |
 | 5 | Stasiun Fluent Central | Pusat | A2 | Ada | 2a |
 | 6 | Terminal Bus | Pinggiran | A2 | Ada | 2a |
@@ -44,7 +44,7 @@ Dokumen acuan tunggal. Jika sebuah tempat, NPC, atau objek tidak tercantum di si
 
 Catatan #21: tempat baru untuk 2.0 (D6), bukan pengganti nama Language Academy (#4). Letak, status, dan default di bagian 7. Kolom "Status" dan "Fase build" di atas adalah status konten game; kolom "Distrik" memakai dua distrik lama (Pusat/Pinggiran). Distrik masterplan 2.0 per tempat ada di bagian 7.2.
 
-Catatan ruko baru (12–20): "Kerangka" artinya bangunan bisa dimasuki, ada objek di dalam, papan kata menampilkan "Coming soon — kosakata akan segera hadir", NPC ada tapi belum punya dialog (hanya sapaan). Kosakata dan dialog diisi bertahap: 3f (12–14), 3g (15–17), 3h (18–20).
+Catatan ruko baru (12â€“20): "Kerangka" artinya bangunan bisa dimasuki, ada objek di dalam, papan kata menampilkan "Coming soon â€” kosakata akan segera hadir", NPC ada tapi belum punya dialog (hanya sapaan). Kosakata dan dialog diisi bertahap: 3f (12â€“14), 3g (15â€“17), 3h (18â€“20).
 
 NPC ruko baru (sementara, bisa diubah):
 - Minimarket: Pak Roni (kasir)
@@ -54,20 +54,20 @@ NPC ruko baru (sementara, bisa diubah):
 - Salon: Kak Rima (penata rambut)
 - Hotel: Mr. James (resepsionis)
 - Bengkel: Mas Budi (montir)
-- Bioskop: Dina (kasir tiket) — nama sementara, berbeda dari Ms. Dina Bank
+- Bioskop: Dina (kasir tiket) â€” nama sementara, berbeda dari Ms. Dina Bank
 - Gym: Coach Ari (pelatih)
 
-Catatan: "Ada" berarti bangunan luar dan NPC sudah ada di `index.html`; interior dengan objek berlabel kosakata (bagian 3 di bawah) **belum dibuat untuk tempat manapun** — ini pekerjaan baru (lihat Fase 3c pada bagian 5).
+Catatan: "Ada" berarti bangunan luar dan NPC sudah ada di `index.html`; interior dengan objek berlabel kosakata (bagian 3 di bawah) **belum dibuat untuk tempat manapun** â€” ini pekerjaan baru (lihat Fase 3c pada bagian 5).
 
 NPC per tempat (nama final):
 - Apartemen: Naufal, Ai, Jodi (tetangga/penjaga lobi), Ruby (tetangga; ada di game sejak Fase 1, salah satu dari tiga penduduk awal; ditambahkan ke PLAN 19 Nov 2026 agar sinkron)
-- Kafe: Maya (barista), Bram (financial coach). **Bram pindah dari Harbor Market ke Blue Heron Café (D8, 2.0).** **Dikerjakan di Tahap 7:** Bram duduk di Money Corner di sudut tenggara interior kafe; interior Harbor Market tidak lagi punya meja Bram.
+- Kafe: Maya (barista), Bram (financial coach). **Bram pindah dari Harbor Market ke Blue Heron CafÃ© (D8, 2.0).** **Dikerjakan di Tahap 7:** Bram duduk di Money Corner di sudut tenggara interior kafe; interior Harbor Market tidak lagi punya meja Bram.
 - Pasar: Mr. Okafor, Kiki (menggantikan Azwa), Ojak, Adam, Hayat. (Bram, financial coach, ditambahkan di sini lewat chat 16 Nov 2026, lihat karakter-bram-financial-coach.md; per D8 dipindah ke Kafe (Tahap 7), lihat baris Kafe.)
 - Sekolah: Ms. Nita (guru), Bu Ratna (tutor Jejak English, lantai 2; ada di game, ditambahkan ke PLAN 19 Nov 2026 agar sinkron)
 - Fluent Junior High School (#21): belum ada NPC (kerangka, bagian 7.3)
 - Stasiun: Daniel (loket)
 - Terminal: Ms. Reyes (informasi)
-- Taman: Sam (musisi), Afwa (pengunjung), Azwa (pengunjung) — Afwa dan Azwa pindah ke taman (keputusan final)
+- Taman: Sam (musisi), Afwa (pengunjung), Azwa (pengunjung) â€” Afwa dan Azwa pindah ke taman (keputusan final)
 - Klinik: Tria (resepsionis), dr. Brian
 - Perpustakaan: Jordan (pustakawan)
 - Kantor: Mr. Whitfield (manajer)
@@ -115,16 +115,16 @@ Kawasan kampus di sisi barat peta Fluent City. Bukan tempat bernomor (tidak masu
   - "Tidak dinyatakan sebagai rektor." pada baris Daoed Joesoef tetap ditulis, karena ada di kolom keterangan.
 - **Letak papan penghormatan dalam:** Rektorat juga memakai dinding lobi dekat pintu utama (bukan di depan Ruang Rektor), mengikuti aturan "di dinding dalam dekat pintu".
 - **Tata letak:**
-  - **Ruang jurusan:** 20 × 12 m.
+  - **Ruang jurusan:** 20 Ã— 12 m.
     - Kelas di barat. Ruang dosen di timur, dipisah sekat dengan bukaan di selatan.
     - Benda di dinding utara, dinding barat, dan empat meja di tengah.
     - Papan kata di dinding barat. Papan penghormatan di dinding selatan, dekat pintu.
-  - **Rektorat:** 24 × 14 m.
+  - **Rektorat:** 24 Ã— 14 m.
     - Ruang Rektor di barat laut: meja rektor, stempel, kursi kulit, bendera, bingkai sertifikat, dan Prof. Hendrik Santoso di belakang meja.
     - Ruang Rapat di tengah: meja rapat, sofa tamu, spanduk, dispenser.
     - Ruang Wakil Rektor di timur laut: meja, baki dokumen, rak, dan Dr. Ayu Lestari.
     - Lobi di selatan.
-  - **Posisi ruang dalam:** x 1400–1760, setelah ruko.
+  - **Posisi ruang dalam:** x 1400â€“1760, setelah ruko.
 - **Tampilan NPC:** pembuat karakter yang sama, nama dari profil. Jenis suara dipilih menurut nama: Hendrik, Reza, Teguh, Arman pria; Ayu, Nadia, Yuliana, Sekar wanita.
 
 ---
@@ -133,7 +133,7 @@ Kawasan kampus di sisi barat peta Fluent City. Bukan tempat bernomor (tidak masu
 
 Format tiap tempat: deskripsi ruangan singkat, lalu daftar **objek interior** yang bisa didekati dan diberi label kosakata (mekanik sama seperti bench/lamp/bicycle di Fase 0). Setiap objek merujuk ke satu entri `"type": "object"` di `vocab.json` lewat field `object_anchor`.
 
-Target 8–12 objek berlabel per tempat. Sisa kosakata (sampai 50) adalah kata/frasa konteks (tindakan, sifat, ungkapan) yang muncul lewat dialog, papan, atau pengumuman — tidak harus berupa objek fisik yang diklik.
+Target 8â€“12 objek berlabel per tempat. Sisa kosakata (sampai 50) adalah kata/frasa konteks (tindakan, sifat, ungkapan) yang muncul lewat dialog, papan, atau pengumuman â€” tidak harus berupa objek fisik yang diklik.
 
 ### 3.1 Apartemen (A0)
 Ruang tamu kecil menyatu dengan dapur, satu kamar tidur di belakang.
@@ -147,7 +147,7 @@ Objek (9, sesuai `type: object` di vocab.json; anchor: menu_01, counter_01, mug_
 Lorong pasar terbuka dengan beberapa kios: buah, sayur, ikan/daging, pakaian.
 Objek: basket, scale, price tag, stall, fruit crate, vegetable crate, fish counter, clothing rack, cash box, plastic bag
 
-**Bram's Money Corner** (ditambahkan lewat chat 16 Nov 2026; **per D8 pindah ke interior Blue Heron Café di Tahap 7 brief 2.0; selesai**: meja kecil di sudut tenggara kafe, 3 m di sebelah pintu, NPC Bram (financial coach). Isi percakapan bukan kosakata vocab.json, melainkan 50 dialog cerita dari `karakter-bram-financial-coach.md` → `bram_dialogues.json`, ditampilkan sebagai panel baca dua bahasa (lihat `bram-dialog-loader.js`), bukan mesin dialog pilihan/rating seperti NPC lain. Tidak menambah kata baru ke vocab.json.
+**Bram's Money Corner** (ditambahkan lewat chat 16 Nov 2026; **per D8 pindah ke interior Blue Heron CafÃ© di Tahap 7 brief 2.0; selesai**: meja kecil di sudut tenggara kafe, 3 m di sebelah pintu, NPC Bram (financial coach). Isi percakapan bukan kosakata vocab.json, melainkan 50 dialog cerita dari `karakter-bram-financial-coach.md` â†’ `bram_dialogues.json`, ditampilkan sebagai panel baca dua bahasa (lihat `bram-dialog-loader.js`), bukan mesin dialog pilihan/rating seperti NPC lain. Tidak menambah kata baru ke vocab.json.
 
 ### 3.4 Sekolah Language Academy (A1)
 Satu ruang kelas dengan papan tulis di depan, meja murid berjajar, rak buku kecil di pojok.
@@ -162,7 +162,7 @@ Ruang tunggu terbuka dengan beberapa jalur keberangkatan dan papan rute.
 Objek: route map, bay sign, ticket window, waiting bench, luggage rack, priority seat sign, information board, bus model/diorama, clock, trash bin
 
 ### 3.7 Taman Riverside (A2)
-Area terbuka di luar ruangan (tidak ada interior tertutup) — anggap "interior" = area taman itu sendiri.
+Area terbuka di luar ruangan (tidak ada interior tertutup) â€” anggap "interior" = area taman itu sendiri.
 Objek: bench, fountain, pond, playground swing, bike rack, picnic table, flower bed, street lamp, signboard, trash bin
 
 ### 3.8 Klinik Bay Clinic (B1)
@@ -178,47 +178,47 @@ Lobi bank dengan loket teller di depan, mesin ATM di dinding samping, dan area t
 Objek (10, sesuai `type: object` di vocab.json; anchor: teller_counter_01, atm_machine_01, deposit_slip_01, queue_ticket_machine_01, armchair_01, safe_01, security_gate_01, brochure_rack_01, exchange_board_01, passbook_printer_01): teller, ATM, deposit slip, queue ticket, armchair, safe, security gate, brochure rack, exchange rate board, passbook.
 Papan kata menampilkan 50 kata place = "bank".
 
-### 3.12 Minimarket "FreshMart" (A1) — KERANGKA
+### 3.12 Minimarket "FreshMart" (A1) â€” KERANGKA
 Minimarket kecil: rak produk berjajar, kasir di depan, lemari pendingin di belakang.
 Objek anchor (10): shelf_01, cashier_02, fridge_case_01, basket_02, receipt_02, price_tag_02, barcode_scanner_01, bag_rack_01, promo_sign_01, card_reader_01
 Papan kata: "Coming soon" sampai vocab diisi.
 
-### 3.13 Rumah Tetangga (A1) — KERANGKA
+### 3.13 Rumah Tetangga (A1) â€” KERANGKA
 Ruang tamu sederhana, dapur kecil terlihat dari tamu.
 Objek anchor (10): sofa_01, coffee_table_01, tv_01, photo_wall_01, curtain_01, flower_vase_01, bookcase_02, door_mat_01, fan_01, wall_clock_02
 Papan kata: "Coming soon".
 
-### 3.14 Restoran "Noodle House" (A1) — KERANGKA
+### 3.14 Restoran "Noodle House" (A1) â€” KERANGKA
 Ruang makan dengan meja-meja, dapur terbuka di belakang, papan menu di dinding.
 Objek anchor (10): dining_table_01, chopsticks_01, bowl_01, menu_board_02, pot_01, apron_01, napkin_02, condiment_rack_01, order_pad_01, takeaway_box_01
 Papan kata: "Coming soon".
 
-### 3.15 Kantor Pos (A2) — KERANGKA
+### 3.15 Kantor Pos (A2) â€” KERANGKA
 Loket di depan, rak paket di belakang, mesin timbang di loket.
 Objek anchor (10): counter_03, parcel_shelf_01, scale_02, stamp_machine_01, envelope_rack_01, mailbox_02, tracking_screen_01, priority_sign_01, postcard_display_01, pen_holder_01
 Papan kata: "Coming soon".
 
-### 3.16 Salon "Fresh Cut" (A2) — KERANGKA
+### 3.16 Salon "Fresh Cut" (A2) â€” KERANGKA
 Kursi salon di depan cermin besar, meja peralatan di samping.
 Objek anchor (10): salon_chair_01, mirror_02, hair_dryer_01, scissors_case_01, comb_rack_01, shampoo_shelf_01, cape_hook_01, appointment_board_02, tip_jar_01, hair_color_chart_01
 Papan kata: "Coming soon".
 
-### 3.17 Hotel "City Inn" (B1) — KERANGKA
+### 3.17 Hotel "City Inn" (B1) â€” KERANGKA
 Lobi hotel dengan meja resepsionis, sofa tunggu, kunci kamar di belakang loket.
 Objek anchor (10): front_desk_01, key_rack_01, lobby_sofa_01, luggage_cart_01, elevator_01, brochure_stand_02, check_in_form_01, wifi_sign_02, newspaper_rack_01, bell_desk_01
 Papan kata: "Coming soon".
 
-### 3.18 Bengkel & SPBU "Quick Fix" (A2) — KERANGKA
+### 3.18 Bengkel & SPBU "Quick Fix" (A2) â€” KERANGKA
 Area servis dengan lift mobil, meja kasir, pompa bensin terlihat dari kaca.
 Objek anchor (10): car_lift_01, tool_cabinet_01, oil_rack_01, tire_stack_01, invoice_board_01, air_pump_01, gas_pump_01, wrench_01, mechanic_uniform_01, service_schedule_01
 Papan kata: "Coming soon".
 
-### 3.19 Bioskop "Star Cinema" (B1) — KERANGKA
+### 3.19 Bioskop "Star Cinema" (B1) â€” KERANGKA
 Lobi bioskop dengan loket tiket, etalase popcorn, pintu masuk ke studio.
 Objek anchor (10): ticket_counter_02, popcorn_stand_01, movie_poster_01, screen_door_01, seat_map_01, soda_dispenser_01, candy_shelf_01, now_showing_board_01, loyalty_card_01, studio_sign_01
 Papan kata: "Coming soon".
 
-### 3.20 Gym "Iron Gym" (A2) — KERANGKA
+### 3.20 Gym "Iron Gym" (A2) â€” KERANGKA
 Ruang gym dengan alat angkat beban, treadmill, cermin di seluruh dinding.
 Objek anchor (10): treadmill_01, dumbbell_rack_01, barbell_01, bench_press_01, locker_01, water_fountain_01, towel_rack_01, membership_desk_01, training_poster_01, mat_stack_01
 Papan kata: "Coming soon".
@@ -251,7 +251,7 @@ Objek: reception desk, meeting room door, business card tray, visitor badge, ele
 `type` adalah `"object"` (ada benda fisik untuk diklik di interior) atau `"phrase"` (kata/ungkapan konteks, tanpa objek fisik). `place` memakai slug: apartment, cafe, market, school, station, terminal, park, clinic, library, office, bank, minimart, neighbor_house, restaurant, post_office, salon, hotel, garage, cinema, gym, junior_high (2.0, kerangka, belum ada kosakata).
 
 ### 4.2 `dialog_seed.json`
-Satu contoh percakapan lengkap per tempat, dengan struktur sama seperti bagian 06 PDF (node, choices, rating ok/best/rude, feedback, new_words merujuk ke id di vocab.json). Dipakai sebagai acuan gaya saat menulis percakapan lain di setiap fase build — bukan pengganti seluruh dialog.json.
+Satu contoh percakapan lengkap per tempat, dengan struktur sama seperti bagian 06 PDF (node, choices, rating ok/best/rude, feedback, new_words merujuk ke id di vocab.json). Dipakai sebagai acuan gaya saat menulis percakapan lain di setiap fase build â€” bukan pengganti seluruh dialog.json.
 
 Dialog 9 ruko baru (penjaga toko dan pegawai, dengan field `accept` di pilihan best/ok) ada di `dialog_ruko.json`, satu dialog per tempat, 3 node per dialog. Dialog 11 tempat awal di `dialog_seed.json` belum punya field `accept`.
 
@@ -268,10 +268,10 @@ Urutan ini berlaku mulai Nov 2026. Setiap langkah punya file prompt di folder pr
 5. Fase 2c: taksi (Pak Hadi), mobil pribadi, dan lalu lintas sederhana. Prompt: prompts/fase-2c.md. Dikerjakan setelah 3a, karena lokasi harus final.
 5b. Fase 2d: perluasan peta kota (2 sampai 3 kali lebih luas, jaringan jalan lebih banyak, distrik pengisi), plus Bank (tempat ke-11, interior dan 50 kata). Prompt: prompts/fase-2d.md. **SELESAI.**
 6. Fase 3e (suara Tahap 1): tombol Bicara, SpeechRecognition, field accept di dialog. **Model: Fable.** Prompt: prompts/fase-3e-suara.md.
-7. Fase 3f (kerangka ruko batch 1 — Minimarket, Rumah Tetangga, Restoran): interior + NPC sapaan + papan kata "Coming soon", tanpa vocab. **Model: Opus.** Prompt: prompts/fase-3f-ruko.md (belum dibuat).
-8. Fase 3g (kerangka ruko batch 2 — Kantor Pos, Salon, Hotel): sama seperti 3f. **Model: Opus.** Prompt: prompts/fase-3g-ruko.md (belum dibuat).
-9. Fase 3h (kerangka ruko batch 3 — Bengkel, Bioskop, Gym): sama seperti 3f. **Model: Opus.** Prompt: prompts/fase-3h-ruko.md (belum dibuat).
-10. Fase 4f/4g/4h (isi kosakata 9 ruko): vocab.json + dialog diisi bertahap per batch. **Model: Sonnet/Opus.** Belum ada prompt — dikerjakan setelah kerangka selesai.
+7. Fase 3f (kerangka ruko batch 1 â€” Minimarket, Rumah Tetangga, Restoran): interior + NPC sapaan + papan kata "Coming soon", tanpa vocab. **Model: Opus.** Prompt: prompts/fase-3f-ruko.md (belum dibuat).
+8. Fase 3g (kerangka ruko batch 2 â€” Kantor Pos, Salon, Hotel): sama seperti 3f. **Model: Opus.** Prompt: prompts/fase-3g-ruko.md (belum dibuat).
+9. Fase 3h (kerangka ruko batch 3 â€” Bengkel, Bioskop, Gym): sama seperti 3f. **Model: Opus.** Prompt: prompts/fase-3h-ruko.md (belum dibuat).
+10. Fase 4f/4g/4h (isi kosakata 9 ruko): vocab.json + dialog diisi bertahap per batch. **Model: Sonnet/Opus.** Belum ada prompt â€” dikerjakan setelah kerangka selesai.
 11. Fase Peta dan Taksi: minimap (pojok layar), peta penuh (tombol M, semua 20 tempat), dan taksi bisa ke semua tempat (bukan hanya tiga tempat lain). Prompt: prompts/fase-peta-taksi.md. **Model: Opus.** Dikerjakan setelah 3f-v2, 3g-v2, dan 3h-v2.
 11b. Kawasan kampus Tahap 1: kerangka Fluent University (gerbang, jalan, rektorat, lapangan, taman, parkir, 6 gedung terkunci). Prompt: `fase-kampus-tahap1.md`. Model: Opus. **Selesai.**
 11c. Kawasan kampus Tahap 2: tujuh gedung bisa dimasuki, 350 kata, papan penghormatan, 8 NPC intro. Prompt: kampus penuh (chat 17 Nov 2026). **Selesai dan teruji** (`KAMPUS_TEST.md`).
@@ -325,7 +325,7 @@ Masih terbuka (kampus):
     - pencarian label per tempat;
     - nama gedung di peta;
     - salinan tertanam `npcKampusProfilesFallback` dan `npcKampusDialogFallback`.
-  - `vocab.json`: 1.000 → 1.350 entri. 350 entri kampus ditambahkan di akhir, dan entri lama tidak berubah.
+  - `vocab.json`: 1.000 â†’ 1.350 entri. 350 entri kampus ditambahkan di akhir, dan entri lama tidak berubah.
   - `campus_layout.json`:
     - `stage` 2;
     - `status: "open"`, `vocab_place`, `lecturer_npc`, dan `honor` per gedung;
@@ -345,34 +345,34 @@ Menyusun ulang tata ruang kota menurut masterplan Compact University City (`mast
 
 | No | Keputusan | Isi |
 |---|---|---|
-| D1 | Skala masterplan | 1 unit = 4,2 m. Grid 100 × 100 unit = 420 m, sama dengan tanah dasar sekarang. Blok 70-100 m setara 17-24 unit. Skala denah kampus (`campus_layout.json`, 0,12 dunia per unit SVG) adalah skala lain dan tidak dicampur. |
+| D1 | Skala masterplan | 1 unit = 4,2 m. Grid 100 Ã— 100 unit = 420 m, sama dengan tanah dasar sekarang. Blok 70-100 m setara 17-24 unit. Skala denah kampus (`campus_layout.json`, 0,12 dunia per unit SVG) adalah skala lain dan tidak dicampur. |
 | D2 | Nama distrik komersial | "Central & East Commercial" menjadi **Pasar District**. |
 | D3 | Blok tengah (X 38-64, Z 28-72) | Taman tengah kota dengan jalur dan air mancur. Tidak ada bangunan. |
 | D4 | Rel kereta | **Dibangun baru** di 2.0 bersama Stasiun Fluent Central, termasuk collider dan penyeberangan. Rel belum ada di game (hanya kosakata "kereta"). |
 | D5 | Peta penuh | Semua bangunan aktif sejak awal. Tidak ada fase visibilitas kota. Kunci level tempat (kolom "Level buka") tidak berubah; itu sistem lain. |
 | D6 | Nama sekolah | **Fluent Junior High School**, tempat baru (#21). Bukan ganti nama Language Academy. |
 | D7 | Lokasi sekolah | North Academic, sisi timur, bersebelahan Language Academy, akses dari Local Street. |
-| D8 | Lokasi Bram | Bram pindah dari Harbor Market ke **Blue Heron Café**. Harbor Market tetap ada sebagai tempat. |
-| D9 | Blue Heron Café | Pindah ke Pasar District, dekat taman dan jalur pejalan kaki. |
-| D10 | Ukuran kota (19 Nov 2026) | **Kota diperluas ke 420 m.** Grid 100 × 100 unit mengisi seluruh tanah dasar 420 × 420 m; 4,2 m/unit berlaku. Kota 1.0 (± 132 × 116 m) bukan lagi batas kota. Default pemetaan: `x_dunia = -210 + X × 4,2`, `z_dunia = -210 + Z × 4,2` (lihat `DECISIONS.md` K10). |
+| D8 | Lokasi Bram | Bram pindah dari Harbor Market ke **Blue Heron CafÃ©**. Harbor Market tetap ada sebagai tempat. |
+| D9 | Blue Heron CafÃ© | Pindah ke Pasar District, dekat taman dan jalur pejalan kaki. |
+| D10 | Ukuran kota (19 Nov 2026) | **Kota diperluas ke 420 m.** Grid 100 Ã— 100 unit mengisi seluruh tanah dasar 420 Ã— 420 m; 4,2 m/unit berlaku. Kota 1.0 (Â± 132 Ã— 116 m) bukan lagi batas kota. Default pemetaan: `x_dunia = -210 + X Ã— 4,2`, `z_dunia = -210 + Z Ã— 4,2` (lihat `DECISIONS.md` K10). |
 | D12 | Posisi kampus (19 Nov 2026) | **Kampus boleh bergeser** ke Campus District menurut pemetaan D10/K10. Menggantikan default "posisi kampus dipertahankan". Keputusan posisi final dan pengerjaannya di Tahap 5; menyentuh `campus_layout.json` dan data taksi. |
 | D11 | Ruko menjadi gedung bernama (19 Nov 2026) | Sembilan ruko (#12-#20) dipisahkan dari gedung pengisi generator dan dijadikan gedung bernama di Tahap 3, supaya bisa punya akar gedung sendiri. Dikerjakan dengan hati-hati: posisi dan tampilan di Tahap 3 harus sama dengan 1.0 (tanda tangan collider `b361edf1`). |
 | D13 | Perlintasan rel (19 Nov 2026) | **Underpass.** Jalan kendaraan memotong rel lewat underpass, bukan perlintasan sebidang (tanjakan turun dan naik di kedua sisi). Rel dibangun di Tahap 6. |
-| D14 | Garis pantai (19 Nov 2026) | Digeser ke selatan: air mulai Z 99 (semula Z 93), promenade Z 97,5-99. Zona South Transit & Waterfront menjadi X 34-97 · Z 74-99. (Angka akhir setelah mengukur rakitan Terminal dan Harbor Market di Tahap 5; lihat `DECISIONS.md` K30.) |
+| D14 | Garis pantai (19 Nov 2026) | Digeser ke selatan: air mulai Z 99 (semula Z 93), promenade Z 97,5-99. Zona South Transit & Waterfront menjadi X 34-97 Â· Z 74-99. (Angka akhir setelah mengukur rakitan Terminal dan Harbor Market di Tahap 5; lihat `DECISIONS.md` K30.) |
 | D15 | Pengaktifan jaringan jalan 2.0 (19 Nov 2026) | **Diaktifkan sekaligus** di awal Tahap 5, bukan per distrik: keliling kolektor dan boulevard saling bergantung. `traffic.js`, area kendaraan, aspal, halte, dan lampu dibuat data-driven dari graf. |
 
 ### 7.2 Distrik masterplan dan tempat
 
-Lima distrik. Koordinat relatif konseptual: peta 100 × 100, X barat ke timur, Z utara ke selatan, titik (0,0) sudut barat laut. Ini batas kawasan konseptual, **bukan koordinat engine**; pemetaan ke koordinat dunia: kota diperluas ke 420 m (D10), default `x_dunia = -210 + X × 4,2` dan `z_dunia = -210 + Z × 4,2` (`DECISIONS.md` K10). Mengacu ke tanah dasar 420 × 420 m yang berpusat di (0,0).
+Lima distrik. Koordinat relatif konseptual: peta 100 Ã— 100, X barat ke timur, Z utara ke selatan, titik (0,0) sudut barat laut. Ini batas kawasan konseptual, **bukan koordinat engine**; pemetaan ke koordinat dunia: kota diperluas ke 420 m (D10), default `x_dunia = -210 + X Ã— 4,2` dan `z_dunia = -210 + Z Ã— 4,2` (`DECISIONS.md` K10). Mengacu ke tanah dasar 420 Ã— 420 m yang berpusat di (0,0).
 
-| Distrik masterplan | Nama kode | Zona (X · Z) | Karakter |
+| Distrik masterplan | Nama kode | Zona (X Â· Z) | Karakter |
 |---|---|---|---|
-| Campus District (barat laut) | `campus` | 4-34 · 4-41 | Pendidikan utama, tenang |
-| North Academic District (utara tengah) | `north_academic` | 38-64 · 4-28 | Perluasan pendidikan dan literasi |
-| West Residential District (barat tengah) | `west_residential` | 4-34 · 45-70 | Hunian, kebugaran, interaksi warga |
-| **Pasar District** (timur tengah; dulu "Central & East Commercial", D2) | `pasar` | 66-97 · 24-70 | Pusat ekonomi, bangunan rapat, menara |
-| South Transit & Waterfront District (selatan) | `transit_waterfront` | 34-97 · 74-99 | Transportasi dan rekreasi tepi air (garis pantai digeser ke Z 99, D14) |
-| Taman tengah kota (D3) | `central_park` | 38-64 · 28-72 | Ruang terbuka, tanpa bangunan |
+| Campus District (barat laut) | `campus` | 4-34 Â· 4-41 | Pendidikan utama, tenang |
+| North Academic District (utara tengah) | `north_academic` | 38-64 Â· 4-28 | Perluasan pendidikan dan literasi |
+| West Residential District (barat tengah) | `west_residential` | 4-34 Â· 45-70 | Hunian, kebugaran, interaksi warga |
+| **Pasar District** (timur tengah; dulu "Central & East Commercial", D2) | `pasar` | 66-97 Â· 24-70 | Pusat ekonomi, bangunan rapat, menara |
+| South Transit & Waterfront District (selatan) | `transit_waterfront` | 34-97 Â· 74-99 | Transportasi dan rekreasi tepi air (garis pantai digeser ke Z 99, D14) |
+| Taman tengah kota (D3) | `central_park` | 38-64 Â· 28-72 | Ruang terbuka, tanpa bangunan |
 
 Pemetaan tempat bernomor ke distrik masterplan. Field baru `distrik_masterplan` ditambahkan di data; field distrik lama (Pusat/Pinggiran) **tidak diganti**.
 
@@ -399,7 +399,7 @@ Pemetaan tempat bernomor ke distrik masterplan. Field baru `distrik_masterplan` 
 | 19 | Bioskop Star Cinema | Pasar District | Dekat plaza hiburan |
 | 20 | Gym Iron Gym | West Residential | Tepi kawasan hunian |
 | 21 | Fluent Junior High School | North Academic | Sisi timur, sebelah Language Academy, akses Local Street (D7) |
-| — | Fluent University (kampus, bukan tempat bernomor) | Campus | Boleh bergeser ke Campus District (D12); posisi final di Tahap 5 |
+| â€” | Fluent University (kampus, bukan tempat bernomor) | Campus | Boleh bergeser ke Campus District (D12); posisi final di Tahap 5 |
 
 Tinggi bangunan yang direkomendasikan masterplan (acuan Tahap 5): fakultas kampus 2 lantai; perpustakaan dan akademi 3-4; rumah warga 1-2; apartemen 4-6; toko dan restoran 2-3; gedung komersial 3-5; Skyline Tower 8-12; bangunan waterfront 1-3. Masterplan juga meminta menyisakan ruang di antara bangunan; jangan mengisi semua lahan sekaligus.
 
@@ -433,7 +433,7 @@ Pose target (`target` di `city_layout.json`, gambar `docs/penempatan-2.0.svg`) m
 | # | Tempat | Blok | Menempel di | Menghadap | Pose (x, z) |
 |---|---|---|---|---|---|
 | 1 | Apartemen | west_res_b | sisi utara | utara | (-97.22, -16.41) |
-| 2 | Blue Heron Café | pasar_nw | sisi barat | barat | (76.39, -62.41) |
+| 2 | Blue Heron CafÃ© | pasar_nw | sisi barat | barat | (76.39, -62.41) |
 | 3 | Harbor Market | harbor | sisi utara | utara | (120.99, 191.29) |
 | 4 | Language Academy | north_academic | sisi selatan | utara | (3.21, -105.33) |
 | 5 | Stasiun Fluent Central | station | sisi selatan | utara | (37.96, 131.1) |
@@ -454,23 +454,23 @@ Pose target (`target` di `city_layout.json`, gambar `docs/penempatan-2.0.svg`) m
 | 20 | Iron Gym | west_res_a | sisi selatan | selatan | (-166.08, 79.39) |
 | 21 | Fluent Junior High School | north_academic | sisi selatan | selatan | (32.21, -106.38) |
 
-Relasi yang ditegakkan `check-city.js`: Junior High bersebelahan Language Academy di sisi timur dengan akses Jalan Akademi (D7); Perpustakaan dan Language Academy menghadap plaza pendidikan; Blue Heron Café dekat taman tengah (D9); Bank menghadap Commercial Plaza; Skyline Tower dan Noodle House dekat Commercial Plaza; Star Cinema dekat plaza hiburan; Quick Fix dekat FreshMart; FreshMart di Jalan Pasar; Terminal Bus berdekatan stasiun; City Inn dekat kawasan stasiun; Apartemen dekat jalan kolektor; Rumah Tetangga di pusat blok hunian; tidak ada gedung di taman tengah (D3), rel, atau koridor jalan.
+Relasi yang ditegakkan `check-city.js`: Junior High bersebelahan Language Academy di sisi timur dengan akses Jalan Akademi (D7); Perpustakaan dan Language Academy menghadap plaza pendidikan; Blue Heron CafÃ© dekat taman tengah (D9); Bank menghadap Commercial Plaza; Skyline Tower dan Noodle House dekat Commercial Plaza; Star Cinema dekat plaza hiburan; Quick Fix dekat FreshMart; FreshMart di Jalan Pasar; Terminal Bus berdekatan stasiun; City Inn dekat kawasan stasiun; Apartemen dekat jalan kolektor; Rumah Tetangga di pusat blok hunian; tidak ada gedung di taman tengah (D3), rel, atau koridor jalan.
 
 ### 7.4c Rel, spine, jalur sepeda, taman, dan isi blok (Tahap 6, mode dunia 2.0)
 
 Data turunan dihitung `tools/gen-world2-data.js` ke `road_network_2_0` di `city_layout.json`; digambar `buildRoads2` dan `buildWorld2Extras` di `index.html` hanya saat `?world=2`.
 
 - **Rel (D4, D13, K25):** tanggul beton selebar 8,4 m (Z 138,6-147) setinggi **5,6 m** di atas tanah (tinggi bebas 4,5 m + dek 1,1 m), melintang X -210..210. Di atasnya balas, dua rel, bantalan, pagar, dan satu kereta yang lewat bolak-balik. **Underpass:** tiga terowongan jalan (Avenue Tengah, Jalan Timur Tengah, Jalan Timur; lebar = lebar jalan + 2 m) dan satu **terowongan pejalan kaki** 4 m x 3,2 m di X 0 (`rc_stasiun`). Dunia game tidak punya ketinggian medan, jadi underpass berwujud terowongan lurus menembus tanggul; tanjakan 26 m (`ramp_m`) tetap di data sebagai arsip rancangan (K41). Collider menutup seluruh tanggul kecuali mulut terowongan: pemain dan mobil tidak bisa menembus rel di luar perlintasan.
-- **Pedestrian spine (K8):** lebar 3,2 m, enam node berurutan (gerbang kampus, North Academic, Commercial Plaza, stasiun, Taman Riverside, Harbor Market), panjang ± 874 m, dihitung A* orthogonal. Memotong jalan kendaraan hanya di **penyeberangan zebra** yang tercatat (`pedestrian_spine.crossings`), dan memotong rel hanya lewat terowongan `rc_stasiun`. Perabot: lampu tiap ± 20 m, bangku tiap ± 45 m, papan nama node; pohon dan lampu jalan tidak boleh menutup jalurnya.
+- **Pedestrian spine (K8):** lebar 3,2 m, enam node berurutan (gerbang kampus, North Academic, Commercial Plaza, stasiun, Taman Riverside, Harbor Market), panjang Â± 874 m, dihitung A* orthogonal. Memotong jalan kendaraan hanya di **penyeberangan zebra** yang tercatat (`pedestrian_spine.crossings`), dan memotong rel hanya lewat terowongan `rc_stasiun`. Perabot: lampu tiap Â± 20 m, bangku tiap Â± 45 m, papan nama node; pohon dan lampu jalan tidak boleh menutup jalurnya.
 - **Jalur sepeda:** dicat di tepi luar aspal Avenue Tengah dan Boulevard Utama (lebar 1,6 m), menyentuh kelima distrik; terputus di simpang dan terowongan.
 - **Taman tengah (D3):** jalur setapak, kolam dan air mancur, pohon, bangku, tanpa bangunan dan tanpa jalan kendaraan. **Pocket Park:** kolam kecil, bangku, ayunan, bunga, pohon. **Waterfront Promenade:** papan jalan tepi air, pagar pengaman (collider; air tidak bisa dimasuki), lampu, bangku.
 - **Isi blok (K14, K37 dicabut sebagian):** gedung pengisi tak bernama dibangkitkan saat dunia dibuat (seed tetap) di blok `developed` di sela gedung bernomor, plaza, dan spine; blok `reserved`, taman, dan kampus tetap kosong. Pejalan kaki berjalan di spine. **Kantong parkir ruko** (`road_network_2_0.bays`): lima ruko di jalan komersial.
-- **Skyline Tower (T11):** tinggi 30 m (± 10 lantai) di dunia 2.0; dunia 1.0 tetap 13 m.
+- **Skyline Tower (T11):** tinggi 30 m (Â± 10 lantai) di dunia 2.0; dunia 1.0 tetap 13 m.
 - **Ruang dalam jauh (K48):** kota 2.0 membentang sampai x 210, jadi ruang kelas Language Academy pindah dari x 200 ke x 2000 di dunia 2.0; ruang lain sudah di x >= 260 (di luar peta).
 
 ### 7.4d Re-binding NPC dan dialog (Tahap 7)
 
-- **Bram (D8):** NPC `bram` berdiri di interior Blue Heron Café (`place: 'Blue Heron Café'`), di Money Corner (meja, kursi, papan) sudut tenggara kafe. Percakapannya tetap panel baca lewat tombol E (id dialog tidak berubah; `place` percakapan menjadi `cafe`). Meja Bram dihapus dari interior Harbor Market, yang tetap menjadi tempat dengan Mr. Okafor, Kiki, Ojak, Adam, Hayat.
+- **Bram (D8):** NPC `bram` berdiri di interior Blue Heron CafÃ© (`place: 'Blue Heron CafÃ©'`), di Money Corner (meja, kursi, papan) sudut tenggara kafe. Percakapannya tetap panel baca lewat tombol E (id dialog tidak berubah; `place` percakapan menjadi `cafe`). Meja Bram dihapus dari interior Harbor Market, yang tetap menjadi tempat dengan Mr. Okafor, Kiki, Ojak, Adam, Hayat.
 - **Data dialog:** `lokasi` = "Blue Heron Cafe, Pasar District" di 10 berkas `dialog bram/`; `bram_dialogue_game.json` dan `bram_dialogues.json` tidak punya field lokasi (tidak ditambah) dan tidak menyebut Harbor Market.
 - **Audit lokasi NPC:** tiap `place` NPC di game harus sama dengan nama tempat di `city_layout.json` (atau "Taksi"); divalidasi `tools/check-city.js`. NPC luar ruangan tetap terikat ke akar gedung (Tahap 3); NPC interior berdiri di ruang jauh yang tidak ikut berpindah.
 
@@ -506,16 +506,16 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 | 3 | Pasar Timur | 134, 151 | strip antara rel dan Jalan Pelabuhan |
 | 4 | Harbor | 185, 151 | dekat Harbor Market |
 
-**Stasiun kecil:** kios 5 x 4 m di sisi selatan tanggul (papan nama, loket kecil, pintu lift berlabel). **Lift dan peron:** game tidak punya ketinggian, jadi naik lift = layar memudar (seperti pintu gedung) lalu pemain berada di mode "peron": kamera di atas tanggul menghadap rel, hitung mundur kedatangan kereta. **Naik:** E → daftar tujuan (tiga stasiun lain, jarak, ongkos tampilan seperti taksi: gratis, `fareFor`) → kereta berangkat dan kamera mengikuti dari samping tanggul (kecepatan 17 m/dtk, ± 10-20 dtk) → tiba → layar memudar → pemain turun di lift stasiun tujuan.
+**Stasiun kecil:** kios 5 x 4 m di sisi selatan tanggul (papan nama, loket kecil, pintu lift berlabel). **Lift dan peron:** game tidak punya ketinggian, jadi naik lift = layar memudar (seperti pintu gedung) lalu pemain berada di mode "peron": kamera di atas tanggul menghadap rel, hitung mundur kedatangan kereta. **Naik:** E â†’ daftar tujuan (tiga stasiun lain, jarak, ongkos tampilan seperti taksi: gratis, `fareFor`) â†’ kereta berangkat dan kamera mengikuti dari samping tanggul (kecepatan 17 m/dtk, Â± 10-20 dtk) â†’ tiba â†’ layar memudar â†’ pemain turun di lift stasiun tujuan.
 **Kereta:** satu kereta bolak-balik dengan jadwal tetap (berhenti 12 dtk di tiap stasiun, balik di ujung); kini hiasan tanpa henti.
-**Data:** `road_network_2_0.rail_line.stations` (id, x, z, nama, lift) dihasilkan `tools/gen-world2-data.js`; validator: stasiun di strip bebas gedung/jalan/jalur, urut dari barat, jarak ≥ 40 m. **Uji:** E di lift tiap stasiun, perjalanan antar semua pasangan, pemain tiba di lift tujuan tanpa collider, mode kembali `play`.
+**Data:** `road_network_2_0.rail_line.stations` (id, x, z, nama, lift) dihasilkan `tools/gen-world2-data.js`; validator: stasiun di strip bebas gedung/jalan/jalur, urut dari barat, jarak â‰¥ 40 m. **Uji:** E di lift tiap stasiun, perjalanan antar semua pasangan, pemain tiba di lift tujuan tanpa collider, mode kembali `play`.
 **Default yang saya pilih (ubah bila tidak sesuai):** gratis (tanpa ongkos dan tanpa kunci level, seperti taksi); kamera mengikuti dari samping; bolak-balik; dibangun setelah pemain meninjau tiga stasiun pertama. Bus dan lantai Skyline Tower mengikuti sebagai tahap terpisah.
 
 ### 7.4g Bus (permintaan pemilik 19 Nov 2026: "bus jalan, penumpang ramai, rute lebih banyak, melintas di jalan besar")
 
 - **Rute:** 5 lingkar tertutup di boulevard dan kolektor saja (tidak ada jalan lokal): Biru (lingkar Boulevard + Jalan Utara/Timur), Hijau (kampus, Apartemen, Pocket Park, hunian), Kuning (pasar), Merah (stasiun, Harbor, lewat dua terowongan rel), Ungu (Avenue Tengah). 10 bus (2 per rute), 30 halte bernama, data `road_network_2_0.bus_routes`; `check-city` menegakkan simpul bersambung, bukan jalan lokal, halte di dalam ruas.
 - **Perilaku:** bus mengikuti lajur kanan, berhenti di tiap halte (8 dtk), patuh lampu lalu lintas dan menghindari kendaraan lain (mobil NPC juga menghindari bus). Penumpang ramai: tiap bus menampilkan 4-16 penumpang di jendela (berubah di tiap halte); halte berantre orang yang berkurang saat bus datang dan bertambah lagi.
-- **Naik:** E di halte → menunggu (perkiraan kedatangan) → bus berhenti di halte itu dan pemain dekat → daftar tujuan (halte berikutnya di rute itu, jarak, gratis) → naik, kamera di dalam bus, bus berhenti di tiap halte → tiba di halte tujuan → pemain turun di halte. Esc membatalkan. Transfer: halte di dekat stasiun kereta (Fluent Central, Harbor), Terminal Bus, dan halte taksi.
+- **Naik:** E di halte â†’ menunggu (perkiraan kedatangan) â†’ bus berhenti di halte itu dan pemain dekat â†’ daftar tujuan (halte berikutnya di rute itu, jarak, gratis) â†’ naik, kamera di dalam bus, bus berhenti di tiap halte â†’ tiba di halte tujuan â†’ pemain turun di halte. Esc membatalkan. Transfer: halte di dekat stasiun kereta (Fluent Central, Harbor), Terminal Bus, dan halte taksi.
 - **Uji:** tiap rute: E di halte, naik, tiba di halte berikut; semua bus menempuh lap tanpa macet permanen.
 
 ### 7.4h Kompleks apartemen tiga tower (permintaan pemilik 19 Nov 2026; revisi: ketiga tower dibuka penuh)
@@ -528,15 +528,15 @@ Permintaan: "kereta bisa akses beberapa tempat, 4 stasiun kecil untuk naik ke KR
 
 ### 7.4i Kereta layang lingkar (tahap 1: lintasan, tiang, satu kereta; permintaan pemilik 19 Nov 2026; dunia 2.0)
 
-- **Lintasan:** lingkaran tertutup berbentuk persegi bersudut potong (9 m), di dalam jalan terluar: 2,5 m di dalam tepi dalam Jalan Utara (z -202), Jalan Barat (x -202), dan Jalan Timur (x 202) → garis di x ±196 dan z -196; sisi selatan tidak punya jalan terluar, jadi di tengah promenade (z 202,65). Searah jarum jam (peta, utara di atas). Dek setinggi 7 m (bagian bawah 6,6 m) supaya mobil dan pejalan kaki lewat di bawahnya; warna beton abu seperti tanggul rel (tidak mencolok). **Cabang** pendek dari sisi selatan (x 44) ke Stasiun Fluent Central (berakhir z 150, tanpa stasiun baru).
-- **Tiang:** satu per ± 13,5 m; hanya di lahan bebas: tidak di jalan kendaraan, simpul, kantong parkir, parkiran kampus, depan pintu atau gerbang (jarak ≥ 4,5 m), jejak gedung, plaza, jalur spine dan jalan-jalan penduduk, dan tidak menimpa collider yang ada (pohon, lampu, bangku, pengisi). Bila tabrakan, tiang digeser ke posisi bebas terdekat (maks ± 6 m) dan dilaporkan. Di persimpangan lintasan melayang tanpa tiang di jalan.
+- **Lintasan:** lingkaran tertutup berbentuk persegi bersudut potong (9 m), di dalam jalan terluar: 2,5 m di dalam tepi dalam Jalan Utara (z -202), Jalan Barat (x -202), dan Jalan Timur (x 202) â†’ garis di x Â±196 dan z -196; sisi selatan tidak punya jalan terluar, jadi di tengah promenade (z 202,65). Searah jarum jam (peta, utara di atas). Dek setinggi 7 m (bagian bawah 6,6 m) supaya mobil dan pejalan kaki lewat di bawahnya; warna beton abu seperti tanggul rel (tidak mencolok). **Cabang** pendek dari sisi selatan (x 44) ke Stasiun Fluent Central (berakhir z 150, tanpa stasiun baru).
+- **Tiang:** satu per Â± 13,5 m; hanya di lahan bebas: tidak di jalan kendaraan, simpul, kantong parkir, parkiran kampus, depan pintu atau gerbang (jarak â‰¥ 4,5 m), jejak gedung, plaza, jalur spine dan jalan-jalan penduduk, dan tidak menimpa collider yang ada (pohon, lampu, bangku, pengisi). Bila tabrakan, tiang digeser ke posisi bebas terdekat (maks Â± 6 m) dan dilaporkan. Di persimpangan lintasan melayang tanpa tiang di jalan.
 - **Kereta:** 3 gerbong, 5,5 m/dtk konstan, searah jarum jam. Berhenti hanya saat kamera dikunci (V di dekatnya; V atau Esc melepas). Bukan tempat (place), tidak ada di peta, tanpa interaksi E. Stasiun menyusul di tahap berikutnya.
 
 ### 7.4j Kereta layang lingkar menggantikan rel lama (tahap 2; keputusan pemilik 19 Nov 2026: "jalan kereta yang lama buang saja, pakai yang melingkar, stasiun dipindah dekat tempat keramaian, termasuk stasiun lama")
 
 - **Rel lama dibuang di dunia 2.0:** tanggul 5,6 m, empat terowongan (underpass), kereta lama, dan empat kios lift lama tidak dibangun lagi (`rail_line.removed = true`; data geometri lama dipertahankan hanya sebagai arsip validator). Jalan di Z 143 kembali jalan biasa; lintasan pejalan kaki spine tidak perlu terowongan.
 - **Satu-satunya rel = kereta layang lingkar (7.4i).** Kereta berhenti di enam stasiun kecil di dekat tempat ramai, searah jarum jam: North Academic (utara, x 0), Pasar Timur (timur, z 0, dekat bioskop dan plaza hiburan), Harbor (selatan, x 121, dekat Harbor Market), Fluent Central (selatan, x 62; stasiun lama dipindah ke sini, cabang x 38 menuju gedung stasiun), Hunian Barat (barat, z 50), dan Kampus (barat, z -60). Data: `road_network_2_0.loop_rail.stations`.
-- **Stasiun:** kios 5 x 4 m di tanah, 5,5 m di dalam garis rel (digeser di sepanjang rel ke lahan bebas bila perlu), lift (E, layar memudar) ke peron beratap di atas dek. **Naik:** peron → daftar stasiun tujuan (jarak ke depan, gratis) → kamera di jendela → turun di lift tujuan. Kereta berhenti 12 dtk di tiap stasiun (8 dtk di tujuan), 8 m/dtk; dipanggil/membawa penumpang lebih cepat (26 / 18 m/dtk).
+- **Stasiun:** kios 5 x 4 m di tanah, 5,5 m di dalam garis rel (digeser di sepanjang rel ke lahan bebas bila perlu), lift (E, layar memudar) ke peron beratap di atas dek. **Naik:** peron â†’ daftar stasiun tujuan (jarak ke depan, gratis) â†’ kamera di jendela â†’ turun di lift tujuan. Kereta berhenti 12 dtk di tiap stasiun (8 dtk di tujuan), 8 m/dtk; dipanggil/membawa penumpang lebih cepat (26 / 18 m/dtk).
 
 ### 7.4k Fluent Mall (tahap 1: lahan dan bangunan luar; permintaan pemilik 22 Nov 2026)
 
@@ -660,7 +660,7 @@ Rancangan pemilik: gedung pemerintahan modern low-poly, empat lantai yang terlih
 
 ### 7.4z Parkir City Hall dan kamera potongan (23 Nov 2026)
 
-- Parkir City Hall di timur gedung (x 4,2..14,5, z -121,5..-95,2), di antara gedung dan jalur pejalan kaki (x 16,9): masuk dan keluar dari Jalan Akademi, baris barat 7 petak (3 terisi), 2 petak khusus di utara (MAYOR, OFFICIAL; mobil dinas wali kota), pagar tanaman ke jalur pejalan kaki, lampu, papan "P · City Hall Parking". Bisa dimasuki mobil pribadi (ROADS 'Parkir City Hall').
+- Parkir City Hall di timur gedung (x 4,2..14,5, z -121,5..-95,2), di antara gedung dan jalur pejalan kaki (x 16,9): masuk dan keluar dari Jalan Akademi, baris barat 7 petak (3 terisi), 2 petak khusus di utara (MAYOR, OFFICIAL; mobil dinas wali kota), pagar tanaman ke jalur pejalan kaki, lampu, papan "P Â· City Hall Parking". Bisa dimasuki mobil pribadi (ROADS 'Parkir City Hall').
 - Kamera di dalam City Hall (revisi pemilik): kamera orang ketiga biasa yang mengikuti pemain (bukan kamera dari luar gedung); kemiringan dibatasi agar kamera selalu di bawah plafon lantai pemain dan tidak tertutup pelat lantai di atas. Dinding ruang tetap memajukan kamera seperti di ruang lain.
 
 ### 7.5a Fluent City Grand Square (24 Nov 2026)
@@ -718,6 +718,14 @@ Bangunan luar, mobil polisi, Pak Joko di pelataran, dan pintu dari jalan tetap. 
 
 - Pohon dan lampu trotoar Jalan Akademi (kini boulevard) tidak ditanam di pelataran lobi City Hall dan parkirnya, dan tidak di muka Fluent Junior High.
 - Papan kosakata City Hall rata di muka timur dinding sekat x 14 (x 14,11, z -2,4), di belokan menuju lift, di keempat lantai (sebelumnya x 13,95 sehingga terbenam di dinding dan sebagian tertutup poros lift).
+
+### 7.4af Tata letak kampus v2 (25 Nov 2026)
+
+Sumber kebenaran: masterplan-kampus-v2.md (folder proyek). Blok blk_campus dipakai penuh dengan kerangka lokal u = x + 195,61, v = z + 195,61 (v 0 di utara). Interior (x 1400+) tidak diubah; hanya bangunan luar, pintu luar, peta.
+- Tahap 1: zona utara (Gedung Olahraga, lapangan sepak bola bertribun utara, Asrama A dan B, Perpustakaan Kampus, Student Center dengan taman kecil 10 m di antaranya), tetap 'segera dibuka'.
+- Tahap 2: enam gedung jurusan 34 x 16 m (tinggi 13 m, pintu menghadap sumbu tengah) dan Rektorat 38 x 20 m (tinggi 14 m, pintu ke selatan).
+- Tahap 3: Taman Tengah dengan setapak dan dua gazebo, Plaza Utama dengan air mancur dan tiang bendera, jalur pejalan kaki, gerbang, parkir.
+- Penyimpangan dari tabel karena pedestrian spine kota di z -37,5 (v 158,1): gerbang di v 150,5..154,5 (tabel 156..160) dan parkir mobil/motor di v 144..155 (tabel 146..160); area kampus di data berhenti di v 155 agar spine tetap di luar area kampus.
 
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 
