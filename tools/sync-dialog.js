@@ -51,6 +51,10 @@ const npcS7P = embed('data/npc/npc_sesi7_profiles.json', 'npcSesi7ProfilesFallba
 const npcS7D = embed('data/npc/npc_sesi7_dialog.json', 'npcSesi7DialogFallback', false);
 const npcS8P = embed('data/npc/npc_sesi8_profiles.json', 'npcSesi8ProfilesFallback', false);   // NPC gedung kota
 const npcS8D = embed('data/npc/npc_sesi8_dialog.json', 'npcSesi8DialogFallback', false);
+const beritaP = embed('data/berita/berita_profiles.json', 'beritaProfilesFallback', false);   // Berita Kota tahap 1
+const beritaD = embed('data/berita/berita_dialog.json', 'beritaDialogFallback', false);
+const kasusP = embed('data/kasus/kasus_profiles.json', 'kasusProfilesFallback', false);   // Kasus Kota tahap 2
+const kasusD = embed('data/kasus/kasus_dompet_dialog.json', 'kasusDialogFallback', false);
 const npcS9P = embed('data/npc/npc_sesi9_profiles.json', 'npcSesi9ProfilesFallback', false);   // NPC Fluent City Hall 4 lantai
 const npcS9D = embed('data/npc/npc_sesi9_dialog.json', 'npcSesi9DialogFallback', false);
 const npcS10P = embed('data/npc/npc_sesi10_profiles.json', 'npcSesi10ProfilesFallback', false);   // NPC Fluent City Grand Square
@@ -86,6 +90,8 @@ if (npcS5P) console.log(`OK: npc_sesi5_profiles.json ${npcS5P.length} NPC`);
 if (npcS5D) console.log(`OK: npc_sesi5_dialog.json ${npcS5D.length} dialog`);
 if (npcS6P) console.log(`OK: npc_sesi6_profiles.json ${npcS6P.length} NPC`);
 if (npcS6D) console.log(`OK: npc_sesi6_dialog.json ${npcS6D.length} dialog`);
+if (beritaD) console.log(`OK: berita_dialog.json ${beritaD.length} dialog`);
+if (kasusD) console.log(`OK: kasus_dompet_dialog.json ${kasusD.length} dialog`);
 if (npcKP) console.log(`OK: npc_kampus_profiles.json ${npcKP.length} NPC`);
 if (npcKD) console.log(`OK: npc_kampus_dialog_intro.json ${npcKD.length} dialog`);
 if (npcKPP) console.log(`OK: npc_kampus_pengajar_profiles.json ${npcKPP.length} NPC`);

@@ -726,6 +726,13 @@ Sumber kebenaran: masterplan-kampus-v2.md (folder proyek). Blok blk_campus dipak
 - Tahap 2: enam gedung jurusan 34 x 16 m (tinggi 13 m, pintu menghadap sumbu tengah) dan Rektorat 38 x 20 m (tinggi 14 m, pintu ke selatan).
 - Tahap 3: Taman Tengah dengan setapak dan dua gazebo, Plaza Utama dengan air mancur dan tiang bendera, jalur pejalan kaki, gerbang, parkir.
 - Penyimpangan dari tabel karena pedestrian spine kota di z -37,5 (v 158,1): gerbang di v 150,5..154,5 (tabel 156..160) dan parkir mobil/motor di v 144..155 (tabel 146..160); area kampus di data berhenti di v 155 agar spine tetap di luar area kampus.
+### 7.4ae Semua jalan 2 lajur per arah, belokan bus/taksi mulus (24 Nov 2026)
+
+- Kelas collector dan local: lebar 12 m, 2 lajur per arah (lajur 3 m), lane_offset 4,5 (lajur luar). Boulevard tetap 14 m dengan median, lane_offset 5,4 (lajur luar). Garis pemisah lajur putus-putus di kedua arah.
+- Arah pelebaran per jalan (ke sisi yang kosong): Jalan Gerbang Kampus ke utara 5 m (simpul -29,4 -> -31,9); Jalan Timur Tengah ke timur 5 m (x 63 -> 65,5; Grand Square tetap); Jalan Niaga ke selatan 5 m (z -117,6 -> -115,1; pelataran mall tetap); Jalan Niaga Tengah ke utara 6 m (z -12,6 -> -15,6); Jalan Hunian ke timur 6 m (x -130,2 -> -127,2); Jalan Pelabuhan ke utara 5 m (z 170,1 -> 167,6); jalan tepi kota (Utara, Barat, Timur) ke luar 5 m (±201,6 -> ±204,1); Jalan Pasar ke dua sisi 2,5 m.
+- Yang mundur: Fluent Mall (muka barat ikut blok, mall lebih sempit 5 m), Cafe, Clinic, Terminal (+5 m x), Skyline Tower (+5 m z), Mini Mart, Salon, Garage, Post Office (+2,5 m x), Restaurant (-2,5 m x). Blok dan grid ikut menyempit di sisi jalan yang melebar.
+- Lalu lintas NPC menyalip lewat lajur dalam searah (bukan lajur lawan).
+- Bus dan taksi: sudut rute dibulatkan (busur), dan arah hadap kendaraan hanya diputar di dekat belokan (dulu diputar sepanjang setengah ruas sehingga kendaraan miring).
 
 ### 7.5 Sinkronisasi PLAN dengan game (19 Nov 2026)
 

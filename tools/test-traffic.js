@@ -6,13 +6,14 @@ const path = require('path');
 const root = path.join(__dirname, '..');
 const T = require(path.join(root, 'traffic.js'));
 const layout = JSON.parse(fs.readFileSync(path.join(root, 'data/config/city_layout.json'), 'utf8'));
-const net = layout.road_network;
+const W2 = process.argv.includes('--world2');   // 7.4ae: uji jaringan dunia 2.0 (2 lajur per arah)
+const net = W2 ? { ...layout.road_network_2_0, classes: layout.road_network_2_0.classes || layout.road_network.classes } : layout.road_network;
 if (!net) { console.error('road_network tidak ditemukan di data/config/city_layout.json'); process.exit(2); }
 const CAMPUS_W = null;                  // jalan penghubung kampus (WS|UG, optional: campus) tidak dipakai mobil NPC, jadi uji tanpa kampus
 const RN = Object.fromEntries(Object.entries(net.nodes).map(([k, n]) => [k, [n.x, n.z]]));
 const RE = net.edges.filter((e) => e.optional !== 'campus' || CAMPUS_W).map((e, i) => {   // sama dengan RE di index.html
-  const cls = net.classes[e.class], o = e.lane_offset !== undefined ? e.lane_offset : cls.lane_offset;
-  return { i, a: e.a, b: e.b, o, cls: e.class, speed: e.speed_mps !== undefined ? e.speed_mps : cls.speed_mps, npcCars: e.npc_cars !== false, name: e.name || '',
+  const cls = net.classes[e.class], o = e.lane_offset !== undefined ? e.lane_offset : cls.lane_offset, sh = (cls.lanes_per_direction || 1) > 1 && cls.lane_width_m ? cls.lane_width_m : 2 * o;
+  return { i, a: e.a, b: e.b, o, sh, ...(W2 ? { hw: (e.width_m || cls.width_m || 12) / 2 } : {}), cls: e.class, speed: e.speed_mps !== undefined ? e.speed_mps : cls.speed_mps, npcCars: e.npc_cars !== false, name: e.name || '',
     A: RN[e.a], B: RN[e.b], len: Math.hypot(RN[e.b][0] - RN[e.a][0], RN[e.b][1] - RN[e.a][1]) };
 });
 

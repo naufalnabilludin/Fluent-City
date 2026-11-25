@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 const file = path.join(root, 'data/config/city_layout.json');
 const L = JSON.parse(fs.readFileSync(file, 'utf8'));
 const CAMPUS = JSON.parse(fs.readFileSync(path.join(root, 'data/config/campus_layout.json'), 'utf8'));
-const NET = L.road_network_2_0, CLS = L.road_network.classes, U = L.masterplan_meters_per_unit;
+const NET = L.road_network_2_0, CLS = NET.classes || L.road_network.classes, U = L.masterplan_meters_per_unit;   // 7.4ae: kelas jalan dunia 2.0 sendiri
 const r2 = (v) => Math.round(v * 100) / 100;
 const wOf = (e) => e.width_m || CLS[e.class].width_m;
 
@@ -99,7 +99,7 @@ const nodes = [
   { id: 'campus_gate', name: 'Gerbang Kampus', en: 'Campus Gate', at: sn(cg) },
   { id: 'north_academic', name: 'North Academic (Education Plaza)', en: 'Education Plaza', at: sn([plazaC('education_plaza')[0], -138.5]) },
   { id: 'commercial_plaza', name: 'Commercial Plaza', en: 'Commercial Plaza', at: sn([plazaC('commercial_plaza')[0], 30.5]) },
-  { id: 'station_forecourt', name: 'Stasiun Fluent Central', en: 'Fluent Central Station', at: sn(front('station', 4)) },
+  { id: 'station_forecourt', name: 'Stasiun Fluent Central', en: 'Fluent Central Station', at: sn(front('station', 2.5)) },   // 7.4ae: Jalan Pelabuhan 12 m, pelataran stasiun lebih sempit
   { id: 'riverside_park', name: 'Taman Riverside', en: 'Riverside Park', at: sn([eOf('park').x1 + CLEAR + 1.3, (eOf('park').z0 + eOf('park').z1) / 2]) },   // sisi timur taman, di jalur ke pantai
   { id: 'harbor_market', name: 'Harbor Market', en: 'Harbor Market', at: sn([eOf('market').x0 - CLEAR_TIGHT - 1.3, byId.market.target.door.z]) },   // sisi barat pasar
 ];
@@ -219,7 +219,7 @@ NET.bays = bayDefs.map(([id, name, slots, pocket]) => ({ id: 'bay_' + id, name, 
   rail.removed = true; delete rail.stations; delete rail.train;
   NET.loop_rail = { note: 'Satu-satunya rel di dunia 2.0 (kereta layang lingkar, geometri di index.html buildElevatedLoop). Stasiun diurutkan searah jarum jam dari barat laut. side n/e/s/w = sisi lintasan, pos = x (n, s) atau z (e, w).', stations: [
     { id: 'north', name: 'Stasiun North Academic', en: 'North Academic Station', side: 'n', pos: 0 },
-    { id: 'mall', name: 'Stasiun Fluent Mall', en: 'Fluent Mall Station', side: 'e', pos: -117.6 },   // perempatan Jalan Niaga x Jalan Timur, dekat mall (PLAN.md 7.4t)
+    { id: 'mall', name: 'Stasiun Fluent Mall', en: 'Fluent Mall Station', side: 'e', pos: -115.1 },   // 7.4ae: simpul KO pindah ke z -115,1   // perempatan Jalan Niaga x Jalan Timur, dekat mall (PLAN.md 7.4t)
     { id: 'pasar', name: 'Stasiun Pasar Timur', en: 'East Market Station', side: 'e', pos: 0 },
     { id: 'harbor', name: 'Stasiun Harbor', en: 'Harbor Station', side: 's', pos: 121 },
     { id: 'central', name: 'Stasiun Fluent Central', en: 'Fluent Central Station', side: 's', pos: 30, building: 'station' },

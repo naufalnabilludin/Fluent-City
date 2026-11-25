@@ -199,7 +199,7 @@ else {
 const P2 = L.road_network_2_0;
 if (!P2) err('road_network_2_0 tidak ada');
 else {
-  const cls = L.road_network.classes, U = L.masterplan_meters_per_unit, O = L.world_origin_nw;
+  const cls = P2.classes || L.road_network.classes, U = L.masterplan_meters_per_unit, O = L.world_origin_nw;   // 7.4ae: kelas jalan dunia 2.0
   const W = (g, i) => O[i] + g * U, near = (a, b, t = 0.011) => Math.abs(a - b) <= t;
   const nodes = P2.nodes || {}, roads = P2.roads || {}, adj = {}, deg = {};
   const zone = (id) => L.districts.find((d) => d.id === id);
@@ -311,7 +311,7 @@ if (P2) {
   const rectDist = (a, b) => Math.hypot(Math.max(a.x0 - b.x1, 0, b.x0 - a.x1), Math.max(a.z0 - b.z1, 0, b.z0 - a.z1));
   const grow = (r, m) => ({ x0: r.x0 - m, x1: r.x1 + m, z0: r.z0 - m, z1: r.z1 + m });
   const inside = (p, r) => p.x >= r.x0 && p.x <= r.x1 && p.z >= r.z0 && p.z <= r.z1;
-  const nd = P2.nodes, corW = P2.edges.map((e) => { const A = nd[e.a], B = nd[e.b], h = (e.width_m || L.road_network.classes[e.class].width_m) / 2; return { road: e.road, cls: e.class, r: { x0: Math.min(A.x, B.x) - (A.z === B.z ? 0 : h), x1: Math.max(A.x, B.x) + (A.z === B.z ? 0 : h), z0: Math.min(A.z, B.z) - (A.x === B.x ? 0 : h), z1: Math.max(A.z, B.z) + (A.x === B.x ? 0 : h) } }; });
+  const nd = P2.nodes, corW = P2.edges.map((e) => { const A = nd[e.a], B = nd[e.b], h = (e.width_m || (P2.classes || L.road_network.classes)[e.class].width_m) / 2; return { road: e.road, cls: e.class, r: { x0: Math.min(A.x, B.x) - (A.z === B.z ? 0 : h), x1: Math.max(A.x, B.x) + (A.z === B.z ? 0 : h), z0: Math.min(A.z, B.z) - (A.x === B.x ? 0 : h), z1: Math.max(A.z, B.z) + (A.x === B.x ? 0 : h) } }; });
   const rl = P2.rail_line, railW = rl && { x0: rl.x_from, x1: rl.x_to, z0: rl.z - rl.half_width_units * U, z1: rl.z + rl.half_width_units * U };
   const parkW = L.districts.find((d) => d.id === 'central_park').world;
   const T = [];                                             // { id, ext, door, n, block }
@@ -367,7 +367,7 @@ if (P2) {
   // (dicabut 23 Nov 2026, PLAN.md 7.4t: Skyline Tower ditukar dengan Bay Clinic supaya dekat Fluent Mall) // must(dToRect('office', plz('blk_pasar_sw', 'commercial_plaza')) <= 25, 'Skyline Tower harus dekat Commercial Plaza (<= 25 m)');
   must(dToRect('restaurant', plz('blk_pasar_sw', 'commercial_plaza')) <= 25, 'Noodle House harus dekat Commercial Plaza (<= 25 m)');
   must(dToRect('cinema', plz('blk_pasar_se', 'entertainment_plaza')) <= 25, 'Star Cinema harus dekat plaza hiburan (<= 25 m)');
-  must(dToRect('cafe', parkW) <= 15, 'D9: Blue Heron Café harus dekat taman tengah kota (<= 15 m)');
+  must(dToRect('cafe', parkW) <= 16, 'D9: Blue Heron Café harus dekat taman tengah kota (<= 16 m; 15 m sebelum Jalan Timur Tengah dilebarkan 5 m di 7.4ae)');
   must(g('garage', 'minimart') <= 40, 'Quick Fix harus dekat FreshMart (<= 40 m)');
   // (dicabut 7.4j: stasiun Fluent dipindah ke dekat kereta layang, tidak lagi bersebelahan dengan terminal)
   must(Math.min(g('hotel', 'station'), g('hotel', 'terminal')) <= 60, 'City Inn harus dekat kawasan stasiun (<= 60 m dari stasiun atau terminal)');
@@ -390,7 +390,7 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
 
 // ---- Tahap 6: terowongan rel, pedestrian spine, jalur sepeda, kantong parkir (road_network_2_0; dihasilkan tools/gen-world2-data.js) ----
 {
-  const N6 = L.road_network_2_0, U6 = L.masterplan_meters_per_unit, CLS6 = L.road_network.classes, wOf6 = (e) => e.width_m || CLS6[e.class].width_m;
+  const N6 = L.road_network_2_0, U6 = L.masterplan_meters_per_unit, CLS6 = N6.classes || L.road_network.classes, wOf6 = (e) => e.width_m || CLS6[e.class].width_m;
   const rl = N6.rail_line, rz0 = rl.z - rl.half_width_units * U6, rz1 = rl.z + rl.half_width_units * U6, inb = (x, z, r, m = 0) => x > r.x0 - m && x < r.x1 + m && z > r.z0 - m && z < r.z1 + m;
   // terowongan: satu per perlintasan, lebar dan tinggi bebas cukup, tidak saling menimpa
   const tun = rl.tunnels || [];
@@ -469,7 +469,7 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
   okEnum(N8.road_land_status, 'ruas jalan'); okEnum(N8.rail_line.land_status, 'koridor rel'); okEnum(N8.shoreline.promenade_land_status, 'promenade');
   if (N8.road_land_status !== 'road_reserve' || N8.rail_line.land_status !== 'road_reserve') err('land_status ruas jalan dan koridor rel harus road_reserve');
   // daerah terlarang untuk gedung: blok green_space/reserved, ruas jalan, koridor rel
-  const wOf8 = (e) => e.width_m || L.road_network.classes[e.class].width_m, noBuild = [];
+  const wOf8 = (e) => e.width_m || (L.road_network_2_0.classes || L.road_network.classes)[e.class].width_m, noBuild = [];
   for (const b of N8.blocks) if (['green_space', 'reserved', 'road_reserve'].includes(b.land_status)) noBuild.push({ r: b.world, what: `blok ${b.id} (${b.land_status})` });
   for (const e of N8.edges) { const A = N8.nodes[e.a], B = N8.nodes[e.b], hw = wOf8(e) / 2, h = Math.abs(A.z - B.z) < 1e-6; noBuild.push({ r: h ? { x0: Math.min(A.x, B.x), x1: Math.max(A.x, B.x), z0: A.z - hw, z1: A.z + hw } : { x0: A.x - hw, x1: A.x + hw, z0: Math.min(A.z, B.z), z1: Math.max(A.z, B.z) }, what: `ruas ${e.name || e.road} (road_reserve)` }); }
   { const R8 = N8.rail_line, hz = R8.half_width_units * U8; noBuild.push({ r: { x0: R8.x_from, x1: R8.x_to, z0: R8.z - hz, z1: R8.z + hz }, what: 'koridor rel (road_reserve)' }); }
@@ -486,7 +486,7 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
 
 // ---- jalan-jalan NPC (dunia 2.0): jalur penduduk tidak pernah di jalan kendaraan, simpul, jejak gedung, kampus, atau rel ----
 {
-  const N9 = L.road_network_2_0, S9 = N9.npc_strolls, U9 = L.masterplan_meters_per_unit, CLS9 = L.road_network.classes;
+  const N9 = L.road_network_2_0, S9 = N9.npc_strolls, U9 = L.masterplan_meters_per_unit, CLS9 = N9.classes || L.road_network.classes;
   if (!S9 || !Array.isArray(S9.routes) || !S9.routes.length) err('2.0 npc_strolls tidak ada: jalankan node tools/gen-world2-data.js');
   else {
     const wOf9 = (e) => e.width_m || CLS9[e.class].width_m, inb9 = (x, z, r, m = 0) => x > r.x0 - m && x < r.x1 + m && z > r.z0 - m && z < r.z1 + m;
@@ -520,7 +520,7 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
   else if (!S10 || S10.length !== 4) err('2.0 rail_line.stations harus 4 stasiun: jalankan node tools/gen-world2-data.js');
   if (!R10.removed && S10 && S10.length === 4) {
     const z1 = R10.z + R10.half_width_units * U10, inb10 = (r, q, m = 0) => r.x1 + m > q.x0 && r.x0 - m < q.x1 && r.z1 + m > q.z0 && r.z0 - m < q.z1;
-    const CLS10 = L.road_network.classes, w10 = (e) => e.width_m || CLS10[e.class].width_m;
+    const CLS10 = L.road_network_2_0.classes || L.road_network.classes, w10 = (e) => e.width_m || CLS10[e.class].width_m;
     const roads10 = N10.edges.map((e) => { const A = N10.nodes[e.a], B = N10.nodes[e.b], hw = w10(e) / 2, h = Math.abs(A.z - B.z) < 1e-6; return h ? { x0: Math.min(A.x, B.x), x1: Math.max(A.x, B.x), z0: A.z - hw, z1: A.z + hw } : { x0: A.x - hw, x1: A.x + hw, z0: Math.min(A.z, B.z), z1: Math.max(A.z, B.z) }; });
     const bl10 = L.buildings.filter((b) => b.target && b.target.extent).map((b) => b.target.extent), sp10 = N10.pedestrian_spine.points, tun10 = R10.tunnels;
     S10.forEach((q, i) => {
@@ -542,7 +542,7 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
   const N11 = L.road_network_2_0, B11 = N11.bus_routes;
   if (!B11 || !Array.isArray(B11.routes) || B11.routes.length < 4) err('2.0 bus_routes: minimal 4 rute (jalankan node tools/gen-world2-data.js)');
   else {
-    const CLS11 = L.road_network.classes, edgeOf = (a, b) => N11.edges.find((e) => (e.a === a && e.b === b) || (e.a === b && e.b === a)), wlen = (e) => Math.hypot(N11.nodes[e.a].x - N11.nodes[e.b].x, N11.nodes[e.a].z - N11.nodes[e.b].z);
+    const CLS11 = L.road_network_2_0.classes || L.road_network.classes, edgeOf = (a, b) => N11.edges.find((e) => (e.a === a && e.b === b) || (e.a === b && e.b === a)), wlen = (e) => Math.hypot(N11.nodes[e.a].x - N11.nodes[e.b].x, N11.nodes[e.a].z - N11.nodes[e.b].z);
     let nStops = 0, km = 0, usedRoads = new Set();
     for (const r of B11.routes) {
       if (r.nodes.length < 4) err(`bus ${r.id}: kurang dari 4 simpul`);
@@ -573,7 +573,7 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
   if (!C12 || !C12.towers || C12.towers.length !== 2) err('2.0 apartment_complex: harus 2 tower tambahan (jalankan node tools/gen-world2-data.js)');
   else {
     const ap = byIdL('apartment').target.extent, W12 = ap.x1 - ap.x0, D12 = ap.z1 - ap.z0, ix = (a, b, m = 0) => a.x1 + m > b.x0 && a.x0 - m < b.x1 && a.z1 + m > b.z0 && a.z0 - m < b.z1;
-    const CLS12 = L.road_network.classes, w12 = (e) => e.width_m || CLS12[e.class].width_m;
+    const CLS12 = L.road_network_2_0.classes || L.road_network.classes, w12 = (e) => e.width_m || CLS12[e.class].width_m;
     const roads12 = N12.edges.map((e) => { const A = N12.nodes[e.a], B = N12.nodes[e.b], hw = w12(e) / 2, h = Math.abs(A.z - B.z) < 1e-6; return h ? { x0: Math.min(A.x, B.x), x1: Math.max(A.x, B.x), z0: A.z - hw, z1: A.z + hw } : { x0: A.x - hw, x1: A.x + hw, z0: Math.min(A.z, B.z), z1: Math.max(A.z, B.z) }; });
     const blk = N12.blocks.find((b) => b.id === byIdL('apartment').target.block).world, others = L.buildings.filter((b) => b.id !== 'apartment' && b.target && b.target.extent).map((b) => b.target.extent);
     const pocket = N12.player_cars && N12.player_cars.apartment && N12.player_cars.apartment.pocket, plz = (N12.blocks.find((b) => b.id === 'blk_west_res_b').plazas || []).map((p) => p.world);

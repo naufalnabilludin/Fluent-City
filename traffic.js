@@ -53,7 +53,8 @@
     for (const nd of Object.values(sys.nodes)) {
       const dirs = nd.edges.map((e) => { const o = e.a === nd.k ? RN[e.b] : RN[e.a], L = Math.hypot(o[0] - nd.p[0], o[1] - nd.p[1]); return [(o[0] - nd.p[0]) / L, (o[1] - nd.p[1]) / L]; });
       nd.type = nd.edges.length >= 3 ? 'junction' : (nd.edges.length === 2 && dirs[0][0] * dirs[1][0] + dirs[0][1] * dirs[1][1] < -0.9 ? 'pass' : 'bend');
-      nd.trim = TRIM[nd.k] !== undefined ? TRIM[nd.k] : TRIM[nd.type];
+      const hwMax = Math.max(0, ...nd.edges.map((e) => e.hw || 0));                 // 7.4ae: jalan lebar (12-14 m): berhenti sebelum zebra, belokan tidak menyapu mobil yang menunggu
+      nd.trim = TRIM[nd.k] !== undefined ? TRIM[nd.k] : nd.type === 'junction' ? Math.max(TRIM.junction, hwMax + 3.2) : nd.type === 'bend' ? Math.max(TRIM.bend, hwMax + 1.5) : TRIM[nd.type];
     }
     let phase = 0;
     for (const nd of Object.values(sys.nodes)) {
@@ -63,7 +64,8 @@
     for (const e of edges) for (const [a, b] of [[e.a, e.b], [e.b, e.a]]) {
       const A = RN[a], B = RN[b], len = Math.hypot(B[0] - A[0], B[1] - A[1]), d = [(B[0] - A[0]) / len, (B[1] - A[1]) / len], n = [-d[1], d[0]];
       const ta = sys.nodes[a].trim, tb = sys.nodes[b].trim, L = Math.max(0.5, len - ta - tb);
-      const lane = { id: a + '>' + b, from: sys.nodes[a], to: sys.nodes[b], d, n, o: e.o, vmax: e.speed || VMAX, cls: e.cls, L, h: Math.atan2(d[0], d[1]), axis: Math.abs(d[0]) > 0.5 ? 'x' : 'z',
+      const lane = { id: a + '>' + b, from: sys.nodes[a], to: sys.nodes[b], d, n, o: e.o, sh: e.sh || 2 * e.o, bs: e.hw && e.hw >= 6 ? e.hw + 1.35 - e.o : BAY_SHIFT,   // bs: geser kantong parkir; jalan lebar (7.4ae): 1,35 m di luar tepi jalan seperti dulu
+        vmax: e.speed || VMAX, cls: e.cls, L, h: Math.atan2(d[0], d[1]), axis: Math.abs(d[0]) > 0.5 ? 'x' : 'z',
         start: [A[0] + d[0] * ta + n[0] * e.o, A[1] + d[1] * ta + n[1] * e.o], bay: null, conns: {}, hw: e.hw || 6 };
       sys.lanes[lane.id] = lane; sys.nodes[a].out.push(lane); sys.nodes[b].inn.push(lane);
     }
@@ -125,9 +127,9 @@
       if (sIn < 0.5 || sEnd > lane.L - 0.5) { sys.log.push('kantong parkir tidak muat: ' + cfg.name); continue; }
       const bay = { name: cfg.name, lane, slots: cfg.slots, cap: n, sIn, sOut, sEnd, queue: [], pos: [] };
       for (let k = 0; k < n; k++) bay.pos.push(sIn + TAPER + CELL * (n - 1 - k + 0.5));      // indeks 0 = paling depan (dekat pintu keluar)
-      bay.shiftAt = (s) => BAY_SHIFT * (s < sOut ? smooth((s - sIn) / TAPER) : 1 - smooth((s - sOut) / TAPER));
+      bay.shiftAt = (s) => lane.bs * (s < sOut ? smooth((s - sIn) / TAPER) : 1 - smooth((s - sOut) / TAPER));
       lane.bay = bay; sys.bays.push(bay);
-      const p0 = lanePt(lane, sIn, BAY_SHIFT), p1 = lanePt(lane, sEnd, BAY_SHIFT), hw = 1.45;
+      const p0 = lanePt(lane, sIn, lane.bs), p1 = lanePt(lane, sEnd, lane.bs), hw = 1.45;
       const rect = { x0: Math.min(p0[0], p1[0]) - Math.abs(lane.n[0]) * hw, x1: Math.max(p0[0], p1[0]) + Math.abs(lane.n[0]) * hw,
         z0: Math.min(p0[1], p1[1]) - Math.abs(lane.n[1]) * hw, z1: Math.max(p0[1], p1[1]) + Math.abs(lane.n[1]) * hw, name: 'Parkir ' + cfg.name };
       // sambungan ke tepi lajur supaya mobil pemain juga bisa masuk
@@ -151,7 +153,7 @@
         const r = bay.rect, lane = bay.lane;
         draw.flat(r.x1 - r.x0, r.z1 - r.z0, draw.colors.asphalt, (r.x0 + r.x1) / 2, 0.024, (r.z0 + r.z1) / 2);
         for (let k = 0; k <= bay.cap; k++) {                                         // garis slot (kuning) dan kantong tunggu (putih)
-          const p = lanePt(lane, bay.sIn + TAPER + CELL * k, BAY_SHIFT), slot = k >= bay.cap - bay.slots;
+          const p = lanePt(lane, bay.sIn + TAPER + CELL * k, lane.bs), slot = k >= bay.cap - bay.slots;
           draw.box(lane.axis === 'x' ? 0.12 : 2.5, 0.02, lane.axis === 'x' ? 2.5 : 0.12, slot ? draw.colors.slot : draw.colors.line, p[0], 0.05, p[1]);
         }
         const sp = lanePt(lane, bay.sIn + 0.8, lane.hw + 1.0 - lane.o);                  // tanda P di trotoar, bukan di badan jalan
@@ -244,7 +246,7 @@
       for (const b of list) {
         if (b.car === v) continue;
         const pr = proj(lane, b.x, b.z);
-        if (pr[0] > from && pr[0] < to && Math.abs(pr[1] + 2 * lane.o) < LAT_CAR + 0.3) return false;
+        if (pr[0] > from && pr[0] < to && Math.abs(pr[1] + lane.sh) < LAT_CAR + 0.3) return false;
       }
       return true;
     }
@@ -257,7 +259,7 @@
       const tr = v.tr, lane = tr.lane;
       if (tr.state !== 'lane' || tr.bay || tr.overtake || lane.L - tr.s < 20) return false;
       if (!oppositeClear(v, list, tr.s - 6, Math.min(lane.L + 4, tr.s + 46))) return false;
-      tr.overtake = true; tr.shiftTo = -2 * lane.o; tr.stuck = 0; sys.stats.overtakes++;
+      tr.overtake = true; tr.shiftTo = -lane.sh; tr.stuck = 0; sys.stats.overtakes++;   // 2 lajur per arah: pindah ke lajur dalam searah (7.4ae)
       sys.log.push(`t=${sys.t.toFixed(1)} mobil ${tr.id} menyalip di ${lane.id}`);
       return true;
     }

@@ -15,10 +15,10 @@
     "note_v2": "Dunia 2.0: titik asal dari city_layout.json campus.target (sudut barat laut blok kampus, -195,61 / -195,61); denah 1 unit = 0,12 m."
   },
   "area": {
-    "x": 0,
-    "y": 0,
-    "w": 1034.25,
-    "h": 1291.67
+    "x": 0.92,
+    "y": 0.92,
+    "w": 1033.33,
+    "h": 1290.75
   },
   "gate": {
     "name": "Fluent University",
@@ -120,7 +120,7 @@
       "x": 50,
       "y": 1200,
       "w": 350,
-      "h": 91.67
+      "h": 83.33
     },
     {
       "id": "parkir_motor",
@@ -129,7 +129,7 @@
       "x": 683.33,
       "y": 1200,
       "w": 350,
-      "h": 91.67
+      "h": 83.33
     }
   ],
   "faculty_slots": [

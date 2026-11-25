@@ -151,9 +151,9 @@
    "origin_x": -195.61,
    "origin_z": -195.61,
    "area": {
-    "x0": -195.61,
+    "x0": -195.5,
     "x1": -71.5,
-    "z0": -195.61,
+    "z0": -195.5,
     "z1": -40.61
    },
    "shift": {
@@ -223,7 +223,7 @@
    },
    "target": {
     "x": -97.22,
-    "z": -16.41,
+    "z": -11.41,
     "rotation": 3.141592653589793,
     "block": "blk_west_res_b",
     "edge": "north",
@@ -233,12 +233,12 @@
     "extent": {
      "x0": -102.92,
      "x1": -91.52,
-     "z0": -22.91,
-     "z1": -11.21
+     "z0": -17.91,
+     "z1": -6.21
     },
     "door": {
      "x": -97.22,
-     "z": -21.41
+     "z": -16.41
     }
    }
   },
@@ -296,7 +296,7 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": 76.39,
+    "x": 81.3,
     "z": -62.41,
     "rotation": -1.5707963267948966,
     "block": "blk_pasar_nw",
@@ -305,13 +305,13 @@
     "along_m": 50,
     "setback_m": 3,
     "extent": {
-     "x0": 69.49,
-     "x1": 80.59,
+     "x0": 74.4,
+     "x1": 85.5,
      "z0": -72.11,
      "z1": -56.11
     },
     "door": {
-     "x": 72.39,
+     "x": 77.3,
      "z": -59.81
     }
    }
@@ -373,7 +373,7 @@
    },
    "target": {
     "x": 120.99,
-    "z": 191.29,
+    "z": 192.29,
     "rotation": 3.141592653589793,
     "block": "blk_harbor",
     "edge": "north",
@@ -383,12 +383,12 @@
     "extent": {
      "x0": 115.79,
      "x1": 137.19,
-     "z0": 174.89,
-     "z1": 197.49
+     "z0": 175.89,
+     "z1": 198.49
     },
     "door": {
      "x": 122.69,
-     "z": 185.29
+     "z": 186.29
     }
    },
    "assembly": true
@@ -448,7 +448,7 @@
    },
    "target": {
     "x": -169.9,
-    "z": -13.95,
+    "z": -8.95,
     "rotation": 3.141592653589793,
     "block": "blk_west_res_a",
     "edge": "north",
@@ -458,12 +458,12 @@
     "extent": {
      "x0": -178,
      "x1": -161.8,
-     "z0": -22.4,
-     "z1": -7
+     "z0": -17.4,
+     "z1": -2
     },
     "door": {
      "x": -171.9,
-     "z": -20.7
+     "z": -15.7
     }
    }
   },
@@ -524,7 +524,7 @@
    },
    "target": {
     "x": 30,
-    "z": 188,
+    "z": 192.3,
     "rotation": 3.141592653589793,
     "block": "blk_riverside",
     "edge": "south",
@@ -534,12 +534,12 @@
     "extent": {
      "x0": 17.2,
      "x1": 43.3,
-     "z0": 174.8,
-     "z1": 194.2
+     "z0": 179.1,
+     "z1": 198.5
     },
     "door": {
      "x": 30,
-     "z": 182
+     "z": 186.3
     }
    },
    "assembly": true
@@ -600,7 +600,7 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": 88.49,
+    "x": 91.49,
     "z": 131.35,
     "rotation": 3.141592653589793,
     "block": "blk_terminal",
@@ -609,13 +609,13 @@
     "along_m": 22,
     "setback_m": 1.3,
     "extent": {
-     "x0": 69.89,
-     "x1": 107.09,
+     "x0": 72.89,
+     "x1": 110.09,
      "z0": 106.2,
      "z1": 137.3
     },
     "door": {
-     "x": 76.16,
+     "x": 79.16,
      "z": 125.6
     }
    },
@@ -735,7 +735,7 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": 76.69,
+    "x": 82.85,
     "z": 18.38,
     "rotation": -1.5707963267948966,
     "block": "blk_pasar_sw",
@@ -744,13 +744,13 @@
     "along_m": 28,
     "setback_m": 3,
     "extent": {
-     "x0": 68.24,
-     "x1": 83.64,
+     "x0": 74.4,
+     "x1": 89.8,
      "z0": 10.68,
      "z1": 26.08
     },
     "door": {
-     "x": 69.94,
+     "x": 76.1,
      "z": 16.88
     }
    }
@@ -884,7 +884,7 @@
    },
    "target": {
     "x": -148.9,
-    "z": -15.2,
+    "z": -10.2,
     "rotation": 3.141592653589793,
     "block": "blk_west_res_a",
     "edge": "north",
@@ -894,12 +894,12 @@
     "extent": {
      "x0": -157.5,
      "x1": -140.3,
-     "z0": -22.4,
-     "z1": -9
+     "z0": -17.4,
+     "z1": -4
     },
     "door": {
      "x": -154,
-     "z": -21.2
+     "z": -16.2
     }
    }
   },
@@ -958,7 +958,7 @@
    },
    "target": {
     "x": 106.49,
-    "z": -102.66,
+    "z": -99.66,
     "rotation": 3.141592653589793,
     "block": "blk_pasar_nw",
     "edge": "north",
@@ -968,12 +968,12 @@
     "extent": {
      "x0": 97.39,
      "x1": 115.59,
-     "z0": -109.86,
-     "z1": -96.46
+     "z0": -106.86,
+     "z1": -93.46
     },
     "door": {
      "x": 111.89,
-     "z": -108.66
+     "z": -105.66
     }
    }
   },
@@ -1025,7 +1025,7 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": 144.99,
+    "x": 147.49,
     "z": -64.09,
     "rotation": -1.5707963267948966,
     "block": "blk_pasar_ne",
@@ -1034,13 +1034,13 @@
     "along_m": 50,
     "setback_m": 3,
     "extent": {
-     "x0": 140.89,
-     "x1": 147.99,
+     "x0": 143.39,
+     "x1": 150.49,
      "z0": -70.11,
      "z1": -58.11
     },
     "door": {
-     "x": 142.09,
+     "x": 144.59,
      "z": -64.09
     }
    }
@@ -1161,7 +1161,7 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": 123.81,
+    "x": 121.31,
     "z": 30.38,
     "rotation": 1.5707963267948966,
     "block": "blk_pasar_sw",
@@ -1170,13 +1170,13 @@
     "along_m": 40,
     "setback_m": 3,
     "extent": {
-     "x0": 120.81,
-     "x1": 127.91,
+     "x0": 118.31,
+     "x1": 125.41,
      "z0": 26.58,
      "z1": 34.18
     },
     "door": {
-     "x": 126.71,
+     "x": 124.21,
      "z": 30.38
     }
    }
@@ -1229,7 +1229,7 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": 144.99,
+    "x": 147.49,
     "z": 52.38,
     "rotation": -1.5707963267948966,
     "block": "blk_pasar_se",
@@ -1238,13 +1238,13 @@
     "along_m": 62,
     "setback_m": 3,
     "extent": {
-     "x0": 140.89,
-     "x1": 147.99,
+     "x0": 143.39,
+     "x1": 150.49,
      "z0": 45.78,
      "z1": 58.98
     },
     "door": {
-     "x": 142.09,
+     "x": 144.59,
      "z": 52.38
     }
    }
@@ -1297,7 +1297,7 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": 148.09,
+    "x": 150.59,
     "z": -94.1,
     "rotation": -1.5707963267948966,
     "block": "blk_pasar_ne",
@@ -1306,13 +1306,13 @@
     "along_m": 20,
     "setback_m": 3,
     "extent": {
-     "x0": 140.89,
-     "x1": 154.29,
+     "x0": 143.39,
+     "x1": 156.79,
      "z0": -100.16,
      "z1": -88.06
     },
     "door": {
-     "x": 142.09,
+     "x": 144.59,
      "z": -94.1
     }
    }
@@ -1433,7 +1433,7 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": 146.41,
+    "x": 148.91,
     "z": -34.11,
     "rotation": -1.5707963267948966,
     "block": "blk_pasar_ne",
@@ -1442,13 +1442,13 @@
     "along_m": 80,
     "setback_m": 3,
     "extent": {
-     "x0": 140.89,
-     "x1": 150.89,
+     "x0": 143.39,
+     "x1": 153.39,
      "z0": -37.11,
      "z1": -31.11
     },
     "door": {
-     "x": 142.09,
+     "x": 144.59,
      "z": -34.11
     }
    }
@@ -1995,9 +1995,9 @@
     "z": -201.6
    },
    "NE": {
-    "gx": 65,
+    "gx": 65.595,
     "gz": 2,
-    "x": 63,
+    "x": 65.5,
     "z": -201.6
    },
    "NO": {
@@ -2008,9 +2008,9 @@
    },
    "GW": {
     "gx": 2,
-    "gz": 43,
+    "gz": 43.595,
     "x": -201.6,
-    "z": -29.4
+    "z": -26.9
    },
    "BW": {
     "gx": 2,
@@ -2019,18 +2019,18 @@
     "z": 96.6
    },
    "GM": {
-    "gx": 19,
-    "gz": 43,
-    "x": -130.2,
-    "z": -29.4,
+    "gx": 19.714,
+    "gz": 43.595,
+    "x": -127.2,
+    "z": -26.9,
     "note": "depan gerbang kampus (titik taksi gerbang; ikut campus_taxi_node bila kampus dipindah)",
     "campus_gate": true
    },
    "GV": {
     "gx": 36,
-    "gz": 43,
+    "gz": 43.595,
     "x": -58.8,
-    "z": -29.4,
+    "z": -26.9,
     "note": "Jalan Gerbang Kampus x Avenue Tengah"
    },
    "AV": {
@@ -2055,58 +2055,58 @@
    },
    "SV": {
     "gx": 36,
-    "gz": 90.5,
+    "gz": 90.202,
     "x": -58.8,
-    "z": 170.1
+    "z": 168.85
    },
    "KE": {
-    "gx": 65,
-    "gz": 22,
-    "x": 63,
-    "z": -117.6
+    "gx": 65.595,
+    "gz": 22.595,
+    "x": 65.5,
+    "z": -115.1
    },
    "AE": {
-    "gx": 65,
+    "gx": 65.595,
     "gz": 27.048,
-    "x": 63,
+    "x": 65.5,
     "z": -96.4
    },
    "PE": {
-    "gx": 65,
-    "gz": 47,
-    "x": 63,
-    "z": -12.6
+    "gx": 65.595,
+    "gz": 46.286,
+    "x": 65.5,
+    "z": -15.6
    },
    "BE": {
-    "gx": 65,
+    "gx": 65.595,
     "gz": 73,
-    "x": 63,
+    "x": 65.5,
     "z": 96.6
    },
    "RE": {
-    "gx": 65,
+    "gx": 65.595,
     "gz": 84,
-    "x": 63,
+    "x": 65.5,
     "z": 142.8,
     "note": "underpass di bawah rel (Jalan Timur Tengah)"
    },
    "SE": {
-    "gx": 65,
-    "gz": 90.5,
-    "x": 63,
-    "z": 170.1
+    "gx": 65.595,
+    "gz": 90.202,
+    "x": 65.5,
+    "z": 168.85
    },
    "KO": {
     "gx": 98,
-    "gz": 22,
+    "gz": 22.595,
     "x": 201.6,
-    "z": -117.6
+    "z": -115.1
    },
    "PO": {
     "gx": 98,
-    "gz": 47,
+    "gz": 46.286,
     "x": 201.6,
-    "z": -12.6
+    "z": -15.6
    },
    "BO": {
     "gx": 98,
@@ -2123,21 +2123,21 @@
    },
    "SO": {
     "gx": 98,
-    "gz": 90.5,
+    "gz": 90.202,
     "x": 201.6,
-    "z": 170.1
+    "z": 168.85
    },
    "KL": {
     "gx": 82,
-    "gz": 22,
+    "gz": 22.595,
     "x": 134.4,
-    "z": -117.6
+    "z": -115.1
    },
    "PL": {
     "gx": 82,
-    "gz": 47,
+    "gz": 46.286,
     "x": 134.4,
-    "z": -12.6
+    "z": -15.6
    },
    "BL": {
     "gx": 82,
@@ -2146,9 +2146,9 @@
     "z": 96.6
    },
    "BM": {
-    "gx": 19,
+    "gx": 19.714,
     "gz": 73,
-    "x": -130.2,
+    "x": -127.2,
     "z": 96.6
    }
   },
@@ -2481,8 +2481,8 @@
      "id": "rc_timur_tengah",
      "kind": "road",
      "node": "RE",
-     "x": 63,
-     "width_m": 9,
+     "x": 65.5,
+     "width_m": 14,
      "clearance_m": 4.5,
      "ramp_m": 26
     },
@@ -2491,7 +2491,7 @@
      "kind": "road",
      "node": "RO",
      "x": 201.6,
-     "width_m": 9,
+     "width_m": 14,
      "clearance_m": 4.5,
      "ramp_m": 26
     },
@@ -2525,16 +2525,16 @@
      "south": "r_G"
     },
     "rect": {
-     "gx0": 2.83,
+     "gx0": 3.426,
      "gx1": 34.33,
-     "gz0": 2.83,
+     "gz0": 3.426,
      "gz1": 42.17
     },
     "note": "Jaringan jalan internal kampus ada di campus_layout.json",
     "world": {
-     "x0": -198.11,
+     "x0": -195.61,
      "x1": -65.81,
-     "z0": -198.11,
+     "z0": -195.61,
      "z1": -32.89
     },
     "land_status": "public_facility"
@@ -2552,14 +2552,14 @@
     "rect": {
      "gx0": 37.67,
      "gx1": 64.17,
-     "gz0": 2.83,
+     "gz0": 3.426,
      "gz1": 25.386
     },
     "note": "Language Academy, Perpustakaan, Fluent Junior High School (akses Local Street = Jalan Akademi), plaza pendidikan di tengah",
     "world": {
      "x0": -51.79,
      "x1": 59.51,
-     "z0": -198.11,
+     "z0": -195.61,
      "z1": -103.38
     },
     "plazas": [
@@ -2620,15 +2620,15 @@
      "south": "r_B"
     },
     "rect": {
-     "gx0": 2.83,
+     "gx0": 3.426,
      "gx1": 18.29,
-     "gz0": 43.83,
+     "gz0": 45.021,
      "gz1": 71.33
     },
     "world": {
-     "x0": -198.11,
+     "x0": -195.61,
      "x1": -133.18,
-     "z0": -25.91,
+     "z0": -20.91,
      "z1": 89.59
     },
     "land_status": "developed"
@@ -2644,16 +2644,16 @@
      "south": "r_B"
     },
     "rect": {
-     "gx0": 19.71,
+     "gx0": 21.138,
      "gx1": 34.33,
-     "gz0": 43.83,
+     "gz0": 45.021,
      "gz1": 71.33
     },
     "note": "Pocket Park (satu per kawasan hunian)",
     "world": {
-     "x0": -127.22,
+     "x0": -121.22,
      "x1": -65.81,
-     "z0": -25.91,
+     "z0": -20.91,
      "z1": 89.59
     },
     "plazas": [
@@ -2689,16 +2689,16 @@
      "south": "r_P"
     },
     "rect": {
-     "gx0": 65.83,
-     "gx1": 81.17,
-     "gz0": 22.83,
-     "gz1": 46.29
+     "gx0": 67.021,
+     "gx1": 80.574,
+     "gz0": 24.021,
+     "gz1": 44.862
     },
     "world": {
-     "x0": 66.49,
-     "x1": 130.91,
-     "z0": -114.11,
-     "z1": -15.58
+     "x0": 71.49,
+     "x1": 128.41,
+     "z0": -109.11,
+     "z1": -21.58
     },
     "land_status": "developed"
    },
@@ -2713,16 +2713,16 @@
      "south": "r_P"
     },
     "rect": {
-     "gx0": 82.83,
-     "gx1": 97.17,
-     "gz0": 22.83,
-     "gz1": 46.29
+     "gx0": 83.426,
+     "gx1": 96.574,
+     "gz0": 24.021,
+     "gz1": 44.862
     },
     "world": {
-     "x0": 137.89,
-     "x1": 198.11,
-     "z0": -114.11,
-     "z1": -15.58
+     "x0": 140.39,
+     "x1": 195.61,
+     "z0": -109.11,
+     "z1": -21.58
     },
     "land_status": "developed"
    },
@@ -2737,14 +2737,14 @@
      "south": "r_B"
     },
     "rect": {
-     "gx0": 65.83,
-     "gx1": 81.17,
+     "gx0": 67.021,
+     "gx1": 80.574,
      "gz0": 47.71,
      "gz1": 71.33
     },
     "world": {
-     "x0": 66.49,
-     "x1": 130.91,
+     "x0": 71.49,
+     "x1": 128.41,
      "z0": -9.62,
      "z1": 89.59
     },
@@ -2752,16 +2752,16 @@
      {
       "id": "commercial_plaza",
       "kind": "plaza",
-      "note": "Commercial Plaza: node ke-3 pedestrian spine (Skyline Tower, Bank, Noodle House)",
+      "note": "Commercial Plaza: node ke-3 pedestrian spine (Skyline Tower, Bank, Noodle House) (7.4ae: menyempit simetris 2,3 m tiap sisi untuk trotoar Clinic; titik tengah tetap)",
       "world": {
-       "x0": 88,
-       "x1": 116,
+       "x0": 90.3,
+       "x1": 113.7,
        "z0": 11,
        "z1": 46
       },
       "grid": {
-       "gx0": 70.95,
-       "gx1": 77.62,
+       "gx0": 71.5,
+       "gx1": 77.071,
        "gz0": 52.62,
        "gz1": 60.95
       },
@@ -2781,14 +2781,14 @@
      "south": "r_B"
     },
     "rect": {
-     "gx0": 82.83,
-     "gx1": 97.17,
+     "gx0": 83.426,
+     "gx1": 96.574,
      "gz0": 47.71,
      "gz1": 71.33
     },
     "world": {
-     "x0": 137.89,
-     "x1": 198.11,
+     "x0": 140.39,
+     "x1": 195.61,
      "z0": -9.62,
      "z1": 89.59
     },
@@ -2825,16 +2825,16 @@
      "south": "r_K"
     },
     "rect": {
-     "gx0": 65.83,
-     "gx1": 97.17,
-     "gz0": 2.83,
+     "gx0": 67.021,
+     "gx1": 96.574,
+     "gz0": 3.426,
      "gz1": 21.17
     },
     "note": "Lahan Fluent Mall (PLAN.md 7.4k). Dulu cadangan: X 66-97 Z 0-24 belum ditetapkan di masterplan.",
     "world": {
-     "x0": 66.49,
-     "x1": 198.11,
-     "z0": -198.11,
+     "x0": 71.49,
+     "x1": 195.61,
+     "z0": -195.61,
      "z1": -121.09
     },
     "land_status": "developed"
@@ -2875,15 +2875,15 @@
      "south": "rail"
     },
     "rect": {
-     "gx0": 65.83,
-     "gx1": 97.17,
+     "gx0": 67.021,
+     "gx1": 96.574,
      "gz0": 74.67,
      "gz1": 83
     },
     "note": "Terminal Bus, muka ke Boulevard Utama (tenggara, bersebelahan stasiun)",
     "world": {
-     "x0": 66.49,
-     "x1": 198.11,
+     "x0": 71.49,
+     "x1": 195.61,
      "z0": 103.61,
      "z1": 138.6
     },
@@ -2952,14 +2952,14 @@
     "rect": {
      "gx0": 37.67,
      "gx1": 64.17,
-     "gz0": 91.33,
+     "gz0": 91.633,
      "gz1": 97.5
     },
     "note": "Taman Riverside dan Waterfront Promenade",
     "world": {
      "x0": -51.79,
      "x1": 59.51,
-     "z0": 173.59,
+     "z0": 174.86,
      "z1": 199.5
     },
     "land_status": "developed"
@@ -2975,16 +2975,16 @@
      "south": "water"
     },
     "rect": {
-     "gx0": 65.83,
-     "gx1": 97.17,
-     "gz0": 91.33,
+     "gx0": 67.021,
+     "gx1": 96.574,
+     "gz0": 91.633,
      "gz1": 97.5
     },
     "note": "Harbor Market dan dermaga",
     "world": {
-     "x0": 66.49,
-     "x1": 198.11,
-     "z0": 173.59,
+     "x0": 71.49,
+     "x1": 195.61,
+     "z0": 174.86,
      "z1": 199.5
     },
     "land_status": "developed"
@@ -2998,8 +2998,8 @@
      "id": "campus_gate",
      "name": "Gerbang Kampus",
      "en": "Campus Gate",
-     "x": -131.5,
-     "z": -37.5,
+     "x": -130.5,
+     "z": -39.5,
      "index": 0
     },
     {
@@ -3023,7 +3023,7 @@
      "name": "Stasiun Fluent Central",
      "en": "Fluent Central Station",
      "x": 30.5,
-     "z": 168.5,
+     "z": 174.5,
      "index": 12
     },
     {
@@ -3032,25 +3032,25 @@
      "en": "Riverside Park",
      "x": 3.5,
      "z": 184.5,
-     "index": 17
+     "index": 16
     },
     {
      "id": "harbor_market",
      "name": "Harbor Market",
      "en": "Harbor Market",
      "x": 113.5,
-     "z": 185.5,
-     "index": 20
+     "z": 186.5,
+     "index": 19
     }
    ],
    "points": [
     [
-     -131.5,
-     -37.5
+     -130.5,
+     -39.5
     ],
     [
      -69.5,
-     -37.5
+     -39.5
     ],
     [
      -69.5,
@@ -3086,27 +3086,23 @@
     ],
     [
      0.5,
-     163.5
+     159.5
     ],
     [
      30.5,
-     163.5
+     159.5
     ],
     [
      30.5,
-     168.5
+     174.5
     ],
     [
-     29.5,
-     168.5
-    ],
-    [
-     29.5,
-     166.5
+     30.5,
+     176.5
     ],
     [
      14.5,
-     166.5
+     176.5
     ],
     [
      14.5,
@@ -3118,15 +3114,15 @@
     ],
     [
      3.5,
-     196.5
+     201.5
     ],
     [
      113.5,
-     196.5
+     201.5
     ],
     [
      113.5,
-     185.5
+     186.5
     ]
    ],
    "crossings": [
@@ -3149,19 +3145,19 @@
      "segment": 5
     },
     {
-     "x": 63,
+     "x": 65.5,
      "z": 30.5,
      "dir": "x",
-     "length_m": 6.75,
+     "length_m": 11.75,
      "road": "r_E",
      "name": "Jalan Timur Tengah",
      "segment": 6
     },
     {
-     "x": 63,
+     "x": 65.5,
      "z": 45.5,
      "dir": "x",
-     "length_m": 6.75,
+     "length_m": 11.75,
      "road": "r_E",
      "name": "Jalan Timur Tengah",
      "segment": 8
@@ -3177,42 +3173,24 @@
     },
     {
      "x": 30.5,
-     "z": 167.63,
+     "z": 168.75,
      "dir": "z",
-     "length_m": 2,
+     "length_m": 11.75,
      "road": "r_S",
      "name": "Jalan Pelabuhan",
      "segment": 11
     },
     {
-     "x": 30,
-     "z": 168.5,
-     "dir": "x",
-     "length_m": 1.25,
+     "x": 30.5,
+     "z": 174.63,
+     "dir": "z",
+     "length_m": 0.5,
      "road": "r_S",
      "name": "Jalan Pelabuhan",
      "segment": 12
-    },
-    {
-     "x": 29.5,
-     "z": 167.63,
-     "dir": "z",
-     "length_m": 2,
-     "road": "r_S",
-     "name": "Jalan Pelabuhan",
-     "segment": 13
-    },
-    {
-     "x": 14.5,
-     "z": 170.13,
-     "dir": "z",
-     "length_m": 7,
-     "road": "r_S",
-     "name": "Jalan Pelabuhan",
-     "segment": 15
     }
    ],
-   "length_m": 954
+   "length_m": 956
   },
   "bike_lanes": {
    "note": "Jalur sepeda dicat di tepi luar aspal kedua boulevard (Avenue Tengah dan Boulevard Utama) yang menghubungkan kelima distrik. Terputus di simpang dan di terowongan rel.",
@@ -3229,7 +3207,7 @@
     "name": "Cafe",
     "building": "cafe",
     "near": [
-     72.39,
+     77.3,
      -59.81
     ],
     "slots": 3,
@@ -3240,7 +3218,7 @@
     "name": "Mini Mart",
     "building": "minimart",
     "near": [
-     142.09,
+     144.59,
      -64.09
     ],
     "slots": 3,
@@ -3251,7 +3229,7 @@
     "name": "Restaurant",
     "building": "restaurant",
     "near": [
-     126.71,
+     124.21,
      30.38
     ],
     "slots": 3,
@@ -3262,7 +3240,7 @@
     "name": "Clinic",
     "building": "clinic",
     "near": [
-     69.94,
+     76.1,
      16.88
     ],
     "slots": 3,
@@ -3291,7 +3269,7 @@
      "points": [
       [
        -105.5,
-       -21.5
+       -16.5
       ],
       [
        -105.5,
@@ -3310,7 +3288,7 @@
        31.5
       ]
      ],
-     "length_m": 64
+     "length_m": 59
     },
     {
      "npc": "ruby",
@@ -3318,7 +3296,7 @@
      "points": [
       [
        -88.5,
-       -21.5
+       -16.5
       ],
       [
        -88.5,
@@ -3329,7 +3307,7 @@
        31.5
       ]
      ],
-     "length_m": 55
+     "length_m": 50
     },
     {
      "npc": "ai",
@@ -3337,7 +3315,7 @@
      "points": [
       [
        -88.5,
-       -20.5
+       -15.5
       ],
       [
        -88.5,
@@ -3356,7 +3334,7 @@
        31.5
       ]
      ],
-     "length_m": 67
+     "length_m": 62
     }
    ]
   },
@@ -3364,13 +3342,13 @@
    "note": "Mobil pribadi pemain (E untuk naik). apartment: kantong parkir di strip antara jalan dan Apartemen; campus: di Parkir mobil kampus (posisi dari campus_layout).",
    "apartment": {
     "x": -110.02,
-    "z": -24.46,
+    "z": -19.46,
     "h": -1.5707963267948966,
     "pocket": {
      "x0": -115.52,
      "x1": -104.52,
-     "z0": -25.91,
-     "z1": -23.11
+     "z0": -20.91,
+     "z1": -18.11
     }
    }
   },
@@ -3405,7 +3383,7 @@
       },
       {
        "wp": 1,
-       "after": 51,
+       "after": 54,
        "name": "Central Park Utara"
       },
       {
@@ -3415,12 +3393,12 @@
       },
       {
        "wp": 4,
-       "after": 55,
+       "after": 53,
        "name": "Terminal Bus"
       },
       {
        "wp": 6,
-       "after": 93,
+       "after": 96,
        "name": "Pasar Timur"
       },
       {
@@ -3451,7 +3429,7 @@
      "stops": [
       {
        "wp": 0,
-       "after": 55,
+       "after": 58,
        "name": "Gerbang Kampus"
       },
       {
@@ -3636,8 +3614,8 @@
     "extent": {
      "x0": -102.92,
      "x1": -91.52,
-     "z0": -22.91,
-     "z1": -11.21
+     "z0": -17.91,
+     "z1": -6.21
     },
     "floors": 5,
     "height_m": 15
@@ -3649,8 +3627,8 @@
      "extent": {
       "x0": -86.02,
       "x1": -74.62,
-      "z0": -22.91,
-      "z1": -11.21
+      "z0": -17.91,
+      "z1": -6.21
      },
      "floors": 5,
      "height_m": 15,
@@ -3662,8 +3640,8 @@
      "extent": {
       "x0": -102.92,
       "x1": -91.52,
-      "z0": -5.71,
-      "z1": 5.99
+      "z0": -0.71,
+      "z1": 10.99
      },
      "floors": 5,
      "height_m": 15,
@@ -3686,7 +3664,7 @@
      "name": "Stasiun Fluent Mall",
      "en": "Fluent Mall Station",
      "side": "e",
-     "pos": -117.6
+     "pos": -115.1
     },
     {
      "id": "pasar",
@@ -3737,7 +3715,7 @@
    "note": "Fluent Mall tahap 1: bangunan luar saja. Interior dan NPC belum. Muka menghadap selatan (Jalan Niaga).",
    "block": "blk_ne_reserved",
    "body": {
-    "x0": 69.99,
+    "x0": 74.99,
     "x1": 162,
     "z0": -182,
     "z1": -136
@@ -3746,35 +3724,35 @@
    "floor_h_m": 6,
    "height_m": 24,
    "atrium": {
-    "x0": 92,
-    "x1": 140,
+    "x0": 94.5,
+    "x1": 142.5,
     "z0": -170,
     "z1": -148
    },
    "plaza": {
-    "x0": 69.99,
+    "x0": 74.99,
     "x1": 162,
     "z0": -136,
     "z1": -121.09
    },
    "fountain": {
-    "x": 116,
+    "x": 118.5,
     "z": -125.6,
     "r": 3.2
    },
    "walkway": {
-    "x0": 113,
-    "x1": 119,
+    "x0": 115.5,
+    "x1": 121.5,
     "z0": -136,
     "z1": -121.09
    },
    "door": {
-    "x": 116,
+    "x": 118.5,
     "z": -136,
     "face": 0
    },
    "arrive": [
-    116,
+    118.5,
     -133.6,
     3.141592653589793
    ],
@@ -3800,7 +3778,7 @@
    },
    "skybridge_anchor": {
     "side": "s",
-    "x": 88,
+    "x": 90.5,
     "z": -136,
     "y": 6,
     "toward": "office",
@@ -3877,6 +3855,33 @@
      "z0": 156,
      "z1": 180
     }
+   }
+  },
+  "classes": {
+   "boulevard": {
+    "speed_mps": 9,
+    "lanes_per_direction": 2,
+    "lane_offset": 5.4,
+    "width_m": 14,
+    "median": true,
+    "note": "Dunia 2.0 (7.4ae): 14 m, median 1,4 m, 2 lajur per arah 3,15 m, mobil di lajur luar.",
+    "lane_width_m": 3.15
+   },
+   "collector": {
+    "speed_mps": 7,
+    "lanes_per_direction": 2,
+    "lane_offset": 4.5,
+    "width_m": 12,
+    "note": "Dunia 2.0 (7.4ae): 12 m, 2 lajur per arah (lajur 3 m), mobil di lajur luar.",
+    "lane_width_m": 3
+   },
+   "local": {
+    "speed_mps": 6,
+    "lanes_per_direction": 2,
+    "lane_offset": 4.5,
+    "width_m": 12,
+    "note": "Dunia 2.0 (7.4ae): 12 m, 2 lajur per arah (lajur 3 m), mobil di lajur luar.",
+    "lane_width_m": 3
    }
   }
  }
