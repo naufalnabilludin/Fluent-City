@@ -222,24 +222,25 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": -97.22,
-    "z": -11.41,
-    "rotation": 3.141592653589793,
+    "x": -93.52,
+    "z": 5.79,
+    "rotation": 0,
     "block": "blk_west_res_b",
-    "edge": "north",
-    "face": "outward",
-    "along_m": 30,
-    "setback_m": 3,
+    "edge": "internal",
+    "face": "south",
+    "along_m": null,
+    "setback_m": null,
     "extent": {
-     "x0": -102.92,
-     "x1": -91.52,
-     "z0": -17.91,
-     "z1": -6.21
+     "x0": -99.22,
+     "x1": -87.82,
+     "z0": 0.59,
+     "z1": 12.29
     },
     "door": {
-     "x": -97.22,
-     "z": -16.41
-    }
+     "x": -93.52,
+     "z": 10.79
+    },
+    "note": "Kawasan Apartemen Blok B (rancangan-kawasan-apartemen-blok-b.md, 26 Nov 2026): Tower B, pusat (-93,52, 5,79), rotasi 0, pintu menghadap selatan (ke Central Garden). Interior dan NPC (ruby, naufal, ai, jodi) tidak berubah."
    }
   },
   {
@@ -1530,7 +1531,7 @@
   },
   {
    "id": "gym",
-   "name": "Iron Gym",
+   "name": "Gym & Fitness",
    "place_no": 20,
    "place_key": "gym",
    "district": "Pinggiran",
@@ -1576,24 +1577,25 @@
     "frame": "baseline_1_0"
    },
    "target": {
-    "x": -166.08,
-    "z": 79.39,
-    "rotation": 0,
-    "block": "blk_west_res_a",
-    "edge": "south",
-    "face": "outward",
-    "along_m": 32,
-    "setback_m": 3,
+    "x": -109.47,
+    "z": 40.44,
+    "rotation": 1.5707963267948966,
+    "block": "blk_west_res_b",
+    "edge": "east",
+    "face": "inward",
+    "along_m": null,
+    "setback_m": null,
     "extent": {
-     "x0": -172.71,
-     "x1": -159.51,
-     "z0": 73.19,
-     "z1": 86.59
+     "x0": -115.67,
+     "x1": -102.27,
+     "z0": 33.87,
+     "z1": 47.07
     },
     "door": {
-     "x": -166.08,
-     "z": 85.39
-    }
+     "x": -103.47,
+     "z": 40.44
+    },
+    "note": "Kawasan Apartemen Blok B (rancangan-kawasan-apartemen-blok-b.md, 26 Nov 2026): Gym & Fitness, u 4,5..19 v 56..66,7, sisi kiri kawasan, pintu menghadap timur ke Central Garden. Footprint masih memakai ukuran lama (13,4 x 13,2 m dari baseline 1.0); ukuran tabel (14,5 x 10,7 m) menyusul saat eksterior dibangun ulang (Tahap 7)."
    }
   },
   {
@@ -2427,92 +2429,6 @@
     "name": "Jalan Pelabuhan"
    }
   ],
-  "rail_line": {
-   "status": "planned",
-   "note": "Rel dibangun di Tahap 6 bersama Stasiun Fluent Central (D4). Melintang barat-timur di selatan stasiun, di atas jembatan di tiga underpass (D13). Jalan hanya boleh memotong rel di simpul bertanda crossing.",
-   "gz": 84,
-   "half_width_units": 1,
-   "gx_from": 0,
-   "gx_to": 100,
-   "z": 142.8,
-   "x_from": -210,
-   "x_to": 210,
-   "crossings": [
-    {
-     "id": "rc_avenue",
-     "node": "RV",
-     "type": "underpass",
-     "ramp_m": 26,
-     "clearance_m": 4.5,
-     "note": "Avenue Tengah"
-    },
-    {
-     "id": "rc_timur_tengah",
-     "node": "RE",
-     "type": "underpass",
-     "ramp_m": 26,
-     "clearance_m": 4.5,
-     "note": "Jalan Timur Tengah"
-    },
-    {
-     "id": "rc_timur",
-     "node": "RO",
-     "type": "underpass",
-     "ramp_m": 26,
-     "clearance_m": 4.5,
-     "note": "Jalan Timur"
-    },
-    {
-     "id": "rc_stasiun",
-     "gx": 50,
-     "gz": 84,
-     "x": 0,
-     "z": 142.8,
-     "type": "pedestrian",
-     "note": "lintasan pejalan kaki lewat stasiun (spine menuju Harbor Market), bukan jalan kendaraan"
-    }
-   ],
-   "embankment_height_m": 5.6,
-   "deck_m": 1.1,
-   "tunnels": [
-    {
-     "id": "rc_avenue",
-     "kind": "road",
-     "node": "RV",
-     "x": -58.8,
-     "width_m": 16,
-     "clearance_m": 4.5,
-     "ramp_m": 26
-    },
-    {
-     "id": "rc_timur_tengah",
-     "kind": "road",
-     "node": "RE",
-     "x": 65.5,
-     "width_m": 14,
-     "clearance_m": 4.5,
-     "ramp_m": 26
-    },
-    {
-     "id": "rc_timur",
-     "kind": "road",
-     "node": "RO",
-     "x": 201.6,
-     "width_m": 14,
-     "clearance_m": 4.5,
-     "ramp_m": 26
-    },
-    {
-     "id": "rc_stasiun",
-     "kind": "pedestrian",
-     "x": 0,
-     "width_m": 4,
-     "clearance_m": 3.2
-    }
-   ],
-   "land_status": "road_reserve",
-   "removed": true
-  },
   "shoreline": {
    "gz": 99,
    "z": 205.8,
@@ -2691,20 +2607,21 @@
      {
       "id": "pocket_park",
       "kind": "pocket_park",
-      "note": "Pocket Park kawasan hunian",
+      "note": "Central Garden, kawasan apartemen Blok B (menggantikan Pocket Park; rancangan-kawasan-apartemen-blok-b.md, 26 Nov 2026). kind tetap \"pocket_park\" (dipakai index.html/gen-world2-data.js sebagai kunci); isi 3D (bangku, pohon) masih memakai tata letak lama sampai Tahap 6.",
       "world": {
-       "x0": -117,
-       "x1": -80,
-       "z0": 28,
-       "z1": 62
+       "x0": -99.52,
+       "x1": -87.52,
+       "z0": 17.39,
+       "z1": 49.09
       },
       "grid": {
-       "gx0": 22.14,
-       "gx1": 30.95,
-       "gz0": 56.67,
-       "gz1": 64.76
+       "gx0": 26.3,
+       "gx1": 29.16,
+       "gz0": 54.14,
+       "gz1": 61.69
       },
-      "land_status": "green_space"
+      "land_status": "green_space",
+      "name": "Central Garden"
      }
     ],
     "land_status": "developed"
@@ -2921,51 +2838,26 @@
     "land_status": "developed"
    },
    {
-    "id": "blk_sw_reserved_n",
+    "id": "blk_kesehatan",
     "district": null,
     "kind": "developed",
     "bounds": {
      "west": "open",
      "east": "r_V",
      "north": "r_B",
-     "south": "rail"
-    },
-    "rect": {
-     "gx0": 2,
-     "gx1": 34.33,
-     "gz0": 74.67,
-     "gz1": 83
-    },
-    "note": "Lahan kota: gedung pemerintahan dan layanan (PLAN.md 7.4u)",
-    "world": {
-     "x0": -201.6,
-     "x1": -65.81,
-     "z0": 103.61,
-     "z1": 138.6
-    },
-    "land_status": "developed"
-   },
-   {
-    "id": "blk_sw_reserved_s",
-    "district": null,
-    "kind": "developed",
-    "bounds": {
-     "west": "open",
-     "east": "r_V",
-     "north": "rail",
      "south": "water"
     },
     "rect": {
      "gx0": 2,
      "gx1": 34.33,
-     "gz0": 85,
+     "gz0": 74.67,
      "gz1": 97.5
     },
-    "note": "Lahan kota: gedung pemerintahan dan layanan (PLAN.md 7.4u)",
+    "note": "Kawasan Kesehatan (rancangan-kawasan-kesehatan6.md, revisi 6, 30 Nov 2026) - gabungan blk_sw_reserved_n+blk_sw_reserved_s",
     "world": {
      "x0": -201.6,
      "x1": -65.81,
-     "z0": 147,
+     "z0": 103.61,
      "z1": 199.5
     },
     "land_status": "developed"
@@ -3335,61 +3227,46 @@
      "start_fraction": 0.35,
      "points": [
       [
-       -88.5,
-       -16.5
+       -96,
+       13
       ],
       [
-       -88.5,
-       31.5
-      ],
-      [
-       -86.5,
-       31.5
+       -96,
+       45
       ]
      ],
-     "length_m": 50
+     "length_m": 32
     },
     {
      "npc": "ai",
      "start_fraction": 0.65,
      "points": [
       [
-       -88.5,
-       -15.5
+       -91,
+       13
       ],
       [
-       -88.5,
-       26.5
-      ],
-      [
-       -98.5,
-       26.5
-      ],
-      [
-       -98.5,
-       31.5
-      ],
-      [
-       -93.5,
-       31.5
+       -91,
+       45
       ]
      ],
-     "length_m": 62
+     "length_m": 32
     }
    ]
   },
   "player_cars": {
    "note": "Mobil pribadi pemain (E untuk naik). apartment: kantong parkir di strip antara jalan dan Apartemen; campus: di Parkir mobil kampus (posisi dari campus_layout).",
    "apartment": {
-    "x": -110.02,
-    "z": -19.46,
-    "h": -1.5707963267948966,
+    "x": -113.7,
+    "z": 60.1,
+    "h": 0,
     "pocket": {
-     "x0": -115.52,
-     "x1": -104.52,
-     "z0": -20.91,
-     "z1": -18.11
-    }
+     "x0": -116.2,
+     "x1": -111.2,
+     "z0": 51.6,
+     "z1": 68.6
+    },
+    "note_v2": "Dipindah ke Car Park kiri (Tahap 3 kawasan apartemen, 26 Nov 2026); posisi lama dekat pintu Apartemen sebelum pindah ke blk_west_res_b."
    }
   },
   "bus_routes": {
@@ -3648,14 +3525,14 @@
    ]
   },
   "apartment_complex": {
-   "note": "Tower 1 = Apartemen (#1, interior di index.html). Tower 2 dan 3: bangunan kosong \"Akan Dibuka\", bukan tempat di peta.",
+   "note": "Tower B = Apartemen (#1, interior di index.html). Tower A dan C: bangunan kosong \"Akan Dibuka\", bukan tempat di peta; rotasi +-15 derajat menghadap Tower B (rancangan-kawasan-apartemen-blok-b.md, 26 Nov 2026).",
    "tower1": {
     "id": "t1",
     "extent": {
-     "x0": -102.92,
-     "x1": -91.52,
-     "z0": -17.91,
-     "z1": -6.21
+     "x0": -99.22,
+     "x1": -87.82,
+     "z0": 0.59,
+     "z1": 12.29
     },
     "floors": 5,
     "height_m": 15
@@ -3663,12 +3540,21 @@
    "towers": [
     {
      "id": "t2",
-     "name": "Tower 2",
+     "name": "Tower A",
+     "center": {
+      "x": -108.22,
+      "z": 20.09
+     },
+     "rotation": 0.2617993877991494,
+     "size": {
+      "w": 11.4,
+      "d": 11.7
+     },
      "extent": {
-      "x0": -86.02,
-      "x1": -74.62,
-      "z0": -17.91,
-      "z1": -6.21
+      "x0": -115.24,
+      "x1": -101.2,
+      "z0": 12.96,
+      "z1": 27.22
      },
      "floors": 5,
      "height_m": 15,
@@ -3676,18 +3562,216 @@
     },
     {
      "id": "t3",
-     "name": "Tower 3",
+     "name": "Tower C",
+     "center": {
+      "x": -78.52,
+      "z": 20.09
+     },
+     "rotation": -0.2617993877991494,
+     "size": {
+      "w": 11.4,
+      "d": 11.7
+     },
      "extent": {
-      "x0": -102.92,
-      "x1": -91.52,
-      "z0": -0.71,
-      "z1": 10.99
+      "x0": -85.54,
+      "x1": -71.5,
+      "z0": 12.96,
+      "z1": 27.22
      },
      "floors": 5,
      "height_m": 15,
      "sign": "Akan Dibuka"
     }
-   ]
+   ],
+   "layout": {
+    "note": "Tata letak kawasan (rancangan-kawasan-apartemen-blok-b.md, 26 Nov 2026). Konversi lokal -> world: x = -121,22 + u, z = -20,91 + v. Data posisi saja; geometri 3D jalan/gerbang menyusul (Tahap 2 lanjutan di index.html).",
+    "origin_x": -121.22,
+    "origin_z": -20.91,
+    "gate": {
+     "id": "main_gate",
+     "name": "Main Gate",
+     "world": {
+      "x0": -99.22,
+      "x1": -88.22,
+      "z0": 79.09,
+      "z1": 85.09
+     }
+    },
+    "security": [
+     {
+      "id": "security_left",
+      "name": "Security Post (West)",
+      "world": {
+       "x0": -103.22,
+       "x1": -100.22,
+       "z0": 80.09,
+       "z1": 84.09
+      }
+     },
+     {
+      "id": "security_right",
+      "name": "Security Post (East)",
+      "world": {
+       "x0": -88.22,
+       "x1": -85.22,
+       "z0": 80.09,
+       "z1": 84.09
+      }
+     }
+    ],
+    "roads": [
+     {
+      "id": "west_road",
+      "name": "West Road",
+      "world": {
+       "x0": -121.22,
+       "x1": -116.72,
+       "z0": -20.91,
+       "z1": 89.59
+      },
+      "oneway": true,
+      "dir": "south_to_north"
+     },
+     {
+      "id": "east_road",
+      "name": "East Road",
+      "world": {
+       "x0": -70.42,
+       "x1": -65.81,
+       "z0": -20.91,
+       "z1": 89.59
+      },
+      "oneway": true,
+      "dir": "north_to_south"
+     },
+     {
+      "id": "south_road",
+      "name": "South Road",
+      "world": {
+       "x0": -121.22,
+       "x1": -65.81,
+       "z0": 85.09,
+       "z1": 89.59
+      },
+      "oneway": false,
+      "note": "menghubungkan jalan barat dan timur, di luar gerbang"
+     }
+    ],
+    "exit": {
+     "id": "exit_road",
+     "name": "Exit",
+     "world": {
+      "x0": -70.42,
+      "x1": -65.81,
+      "z0": 79.09,
+      "z1": 85.09
+     },
+     "oneway": true,
+     "note": "jalur keluar terpisah dari Main Gate, pojok tenggara"
+    },
+    "carpark": [
+     {
+      "id": "car_park_left",
+      "name": "Car Park",
+      "world": {
+       "x0": -116.7,
+       "x1": -102.2,
+       "z0": 51.1,
+       "z1": 69.1
+      }
+     },
+     {
+      "id": "car_park_right",
+      "name": "Car Park",
+      "world": {
+       "x0": -84.9,
+       "x1": -70.4,
+       "z0": 51.1,
+       "z1": 69.1
+      }
+     }
+    ],
+    "dropoff": [
+     {
+      "id": "dropoff_a",
+      "name": "Drop-off",
+      "tower": "Tower A",
+      "world": {
+       "x0": -114.52,
+       "x1": -99.52,
+       "z0": 29.79,
+       "z1": 32.79
+      }
+     },
+     {
+      "id": "dropoff_c",
+      "name": "Drop-off",
+      "tower": "Tower C",
+      "world": {
+       "x0": -85.92,
+       "x1": -70.92,
+       "z0": 29.79,
+       "z1": 32.79
+      }
+     },
+     {
+      "id": "dropoff_b",
+      "name": "Drop-off",
+      "tower": "Tower B",
+      "world": {
+       "x0": -100.52,
+       "x1": -86.52,
+       "z0": 14.09,
+       "z1": 16.39
+      }
+     }
+    ],
+    "walkway": {
+     "id": "garden_walk",
+     "name": "Garden Walkway",
+     "world": {
+      "x0": -99.52,
+      "x1": -87.52,
+      "z0": 49.09,
+      "z1": 79.09
+     },
+     "note": "dari Central Garden ke Main Gate (rancangan-kawasan-apartemen-blok-b.md Tahap 5)"
+    }
+   },
+   "lounge": {
+    "id": "lounge",
+    "name": "Community Lounge",
+    "world": {
+     "x0": -84.92,
+     "x1": -70.42,
+     "z0": 35.09,
+     "z1": 45.79
+    },
+    "height_m": 5,
+    "note": "Kawasan Apartemen Blok B Tahap 7 (rancangan-kawasan-apartemen-blok-b.md, 26 Nov 2026): eksterior saja (pintu, papan nama, collider); interior menyusul tahap berikutnya. Pintu menghadap barat ke tengah kompleks."
+   },
+   "pool": {
+    "id": "pool",
+    "name": "Swimming Pool",
+    "world": {
+     "x0": -115.22,
+     "x1": -87.22,
+     "z0": -16.91,
+     "z1": -4.91
+    },
+    "note": "Kawasan Apartemen Blok B Tahap 8 (rancangan-kawasan-apartemen-blok-b.md, 27 Nov 2026). Eksterior saja: dek, kolam, pagar, pintu masuk sisi selatan (menghadap tower)."
+   },
+   "basketball": {
+    "id": "basketball_court",
+    "name": "Basketball Court",
+    "world": {
+     "x0": -83.22,
+     "x1": -70.42,
+     "z0": -16.91,
+     "z1": -1.91
+    },
+    "note": "Kawasan Apartemen Blok B Tahap 8. Lebar dipotong dari 38..52 ke 38..50,8 (tabel menabrak East Road u 50,8..55,4 sekitar 1,2 m); pagar + pintu masuk sisi selatan."
+   }
   },
   "loop_rail": {
    "note": "Satu-satunya rel di dunia 2.0 (kereta layang lingkar, geometri di index.html buildElevatedLoop). Stasiun diurutkan searah jarum jam dari barat laut. side n/e/s/w = sisi lintasan, pos = x (n, s) atau z (e, w).",
@@ -3872,29 +3956,6 @@
      "z0": 106,
      "z1": 134
     }
-   },
-   "hospital": {
-    "key": "hospital",
-    "name": "RS Fluent City",
-    "en": "Fluent City Hospital",
-    "body": {
-     "x0": -132,
-     "x1": -78,
-     "z0": 152,
-     "z1": 184
-    },
-    "h": 18,
-    "face": "e",
-    "door": {
-     "x": -78,
-     "z": 168
-    },
-    "plaza": {
-     "x0": -78,
-     "x1": -66.5,
-     "z0": 156,
-     "z1": 180
-    }
    }
   },
   "classes": {
@@ -3923,6 +3984,92 @@
     "note": "Dunia 2.0 (7.4ae): 12 m, 2 lajur per arah (lajur 3 m), mobil di lajur luar.",
     "lane_width_m": 3
    }
+  },
+  "rail_line": {
+   "status": "planned",
+   "note": "Rel dibangun di Tahap 6 bersama Stasiun Fluent Central (D4). Melintang barat-timur di selatan stasiun, di atas jembatan di tiga underpass (D13). Jalan hanya boleh memotong rel di simpul bertanda crossing.",
+   "gz": 84,
+   "half_width_units": 1,
+   "gx_from": 0,
+   "gx_to": 100,
+   "z": 142.8,
+   "x_from": -210,
+   "x_to": 210,
+   "crossings": [
+    {
+     "id": "rc_avenue",
+     "node": "RV",
+     "type": "underpass",
+     "ramp_m": 26,
+     "clearance_m": 4.5,
+     "note": "Avenue Tengah"
+    },
+    {
+     "id": "rc_timur_tengah",
+     "node": "RE",
+     "type": "underpass",
+     "ramp_m": 26,
+     "clearance_m": 4.5,
+     "note": "Jalan Timur Tengah"
+    },
+    {
+     "id": "rc_timur",
+     "node": "RO",
+     "type": "underpass",
+     "ramp_m": 26,
+     "clearance_m": 4.5,
+     "note": "Jalan Timur"
+    },
+    {
+     "id": "rc_stasiun",
+     "gx": 50,
+     "gz": 84,
+     "x": 0,
+     "z": 142.8,
+     "type": "pedestrian",
+     "note": "lintasan pejalan kaki lewat stasiun (spine menuju Harbor Market), bukan jalan kendaraan"
+    }
+   ],
+   "embankment_height_m": 5.6,
+   "deck_m": 1.1,
+   "tunnels": [
+    {
+     "id": "rc_avenue",
+     "kind": "road",
+     "node": "RV",
+     "x": -58.8,
+     "width_m": 16,
+     "clearance_m": 4.5,
+     "ramp_m": 26
+    },
+    {
+     "id": "rc_timur_tengah",
+     "kind": "road",
+     "node": "RE",
+     "x": 65.5,
+     "width_m": 14,
+     "clearance_m": 4.5,
+     "ramp_m": 26
+    },
+    {
+     "id": "rc_timur",
+     "kind": "road",
+     "node": "RO",
+     "x": 201.6,
+     "width_m": 14,
+     "clearance_m": 4.5,
+     "ramp_m": 26
+    },
+    {
+     "id": "rc_stasiun",
+     "kind": "pedestrian",
+     "x": 0,
+     "width_m": 4,
+     "clearance_m": 3.2
+    }
+   ],
+   "land_status": "road_reserve",
+   "removed": true
   }
  }
 }

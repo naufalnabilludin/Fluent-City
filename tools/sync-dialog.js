@@ -65,8 +65,20 @@ const npcKP = embed('data/campus/npc_kampus_profiles.json', 'npcKampusProfilesFa
 const npcKD = embed('data/campus/npc_kampus_dialog_intro.json', 'npcKampusDialogFallback', false);
 const npcKPP = embed('data/campus/npc_kampus_pengajar_profiles.json', 'npcKampusPengajarProfilesFallback', false);   // dosen pengajar lantai 2 (kampus Tahap 2)
 const npcKPD = embed('data/campus/npc_kampus_pengajar_dialog.json', 'npcKampusPengajarDialogFallback', false);
+const asramaP = embed('data/campus/asrama_profiles.json', 'asramaProfilesFallback', false);   // Student Dormitory A (rancangan-asrama-a.md Tahap 3)
+const asramaD = embed('data/campus/asrama_dialog.json', 'asramaDialogFallback', false);
 const bram = embed('data/stories/bram_dialogues.json', 'bramDialoguesFallback', false);   // Bram's Money Corner
 const bramGame = embed('data/stories/bram_dialogue_game.json', 'bramGameFallback', false);   // dialog interaktif Bram (3 giliran × 3 pilihan)
+const arif0105 = embed('data/arif/dialog-01-05.json', 'arifDialog0105Fallback', false);   // Pak Arif, Central Park (mekanisme sama seperti Bram)
+const arif0610 = embed('data/arif/dialog-06-10.json', 'arifDialog0610Fallback', false);
+const arif1115 = embed('data/arif/dialog-11-15.json', 'arifDialog1115Fallback', false);
+const arif1620 = embed('data/arif/dialog-16-20.json', 'arifDialog1620Fallback', false);
+const arif2125 = embed('data/arif/dialog-21-25.json', 'arifDialog2125Fallback', false);
+const arif2630 = embed('data/arif/dialog-26-30.json', 'arifDialog2630Fallback', false);
+const arif3135 = embed('data/arif/dialog-31-35.json', 'arifDialog3135Fallback', false);
+const arif3640 = embed('data/arif/dialog-36-40.json', 'arifDialog3640Fallback', false);
+const arif4145 = embed('data/arif/dialog-41-45.json', 'arifDialog4145Fallback', false);
+const arif4650 = embed('data/arif/dialog-46-50.json', 'arifDialog4650Fallback', false);
 const campus = embed('data/config/campus_layout.json', 'campusLayoutFallback', false);   // Kampus Tahap 1
 const cityLayout = embed('data/config/city_layout.json', 'cityLayoutFallback', false);   // Tata ruang 2.0 (Tahap 2)
 const reading = embed(path.join('content', 'reading.json'), 'readingFallback', false);   // Fase 3a
@@ -96,8 +108,13 @@ if (npcKP) console.log(`OK: npc_kampus_profiles.json ${npcKP.length} NPC`);
 if (npcKD) console.log(`OK: npc_kampus_dialog_intro.json ${npcKD.length} dialog`);
 if (npcKPP) console.log(`OK: npc_kampus_pengajar_profiles.json ${npcKPP.length} NPC`);
 if (npcKPD) console.log(`OK: npc_kampus_pengajar_dialog.json ${npcKPD.length} dialog`);
+if (asramaP) console.log(`OK: asrama_profiles.json ${asramaP.length} NPC`);
+if (asramaD) console.log(`OK: asrama_dialog.json ${asramaD.length} dialog`);
 if (bram) console.log(`OK: bram_dialogues.json ${bram.length} baris dialog`);
 if (bramGame) console.log(`OK: bram_dialogue_game.json ${bramGame.length} dialog interaktif`);
+for (const [n, v] of [['dialog-01-05', arif0105], ['dialog-06-10', arif0610], ['dialog-11-15', arif1115], ['dialog-16-20', arif1620], ['dialog-21-25', arif2125],
+  ['dialog-26-30', arif2630], ['dialog-31-35', arif3135], ['dialog-36-40', arif3640], ['dialog-41-45', arif4145], ['dialog-46-50', arif4650]])
+  if (v) console.log(`OK: arif/${n}.json ${v.dialog.length} dialog`);
 if (campus) console.log(`OK: campus_layout.json ${campus.faculty_slots.length} gedung jurusan`);
 if (cityLayout) console.log(`OK: city_layout.json ${cityLayout.buildings.length} bangunan, ${cityLayout.districts.length} zona`);
 if (reading) console.log(`OK: reading.json ${reading.stories.length} cerita`);

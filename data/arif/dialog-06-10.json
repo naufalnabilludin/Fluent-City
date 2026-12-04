@@ -1,0 +1,522 @@
+{
+  "npc": "Pak Arif",
+  "lokasi": "Central Park, Central District",
+  "format": "Pak Arif bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Pak Arif membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "A06",
+      "bab": "Foundations",
+      "judul": "Small, Smart Choices",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Big results come from small, smart choices, repeated over time. Can you give me a small, smart choice?",
+            "id": "Hasil besar datang dari pilihan kecil yang cerdas, diulang dari waktu ke waktu. Bisa beri contoh pilihan kecil yang cerdas?"
+          },
+          "pilihan": [
+            {
+              "en": "Putting a little money aside every week, even a small amount.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Perfect. The amount is small, but the choice is smart.",
+                "id": "Pas. Jumlahnya kecil, tapi pilihannya cerdas."
+              }
+            },
+            {
+              "en": "Eating at home sometimes.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Good. Make it a pattern, not an accident.",
+                "id": "Bagus. Jadikan pola, bukan kebetulan."
+              }
+            },
+            {
+              "en": "Nothing small can be smart.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Quite the opposite. Small choices are the easiest to repeat.",
+                "id": "Justru sebaliknya. Pilihan kecil paling mudah diulang."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What do you need besides a smart choice to see a big result?",
+            "id": "Selain pilihan cerdas, apa lagi yang kamu butuhkan untuk hasil besar?"
+          },
+          "pilihan": [
+            {
+              "en": "Consistency and time, because one choice alone isn't enough.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes: small smart choices, plus consistency, plus time.",
+                "id": "Ya: pilihan kecil yang cerdas, ditambah konsistensi, ditambah waktu."
+              }
+            },
+            {
+              "en": "More effort.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Effort helps, but steady effort is better than bursts.",
+                "id": "Usaha membantu, tapi usaha yang stabil lebih baik daripada sesekali."
+              }
+            },
+            {
+              "en": "Luck.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Luck may help, but it's not a plan.",
+                "id": "Keberuntungan mungkin membantu, tapi itu bukan rencana."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "If you want a different result in a year, what should you start now?",
+            "id": "Kalau kamu ingin hasil berbeda setahun lagi, apa yang harus kamu mulai sekarang?"
+          },
+          "pilihan": [
+            {
+              "en": "One small choice I can repeat daily, starting today.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. Starting today matters more than starting perfectly.",
+                "id": "Bagus. Mulai hari ini lebih penting daripada mulai dengan sempurna."
+              }
+            },
+            {
+              "en": "I'll plan it first.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Planning is fine, but set a start date.",
+                "id": "Merencanakan boleh, tapi tetapkan tanggal mulai."
+              }
+            },
+            {
+              "en": "I'll start next year.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "The best time was earlier. The second best time is now.",
+                "id": "Waktu terbaik sudah lewat. Waktu terbaik kedua adalah sekarang."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A07",
+      "bab": "Foundations",
+      "judul": "Owning Your Choices",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Your daily results come from your daily choices. Do you agree?",
+            "id": "Hasil harianmu datang dari pilihan harianmu. Setuju?"
+          },
+          "pilihan": [
+            {
+              "en": "Mostly yes. I can't control everything, but I can control my choices.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Balanced and honest. Own what you can control.",
+                "id": "Seimbang dan jujur. Pegang apa yang bisa kamu kendalikan."
+              }
+            },
+            {
+              "en": "Yes, but things happen to me.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "True. Still, how you respond is yours.",
+                "id": "Benar. Tapi cara kamu menanggapi tetap milikmu."
+              }
+            },
+            {
+              "en": "No. It's always someone else's fault.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Sometimes it is, but blaming won't change tomorrow.",
+                "id": "Kadang memang begitu, tapi menyalahkan tak mengubah hari esok."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Say you were late to class. What is a useful thing to ask yourself?",
+            "id": "Misalnya kamu terlambat kuliah. Apa pertanyaan berguna untuk dirimu?"
+          },
+          "pilihan": [
+            {
+              "en": "What choice could I make tonight so it doesn't repeat?",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Excellent. That question leads to action, not guilt.",
+                "id": "Bagus sekali. Pertanyaan itu mengarah ke tindakan, bukan rasa bersalah."
+              }
+            },
+            {
+              "en": "Why am I always late?",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Careful. \"Always\" can feel heavy. Look at what happened this time.",
+                "id": "Hati-hati. \"Selalu\" terasa berat. Lihat apa yang terjadi kali ini."
+              }
+            },
+            {
+              "en": "The traffic is to blame.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Traffic is real, but can you leave earlier next time?",
+                "id": "Macet itu nyata, tapi bisakah kamu berangkat lebih awal lain kali?"
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What small choice will you take responsibility for this week?",
+            "id": "Pilihan kecil apa yang akan kamu pertanggungjawabkan minggu ini?"
+          },
+          "pilihan": [
+            {
+              "en": "Going to bed by eleven on school nights.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Clear and measurable. You can check it every day.",
+                "id": "Jelas dan terukur. Bisa kamu cek tiap hari."
+              }
+            },
+            {
+              "en": "Being better with time.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Which time, exactly? Make it a specific hour.",
+                "id": "Waktu yang mana? Buat jadi jam yang spesifik."
+              }
+            },
+            {
+              "en": "Nothing. I'm busy.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Busy people need small choices most. Pick the smallest one.",
+                "id": "Orang sibuk justru butuh pilihan kecil. Pilih yang paling kecil."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A08",
+      "bab": "Foundations",
+      "judul": "Results Come Slowly",
+      "giliran": [
+        {
+          "arif": {
+            "en": "You start a habit, but after two weeks you see no change. How do you feel?",
+            "id": "Kamu memulai kebiasaan, tapi dua minggu tak ada perubahan. Bagaimana perasaanmu?"
+          },
+          "pilihan": [
+            {
+              "en": "Impatient, but I know results are often delayed.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Honest. Many results are hidden at first, then show up later.",
+                "id": "Jujur. Banyak hasil tersembunyi di awal, lalu muncul kemudian."
+              }
+            },
+            {
+              "en": "A little discouraged.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "That's common. Keep going a bit longer.",
+                "id": "Itu umum. Lanjutkan sedikit lebih lama."
+              }
+            },
+            {
+              "en": "I'd quit. It's not working.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "It's tempting. But early silence isn't failure.",
+                "id": "Menggoda. Tapi sepi di awal bukan kegagalan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Imagine an ice cube in a cold room. It warms slowly and then suddenly melts. What does that teach?",
+            "id": "Bayangkan es batu di ruang dingin. Ia menghangat perlahan lalu tiba-tiba mencair. Apa pelajarannya?"
+          },
+          "pilihan": [
+            {
+              "en": "Progress can be invisible until it crosses a point.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. The work was happening the whole time.",
+                "id": "Ya. Usahanya terjadi sepanjang waktu."
+              }
+            },
+            {
+              "en": "Ice melts eventually.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "True. Habits also change eventually, with enough heat.",
+                "id": "Benar. Kebiasaan juga berubah, dengan cukup usaha."
+              }
+            },
+            {
+              "en": "It teaches nothing.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "It teaches that patience has a payoff.",
+                "id": "Itu mengajarkan bahwa kesabaran ada hasilnya."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What can you do to stay patient while waiting?",
+            "id": "Apa yang bisa kamu lakukan untuk tetap sabar sambil menunggu?"
+          },
+          "pilihan": [
+            {
+              "en": "Track my effort, not only the result.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Smart. Effort is something you can see today.",
+                "id": "Cerdas. Usaha adalah sesuatu yang bisa kamu lihat hari ini."
+              }
+            },
+            {
+              "en": "Wait and see.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Waiting is fine, but add a small record.",
+                "id": "Menunggu boleh, tapi tambahkan catatan kecil."
+              }
+            },
+            {
+              "en": "Look for a faster method.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Be careful. Quick fixes often disappear quickly too.",
+                "id": "Hati-hati. Jalan pintas sering hilang dengan cepat juga."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A09",
+      "bab": "Foundations",
+      "judul": "The Habit Loop",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Every habit has four parts: a cue, a craving, a response, and a reward. Can you think of one of yours?",
+            "id": "Setiap kebiasaan punya empat bagian: isyarat, keinginan, respons, dan imbalan. Bisa kamu sebut salah satu kebiasaanmu?"
+          },
+          "pilihan": [
+            {
+              "en": "My phone buzzes, I want to see it, I check it, and I feel relieved.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Perfect example. Now you can see each part clearly.",
+                "id": "Contoh sempurna. Sekarang kamu bisa melihat tiap bagiannya."
+              }
+            },
+            {
+              "en": "I check my phone a lot.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "True. Now find the cue that starts it.",
+                "id": "Benar. Sekarang cari isyarat yang memulainya."
+              }
+            },
+            {
+              "en": "I don't have habits.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Everyone does. Even brushing your teeth is one.",
+                "id": "Semua orang punya. Menyikat gigi pun termasuk."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "If you want to build a new habit, which part should you design first?",
+            "id": "Jika ingin membangun kebiasaan baru, bagian mana yang dirancang dulu?"
+          },
+          "pilihan": [
+            {
+              "en": "The cue, so I notice when to start.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. A clear cue tells your mind it's time.",
+                "id": "Bagus. Isyarat yang jelas memberi tahu pikiranmu bahwa waktunya mulai."
+              }
+            },
+            {
+              "en": "The reward.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Rewards matter, but without a cue the habit never starts.",
+                "id": "Imbalan penting, tapi tanpa isyarat kebiasaan tak dimulai."
+              }
+            },
+            {
+              "en": "None. Habits just happen.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "They seem to, but a cue is always hiding behind them.",
+                "id": "Tampaknya begitu, tapi selalu ada isyarat di baliknya."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Pick a habit you want. What could be its cue?",
+            "id": "Pilih kebiasaan yang kamu mau. Apa isyaratnya?"
+          },
+          "pilihan": [
+            {
+              "en": "After I pour my morning tea, I'll write one line in my notebook.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Clear cue, tiny action. That's a good loop.",
+                "id": "Isyarat jelas, tindakan kecil. Itu lingkaran yang bagus."
+              }
+            },
+            {
+              "en": "In the morning.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Close. Pick a moment you can't miss.",
+                "id": "Hampir. Pilih momen yang tak mungkin terlewat."
+              }
+            },
+            {
+              "en": "Whenever I feel like it.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Feelings change. A cue should be steady.",
+                "id": "Perasaan berubah. Isyarat harus stabil."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "bab": "Foundations",
+      "judul": "Seeing Your Habits",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Many habits run without us noticing. What is one habit you do almost without thinking?",
+            "id": "Banyak kebiasaan berjalan tanpa disadari. Kebiasaan apa yang hampir kamu lakukan tanpa berpikir?"
+          },
+          "pilihan": [
+            {
+              "en": "I open social media whenever I sit down for a break.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Honest. Seeing it is the first step to changing it.",
+                "id": "Jujur. Menyadarinya adalah langkah pertama untuk mengubahnya."
+              }
+            },
+            {
+              "en": "I'm not sure.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Try noting your day tonight. You will see them.",
+                "id": "Coba catat harimu malam ini. Kamu akan melihatnya."
+              }
+            },
+            {
+              "en": "I control everything I do.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Most of us don't. Many actions run on autopilot.",
+                "id": "Kebanyakan tidak. Banyak tindakan berjalan otomatis."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Try this: list your daily habits and mark each as good, bad, or neutral. Does that sound useful?",
+            "id": "Coba ini: tulis kebiasaan harianmu dan tandai baik, buruk, atau netral. Terdengar berguna?"
+          },
+          "pilihan": [
+            {
+              "en": "Yes. I can't change what I don't notice.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. Awareness comes before improvement.",
+                "id": "Benar. Kesadaran datang sebelum perbaikan."
+              }
+            },
+            {
+              "en": "It sounds like homework.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "It is a little. But it takes only a few minutes.",
+                "id": "Memang sedikit. Tapi hanya beberapa menit."
+              }
+            },
+            {
+              "en": "It's a waste of time.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "A short list can save you months of drifting.",
+                "id": "Daftar singkat bisa menghemat berbulan-bulan hanyut."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Which one habit do you want to look at first?",
+            "id": "Kebiasaan mana yang ingin kamu lihat dulu?"
+          },
+          "pilihan": [
+            {
+              "en": "My evening routine, because it's where my time disappears.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good choice. Evenings often hide the biggest changes.",
+                "id": "Pilihan bagus. Malam hari sering menyimpan perubahan terbesar."
+              }
+            },
+            {
+              "en": "All of them.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Too many at once. Pick just one for now.",
+                "id": "Terlalu banyak sekaligus. Pilih satu dulu."
+              }
+            },
+            {
+              "en": "None of them.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "That's fine for today. Come back when you're ready.",
+                "id": "Tidak apa-apa untuk hari ini. Kembali saat kamu siap."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

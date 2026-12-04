@@ -1,0 +1,462 @@
+[
+  {
+    "dialog_id": "berita_wawancara_leo",
+    "npc": "gs_leo",
+    "kind": "wawancara",
+    "title": "Wawancara · Taman Riverside",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Hi! You look like a reporter. What do you want to know about the city?",
+        "npc_id": "Hai! Kamu kelihatannya reporter. Apa yang ingin kamu tanyakan tentang kota?",
+        "choices": [
+          {
+            "text_en": "I'm writing a story about the new park. What's happening there?",
+            "text_id": "Saya sedang menulis berita tentang taman baru. Ada apa di sana?",
+            "rating": "best",
+            "feedback_id": "Pertanyaan yang jelas membuat jawabannya lebih berguna.",
+            "next": "n2",
+            "new_words": [
+              "fkom_037"
+            ]
+          },
+          {
+            "text_en": "What's happening?",
+            "text_id": "Ada apa?",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi terlalu umum. Sebutkan topiknya.",
+            "next": "n2",
+            "new_words": []
+          },
+          {
+            "text_en": "Who cares about parks?",
+            "text_id": "Siapa yang peduli pada taman?",
+            "rating": "poor",
+            "feedback_id": "Pertanyaan ini menutup percakapan. Jangan meremehkan topik warga.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Riverside Park opens to the public this Saturday. The new jogging loop and the green bike lane are finished.",
+        "npc_id": "Taman Riverside dibuka untuk umum Sabtu ini. Lintasan lari baru dan jalur sepeda hijau sudah selesai.",
+        "choices": [
+          {
+            "text_en": "Great. When exactly does it open, and who can use the bike lane?",
+            "text_id": "Bagus. Tepatnya buka jam berapa, dan siapa yang boleh memakai jalur sepeda?",
+            "rating": "best",
+            "feedback_id": "Pertanyaan detail menghasilkan fakta yang lengkap.",
+            "next": "n3",
+            "new_words": []
+          },
+          {
+            "text_en": "Saturday, right?",
+            "text_id": "Sabtu, kan?",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi kamu masih perlu detail lain.",
+            "next": "n3",
+            "new_words": []
+          },
+          {
+            "text_en": "That's boring news.",
+            "text_id": "Itu berita yang membosankan.",
+            "rating": "poor",
+            "feedback_id": "Berita warga tetap penting. Cari sudut yang menarik.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "The gates open at six in the morning. Everyone can use the park, but bikes must stay in the green lane.",
+        "npc_id": "Gerbang dibuka jam enam pagi. Semua orang boleh memakai taman, tetapi sepeda harus tetap di jalur hijau.",
+        "choices": [
+          {
+            "text_en": "Thank you. I'll write that the park is open to everyone, with bikes in the green lane.",
+            "text_id": "Terima kasih. Saya akan menulis bahwa taman terbuka untuk semua, dengan sepeda di jalur hijau.",
+            "rating": "best",
+            "feedback_id": "Ringkasan yang tepat. Fakta siap untuk redaksi.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "Okay, thanks.",
+            "text_id": "Oke, terima kasih.",
+            "rating": "ok",
+            "feedback_id": "Sopan, tapi catatanmu belum lengkap.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "Parks are not news.",
+            "text_id": "Taman bukan berita.",
+            "rating": "poor",
+            "feedback_id": "Pernyataan ini keliru. Taman yang dibuka untuk umum adalah berita kota.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    },
+    "berita": {
+      "judul": "Taman Riverside dibuka Sabtu ini",
+      "fakta": "Lintasan lari dan jalur sepeda hijau sudah selesai. Gerbang buka jam 6 pagi; sepeda harus tetap di jalur hijau."
+    }
+  },
+  {
+    "dialog_id": "berita_wawancara_okafor",
+    "npc": "mr_okafor",
+    "kind": "wawancara",
+    "title": "Wawancara · Harbor Market",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Good morning! Writing for the newsletter? Ask me anything. I'm honest about prices.",
+        "npc_id": "Selamat pagi! Menulis untuk buletin? Tanyakan apa saja. Saya jujur soal harga.",
+        "choices": [
+          {
+            "text_en": "What changed at the market this week?",
+            "text_id": "Apa yang berubah di pasar minggu ini?",
+            "rating": "best",
+            "feedback_id": "Pertanyaan yang spesifik. Pedagang biasanya senang menjawabnya.",
+            "next": "n2",
+            "new_words": [
+              "fkom_014"
+            ]
+          },
+          {
+            "text_en": "Any news?",
+            "text_id": "Ada berita?",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi tidak spesifik.",
+            "next": "n2",
+            "new_words": []
+          },
+          {
+            "text_en": "Your prices are always too high.",
+            "text_id": "Harga kalian selalu terlalu mahal.",
+            "rating": "poor",
+            "feedback_id": "Tuduhan tanpa dasar membuat narasumber menutup diri.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "A new mango farm joined us this week. Mangoes are cheaper than last week.",
+        "npc_id": "Kebun mangga baru bergabung dengan kami minggu ini. Mangga lebih murah dibanding minggu lalu.",
+        "choices": [
+          {
+            "text_en": "How much cheaper are they, and where is the farm?",
+            "text_id": "Seberapa murah, dan kebunnya di mana?",
+            "rating": "best",
+            "feedback_id": "Detail seperti ini membuat berita lebih terpercaya.",
+            "next": "n3",
+            "new_words": []
+          },
+          {
+            "text_en": "Cheaper, really?",
+            "text_id": "Benar-benar lebih murah?",
+            "rating": "ok",
+            "feedback_id": "Pertanyaan bagus, tapi perlu ditambah detail.",
+            "next": "n3",
+            "new_words": []
+          },
+          {
+            "text_en": "Everything here is overpriced.",
+            "text_id": "Semua di sini terlalu mahal.",
+            "rating": "poor",
+            "feedback_id": "Pernyataan umum seperti ini tidak bisa dijadikan fakta.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "The price is about a fifth lower. The farm is two villages away, and the fruit was picked this morning.",
+        "npc_id": "Harganya sekitar seperlima lebih rendah. Kebunnya dua desa dari sini, dan buahnya dipetik pagi ini.",
+        "choices": [
+          {
+            "text_en": "Thanks. I'll write that fresh mangoes are cheaper at Harbor Market after a new farm joined.",
+            "text_id": "Terima kasih. Saya akan menulis bahwa mangga segar lebih murah di Harbor Market setelah kebun baru bergabung.",
+            "rating": "best",
+            "feedback_id": "Ringkasan yang tepat. Fakta siap untuk redaksi.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "Thanks, that's helpful.",
+            "text_id": "Terima kasih, itu membantu.",
+            "rating": "ok",
+            "feedback_id": "Sopan, tapi catatanmu belum lengkap.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "I don't trust market sellers.",
+            "text_id": "Saya tidak percaya pedagang pasar.",
+            "rating": "poor",
+            "feedback_id": "Sikap ini menutup peluang mendapat fakta. Coba tanyakan lebih lanjut.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    },
+    "berita": {
+      "judul": "Mangga lebih murah di Harbor Market",
+      "fakta": "Kebun mangga baru bergabung minggu ini. Harganya sekitar seperlima lebih murah."
+    }
+  },
+  {
+    "dialog_id": "berita_wawancara_maya",
+    "npc": "maya",
+    "kind": "wawancara",
+    "title": "Wawancara · Blue Heron Café",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Hi! Are you here for coffee or for a story? Ask me anything.",
+        "npc_id": "Hai! Kamu ke sini untuk kopi atau untuk berita? Tanyakan apa saja.",
+        "choices": [
+          {
+            "text_en": "I'm a reporter. What's new at the café?",
+            "text_id": "Saya reporter. Apa yang baru di kafe?",
+            "rating": "best",
+            "feedback_id": "Perkenalan dan pertanyaan yang jelas membuka wawancara dengan baik.",
+            "next": "n2",
+            "new_words": [
+              "fkom_037"
+            ]
+          },
+          {
+            "text_en": "Anything new?",
+            "text_id": "Ada yang baru?",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi kurang jelas siapa yang bertanya.",
+            "next": "n2",
+            "new_words": []
+          },
+          {
+            "text_en": "Coffee is bad anyway.",
+            "text_id": "Kopi memang tidak enak.",
+            "rating": "poor",
+            "feedback_id": "Komentar ini tidak membantu wawancara. Tetap sopan kepada narasumber.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "We start breakfast service at six in the morning, from Monday. The menu is simple.",
+        "npc_id": "Kami mulai melayani sarapan jam enam pagi, mulai Senin. Menunya sederhana.",
+        "choices": [
+          {
+            "text_en": "Breakfast from six? Which days, and what's on the menu?",
+            "text_id": "Sarapan mulai jam enam? Hari apa saja, dan apa isi menunya?",
+            "rating": "best",
+            "feedback_id": "Pertanyaan lanjutan yang tepat untuk berita layanan.",
+            "next": "n3",
+            "new_words": []
+          },
+          {
+            "text_en": "Breakfast, nice.",
+            "text_id": "Sarapan, bagus.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi kamu belum bertanya lebih jauh.",
+            "next": "n3",
+            "new_words": []
+          },
+          {
+            "text_en": "Breakfast is not important.",
+            "text_id": "Sarapan tidak penting.",
+            "rating": "poor",
+            "feedback_id": "Pendapat pribadi seperti ini tidak sesuai dengan tugas wawancara.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Every day from Monday. The menu is simple: toast, eggs, and fresh juice.",
+        "npc_id": "Setiap hari mulai Senin. Menunya sederhana: roti panggang, telur, dan jus segar.",
+        "choices": [
+          {
+            "text_en": "Thanks. I'll write that Blue Heron Café serves breakfast from six every day starting Monday.",
+            "text_id": "Terima kasih. Saya akan menulis bahwa Blue Heron Café melayani sarapan dari jam enam setiap hari mulai Senin.",
+            "rating": "best",
+            "feedback_id": "Ringkasan yang tepat. Fakta siap untuk redaksi.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "Thanks!",
+            "text_id": "Terima kasih!",
+            "rating": "ok",
+            "feedback_id": "Sopan, tapi catatanmu belum lengkap.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "I'll skip the café.",
+            "text_id": "Saya tidak jadi ke kafe.",
+            "rating": "poor",
+            "feedback_id": "Wawancara sudah berjalan baik. Jangan tutup percakapan di tengah jalan.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    },
+    "berita": {
+      "judul": "Blue Heron Café buka sarapan jam 6",
+      "fakta": "Sarapan mulai Senin, setiap hari jam 6 pagi. Menu: roti panggang, telur, dan jus segar."
+    }
+  },
+  {
+    "dialog_id": "berita_redaksi_balai_kota",
+    "npc": "rani",
+    "kind": "redaksi",
+    "title": "Redaksi · Kabar Kota",
+    "once": true,
+    "requires": {
+      "minRelasi": 0,
+      "after": [
+        "berita_wawancara_leo",
+        "berita_wawancara_okafor",
+        "berita_wawancara_maya"
+      ]
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Thanks for the interviews. I edit the city bulletin. Story one: Riverside Park opens Saturday with a new loop and bike lane. Pick the headline.",
+        "npc_id": "Terima kasih atas wawancaranya. Saya menyunting buletin kota. Berita pertama: Taman Riverside dibuka Sabtu dengan lintasan dan jalur sepeda baru. Pilih judulnya.",
+        "choices": [
+          {
+            "text_en": "Riverside Park Opens Saturday, With a New Loop and Bike Lane",
+            "text_id": "Taman Riverside Dibuka Sabtu, dengan Lintasan dan Jalur Sepeda Baru",
+            "rating": "best",
+            "feedback_id": "Akurat, jelas, dan menarik. Sesuai fakta.",
+            "next": "n2",
+            "new_words": [
+              "fkom_016"
+            ]
+          },
+          {
+            "text_en": "Riverside Park: Something New",
+            "text_id": "Taman Riverside: Ada Yang Baru",
+            "rating": "ok",
+            "feedback_id": "Menarik, tapi belum menyebut apa yang baru.",
+            "next": "n2",
+            "new_words": []
+          },
+          {
+            "text_en": "Riverside Park Is a Waste of Money",
+            "text_id": "Taman Riverside Buang-Buang Uang",
+            "rating": "poor",
+            "feedback_id": "Tidak ada fakta yang mendukung. Judul harus sesuai fakta.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Story two: mangoes at Harbor Market are cheaper this week after a new farm joined. Pick the headline.",
+        "npc_id": "Berita kedua: mangga di Harbor Market lebih murah minggu ini setelah kebun baru bergabung. Pilih judulnya.",
+        "choices": [
+          {
+            "text_en": "Cheaper Mangoes at Harbor Market as a New Farm Joins",
+            "text_id": "Mangga Lebih Murah di Harbor Market Setelah Kebun Baru Bergabung",
+            "rating": "best",
+            "feedback_id": "Judul yang tepat. Menyebut sebab dan akibat.",
+            "next": "n3",
+            "new_words": []
+          },
+          {
+            "text_en": "Mangoes at Harbor Market",
+            "text_id": "Mangga di Harbor Market",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi tidak menjelaskan apa yang terjadi.",
+            "next": "n3",
+            "new_words": []
+          },
+          {
+            "text_en": "Harbor Market Is Always Overpriced",
+            "text_id": "Harbor Market Selalu Kemahalan",
+            "rating": "poor",
+            "feedback_id": "Tidak sesuai dengan fakta minggu ini.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Story three: Blue Heron Café serves breakfast from six every day, starting Monday. Pick the headline.",
+        "npc_id": "Berita ketiga: Blue Heron Café melayani sarapan dari jam enam setiap hari mulai Senin. Pilih judulnya.",
+        "choices": [
+          {
+            "text_en": "Blue Heron Café Opens Early With Breakfast From Six A.M.",
+            "text_id": "Blue Heron Café Buka Lebih Pagi dengan Sarapan Mulai Jam Enam",
+            "rating": "best",
+            "feedback_id": "Akurat dan langsung ke inti berita.",
+            "next": "n4",
+            "new_words": [
+              "fkom_016"
+            ]
+          },
+          {
+            "text_en": "Blue Heron Café Has Breakfast",
+            "text_id": "Blue Heron Café Punya Sarapan",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi kurang menarik bagi pembaca.",
+            "next": "n4",
+            "new_words": []
+          },
+          {
+            "text_en": "Coffee Shops Are All the Same",
+            "text_id": "Kedai Kopi Semua Sama",
+            "rating": "poor",
+            "feedback_id": "Tidak ada fakta yang mendukung judul ini.",
+            "next": "n4",
+            "new_words": []
+          }
+        ]
+      },
+      "n4": {
+        "npc_en": "Thank you. Your headlines are now on the news board in the City Hall lobby.",
+        "npc_id": "Terima kasih. Judul-judul ini sekarang ada di papan kabar di lobi Balai Kota.",
+        "choices": [
+          {
+            "text_en": "Thank you, Rani.",
+            "text_id": "Terima kasih, Rani.",
+            "rating": "best",
+            "feedback_id": "Berita selesai. Papan kabar di lobi sudah diperbarui.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    },
+    "berita": {
+      "stories": [
+        "Taman Riverside",
+        "Harbor Market",
+        "Blue Heron Café"
+      ]
+    }
+  }
+]

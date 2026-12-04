@@ -1,0 +1,74 @@
+[
+  {
+    "id": "dorm_ratna",
+    "name": "Bu Ratna",
+    "role_en": "Dorm keeper",
+    "place": "Lobby / Reception, floor 1",
+    "minRelasi": 0,
+    "theme": "rules, visitor, package"
+  },
+  {
+    "id": "dorm_dimas",
+    "name": "Dimas",
+    "role_en": "Economics student",
+    "place": "Cafeteria, floor 1",
+    "minRelasi": 1,
+    "theme": "budget, afford, cheap"
+  },
+  {
+    "id": "dorm_sinta",
+    "name": "Sinta",
+    "role_en": "Communication student",
+    "place": "Common Room, floor 1",
+    "minRelasi": 1,
+    "theme": "presentation, nervous, deadline"
+  },
+  {
+    "id": "dorm_kevin",
+    "name": "Kevin",
+    "role_en": "Roommate",
+    "place": "Room 202, floor 2",
+    "minRelasi": 1,
+    "theme": "roommate, schedule, compromise"
+  },
+  {
+    "id": "dorm_wulan",
+    "name": "Kak Wulan",
+    "role_en": "Master's student",
+    "place": "Shared Kitchen, floor 2",
+    "minRelasi": 1,
+    "theme": "recipe, scholarship, thesis"
+  },
+  {
+    "id": "dorm_hasan",
+    "name": "Pak Hasan",
+    "role_en": "Final-year student",
+    "place": "Prayer Room, floor 3",
+    "minRelasi": 2,
+    "theme": "thesis, supervisor, revise"
+  },
+  {
+    "id": "dorm_tomi",
+    "name": "Tomi",
+    "role_en": "New resident",
+    "place": "Room 302, floor 3",
+    "minRelasi": 2,
+    "theme": "homesick, hometown, adapt"
+  },
+  {
+    "id": "dorm_alya",
+    "name": "Alya",
+    "role_en": "Study group leader",
+    "place": "Group Study Room, floor 4",
+    "minRelasi": 1,
+    "theme": "exam, group project, review"
+  },
+  {
+    "id": "dorm_rafi",
+    "name": "Rafi",
+    "role_en": "Mini library keeper",
+    "place": "Mini Library, floor 4",
+    "minRelasi": 1,
+    "theme": "recommend, reference, borrow"
+  }
+]

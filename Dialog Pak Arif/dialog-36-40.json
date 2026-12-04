@@ -1,0 +1,522 @@
+{
+  "npc": "Pak Arif",
+  "lokasi": "Central Park, Central District",
+  "format": "Pak Arif bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Pak Arif membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "A36",
+      "bab": "Consistency",
+      "judul": "Fall Down, Get Back Up",
+      "giliran": [
+        {
+          "arif": {
+            "en": "You had a bad week and dropped your habit entirely. How do you feel about restarting?",
+            "id": "Kamu melewati minggu buruk dan meninggalkan kebiasaanmu sepenuhnya. Bagaimana perasaanmu untuk memulai lagi?"
+          },
+          "pilihan": [
+            {
+              "en": "A bit embarrassed, but I know I can start small again.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "That's honest. Restarting is a skill, and you can learn it.",
+                "id": "Itu jujur. Memulai kembali adalah keahlian, dan bisa dipelajari."
+              }
+            },
+            {
+              "en": "I don't want to.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "It's okay to feel that. Try the two-minute version.",
+                "id": "Wajar merasa begitu. Coba versi dua menit."
+              }
+            },
+            {
+              "en": "It's too late.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "It's never too late to put one small step in place.",
+                "id": "Tak pernah terlambat menaruh satu langkah kecil."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What do you say to yourself after a failure?",
+            "id": "Apa yang kamu katakan pada dirimu setelah gagal?"
+          },
+          "pilihan": [
+            {
+              "en": "\"That happened. What can I learn, and what's one small step now?\"",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Excellent. Kind and useful.",
+                "id": "Bagus sekali. Baik dan berguna."
+              }
+            },
+            {
+              "en": "\"I should have done better.\"",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Maybe, but add what you can do next.",
+                "id": "Mungkin, tapi tambahkan apa yang bisa dilakukan berikutnya."
+              }
+            },
+            {
+              "en": "\"I'm hopeless.\"",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "You're not. That is a harsh judge. Try a gentler voice.",
+                "id": "Kamu tidak. Itu hakim yang kejam. Coba suara yang lebih lembut."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is the first step back?",
+            "id": "Apa langkah pertama untuk kembali?"
+          },
+          "pilihan": [
+            {
+              "en": "Do the smallest version today and write down what got in the way.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Smart. Learning from the slip makes you stronger.",
+                "id": "Cerdas. Belajar dari tergelincir membuatmu lebih kuat."
+              }
+            },
+            {
+              "en": "Wait for Monday.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Waiting is a trap. Start today with something tiny.",
+                "id": "Menunggu adalah jebakan. Mulai hari ini dengan yang kecil."
+              }
+            },
+            {
+              "en": "Nothing.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Even one line counts. Let's choose one.",
+                "id": "Satu baris pun dihitung. Mari pilih satu."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A37",
+      "bab": "Consistency",
+      "judul": "Consistency Beats Intensity",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Compare two runners: one runs hard once a month, another walks briskly every day. Who is likely further ahead in a year?",
+            "id": "Bandingkan dua pelari: satu berlari keras sebulan sekali, satu berjalan cepat tiap hari. Siapa kemungkinan lebih maju setahun lagi?"
+          },
+          "pilihan": [
+            {
+              "en": "The daily walker, because steady beats intense.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Steady effort compounds.",
+                "id": "Ya. Usaha stabil menumpuk."
+              }
+            },
+            {
+              "en": "The hard runner.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Intensity feels good, but it's hard to repeat.",
+                "id": "Intensitas terasa baik, tapi sulit diulang."
+              }
+            },
+            {
+              "en": "Neither.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Both make some progress. Steadier usually wins.",
+                "id": "Keduanya maju. Yang lebih stabil biasanya menang."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Does this idea apply to learning English too?",
+            "id": "Apakah gagasan ini berlaku juga untuk belajar bahasa Inggris?"
+          },
+          "pilihan": [
+            {
+              "en": "Yes. Twenty minutes daily beats five hours once a week.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Exactly. The brain learns through repeated contact.",
+                "id": "Tepat. Otak belajar lewat kontak berulang."
+              }
+            },
+            {
+              "en": "Maybe.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Test it. Many learners find daily short practice works best.",
+                "id": "Uji saja. Banyak pelajar menemukan latihan singkat harian paling baik."
+              }
+            },
+            {
+              "en": "No, English needs cramming.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Cramming fades quickly. Steady practice sticks.",
+                "id": "Menghafal kilat cepat hilang. Latihan stabil menempel."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is a sustainable pace for you right now?",
+            "id": "Apa kecepatan yang berkelanjutan untukmu sekarang?"
+          },
+          "pilihan": [
+            {
+              "en": "Twenty minutes on weekdays, and a lighter day on weekends.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Realistic. A good pace lets you keep going for years.",
+                "id": "Realistis. Kecepatan yang baik membuatmu bertahan bertahun-tahun."
+              }
+            },
+            {
+              "en": "As much as possible.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "\"As much as possible\" burns out quickly. Set a number.",
+                "id": "\"Sebanyak mungkin\" cepat membuat kelelahan. Tetapkan angka."
+              }
+            },
+            {
+              "en": "No pace. Just see.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "A loose plan is easy to drop. Pick a number.",
+                "id": "Rencana longgar mudah ditinggalkan. Pilih angka."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A38",
+      "bab": "Consistency",
+      "judul": "Build Momentum",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Once a habit gets going, it feels easier. Have you noticed this?",
+            "id": "Begitu kebiasaan berjalan, terasa lebih mudah. Pernah menyadarinya?"
+          },
+          "pilihan": [
+            {
+              "en": "Yes. The first days are heavy, then it picks up speed.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. That's momentum. Protect it.",
+                "id": "Benar. Itu momentum. Lindungi."
+              }
+            },
+            {
+              "en": "Sometimes.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Look for it. It often appears around the second or third week.",
+                "id": "Cari saja. Sering muncul sekitar minggu kedua atau ketiga."
+              }
+            },
+            {
+              "en": "No. It's always hard.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Maybe the habit is too big. Shrink it and see.",
+                "id": "Mungkin kebiasaannya terlalu besar. Kecilkan dan lihat."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What can break your momentum?",
+            "id": "Apa yang bisa memutus momentummu?"
+          },
+          "pilihan": [
+            {
+              "en": "Long breaks, big jumps in difficulty, or being too perfectionist.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Well said. Keep the pace steady.",
+                "id": "Dengan baik dikatakan. Jaga langkah tetap stabil."
+              }
+            },
+            {
+              "en": "Nothing can.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Everyone loses momentum sometimes. Plan for it.",
+                "id": "Semua orang kadang kehilangan momentum. Rencanakan."
+              }
+            },
+            {
+              "en": "Bad luck.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Sometimes, but usually it's our own choices.",
+                "id": "Kadang, tapi biasanya pilihan kita sendiri."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How can you use momentum in a new habit?",
+            "id": "Bagaimana memakai momentum untuk kebiasaan baru?"
+          },
+          "pilihan": [
+            {
+              "en": "Add it only after the first habit feels automatic.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Smart. One at a time keeps the engine running.",
+                "id": "Cerdas. Satu per satu menjaga mesin tetap jalan."
+              }
+            },
+            {
+              "en": "Start five habits at once.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Too much at once usually stalls everything.",
+                "id": "Terlalu banyak sekaligus biasanya menghentikan semuanya."
+              }
+            },
+            {
+              "en": "Skip the first habit.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Without a foundation, the next one wobbles.",
+                "id": "Tanpa fondasi, yang berikutnya goyah."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A39",
+      "bab": "Consistency",
+      "judul": "Review and Reflect",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Once in a while, it helps to look back at your habits. When could you do that?",
+            "id": "Sesekali, melihat kembali kebiasaanmu itu membantu. Kapan kamu bisa melakukannya?"
+          },
+          "pilihan": [
+            {
+              "en": "Once a week, for ten minutes, and a bigger review each month.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "A good rhythm. Short and regular.",
+                "id": "Ritme bagus. Singkat dan teratur."
+              }
+            },
+            {
+              "en": "Sometimes.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Pick a day. \"Sometimes\" becomes \"never.\"",
+                "id": "Pilih hari. \"Kadang\" berubah jadi \"tidak pernah.\""
+              }
+            },
+            {
+              "en": "I don't need to.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "A short review keeps you honest and on track.",
+                "id": "Tinjauan singkat membuatmu jujur dan tetap di jalur."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What questions would you ask yourself in a review?",
+            "id": "Pertanyaan apa yang akan kamu tanyakan dalam tinjauan?"
+          },
+          "pilihan": [
+            {
+              "en": "What went well, what didn't, and what's one change for next week?",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Excellent. Three simple questions are enough.",
+                "id": "Bagus sekali. Tiga pertanyaan sederhana sudah cukup."
+              }
+            },
+            {
+              "en": "Did I do well?",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Too short. Ask what and why.",
+                "id": "Terlalu singkat. Tanyakan apa dan mengapa."
+              }
+            },
+            {
+              "en": "Why am I so bad?",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "That question hurts. Try \"what can I improve?\" instead.",
+                "id": "Pertanyaan itu menyakitkan. Coba \"apa yang bisa kuperbaiki?\""
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "After reflecting, what should you do?",
+            "id": "Setelah berefleksi, apa yang sebaiknya kamu lakukan?"
+          },
+          "pilihan": [
+            {
+              "en": "Make one small change, and test it for a week.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. Reflection without action is just thinking.",
+                "id": "Bagus. Refleksi tanpa tindakan hanya berpikir."
+              }
+            },
+            {
+              "en": "Write a long report.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Reports are fine, but one change matters more.",
+                "id": "Laporan boleh, tapi satu perubahan lebih penting."
+              }
+            },
+            {
+              "en": "Forget it.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Please try one small change. It adds up.",
+                "id": "Coba satu perubahan kecil. Itu menumpuk."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A40",
+      "bab": "Consistency",
+      "judul": "The Boring Middle",
+      "giliran": [
+        {
+          "arif": {
+            "en": "At first, a habit feels new and exciting. Later it gets boring. What do you do then?",
+            "id": "Di awal, kebiasaan terasa baru dan seru. Nanti membosankan. Apa yang kamu lakukan?"
+          },
+          "pilihan": [
+            {
+              "en": "Keep going anyway, because showing up when bored is what builds skill.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Professionals show up even when they're bored.",
+                "id": "Ya. Para profesional hadir bahkan saat bosan."
+              }
+            },
+            {
+              "en": "Change the habit.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Variation can help, but don't run from every bore.",
+                "id": "Variasi bisa membantu, tapi jangan lari dari setiap bosan."
+              }
+            },
+            {
+              "en": "Stop. If it's boring, it's wrong.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Often the boring part is exactly where growth lives.",
+                "id": "Sering bagian membosankan justru tempat tumbuh."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How can you make a boring habit a little more fun?",
+            "id": "Bagaimana membuat kebiasaan membosankan sedikit lebih seru?"
+          },
+          "pilihan": [
+            {
+              "en": "Add a small game, like timing myself or pairing it with music.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. A little play keeps it fresh.",
+                "id": "Bagus. Sedikit permainan menjaganya tetap segar."
+              }
+            },
+            {
+              "en": "Make it harder.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Sometimes. Just don't make it heavy.",
+                "id": "Kadang. Asal jangan berat."
+              }
+            },
+            {
+              "en": "Skip it.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Try one small twist first.",
+                "id": "Coba satu sentuhan kecil dulu."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Why does the boring middle matter?",
+            "id": "Mengapa bagian tengah yang membosankan itu penting?"
+          },
+          "pilihan": [
+            {
+              "en": "Because it's where most people quit, and where results begin to show.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Exactly. Get through the middle and you pull ahead.",
+                "id": "Tepat. Lewati bagian tengah dan kamu mendahului."
+              }
+            },
+            {
+              "en": "It doesn't matter.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Most progress sits right there.",
+                "id": "Sebagian besar kemajuan ada di situ."
+              }
+            },
+            {
+              "en": "It's only boring.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Boring, yes. Also powerful.",
+                "id": "Membosankan, ya. Juga kuat."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,418 @@
+[
+  {
+    "dialog_id": "kasus01_briefing",
+    "npc": "pol_detective",
+    "kind": "kasus",
+    "title": "Kasus · Dompet Hilang di Stasiun",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "A wallet was stolen at Fluent Central this morning. Talk to four witnesses, then come back and tell me who did it.",
+        "npc_id": "Dompet dicuri di Stasiun Fluent Central pagi ini. Temui empat saksi, lalu kembali dan beri tahu saya siapa pelakunya.",
+        "choices": [
+          {
+            "text_en": "I'll start with the ticket counter at the station.",
+            "text_id": "Saya mulai dari loket tiket di stasiun.",
+            "rating": "best",
+            "feedback_id": "Tempat yang tepat untuk memulai.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "Okay, I'll ask around.",
+            "text_id": "Oke, saya akan bertanya-tanya.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi belum punya rencana.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "Not my case.",
+            "text_id": "Bukan urusan saya.",
+            "rating": "poor",
+            "feedback_id": "Sikap ini membuat detektif tidak mau berbagi informasi.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    },
+    "priority": true
+  },
+  {
+    "dialog_id": "kasus01_petunjuk_daniel",
+    "npc": "daniel",
+    "kind": "petunjuk",
+    "title": "Saksi · Loket Tiket Stasiun",
+    "once": true,
+    "requires": {
+      "minRelasi": 0,
+      "after": "kasus01_briefing"
+    },
+    "start": "n1",
+    "kasus": {
+      "saksi": "Loket tiket Stasiun Central",
+      "petunjuk": "Pelaku memakai rompi kerja oranye, lari ke arah halte, dan tidak membeli tiket."
+    },
+    "nodes": {
+      "n1": {
+        "npc_en": "Are you asking about the wallet? I saw someone at my window this morning.",
+        "npc_id": "Kamu bertanya soal dompet? Saya melihat seseorang di loket saya pagi ini.",
+        "choices": [
+          {
+            "text_en": "What did he look like, and where did he go?",
+            "text_id": "Dia tampak seperti apa, dan pergi ke mana?",
+            "rating": "best",
+            "feedback_id": "Pertanyaan detail membuat saksi lebih teliti.",
+            "next": "n2",
+            "new_words": []
+          },
+          {
+            "text_en": "Did you see anything?",
+            "text_id": "Kamu lihat sesuatu?",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi terlalu umum.",
+            "next": "n2",
+            "new_words": []
+          },
+          {
+            "text_en": "Wallets are not my problem.",
+            "text_id": "Dompet bukan urusan saya.",
+            "rating": "poor",
+            "feedback_id": "Saksi bisa kehilangan minat kalau ditanya dengan sikap begitu.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "He wore an orange work vest, and he ran toward the bus stop. He did not buy a ticket.",
+        "npc_id": "Dia memakai rompi kerja oranye, dan lari ke arah halte. Dia tidak membeli tiket.",
+        "choices": [
+          {
+            "text_en": "Thank you. So the man in the orange vest ran toward the bus stop.",
+            "text_id": "Terima kasih. Jadi pria berompi oranye itu lari ke arah halte.",
+            "rating": "best",
+            "feedback_id": "Catatan yang tepat.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "Okay, thanks.",
+            "text_id": "Oke, terima kasih.",
+            "rating": "ok",
+            "feedback_id": "Sopan, tapi catatanmu belum lengkap.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "That's not useful.",
+            "text_id": "Itu tidak berguna.",
+            "rating": "poor",
+            "feedback_id": "Petunjuk ini penting untuk kasusnya.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    },
+    "priority": true
+  },
+  {
+    "dialog_id": "kasus01_petunjuk_rizal",
+    "npc": "pol_patrol",
+    "kind": "petunjuk",
+    "title": "Saksi · Patroli Pagi",
+    "once": true,
+    "requires": {
+      "minRelasi": 0,
+      "after": "kasus01_briefing"
+    },
+    "start": "n1",
+    "kasus": {
+      "saksi": "Petugas patroli",
+      "petunjuk": "Sopir bus rute empat berada di terminal sepanjang pagi, dengan tiga saksi."
+    },
+    "nodes": {
+      "n1": {
+        "npc_en": "I patrol the bus routes. Is this about the wallet case?",
+        "npc_id": "Saya berpatroli di rute bus. Ini soal kasus dompet?",
+        "choices": [
+          {
+            "text_en": "Yes. Where was the bus driver this morning?",
+            "text_id": "Ya. Sopir bus ada di mana pagi ini?",
+            "rating": "best",
+            "feedback_id": "Pertanyaan yang langsung mengarah ke saksi.",
+            "next": "n2",
+            "new_words": []
+          },
+          {
+            "text_en": "Yes, anything?",
+            "text_id": "Ya, ada apa?",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi belum spesifik.",
+            "next": "n2",
+            "new_words": []
+          },
+          {
+            "text_en": "Patrol is boring.",
+            "text_id": "Patroli itu membosankan.",
+            "rating": "poor",
+            "feedback_id": "Petugas yang bertugas tetap penting untuk kasus ini.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "The driver on route four was at the terminal all morning. Three people saw him there.",
+        "npc_id": "Sopir rute empat ada di terminal sepanjang pagi. Tiga orang melihatnya di sana.",
+        "choices": [
+          {
+            "text_en": "Good. So the bus driver is not the thief.",
+            "text_id": "Bagus. Jadi sopir bus bukan pelakunya.",
+            "rating": "best",
+            "feedback_id": "Kesimpulan yang tepat dari bukti.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "Okay, thanks.",
+            "text_id": "Oke, terima kasih.",
+            "rating": "ok",
+            "feedback_id": "Sopan, tapi catatanmu belum lengkap.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "I don't trust patrol officers.",
+            "text_id": "Saya tidak percaya petugas patroli.",
+            "rating": "poor",
+            "feedback_id": "Pendapat ini tidak membantu penyelidikan.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    },
+    "priority": true
+  },
+  {
+    "dialog_id": "kasus01_petunjuk_maya",
+    "npc": "maya",
+    "kind": "petunjuk",
+    "title": "Saksi · Kafe Blue Heron",
+    "once": true,
+    "requires": {
+      "minRelasi": 0,
+      "after": "kasus01_briefing"
+    },
+    "start": "n1",
+    "kasus": {
+      "saksi": "Blue Heron Café",
+      "petunjuk": "Penjual kopi tidak pernah meninggalkan kiosnya sepanjang pagi."
+    },
+    "nodes": {
+      "n1": {
+        "npc_en": "Are you investigating the wallet? I have been here all morning.",
+        "npc_id": "Kamu menyelidiki soal dompet? Saya sudah di sini sejak pagi.",
+        "choices": [
+          {
+            "text_en": "Did anyone leave the café area today?",
+            "text_id": "Apakah ada yang meninggalkan area kafe hari ini?",
+            "rating": "best",
+            "feedback_id": "Pertanyaan yang tepat untuk memeriksa alibi.",
+            "next": "n2",
+            "new_words": []
+          },
+          {
+            "text_en": "Did you see the thief?",
+            "text_id": "Kamu melihat pencurinya?",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi kamu bisa bertanya lebih luas.",
+            "next": "n2",
+            "new_words": []
+          },
+          {
+            "text_en": "I don't care about wallets.",
+            "text_id": "Saya tidak peduli soal dompet.",
+            "rating": "poor",
+            "feedback_id": "Sikap ini membuat saksi enggan membantu.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "The coffee seller stayed at the counter all morning. Only customers came in and out.",
+        "npc_id": "Penjual kopi tetap di kounternya sepanjang pagi. Hanya pelanggan yang keluar masuk.",
+        "choices": [
+          {
+            "text_en": "So the coffee seller is not the thief. Thanks, Maya.",
+            "text_id": "Jadi penjual kopi bukan pelakunya. Terima kasih, Maya.",
+            "rating": "best",
+            "feedback_id": "Alibi yang jelas.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "Thanks.",
+            "text_id": "Terima kasih.",
+            "rating": "ok",
+            "feedback_id": "Sopan, tapi catatanmu belum lengkap.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "That's just your guess.",
+            "text_id": "Itu cuma tebakanmu.",
+            "rating": "poor",
+            "feedback_id": "Ini bukan tebakan. Maya menceritakan apa yang dia lihat.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    },
+    "priority": true
+  },
+  {
+    "dialog_id": "kasus01_petunjuk_okafor",
+    "npc": "mr_okafor",
+    "kind": "petunjuk",
+    "title": "Saksi · Harbor Market",
+    "once": true,
+    "requires": {
+      "minRelasi": 0,
+      "after": "kasus01_briefing"
+    },
+    "start": "n1",
+    "kasus": {
+      "saksi": "Harbor Market",
+      "petunjuk": "Pekerja kebersihan dari alun-alun meminjam sapu dari kiosnya dan tidak pernah mengembalikannya."
+    },
+    "nodes": {
+      "n1": {
+        "npc_en": "Are you asking about the wallet? I saw a cleaner here this morning.",
+        "npc_id": "Kamu bertanya soal dompet? Saya melihat seorang petugas kebersihan di sini pagi ini.",
+        "choices": [
+          {
+            "text_en": "What did the cleaner do at your stall?",
+            "text_id": "Apa yang dilakukan petugas kebersihan itu di kiosmu?",
+            "rating": "best",
+            "feedback_id": "Pertanyaan detail yang berguna.",
+            "next": "n2",
+            "new_words": []
+          },
+          {
+            "text_en": "Did he take anything?",
+            "text_id": "Dia mengambil sesuatu?",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi kurang spesifik.",
+            "next": "n2",
+            "new_words": []
+          },
+          {
+            "text_en": "Cleaners are always lazy.",
+            "text_id": "Petugas kebersihan selalu malas.",
+            "rating": "poor",
+            "feedback_id": "Prasangka seperti ini merugikan kasusnya.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "He borrowed my broom and never gave it back. He wore an orange vest, like the man at the station.",
+        "npc_id": "Dia meminjam sapu saya dan tidak pernah mengembalikannya. Dia memakai rompi oranye, seperti pria di stasiun.",
+        "choices": [
+          {
+            "text_en": "Thank you. The cleaner matches the orange vest from the station.",
+            "text_id": "Terima kasih. Petugas kebersihan ini cocok dengan rompi oranye dari stasiun.",
+            "rating": "best",
+            "feedback_id": "Dua petunjuk saling menguatkan.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "Thanks, Mr. Okafor.",
+            "text_id": "Terima kasih, Pak Okafor.",
+            "rating": "ok",
+            "feedback_id": "Sopan, tapi catatanmu belum lengkap.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "I don't believe you.",
+            "text_id": "Saya tidak percaya Anda.",
+            "rating": "poor",
+            "feedback_id": "Sikap ini membuat saksi berhenti bercerita.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    },
+    "priority": true
+  },
+  {
+    "dialog_id": "kasus01_kesimpulan",
+    "npc": "pol_detective",
+    "kind": "kesimpulan",
+    "title": "Kesimpulan · Dompet Hilang",
+    "once": false,
+    "requires": {
+      "minRelasi": 0,
+      "minDone": {
+        "min": 3,
+        "ids": [
+          "kasus01_petunjuk_daniel",
+          "kasus01_petunjuk_rizal",
+          "kasus01_petunjuk_maya",
+          "kasus01_petunjuk_okafor"
+        ]
+      }
+    },
+    "start": "n1",
+    "kasus": {
+      "kesimpulan": true
+    },
+    "nodes": {
+      "n1": {
+        "npc_en": "You have talked to the witnesses. Who took the wallet?",
+        "npc_id": "Kamu sudah bicara dengan para saksi. Siapa yang mengambil dompet?",
+        "choices": [
+          {
+            "text_en": "The cleaner in the orange vest. He matches the station, the bus stop, and the broom at Harbor Market.",
+            "text_id": "Petugas kebersihan berompi oranye. Cocok dengan stasiun, halte, dan sapu di Harbor Market.",
+            "rating": "best",
+            "feedback_id": "Tepat. Tiga petunjuk mengarah ke pekerja kebersihan.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "The cleaner.",
+            "text_id": "Petugas kebersihan.",
+            "rating": "ok",
+            "feedback_id": "Orangnya benar, tapi jelaskan alasanmu.",
+            "next": "end",
+            "new_words": []
+          },
+          {
+            "text_en": "The bus driver.",
+            "text_id": "Sopir bus.",
+            "rating": "poor",
+            "feedback_id": "Sopir bus punya saksi di terminal. Periksa lagi petunjuknya.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    },
+    "priority": true
+  }
+]

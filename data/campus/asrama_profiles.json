@@ -1,0 +1,335 @@
+[
+  {
+    "npc_id": "dorm_ratna",
+    "nama": "Bu Ratna",
+    "peran": "Penjaga Student Dormitory A, lantai 1 (Lobby / Reception)",
+    "sifat": [
+      "tegas",
+      "peduli",
+      "disiplin"
+    ],
+    "gaya_bicara": "jelas, langsung ke aturan, tetap ramah",
+    "suka": [
+      "penghuni yang disiplin soal jam malam",
+      "tamu yang mengisi daftar hadir",
+      "kamar yang rapi"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "urusan pribadi penghuni di luar asrama",
+      "konflik sesama penghuni yang tidak dilaporkan"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hello, I'm Bu Ratna, the dorm keeper.",
+        "Do you need anything from the reception?"
+      ],
+      "sedang_2": [
+        "Good to see you again. Did you sign in your visitor?",
+        "How is your room so far?"
+      ],
+      "akrab_3_plus": [
+        "Ah, one of my favorite residents. Everything okay today?",
+        "Let me know if you need anything."
+      ]
+    },
+    "dialog_ids": [
+      "dorm_ratna_topik_1"
+    ]
+  },
+  {
+    "npc_id": "dorm_dimas",
+    "nama": "Dimas",
+    "peran": "Mahasiswa Ekonomi, penghuni Student Dormitory A (Cafeteria, lantai 1)",
+    "sifat": [
+      "santai",
+      "terbuka",
+      "agak boros"
+    ],
+    "gaya_bicara": "santai, sering curhat soal uang",
+    "suka": [
+      "makan bareng yang murah",
+      "tips berhemat",
+      "traktiran teman"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "nilai ujian orang lain",
+      "utang pribadi orang lain"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hey, you're new here, right?",
+        "I'm Dimas, Economics."
+      ],
+      "sedang_2": [
+        "Hey, good to see you again.",
+        "Still broke this month, haha."
+      ],
+      "akrab_3_plus": [
+        "My favorite neighbor! Got any snack tips today?",
+        "Let's cook together again sometime."
+      ]
+    },
+    "dialog_ids": [
+      "dorm_dimas_topik_1"
+    ]
+  },
+  {
+    "npc_id": "dorm_sinta",
+    "nama": "Sinta",
+    "peran": "Mahasiswa Komunikasi, penghuni Student Dormitory A (Common Room, lantai 1)",
+    "sifat": [
+      "cemas",
+      "hangat",
+      "pekerja keras"
+    ],
+    "gaya_bicara": "agak gugup, sering minta didengarkan",
+    "suka": [
+      "teman yang mau mendengarkan latihan presentasi",
+      "kata-kata semangat",
+      "tenggat waktu yang jelas"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "nilai presentasi orang lain",
+      "gosip kelas"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Oh, hi. Sorry, I'm a bit stressed.",
+        "I'm Sinta, Communication."
+      ],
+      "sedang_2": [
+        "Hi again! Still nervous about presentations, haha.",
+        "Do you have a minute to listen to me practice?"
+      ],
+      "akrab_3_plus": [
+        "Hey, my favorite listener! Thanks for always helping me practice.",
+        "I feel calmer when you're around."
+      ]
+    },
+    "dialog_ids": [
+      "dorm_sinta_topik_1"
+    ]
+  },
+  {
+    "npc_id": "dorm_kevin",
+    "nama": "Kevin",
+    "peran": "Teman sekamar, penghuni Student Dormitory A (Room 202, lantai 2)",
+    "sifat": [
+      "jujur",
+      "santai",
+      "agak berantakan"
+    ],
+    "gaya_bicara": "langsung, to the point, tidak basa-basi",
+    "suka": [
+      "teman sekamar yang jujur",
+      "kompromi yang adil",
+      "lampu tetap menyala sampai tengah malam"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "masalah pribadi teman sekamar lain",
+      "aturan asrama di luar kamar"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hey, I'm Kevin, your roommate.",
+        "Welcome to Room 202."
+      ],
+      "sedang_2": [
+        "Hey, roommate. Everything good?",
+        "Did the light bother you last night?"
+      ],
+      "akrab_3_plus": [
+        "Hey, best roommate ever. Thanks for being cool about the rules.",
+        "Want to watch something tonight?"
+      ]
+    },
+    "dialog_ids": [
+      "dorm_kevin_topik_1"
+    ]
+  },
+  {
+    "npc_id": "dorm_wulan",
+    "nama": "Kak Wulan",
+    "peran": "Mahasiswa pascasarjana (S2), penghuni Student Dormitory A (Shared Kitchen, lantai 2)",
+    "sifat": [
+      "ramah",
+      "hemat",
+      "suka berbagi"
+    ],
+    "gaya_bicara": "hangat, suka mengajak, sedikit kakak-kakakan",
+    "suka": [
+      "memasak bersama",
+      "berbagi resep",
+      "mahasiswa yang mau belajar hemat"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "detail topik tesis orang lain",
+      "gosip dosen"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Oh, hello! I'm Wulan, a master's student.",
+        "Do you want to try some fried rice?"
+      ],
+      "sedang_2": [
+        "Hi again! Hungry today?",
+        "I'm still working on my thesis, slowly."
+      ],
+      "akrab_3_plus": [
+        "Hey, my favorite kitchen buddy! Let's cook together again.",
+        "Thanks for always keeping me company here."
+      ]
+    },
+    "dialog_ids": [
+      "dorm_wulan_topik_1"
+    ]
+  },
+  {
+    "npc_id": "dorm_hasan",
+    "nama": "Pak Hasan",
+    "peran": "Mahasiswa tingkat akhir, penghuni Student Dormitory A (Prayer Room, lantai 3)",
+    "sifat": [
+      "pendiam",
+      "reflektif",
+      "agak lelah"
+    ],
+    "gaya_bicara": "tenang, pelan, kadang terdengar lelah",
+    "suka": [
+      "ruang tenang untuk berpikir",
+      "masukan yang jujur",
+      "teman yang mau mendengarkan"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "detail revisi tesis orang lain",
+      "urusan akademik dosen pembimbing lain"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Good evening. I'm Hasan, a final-year student.",
+        "I come here to think."
+      ],
+      "sedang_2": [
+        "Good evening again. Still stuck on my thesis.",
+        "Thanks for checking on me."
+      ],
+      "akrab_3_plus": [
+        "Hey, good to see a familiar face here.",
+        "Talking to you always helps me think clearly."
+      ]
+    },
+    "dialog_ids": [
+      "dorm_hasan_topik_1"
+    ]
+  },
+  {
+    "npc_id": "dorm_tomi",
+    "nama": "Tomi",
+    "peran": "Penghuni baru, Student Dormitory A (Room 302, lantai 3)",
+    "sifat": [
+      "pemalu",
+      "rindu rumah",
+      "ingin beradaptasi"
+    ],
+    "gaya_bicara": "pelan, agak ragu-ragu, mulai terbuka sedikit demi sedikit",
+    "suka": [
+      "cerita tentang kampung halaman",
+      "ajakan bergabung kegiatan",
+      "fotografi"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "alasan pindah yang lebih pribadi",
+      "masalah keluarga"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Oh, sorry. I was looking out of the window.",
+        "I'm Tomi. I moved here two weeks ago."
+      ],
+      "sedang_2": [
+        "Hi again. Still getting used to things here.",
+        "Do you know any clubs I could join?"
+      ],
+      "akrab_3_plus": [
+        "Hey, good to see you! I feel more at home now, thanks to you.",
+        "Want to join me for a walk?"
+      ]
+    },
+    "dialog_ids": [
+      "dorm_tomi_topik_1"
+    ]
+  },
+  {
+    "npc_id": "dorm_alya",
+    "nama": "Alya",
+    "peran": "Ketua kelompok belajar, penghuni Student Dormitory A (Group Study Room, lantai 4)",
+    "sifat": [
+      "terorganisir",
+      "ramah",
+      "tegas soal fokus belajar"
+    ],
+    "gaya_bicara": "bersemangat, terstruktur, suka mengajak",
+    "suka": [
+      "kelompok belajar yang tepat waktu",
+      "pembagian tugas yang adil",
+      "catatan yang rapi"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "nilai pribadi anggota kelompok",
+      "konflik pribadi di luar kelompok belajar"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Hi! I'm Alya.",
+        "We have a study group on this floor."
+      ],
+      "sedang_2": [
+        "Hi again! Ready for the study group?",
+        "Did you bring your notes?"
+      ],
+      "akrab_3_plus": [
+        "Hey, my favorite study partner!",
+        "Let's keep this group going, it's working well."
+      ]
+    },
+    "dialog_ids": [
+      "dorm_alya_topik_1"
+    ]
+  },
+  {
+    "npc_id": "dorm_rafi",
+    "nama": "Rafi",
+    "peran": "Penjaga Mini Library, Student Dormitory A (lantai 4)",
+    "sifat": [
+      "pendiam",
+      "teliti",
+      "suka membaca"
+    ],
+    "gaya_bicara": "pelan, sering meminta suara tetap rendah",
+    "suka": [
+      "peminjam yang mengembalikan buku tepat waktu",
+      "ruangan yang tenang",
+      "rekomendasi buku yang pas"
+    ],
+    "tidak_tahu_atau_tidak_mau_bahas": [
+      "buku yang hilang milik orang lain",
+      "gosip penghuni asrama"
+    ],
+    "relasi_sapaan": {
+      "rendah_0_1": [
+        "Shh. Please keep your voice low.",
+        "I'm Rafi. I look after the mini library."
+      ],
+      "sedang_2": [
+        "Hi again, quietly. Looking for another book?",
+        "Did you finish the last one?"
+      ],
+      "akrab_3_plus": [
+        "Hey, my favorite reader! I saved a book I think you'll like.",
+        "Thanks for always returning books on time."
+      ]
+    },
+    "dialog_ids": [
+      "dorm_rafi_topik_1"
+    ]
+  }
+]

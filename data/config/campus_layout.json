@@ -1,306 +1,336 @@
 {
-  "campus_id": "fluent_university",
+ "campus_id": "fluent_university",
+ "name": "Fluent University",
+ "stage": 2,
+ "note": "Kawasan kampus (Tahap 1: kerangka, fase-kampus-tahap1.md; Tahap 2: interior, kosakata, dosen, papan penghormatan). Bukan tempat ke-21. Tujuh gedung bisa dimasuki: enam jurusan + Rektorat. Koordinat dalam ruang SVG denah 680 x 740 (denah_kampus_humaniora_v5); konversi ke dunia game lewat 'world'. Setelah mengubah file ini jalankan: node tools/sync-dialog.js Kampus v3 (25 Nov 2026): tata letak mengikuti masterplan-kampus-v3.md.",
+ "world": {
+  "svg_size": [
+   1034.25,
+   1291.67
+  ],
+  "scale": 0.12,
+  "origin_x": -150,
+  "origin_z": -59.28,
+  "formula": "x_dunia = origin_x + x_svg * scale; z_dunia = origin_z + y_svg * scale (atas denah = utara = -z)",
+  "note_v2": "Dunia 2.0: titik asal dari city_layout.json campus.target (sudut barat laut blok kampus, -195,61 / -195,61); denah 1 unit = 0,12 m."
+ },
+ "area": {
+  "x": 0.92,
+  "y": 0.92,
+  "w": 1079.83,
+  "h": 1292.42
+ },
+ "gate": {
   "name": "Fluent University",
-  "stage": 2,
-  "note": "Kawasan kampus (Tahap 1: kerangka, fase-kampus-tahap1.md; Tahap 2: interior, kosakata, dosen, papan penghormatan). Bukan tempat ke-21. Tujuh gedung bisa dimasuki: enam jurusan + Rektorat. Koordinat dalam ruang SVG denah 680 x 740 (denah_kampus_humaniora_v5); konversi ke dunia game lewat 'world'. Setelah mengubah file ini jalankan: node tools/sync-dialog.js Kampus v3 (25 Nov 2026): tata letak mengikuti masterplan-kampus-v3.md.",
-  "world": {
-    "svg_size": [
-      1034.25,
-      1291.67
-    ],
-    "scale": 0.12,
-    "origin_x": -150,
-    "origin_z": -59.28,
-    "formula": "x_dunia = origin_x + x_svg * scale; z_dunia = origin_z + y_svg * scale (atas denah = utara = -z)",
-    "note_v2": "Dunia 2.0: titik asal dari city_layout.json campus.target (sudut barat laut blok kampus, -195,61 / -195,61); denah 1 unit = 0,12 m."
+  "x": 370.83,
+  "y": 1241.67,
+  "w": 175,
+  "h": 50,
+  "pillars": 2,
+  "faces": "south",
+  "entry_direction": "north"
+ },
+ "roads": [
+  {
+   "id": "jalan_utara",
+   "name": "Jalur utara",
+   "x": 33.33,
+   "y": 225,
+   "w": 1041.67,
+   "h": 33.33
   },
-  "area": {
-    "x": 0.92,
-    "y": 0.92,
-    "w": 1079.83,
-    "h": 1292.42
+  {
+   "id": "jalan_barat",
+   "name": "Jalan barat",
+   "x": 33.33,
+   "y": 258.33,
+   "w": 33.33,
+   "h": 883.33,
+   "note": "u 4..8 (masterplan u 1..6): digeser ke timur agar tidak menabrak tiang kereta layang di u 2,5 (revisi pengguna 25 Nov 2026)"
   },
-  "gate": {
-    "name": "Fluent University",
-    "x": 370.83,
-    "y": 1241.67,
-    "w": 175,
-    "h": 50,
-    "pillars": 2,
-    "faces": "south",
-    "entry_direction": "north"
+  {
+   "id": "jalan_timur",
+   "name": "Jalan timur",
+   "x": 1033.33,
+   "y": 258.33,
+   "w": 41.67,
+   "h": 883.33
   },
-  "roads": [
-    {
-      "id": "jalan_utara",
-      "name": "Jalur utara",
-      "x": 33.33,
-      "y": 225,
-      "w": 1041.67,
-      "h": 33.33
-    },
-    {
-      "id": "jalan_barat",
-      "name": "Jalan barat",
-      "x": 33.33,
-      "y": 258.33,
-      "w": 33.33,
-      "h": 883.33,
-      "note": "u 4..8 (masterplan u 1..6): digeser ke timur agar tidak menabrak tiang kereta layang di u 2,5 (revisi pengguna 25 Nov 2026)"
-    },
-    {
-      "id": "jalan_timur",
-      "name": "Jalan timur",
-      "x": 1033.33,
-      "y": 258.33,
-      "w": 41.67,
-      "h": 883.33
-    },
-    {
-      "id": "jalan_selatan",
-      "name": "Jalan selatan",
-      "x": 33.33,
-      "y": 1141.67,
-      "w": 1041.67,
-      "h": 50
-    },
-    {
-      "id": "gate_link",
-      "name": "Jalan masuk gerbang",
-      "lanes": 2,
-      "x": 416.67,
-      "y": 1191.67,
-      "w": 83.33,
-      "h": 164.33
-    },
-    {
-      "id": "parkir_masuk",
-      "name": "Jalan masuk parkir",
-      "x": 1025,
-      "y": 666.67,
-      "w": 8.33,
-      "h": 150
-    }
-  ],
-  "link_to_city": {
-    "id": "campus_link",
-    "name": "Jalan penghubung kampus",
-    "world_rect": {
-      "x0": -112.8,
-      "x1": -64,
-      "z0": 25,
-      "z1": 32
-    },
-    "joins": "Jalan Barat Fluent City (simpul jalan WS, x -60.5 z 28.5)",
-    "taxi_node": [
-      -109.2,
-      28.5
-    ]
+  {
+   "id": "jalan_selatan",
+   "name": "Jalan selatan",
+   "x": 33.33,
+   "y": 1141.67,
+   "w": 1041.67,
+   "h": 50
   },
-  "landmarks": [
-    {
-      "id": "rektorat",
-      "name": "Rectorate",
-      "type": "building",
-      "x": 333.33,
-      "y": 275,
-      "w": 250,
-      "h": 133.33,
-      "enterable": true,
-      "vocab_place": "rectorate",
-      "npcs": [
-        "rektor_hendrik",
-        "wakil_rektor_ayu"
-      ],
-      "honor": {
-        "name": "Daoed Joesoef (wafat 2018)",
-        "text": "Menteri Pendidikan dan Kebudayaan, 1978-1983. Tidak dinyatakan sebagai rektor."
-      }
-    },
-    {
-      "id": "plaza",
-      "name": "Main Plaza",
-      "type": "plaza",
-      "x": 283.33,
-      "y": 1016.67,
-      "w": 350,
-      "h": 108.33
-    },
-    {
-      "id": "lapangan",
-      "name": "Football Field",
-      "type": "field",
-      "x": 83.33,
-      "y": 25,
-      "w": 466.67,
-      "h": 191.67,
-      "note": "Kampus v2: rumput lapangan sepak bola di zona Sports (tribun di utara digambar di buildCampusExpansion)"
-    },
-    {
-      "id": "taman",
-      "name": "Central Garden",
-      "type": "garden",
-      "shape": "ellipse",
-      "cx": 458.33,
-      "cy": 716.67,
-      "rx": 141.67,
-      "ry": 266.67,
-      "note": "Kampus v3: persegi u 38..72, v 54..118 (elips ini = batasnya), air mancur di u 55, v 86"
-    },
-    {
-      "id": "parkir_mobil",
-      "name": "Car Park",
-      "type": "parking_car",
-      "x": 891.67,
-      "y": 616.67,
-      "w": 133.33,
-      "h": 250,
-      "note": "Kampus v3: satu parkir mobil di timur Ekonomi dan Ilmu Budaya, masuk dari tepi barat jalan timur (u 123..124, v 80..98)"
-    }
-  ],
-  "faculty_slots": [
-    {
-      "slot_id": "komunikasi",
-      "name_id": "Komunikasi",
-      "faculty": "Dept. of Communication",
-      "side": "west",
-      "position": {
-        "x": 75,
-        "y": 500,
-        "w": 208.33,
-        "h": 116.67
-      },
-      "status": "open",
-      "unlock_phase": 2,
-      "vocab_place": "faculty_communication",
-      "lecturer_npc": "dosen_komunikasi_reza",
-      "honor": {
-        "name": "Muhammad Alwi Dahlan (1933-2024)",
-        "text": "Dikenal sebagai bapak ilmu komunikasi Indonesia. Doktor komunikasi pertama di Indonesia. Menteri Penerangan, 16 Maret - 21 Mei 1998."
-      },
-      "name_en": "Communication"
-    },
-    {
-      "slot_id": "psikologi",
-      "name_id": "Psikologi",
-      "faculty": "Dept. of Psychology",
-      "side": "west",
-      "position": {
-        "x": 75,
-        "y": 683.33,
-        "w": 208.33,
-        "h": 116.67
-      },
-      "status": "open",
-      "unlock_phase": 2,
-      "vocab_place": "faculty_psychology",
-      "lecturer_npc": "dosen_psikologi_nadia",
-      "honor": {
-        "name": "Fuad Hassan (1929-2007)",
-        "text": "Psikolog. Menteri Pendidikan dan Kebudayaan, 3 Juni 1985 - 17 Maret 1993."
-      },
-      "name_en": "Psychology"
-    },
-    {
-      "slot_id": "antropologi",
-      "name_id": "Antropologi",
-      "faculty": "Dept. of Anthropology",
-      "side": "west",
-      "position": {
-        "x": 75,
-        "y": 866.67,
-        "w": 208.33,
-        "h": 116.67
-      },
-      "status": "open",
-      "unlock_phase": 2,
-      "vocab_place": "faculty_anthropology",
-      "lecturer_npc": "dosen_antropologi_teguh",
-      "honor": {
-        "name": "Koentjaraningrat (1923-1999)",
-        "text": "Dikenal sebagai bapak antropologi Indonesia. Mengajar di Universitas Indonesia sejak 1956."
-      },
-      "name_en": "Anthropology"
-    },
-    {
-      "slot_id": "ekonomi",
-      "name_id": "Ekonomi",
-      "faculty": "Dept. of Economics",
-      "side": "east",
-      "position": {
-        "x": 633.33,
-        "y": 500,
-        "w": 208.33,
-        "h": 116.67
-      },
-      "status": "open",
-      "unlock_phase": 2,
-      "vocab_place": "faculty_economics",
-      "lecturer_npc": "dosen_ekonomi_yuliana",
-      "honor": {
-        "name": "Emil Salim",
-        "text": "Ekonom. Menteri pertama yang menangani lingkungan hidup di Indonesia, 1978-1993 (dengan beberapa nama jabatan)."
-      },
-      "name_en": "Economics"
-    },
-    {
-      "slot_id": "ilmu_budaya",
-      "name_id": "Ilmu Budaya",
-      "faculty": "Dept. of Cultural Studies",
-      "side": "east",
-      "position": {
-        "x": 633.33,
-        "y": 683.33,
-        "w": 208.33,
-        "h": 116.67
-      },
-      "status": "open",
-      "unlock_phase": 2,
-      "vocab_place": "faculty_cultural_studies",
-      "lecturer_npc": "dosen_budaya_sekar",
-      "honor": {
-        "name": "Kuntowijoyo (1943-2005)",
-        "text": "Sejarawan, budayawan, dan sastrawan. Guru besar sejarah Universitas Gadjah Mada."
-      },
-      "name_en": "Cultural Studies"
-    },
-    {
-      "slot_id": "filsafat",
-      "name_id": "Filsafat",
-      "faculty": "Dept. of Philosophy",
-      "side": "east",
-      "position": {
-        "x": 633.33,
-        "y": 866.67,
-        "w": 208.33,
-        "h": 116.67
-      },
-      "status": "open",
-      "unlock_phase": 2,
-      "vocab_place": "faculty_philosophy",
-      "lecturer_npc": "dosen_filsafat_arman",
-      "honor": {
-        "name": "Nurcholish Madjid (1939-2005)",
-        "text": "Cendekiawan muslim, dikenal sebagai Cak Nur."
-      },
-      "name_en": "Philosophy"
-    }
-  ],
-  "honor_source": "kampus_dosen_dan_papan_penghormatan.md, tabel bagian 1 (17 Nov 2026). Teks dipakai apa adanya; catatan penulis untuk Emil Salim (\"Masih hidup per 2026...\") tidak ditulis di papan.",
-  "sidewalks": [
-    {
-      "id": "trotoar_barat",
-      "x": 391.67,
-      "y": 1191.67,
-      "w": 25,
-      "h": 164.33
-    },
-    {
-      "id": "trotoar_timur",
-      "x": 500,
-      "y": 1191.67,
-      "w": 25,
-      "h": 164.33
-    }
+  {
+   "id": "gate_link",
+   "name": "Jalan masuk gerbang",
+   "lanes": 2,
+   "x": 416.67,
+   "y": 1191.67,
+   "w": 83.33,
+   "h": 164.33
+  },
+  {
+   "id": "parkir_masuk",
+   "name": "Jalan masuk parkir",
+   "x": 1025,
+   "y": 666.67,
+   "w": 8.33,
+   "h": 150
+  }
+ ],
+ "link_to_city": {
+  "id": "campus_link",
+  "name": "Jalan penghubung kampus",
+  "world_rect": {
+   "x0": -112.8,
+   "x1": -64,
+   "z0": 25,
+   "z1": 32
+  },
+  "joins": "Jalan Barat Fluent City (simpul jalan WS, x -60.5 z 28.5)",
+  "taxi_node": [
+   -109.2,
+   28.5
   ]
+ },
+ "landmarks": [
+  {
+   "id": "rektorat",
+   "name": "Rectorate",
+   "type": "building",
+   "x": 333.33,
+   "y": 275,
+   "w": 250,
+   "h": 133.33,
+   "enterable": true,
+   "vocab_place": "rectorate",
+   "npcs": [
+    "rektor_hendrik",
+    "wakil_rektor_ayu"
+   ],
+   "honor": {
+    "name": "Daoed Joesoef (wafat 2018)",
+    "text": "Menteri Pendidikan dan Kebudayaan, 1978-1983. Tidak dinyatakan sebagai rektor."
+   }
+  },
+  {
+   "id": "plaza",
+   "name": "Main Plaza",
+   "type": "plaza",
+   "x": 283.33,
+   "y": 1016.67,
+   "w": 350,
+   "h": 108.33
+  },
+  {
+   "id": "lapangan",
+   "name": "Football Field",
+   "type": "field",
+   "x": 83.33,
+   "y": 25,
+   "w": 466.67,
+   "h": 191.67,
+   "note": "Kampus v2: rumput lapangan sepak bola di zona Sports (tribun di utara digambar di buildCampusExpansion)"
+  },
+  {
+   "id": "taman",
+   "name": "Central Garden",
+   "type": "garden",
+   "shape": "ellipse",
+   "cx": 458.33,
+   "cy": 716.67,
+   "rx": 141.67,
+   "ry": 266.67,
+   "note": "Kampus v3: persegi u 38..72, v 54..118 (elips ini = batasnya), air mancur di u 55, v 86"
+  },
+  {
+   "id": "parkir_mobil",
+   "name": "Car Park",
+   "type": "parking_car",
+   "x": 891.67,
+   "y": 616.67,
+   "w": 133.33,
+   "h": 250,
+   "note": "Kampus v3: satu parkir mobil di timur Ekonomi dan Ilmu Budaya, masuk dari tepi barat jalan timur (u 123..124, v 80..98)"
+  },
+  {
+   "id": "student_center",
+   "name": "Student Center",
+   "type": "building",
+   "height_m": 12,
+   "enterable": false,
+   "world": {
+    "x0": -119.61000000000001,
+    "x1": -91.61000000000001,
+    "z0": -162.61,
+    "z1": -146.61
+   },
+   "note": "Kampus v3 (masterplan-kampus-v3.md). 29 Nov 2026 (Tahap 0): dipindah ke u 76..104, v 33..49 (sejajar Rektorat), kotak kosong terkunci - interior, lift, dan NPC sengaja belum dibuat (dihapus total dari interior 28-29 Nov 2026). Pintu selatan u 88..92. Dinding putih polos tanpa jendela.",
+   "npcs": []
+  },
+  {
+   "id": "campus_library",
+   "name": "Fluent University Library",
+   "type": "building",
+   "height_m": 16,
+   "floors": 4,
+   "enterable": false,
+   "world": {
+    "x0": -172.11,
+    "x1": -160.61,
+    "z0": -163.61,
+    "z1": -140.61
+   },
+   "note": "30 Nov 2026 (rancangan-library-kampus.md, Tahap 1): menggantikan kotak locked Campus Library dari Tahap 0 (tinggi 11 m, footprint v32..52) - sekarang 16 m (4 lantai x 4 m), footprint v32..55 (23 m, 3 m lebih panjang ke selatan). Kulit luar saja - dinding biru #2F5FA8, jendela kaca gelap-biru, shaft lift sudut timur laut. Interior/pintu/lift menyusul Tahap 2-5. Status locked."
+  }
+ ],
+ "faculty_slots": [
+  {
+   "slot_id": "komunikasi",
+   "name_id": "Komunikasi",
+   "faculty": "Dept. of Communication",
+   "side": "west",
+   "position": {
+    "x": 75,
+    "y": 500,
+    "w": 208.33,
+    "h": 116.67
+   },
+   "status": "open",
+   "unlock_phase": 2,
+   "vocab_place": "faculty_communication",
+   "lecturer_npc": "dosen_komunikasi_reza",
+   "honor": {
+    "name": "Muhammad Alwi Dahlan (1933-2024)",
+    "text": "Dikenal sebagai bapak ilmu komunikasi Indonesia. Doktor komunikasi pertama di Indonesia. Menteri Penerangan, 16 Maret - 21 Mei 1998."
+   },
+   "name_en": "Communication"
+  },
+  {
+   "slot_id": "psikologi",
+   "name_id": "Psikologi",
+   "faculty": "Dept. of Psychology",
+   "side": "west",
+   "position": {
+    "x": 75,
+    "y": 683.33,
+    "w": 208.33,
+    "h": 116.67
+   },
+   "status": "open",
+   "unlock_phase": 2,
+   "vocab_place": "faculty_psychology",
+   "lecturer_npc": "dosen_psikologi_nadia",
+   "honor": {
+    "name": "Fuad Hassan (1929-2007)",
+    "text": "Psikolog. Menteri Pendidikan dan Kebudayaan, 3 Juni 1985 - 17 Maret 1993."
+   },
+   "name_en": "Psychology"
+  },
+  {
+   "slot_id": "antropologi",
+   "name_id": "Antropologi",
+   "faculty": "Dept. of Anthropology",
+   "side": "west",
+   "position": {
+    "x": 75,
+    "y": 866.67,
+    "w": 208.33,
+    "h": 116.67
+   },
+   "status": "open",
+   "unlock_phase": 2,
+   "vocab_place": "faculty_anthropology",
+   "lecturer_npc": "dosen_antropologi_teguh",
+   "honor": {
+    "name": "Koentjaraningrat (1923-1999)",
+    "text": "Dikenal sebagai bapak antropologi Indonesia. Mengajar di Universitas Indonesia sejak 1956."
+   },
+   "name_en": "Anthropology"
+  },
+  {
+   "slot_id": "ekonomi",
+   "name_id": "Ekonomi",
+   "faculty": "Dept. of Economics",
+   "side": "east",
+   "position": {
+    "x": 633.33,
+    "y": 500,
+    "w": 208.33,
+    "h": 116.67
+   },
+   "status": "open",
+   "unlock_phase": 2,
+   "vocab_place": "faculty_economics",
+   "lecturer_npc": "dosen_ekonomi_yuliana",
+   "honor": {
+    "name": "Emil Salim",
+    "text": "Ekonom. Menteri pertama yang menangani lingkungan hidup di Indonesia, 1978-1993 (dengan beberapa nama jabatan)."
+   },
+   "name_en": "Economics"
+  },
+  {
+   "slot_id": "ilmu_budaya",
+   "name_id": "Ilmu Budaya",
+   "faculty": "Dept. of Cultural Studies",
+   "side": "east",
+   "position": {
+    "x": 633.33,
+    "y": 683.33,
+    "w": 208.33,
+    "h": 116.67
+   },
+   "status": "open",
+   "unlock_phase": 2,
+   "vocab_place": "faculty_cultural_studies",
+   "lecturer_npc": "dosen_budaya_sekar",
+   "honor": {
+    "name": "Kuntowijoyo (1943-2005)",
+    "text": "Sejarawan, budayawan, dan sastrawan. Guru besar sejarah Universitas Gadjah Mada."
+   },
+   "name_en": "Cultural Studies"
+  },
+  {
+   "slot_id": "filsafat",
+   "name_id": "Filsafat",
+   "faculty": "Dept. of Philosophy",
+   "side": "east",
+   "position": {
+    "x": 633.33,
+    "y": 866.67,
+    "w": 208.33,
+    "h": 116.67
+   },
+   "status": "open",
+   "unlock_phase": 2,
+   "vocab_place": "faculty_philosophy",
+   "lecturer_npc": "dosen_filsafat_arman",
+   "honor": {
+    "name": "Nurcholish Madjid (1939-2005)",
+    "text": "Cendekiawan muslim, dikenal sebagai Cak Nur."
+   },
+   "name_en": "Philosophy"
+  }
+ ],
+ "honor_source": "kampus_dosen_dan_papan_penghormatan.md, tabel bagian 1 (17 Nov 2026). Teks dipakai apa adanya; catatan penulis untuk Emil Salim (\"Masih hidup per 2026...\") tidak ditulis di papan.",
+ "sidewalks": [
+  {
+   "id": "trotoar_barat",
+   "x": 391.67,
+   "y": 1191.67,
+   "w": 25,
+   "h": 164.33
+  },
+  {
+   "id": "trotoar_timur",
+   "x": 500,
+   "y": 1191.67,
+   "w": 25,
+   "h": 164.33
+  }
+ ]
 }

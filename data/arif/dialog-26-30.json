@@ -1,0 +1,522 @@
+{
+  "npc": "Pak Arif",
+  "lokasi": "Central Park, Central District",
+  "format": "Pak Arif bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Pak Arif membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "A26",
+      "bab": "Environment",
+      "judul": "Make Bad Habits Hard",
+      "giliran": [
+        {
+          "arif": {
+            "en": "A bad habit thrives when it's easy and satisfying. How could you make it difficult?",
+            "id": "Kebiasaan buruk subur saat mudah dan memuaskan. Bagaimana membuatnya sulit?"
+          },
+          "pilihan": [
+            {
+              "en": "Add steps, like deleting the app and logging in only on a laptop.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Extra friction gives you time to rethink.",
+                "id": "Ya. Hambatan ekstra memberimu waktu berpikir ulang."
+              }
+            },
+            {
+              "en": "Promise myself to stop.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Promises are weak alone. Add a barrier too.",
+                "id": "Janji sendirian lemah. Tambahkan penghalang."
+              }
+            },
+            {
+              "en": "I can't change that.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "You can change the environment around it.",
+                "id": "Kamu bisa mengubah lingkungan di sekitarnya."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is a good way to make the bad habit less attractive?",
+            "id": "Apa cara membuat kebiasaan buruk kurang menarik?"
+          },
+          "pilihan": [
+            {
+              "en": "Remind myself what it really costs me in time or money.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. Seeing the cost clearly weakens the pull.",
+                "id": "Bagus. Melihat biaya dengan jelas melemahkan tarikannya."
+              }
+            },
+            {
+              "en": "Don't think about it.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Avoiding the thought rarely works. Face the cost.",
+                "id": "Menghindari pikiran jarang berhasil. Hadapi biayanya."
+              }
+            },
+            {
+              "en": "Make it more fun.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "That feeds the habit. Do the opposite.",
+                "id": "Itu memberi makan kebiasaan. Lakukan sebaliknya."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Which bad habit will you make harder this week?",
+            "id": "Kebiasaan buruk mana yang akan kamu persulit minggu ini?"
+          },
+          "pilihan": [
+            {
+              "en": "Scrolling before sleep. I'll charge my phone outside my bedroom.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Clear and doable. A simple change can protect your sleep.",
+                "id": "Jelas dan bisa dilakukan. Perubahan sederhana bisa melindungi tidurmu."
+              }
+            },
+            {
+              "en": "Scrolling in general.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Be specific: when and where?",
+                "id": "Jadilah spesifik: kapan dan di mana?"
+              }
+            },
+            {
+              "en": "None.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "That's okay today. Come back when one bothers you.",
+                "id": "Tidak apa-apa hari ini. Kembali saat ada yang mengganggumu."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A27",
+      "bab": "Environment",
+      "judul": "Make Good Habits Inevitable",
+      "giliran": [
+        {
+          "arif": {
+            "en": "What if you make a good habit the easy default, so you don't have to decide each day?",
+            "id": "Bagaimana jika kamu menjadikan kebiasaan baik sebagai bawaan yang mudah, supaya tak perlu memutuskan setiap hari?"
+          },
+          "pilihan": [
+            {
+              "en": "That would save energy, because the choice is already made.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Fewer decisions mean fewer chances to quit.",
+                "id": "Ya. Lebih sedikit keputusan berarti lebih sedikit peluang berhenti."
+              }
+            },
+            {
+              "en": "I'd still have to decide.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Not if the setup does the deciding for you.",
+                "id": "Tidak jika penataannya yang memutuskan untukmu."
+              }
+            },
+            {
+              "en": "Defaults are boring.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Boring is stable, and stable wins.",
+                "id": "Membosankan itu stabil, dan stabil menang."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Give an example of making a good habit the default.",
+            "id": "Beri contoh menjadikan kebiasaan baik sebagai bawaan."
+          },
+          "pilihan": [
+            {
+              "en": "Set my study time in the calendar and prepare my bag the night before.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Perfect. The path is already laid out.",
+                "id": "Pas. Jalannya sudah tersedia."
+              }
+            },
+            {
+              "en": "Plan to remember.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Remembering fails. Put it in your calendar.",
+                "id": "Mengingat bisa gagal. Masukkan ke kalender."
+              }
+            },
+            {
+              "en": "Wait for inspiration.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Inspiration is a guest, not a roommate.",
+                "id": "Inspirasi itu tamu, bukan teman sekamar."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Which good habit could you make a default this month?",
+            "id": "Kebiasaan baik mana yang bisa kamu jadikan bawaan bulan ini?"
+          },
+          "pilihan": [
+            {
+              "en": "A weekly saving transfer that happens automatically.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Excellent. It works even on days you forget.",
+                "id": "Bagus sekali. Ia bekerja bahkan di hari kamu lupa."
+              }
+            },
+            {
+              "en": "Something about health.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Name it exactly, like a small walk after class.",
+                "id": "Sebutkan dengan tepat, misalnya jalan singkat setelah kuliah."
+              }
+            },
+            {
+              "en": "None.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Think of one small thing you wish you did more often.",
+                "id": "Pikirkan satu hal kecil yang kamu ingin lebih sering lakukan."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A28",
+      "bab": "Environment",
+      "judul": "Do It Once, Benefit Forever",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Some choices work forever after a single action, like setting up an automatic bill. What other examples can you think of?",
+            "id": "Beberapa pilihan bekerja selamanya setelah satu tindakan, seperti mengatur tagihan otomatis. Contoh lain?"
+          },
+          "pilihan": [
+            {
+              "en": "Unsubscribing from emails I never read.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Great example. One click saves you hours.",
+                "id": "Contoh bagus. Satu klik menghemat berjam-jam."
+              }
+            },
+            {
+              "en": "Buying a good notebook.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Nice. A good tool makes the habit more pleasant.",
+                "id": "Bagus. Alat yang baik membuat kebiasaan lebih menyenangkan."
+              }
+            },
+            {
+              "en": "I can't think of any.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Think about your phone settings or your savings.",
+                "id": "Pikirkan pengaturan ponsel atau tabunganmu."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What one-time setup would help your study life?",
+            "id": "Penataan satu kali apa yang membantu hidup belajarmu?"
+          },
+          "pilihan": [
+            {
+              "en": "Turning off notifications from distracting apps.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Smart. You do it once and it works every day.",
+                "id": "Cerdas. Sekali melakukannya, ia bekerja tiap hari."
+              }
+            },
+            {
+              "en": "Buy more pens.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Pens help a little. Look for a setup that removes distraction.",
+                "id": "Pulpen membantu sedikit. Cari penataan yang menyingkirkan gangguan."
+              }
+            },
+            {
+              "en": "Nothing.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Try one small setting this week and notice the difference.",
+                "id": "Coba satu pengaturan kecil minggu ini dan perhatikan bedanya."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Why do one-time actions pair well with habits?",
+            "id": "Mengapa tindakan sekali jalan cocok dipadukan dengan kebiasaan?"
+          },
+          "pilihan": [
+            {
+              "en": "They remove choices, so my daily habit gets easier.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. Set up once, then let the system work.",
+                "id": "Benar. Atur sekali, lalu biarkan sistemnya bekerja."
+              }
+            },
+            {
+              "en": "They look impressive.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "They also help. Mostly they save your energy.",
+                "id": "Itu juga benar. Terutama mereka menghemat tenagamu."
+              }
+            },
+            {
+              "en": "They don't pair well.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Try one and see the difference yourself.",
+                "id": "Coba satu dan lihat bedanya sendiri."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A29",
+      "bab": "Environment",
+      "judul": "Find the Real Cause of a Bad Habit",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Bad habits often serve a need. What need might late-night scrolling meet?",
+            "id": "Kebiasaan buruk sering memenuhi kebutuhan. Kebutuhan apa yang mungkin dipenuhi menggulir ponsel larut malam?"
+          },
+          "pilihan": [
+            {
+              "en": "Maybe I'm tired or stressed and want to relax.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good insight. Now we can meet that need in a better way.",
+                "id": "Wawasan bagus. Sekarang kita bisa memenuhi kebutuhan itu dengan cara lebih baik."
+              }
+            },
+            {
+              "en": "Just boredom.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Possible. Boredom needs a better answer than a screen.",
+                "id": "Mungkin. Kebosanan butuh jawaban yang lebih baik dari layar."
+              }
+            },
+            {
+              "en": "No need. It's just a bad habit.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "There's usually a reason underneath. It helps to look.",
+                "id": "Biasanya ada alasan di baliknya. Ada baiknya dilihat."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What could you do instead that meets the same need?",
+            "id": "Apa yang bisa kamu lakukan sebagai ganti untuk kebutuhan yang sama?"
+          },
+          "pilihan": [
+            {
+              "en": "Listen to calm music or read a few pages before bed.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good swap. The need is met, and the habit improves.",
+                "id": "Pengganti bagus. Kebutuhan terpenuhi, kebiasaan membaik."
+              }
+            },
+            {
+              "en": "Do nothing.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Doing nothing leaves a gap. Fill it with something light.",
+                "id": "Tidak melakukan apa-apa meninggalkan celah. Isi dengan sesuatu ringan."
+              }
+            },
+            {
+              "en": "Scroll more quietly.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "That keeps the same loop. Try something different.",
+                "id": "Itu mempertahankan lingkaran yang sama. Coba yang berbeda."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What if you're often stressed and tired?",
+            "id": "Bagaimana jika kamu sering stres dan lelah?"
+          },
+          "pilihan": [
+            {
+              "en": "Then I'll make my habits smaller and ask for help if it feels heavy.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Wise. Habits help, but you matter more than any habit.",
+                "id": "Bijak. Kebiasaan membantu, tapi kamu lebih penting dari kebiasaan apa pun."
+              }
+            },
+            {
+              "en": "Ignore it.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Ignoring stress usually makes it louder. Be kind to yourself.",
+                "id": "Mengabaikan stres biasanya membuatnya lebih keras. Baiklah pada dirimu."
+              }
+            },
+            {
+              "en": "Habits will fix everything.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "They help, but they aren't a cure-all. Talking to someone also helps.",
+                "id": "Mereka membantu, tapi bukan obat segalanya. Bicara dengan orang juga membantu."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A30",
+      "bab": "Environment",
+      "judul": "Replace, Don't Just Remove",
+      "giliran": [
+        {
+          "arif": {
+            "en": "If you cut a habit with nothing to take its place, what often happens?",
+            "id": "Jika kamu memotong kebiasaan tanpa penggantinya, apa yang sering terjadi?"
+          },
+          "pilihan": [
+            {
+              "en": "It returns, because the empty space gets refilled.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Give the cue a better response.",
+                "id": "Ya. Beri isyaratnya respons yang lebih baik."
+              }
+            },
+            {
+              "en": "It goes away.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Sometimes, but often it sneaks back.",
+                "id": "Kadang, tapi sering menyelinap kembali."
+              }
+            },
+            {
+              "en": "Nothing happens.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Watch for a few weeks and tell me.",
+                "id": "Perhatikan beberapa minggu dan ceritakan padaku."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Your cue is a break between classes, and your response is mindless scrolling. What could replace it?",
+            "id": "Isyaratmu adalah jeda antar kuliah, responsmu menggulir tanpa sadar. Apa penggantinya?"
+          },
+          "pilihan": [
+            {
+              "en": "A short walk or a quick chat with a friend.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. Same cue, healthier response.",
+                "id": "Bagus. Isyarat sama, respons lebih sehat."
+              }
+            },
+            {
+              "en": "Do nothing.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Boredom may bring the old habit back. Have a plan.",
+                "id": "Kebosanan bisa membawa kebiasaan lama kembali. Punya rencana."
+              }
+            },
+            {
+              "en": "Scroll something educational.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Better, but still a screen. Try getting up.",
+                "id": "Lebih baik, tapi tetap layar. Coba bangun dan bergerak."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How long should you practice the replacement?",
+            "id": "Berapa lama kamu sebaiknya melatih penggantinya?"
+          },
+          "pilihan": [
+            {
+              "en": "Long enough to feel natural, which may take weeks or months.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. Everyone's pace is different.",
+                "id": "Benar. Kecepatan tiap orang berbeda."
+              }
+            },
+            {
+              "en": "One week.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "A week is a start. Many habits need longer.",
+                "id": "Seminggu itu awal. Banyak kebiasaan butuh lebih lama."
+              }
+            },
+            {
+              "en": "Until I'm bored.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Boredom comes early. Give it more time.",
+                "id": "Bosan datang cepat. Beri lebih banyak waktu."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

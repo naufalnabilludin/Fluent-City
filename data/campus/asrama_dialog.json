@@ -1,0 +1,1218 @@
+[
+  {
+    "dialog_id": "dorm_ratna_topik_1",
+    "npc": "dorm_ratna",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Welcome to Dormitory A. I'm Bu Ratna, the dorm keeper. The curfew is ten p.m. on weekdays. Do you understand?",
+        "npc_id": "Selamat datang di Asrama A. Saya Bu Ratna, penjaga asrama. Jam malam pukul sepuluh malam pada hari kerja. Apakah Anda paham?",
+        "choices": [
+          {
+            "text_en": "Yes, I understand. I'll be back before ten, and I'll tell you if I'm late.",
+            "text_id": "Ya, saya paham. Saya akan kembali sebelum jam sepuluh, dan akan memberi tahu Ibu jika terlambat.",
+            "rating": "best",
+            "feedback_id": "Tepat. Memberi kabar saat terlambat itu sopan.",
+            "next": "n2",
+            "new_words": [
+              "dorm_001"
+            ],
+            "accept": [
+              "yes i understand ill be back before ten and ill tell you if im late"
+            ]
+          },
+          {
+            "text_en": "Yes, okay.",
+            "text_id": "Ya, oke.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih jelas soal jam malam.",
+            "next": "n2",
+            "new_words": [
+              "dorm_001"
+            ],
+            "accept": [
+              "yes okay"
+            ]
+          },
+          {
+            "text_en": "Ten is too early. I won't follow it.",
+            "text_id": "Jam sepuluh terlalu awal. Saya tidak akan menurutinya.",
+            "rating": "rude",
+            "feedback_id": "Menolak aturan dengan kasar. Aturan asrama berlaku untuk semua.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good. One more rule. A visitor must sign in at the reception, and cannot go upstairs after eight. Your friend wants to visit tomorrow. What will you do?",
+        "npc_id": "Bagus. Satu aturan lagi. Tamu harus mengisi daftar hadir di resepsionis dan tidak boleh naik setelah jam delapan. Teman Anda ingin berkunjung besok. Apa yang akan Anda lakukan?",
+        "choices": [
+          {
+            "text_en": "I'll ask my friend to sign in at the reception before eight. Is a visitor allowed in the common room?",
+            "text_id": "Saya akan meminta teman saya mengisi daftar hadir di resepsionis sebelum jam delapan. Apakah tamu diperbolehkan di ruang bersama?",
+            "rating": "best",
+            "feedback_id": "Pertanyaan yang bagus. Bertanya aturan sebelum bertindak itu bijak.",
+            "next": "n3",
+            "new_words": [
+              "dorm_002",
+              "dorm_005",
+              "dorm_006",
+              "dorm_004"
+            ],
+            "accept": [
+              "ill ask my friend to sign in at the reception before eight is a visitor allowed in the common room"
+            ]
+          },
+          {
+            "text_en": "My friend can wait in the lobby.",
+            "text_id": "Teman saya bisa menunggu di lobi.",
+            "rating": "ok",
+            "feedback_id": "Boleh, tapi tanyakan dulu apakah itu diperbolehkan.",
+            "next": "n3",
+            "new_words": [
+              "dorm_002"
+            ],
+            "accept": [
+              "my friend can wait in the lobby"
+            ]
+          },
+          {
+            "text_en": "Visitors should not need rules.",
+            "text_id": "Tamu seharusnya tidak butuh aturan.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan ini mengabaikan keamanan penghuni asrama.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Thank you. Also, a package arrived for you this morning. Please show your student card to take it.",
+        "npc_id": "Terima kasih. Oh ya, ada paket untuk Anda pagi ini. Tolong tunjukkan kartu mahasiswa untuk mengambilnya.",
+        "choices": [
+          {
+            "text_en": "Here is my student card. Thank you for keeping the package safe.",
+            "text_id": "Ini kartu mahasiswa saya. Terima kasih sudah menyimpan paketnya dengan aman.",
+            "rating": "best",
+            "feedback_id": "Ucapan terima kasih yang tepat dan hangat.",
+            "next": "end",
+            "new_words": [
+              "dorm_003"
+            ],
+            "accept": [
+              "here is my student card thank you for keeping the package safe"
+            ]
+          },
+          {
+            "text_en": "Here.",
+            "text_id": "Ini.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih sopan dengan ucapan terima kasih.",
+            "next": "end",
+            "new_words": [
+              "dorm_003"
+            ],
+            "accept": [
+              "here"
+            ]
+          },
+          {
+            "text_en": "You took too long to give it to me.",
+            "text_id": "Ibu terlalu lama memberikannya kepada saya.",
+            "rating": "rude",
+            "feedback_id": "Menyalahkan tanpa alasan. Penjaga asrama sudah membantu menyimpan.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dorm_dimas_topik_1",
+    "npc": "dorm_dimas",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Hey, you're new here, right? I'm Dimas, Economics. Honestly, my allowance is almost gone, and it's only the middle of the month. Any tips?",
+        "npc_id": "Hei, kamu anak baru, kan? Aku Dimas, jurusan Ekonomi. Jujur, uang sakuku hampir habis, padahal baru pertengahan bulan. Ada saran?",
+        "choices": [
+          {
+            "text_en": "Maybe make a simple budget. Write down what you must pay first, like food and transport.",
+            "text_id": "Mungkin buat anggaran sederhana. Tulis dulu hal yang wajib dibayar, seperti makan dan transportasi.",
+            "rating": "best",
+            "feedback_id": "Saran konkret dan bisa langsung dipakai.",
+            "next": "n2",
+            "new_words": [
+              "dorm_007",
+              "dorm_008"
+            ],
+            "accept": [
+              "maybe make a simple budget write down what you must pay first like food and transport"
+            ]
+          },
+          {
+            "text_en": "Maybe spend less.",
+            "text_id": "Mungkin kurangi belanja.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih spesifik caranya.",
+            "next": "n2",
+            "new_words": [
+              "dorm_007"
+            ],
+            "accept": [
+              "maybe spend less"
+            ]
+          },
+          {
+            "text_en": "That's your problem, not mine.",
+            "text_id": "Itu masalahmu, bukan masalahku.",
+            "rating": "rude",
+            "feedback_id": "Terdengar dingin. Teman asrama saling membantu.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good idea. But the cafeteria food is so expensive. I can't afford lunch every day. What do you do?",
+        "npc_id": "Ide bagus. Tapi makanan kafetaria mahal sekali. Aku tidak mampu beli makan siang tiap hari. Kamu bagaimana?",
+        "choices": [
+          {
+            "text_en": "I cook with friends in the shared kitchen. It's cheap, and we can share the cost.",
+            "text_id": "Saya memasak bersama teman di dapur bersama. Murah, dan kita bisa membagi biayanya.",
+            "rating": "best",
+            "feedback_id": "Solusi hemat sekaligus mempererat pertemanan.",
+            "next": "n3",
+            "new_words": [
+              "dorm_009",
+              "dorm_010"
+            ],
+            "accept": [
+              "i cook with friends in the shared kitchen its cheap and we can share the cost"
+            ]
+          },
+          {
+            "text_en": "I eat cheap food.",
+            "text_id": "Saya makan makanan murah.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi belum menjelaskan di mana atau bagaimana.",
+            "next": "n3",
+            "new_words": [
+              "dorm_010"
+            ],
+            "accept": [
+              "i eat cheap food"
+            ]
+          },
+          {
+            "text_en": "Just stop eating lunch.",
+            "text_id": "Berhenti makan siang saja.",
+            "rating": "rude",
+            "feedback_id": "Saran yang tidak sehat. Jangan mengorbankan makan.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Cooking together, nice! I always run out of money before the end of the month. Should I skip the weekend trips?",
+        "npc_id": "Masak bareng, bagus! Aku selalu kehabisan uang sebelum akhir bulan. Apakah aku harus melewatkan jalan-jalan akhir pekan?",
+        "choices": [
+          {
+            "text_en": "Not always. You can skip some trips and choose free places, like the park.",
+            "text_id": "Tidak selalu. Kamu bisa melewatkan beberapa perjalanan dan memilih tempat gratis, seperti taman.",
+            "rating": "best",
+            "feedback_id": "Seimbang: tetap menikmati hidup tanpa boros.",
+            "next": "end",
+            "new_words": [
+              "dorm_011",
+              "dorm_012"
+            ],
+            "accept": [
+              "not always you can skip some trips and choose free places like the park"
+            ]
+          },
+          {
+            "text_en": "Maybe yes.",
+            "text_id": "Mungkin iya.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi jawaban akan lebih kuat dengan alasan.",
+            "next": "end",
+            "new_words": [
+              "dorm_012"
+            ],
+            "accept": [
+              "maybe yes"
+            ]
+          },
+          {
+            "text_en": "Money doesn't matter.",
+            "text_id": "Uang tidak penting.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan keliru, apalagi bagi yang uang sakunya terbatas.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dorm_sinta_topik_1",
+    "npc": "dorm_sinta",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Oh, hi! Sorry, I'm a bit stressed. I have a presentation tomorrow morning, and I feel very nervous. Can you listen to my practice?",
+        "npc_id": "Oh, hai! Maaf, aku agak stres. Besok pagi aku ada presentasi dan merasa sangat gugup. Bisa dengarkan latihanku?",
+        "choices": [
+          {
+            "text_en": "Of course. Take a deep breath first. Then start from your first slide.",
+            "text_id": "Tentu. Tarik napas dalam dulu. Lalu mulai dari slide pertama.",
+            "rating": "best",
+            "feedback_id": "Menenangkan dan memberi langkah awal yang jelas.",
+            "next": "n2",
+            "new_words": [
+              "dorm_013",
+              "dorm_014",
+              "dorm_017"
+            ],
+            "accept": [
+              "of course take a deep breath first then start from your first slide"
+            ]
+          },
+          {
+            "text_en": "Okay, go ahead.",
+            "text_id": "Oke, silakan.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih menenangkan.",
+            "next": "n2",
+            "new_words": [
+              "dorm_013"
+            ],
+            "accept": [
+              "okay go ahead"
+            ]
+          },
+          {
+            "text_en": "Why didn't you prepare earlier?",
+            "text_id": "Kenapa tidak bersiap dari dulu?",
+            "rating": "rude",
+            "feedback_id": "Menyalahkan padahal dia butuh dukungan.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Thanks. My voice shakes when people look at me. The deadline for the slides is tonight, too. What should I do first?",
+        "npc_id": "Terima kasih. Suaraku bergetar saat orang menatapku. Tenggat slide-nya juga malam ini. Apa yang harus kulakukan dulu?",
+        "choices": [
+          {
+            "text_en": "Finish the slides first because of the deadline. Then practice twice, out loud.",
+            "text_id": "Selesaikan slide dulu karena ada tenggat. Lalu berlatih dua kali, dengan suara keras.",
+            "rating": "best",
+            "feedback_id": "Prioritas yang tepat: tenggat dulu, lalu latihan.",
+            "next": "n3",
+            "new_words": [
+              "dorm_015",
+              "dorm_016"
+            ],
+            "accept": [
+              "finish the slides first because of the deadline then practice twice out loud"
+            ]
+          },
+          {
+            "text_en": "Practice first.",
+            "text_id": "Latihan dulu.",
+            "rating": "ok",
+            "feedback_id": "Boleh, tapi tenggat slide malam ini lebih mendesak.",
+            "next": "n3",
+            "new_words": [
+              "dorm_016"
+            ],
+            "accept": [
+              "practice first"
+            ]
+          },
+          {
+            "text_en": "Cancel the presentation.",
+            "text_id": "Batalkan saja presentasinya.",
+            "rating": "rude",
+            "feedback_id": "Menyarankan lari dari tanggung jawab, bukan menyelesaikan.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "That makes sense. I feel a little better. Do you think I can be confident tomorrow?",
+        "npc_id": "Masuk akal. Aku merasa sedikit lebih baik. Menurutmu aku bisa percaya diri besok?",
+        "choices": [
+          {
+            "text_en": "Yes. You prepared well, and you'll be more confident after the first minute.",
+            "text_id": "Ya. Kamu sudah bersiap dengan baik, dan kamu akan lebih percaya diri setelah menit pertama.",
+            "rating": "best",
+            "feedback_id": "Dukungan yang tulus dan realistis.",
+            "next": "end",
+            "new_words": [
+              "dorm_018"
+            ],
+            "accept": [
+              "yes you prepared well and youll be more confident after the first minute"
+            ]
+          },
+          {
+            "text_en": "Maybe.",
+            "text_id": "Mungkin.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi dukungan yang lebih jelas akan lebih membantu.",
+            "next": "end",
+            "new_words": [
+              "dorm_018"
+            ],
+            "accept": [
+              "maybe"
+            ]
+          },
+          {
+            "text_en": "No, everyone will laugh.",
+            "text_id": "Tidak, semua orang akan menertawakanmu.",
+            "rating": "rude",
+            "feedback_id": "Kata-kata yang menjatuhkan dan tidak benar.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dorm_kevin_topik_1",
+    "npc": "dorm_kevin",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Hey, I'm Kevin, your roommate. Welcome to Room 202. Quick thing: I sleep late, and I need the light on until midnight. What about you?",
+        "npc_id": "Hei, aku Kevin, teman sekamarmu. Selamat datang di Kamar 202. Satu hal: aku tidur larut dan butuh lampu menyala sampai tengah malam. Kamu bagaimana?",
+        "choices": [
+          {
+            "text_en": "I sleep early, but we can find a schedule. Maybe you use the desk lamp after eleven.",
+            "text_id": "Saya tidur lebih awal, tapi kita bisa cari jadwal. Mungkin kamu pakai lampu meja setelah jam sebelas.",
+            "rating": "best",
+            "feedback_id": "Menawarkan solusi, bukan hanya mengeluh.",
+            "next": "n2",
+            "new_words": [
+              "dorm_019",
+              "dorm_020"
+            ],
+            "accept": [
+              "i sleep early but we can find a schedule maybe you use the desk lamp after eleven"
+            ]
+          },
+          {
+            "text_en": "I sleep early.",
+            "text_id": "Saya tidur lebih awal.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi belum menawarkan jalan keluar.",
+            "next": "n2",
+            "new_words": [
+              "dorm_020"
+            ],
+            "accept": [
+              "i sleep early"
+            ]
+          },
+          {
+            "text_en": "Then sleep somewhere else.",
+            "text_id": "Kalau begitu tidur di tempat lain saja.",
+            "rating": "rude",
+            "feedback_id": "Tidak sopan. Teman sekamar perlu mencari jalan tengah.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Good idea, thanks. One more thing: my friends say I snore. Is that a problem for you?",
+        "npc_id": "Ide bagus, terima kasih. Satu lagi: kata temanku aku mendengkur. Apa itu masalah buatmu?",
+        "choices": [
+          {
+            "text_en": "Maybe a little. Let's try earplugs first, and we can talk again next week.",
+            "text_id": "Mungkin sedikit. Coba pakai penyumbat telinga dulu, dan kita bicara lagi minggu depan.",
+            "rating": "best",
+            "feedback_id": "Jujur dan sopan, dengan rencana tindak lanjut.",
+            "next": "n3",
+            "new_words": [
+              "dorm_022"
+            ],
+            "accept": [
+              "maybe a little lets try earplugs first and we can talk again next week"
+            ]
+          },
+          {
+            "text_en": "It's okay.",
+            "text_id": "Tidak apa-apa.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi jujur jika terganggu lebih baik.",
+            "next": "n3",
+            "new_words": [
+              "dorm_022"
+            ],
+            "accept": [
+              "its okay"
+            ]
+          },
+          {
+            "text_en": "Yes, it's disgusting.",
+            "text_id": "Ya, menjijikkan.",
+            "rating": "rude",
+            "feedback_id": "Kata kasar yang bisa melukai teman sekamar.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Thanks for being honest. Let's make rules: who switches off the light, and how do we share the cleaning?",
+        "npc_id": "Terima kasih sudah jujur. Mari buat aturan: siapa yang mematikan lampu, dan bagaimana kita berbagi tugas bersih-bersih?",
+        "choices": [
+          {
+            "text_en": "I'll switch off the light at midnight. Let's share the cleaning: you on weekdays, me on weekends. A fair compromise?",
+            "text_id": "Saya akan mematikan lampu tengah malam. Mari bagi tugas bersih-bersih: kamu hari kerja, saya akhir pekan. Kompromi yang adil?",
+            "rating": "best",
+            "feedback_id": "Kompromi yang jelas dan adil bagi kedua pihak.",
+            "next": "end",
+            "new_words": [
+              "dorm_023",
+              "dorm_024",
+              "dorm_021"
+            ],
+            "accept": [
+              "ill switch off the light at midnight lets share the cleaning you on weekdays me on weekends a fair compromise"
+            ]
+          },
+          {
+            "text_en": "Okay, we can share it.",
+            "text_id": "Oke, kita bisa berbagi.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi belum jelas siapa mengerjakan apa.",
+            "next": "end",
+            "new_words": [
+              "dorm_024"
+            ],
+            "accept": [
+              "okay we can share it"
+            ]
+          },
+          {
+            "text_en": "You do everything. I'm the guest.",
+            "text_id": "Kamu yang kerjakan semuanya. Aku tamu.",
+            "rating": "rude",
+            "feedback_id": "Tidak adil. Penghuni kamar sama-sama bertanggung jawab.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dorm_wulan_topik_1",
+    "npc": "dorm_wulan",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Oh, hello! I'm Wulan, a master's student. I'm testing a new recipe for fried rice. Do you want to try some?",
+        "npc_id": "Oh, halo! Aku Wulan, mahasiswa S2. Aku sedang mencoba resep baru nasi goreng. Mau coba?",
+        "choices": [
+          {
+            "text_en": "Yes, please. It smells great. Can you tell me the recipe?",
+            "text_id": "Ya, boleh. Baunya enak sekali. Bisakah Kakak memberi tahu resepnya?",
+            "rating": "best",
+            "feedback_id": "Memuji dan bertanya, cara hangat memulai percakapan.",
+            "next": "n2",
+            "new_words": [
+              "dorm_025"
+            ],
+            "accept": [
+              "yes please it smells great can you tell me the recipe"
+            ]
+          },
+          {
+            "text_en": "Okay, thanks.",
+            "text_id": "Oke, terima kasih.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih ramah dengan bertanya resepnya.",
+            "next": "n2",
+            "new_words": [
+              "dorm_025"
+            ],
+            "accept": [
+              "okay thanks"
+            ]
+          },
+          {
+            "text_en": "No, I don't like your cooking.",
+            "text_id": "Tidak, aku tidak suka masakan Kakak.",
+            "rating": "rude",
+            "feedback_id": "Menolak dengan kasar sebelum mencoba.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "It's easy. You just chop the garlic and onions, then fry them with leftovers from yesterday. By the way, are you a first-year student?",
+        "npc_id": "Mudah saja. Cincang bawang putih dan bawang bombai, lalu goreng dengan sisa makanan kemarin. Omong-omong, kamu mahasiswa tahun pertama?",
+        "choices": [
+          {
+            "text_en": "Yes. I'll chop the vegetables next time. Do you use leftovers often to save money?",
+            "text_id": "Ya. Lain kali saya yang mencincang sayurnya. Apakah Kakak sering memakai sisa makanan untuk berhemat?",
+            "rating": "best",
+            "feedback_id": "Menyambung topik dan menunjukkan minat.",
+            "next": "n3",
+            "new_words": [
+              "dorm_029",
+              "dorm_030"
+            ],
+            "accept": [
+              "yes ill chop the vegetables next time do you use leftovers often to save money"
+            ]
+          },
+          {
+            "text_en": "Yes, I'm new.",
+            "text_id": "Ya, saya baru.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi percakapan bisa dilanjutkan dengan pertanyaan.",
+            "next": "n3",
+            "new_words": [
+              "dorm_030"
+            ],
+            "accept": [
+              "yes im new"
+            ]
+          },
+          {
+            "text_en": "Leftovers are gross.",
+            "text_id": "Sisa makanan itu jorok.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan kasar. Banyak orang memanfaatkan sisa makanan dengan aman.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Yes, it helps a lot. I live on a scholarship, so I save carefully. If you're interested, you can apply too. The deadline is in March, and I'm writing my thesis now.",
+        "npc_id": "Ya, sangat membantu. Aku hidup dari beasiswa, jadi berhemat dengan hati-hati. Kalau berminat, kamu juga bisa mendaftar. Tenggatnya bulan Maret, dan aku sedang menulis tesis sekarang.",
+        "choices": [
+          {
+            "text_en": "That sounds great. How do I apply? I want to read about your thesis topic, too.",
+            "text_id": "Kedengarannya bagus. Bagaimana cara mendaftar? Saya juga ingin tahu topik tesis Kakak.",
+            "rating": "best",
+            "feedback_id": "Bertanya langkah nyata dan menunjukkan rasa ingin tahu.",
+            "next": "end",
+            "new_words": [
+              "dorm_026",
+              "dorm_028",
+              "dorm_027"
+            ],
+            "accept": [
+              "that sounds great how do i apply i want to read about your thesis topic too"
+            ]
+          },
+          {
+            "text_en": "A scholarship? Interesting.",
+            "text_id": "Beasiswa? Menarik.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi tanyakan cara mendaftarnya.",
+            "next": "end",
+            "new_words": [
+              "dorm_026"
+            ],
+            "accept": [
+              "a scholarship interesting"
+            ]
+          },
+          {
+            "text_en": "Scholarships are only for geniuses.",
+            "text_id": "Beasiswa hanya untuk orang jenius.",
+            "rating": "rude",
+            "feedback_id": "Anggapan keliru yang mematahkan semangat.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dorm_hasan_topik_1",
+    "npc": "dorm_hasan",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Good evening. I'm Hasan, a final-year student. I come here to think. My thesis is stuck, and I don't know what to write next.",
+        "npc_id": "Selamat malam. Aku Hasan, mahasiswa tingkat akhir. Aku datang ke sini untuk berpikir. Skripsiku macet dan aku tidak tahu harus menulis apa lagi.",
+        "choices": [
+          {
+            "text_en": "That sounds hard. Which part are you stuck on? Maybe talking about it can help.",
+            "text_id": "Kedengarannya berat. Bagian mana yang membuat Bapak buntu? Mungkin bercerita bisa membantu.",
+            "rating": "best",
+            "feedback_id": "Empati dan ajakan bercerita, tanpa menghakimi.",
+            "next": "n2",
+            "new_words": [
+              "dorm_034",
+              "dorm_027"
+            ],
+            "accept": [
+              "that sounds hard which part are you stuck on maybe talking about it can help"
+            ]
+          },
+          {
+            "text_en": "Oh, I see.",
+            "text_id": "Oh, begitu.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih peduli dengan bertanya.",
+            "next": "n2",
+            "new_words": [
+              "dorm_034"
+            ],
+            "accept": [
+              "oh i see"
+            ]
+          },
+          {
+            "text_en": "Just finish it quickly.",
+            "text_id": "Selesaikan saja cepat-cepat.",
+            "rating": "rude",
+            "feedback_id": "Saran sembarangan yang tidak membantu.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Chapter three, the method. My supervisor says it's unclear, and I have to revise it. I feel tired of rewriting.",
+        "npc_id": "Bab tiga, metode. Dosen pembimbingku bilang kurang jelas, dan aku harus merevisinya. Aku lelah menulis ulang.",
+        "choices": [
+          {
+            "text_en": "Revising is normal. Maybe ask your supervisor for one example of a clear method.",
+            "text_id": "Revisi itu wajar. Mungkin minta contoh metode yang jelas dari dosen pembimbing.",
+            "rating": "best",
+            "feedback_id": "Saran praktis: minta contoh konkret.",
+            "next": "n3",
+            "new_words": [
+              "dorm_031",
+              "dorm_032",
+              "dorm_033"
+            ],
+            "accept": [
+              "revising is normal maybe ask your supervisor for one example of a clear method"
+            ]
+          },
+          {
+            "text_en": "Try again.",
+            "text_id": "Coba lagi.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi belum memberi arah.",
+            "next": "n3",
+            "new_words": [
+              "dorm_032"
+            ],
+            "accept": [
+              "try again"
+            ]
+          },
+          {
+            "text_en": "Your supervisor is wrong.",
+            "text_id": "Dosen pembimbingmu salah.",
+            "rating": "rude",
+            "feedback_id": "Menyalahkan tanpa dasar. Masukan dosen biasanya membantu.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Good idea. I think I was afraid to ask. Do you think I will graduate this year?",
+        "npc_id": "Ide bagus. Sepertinya aku takut bertanya. Menurutmu aku bisa lulus tahun ini?",
+        "choices": [
+          {
+            "text_en": "I think so, if you take the feedback and write a little every day.",
+            "text_id": "Saya rasa bisa, jika Bapak menerima masukan dan menulis sedikit setiap hari.",
+            "rating": "best",
+            "feedback_id": "Dukungan yang realistis dan berbasis kebiasaan kecil.",
+            "next": "end",
+            "new_words": [
+              "dorm_035",
+              "dorm_036"
+            ],
+            "accept": [
+              "i think so if you take the feedback and write a little every day"
+            ]
+          },
+          {
+            "text_en": "Maybe.",
+            "text_id": "Mungkin.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi dukungan bisa lebih jelas.",
+            "next": "end",
+            "new_words": [
+              "dorm_036"
+            ],
+            "accept": [
+              "maybe"
+            ]
+          },
+          {
+            "text_en": "No. Nobody finishes on time.",
+            "text_id": "Tidak. Tidak ada yang lulus tepat waktu.",
+            "rating": "rude",
+            "feedback_id": "Pernyataan keliru yang mengecilkan semangat.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dorm_tomi_topik_1",
+    "npc": "dorm_tomi",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Oh, sorry. I was looking out of the window. I'm Tomi. I moved here two weeks ago, and I'm homesick. Do you ever feel that way?",
+        "npc_id": "Oh, maaf. Aku tadi melihat ke jendela. Aku Tomi. Aku pindah ke sini dua minggu lalu, dan aku rindu rumah. Kamu pernah merasa begitu?",
+        "choices": [
+          {
+            "text_en": "Yes, sometimes. I miss my family, too. Where is your hometown?",
+            "text_id": "Ya, kadang-kadang. Saya juga merindukan keluarga. Di mana kampung halamanmu?",
+            "rating": "best",
+            "feedback_id": "Berbagi perasaan dan bertanya, membuat lawan bicara nyaman.",
+            "next": "n2",
+            "new_words": [
+              "dorm_037",
+              "dorm_040",
+              "dorm_038"
+            ],
+            "accept": [
+              "yes sometimes i miss my family too where is your hometown"
+            ]
+          },
+          {
+            "text_en": "Sometimes.",
+            "text_id": "Kadang-kadang.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa dilanjutkan dengan bertanya.",
+            "next": "n2",
+            "new_words": [
+              "dorm_037"
+            ],
+            "accept": [
+              "sometimes"
+            ]
+          },
+          {
+            "text_en": "No. You should just get over it.",
+            "text_id": "Tidak. Kamu harus segera melupakannya.",
+            "rating": "rude",
+            "feedback_id": "Meremehkan perasaan orang lain.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "It's a small town by the sea. Here, everything is fast, and I feel lonely in my room. How can I adapt?",
+        "npc_id": "Sebuah kota kecil di tepi laut. Di sini semuanya serba cepat, dan aku merasa kesepian di kamar. Bagaimana caranya menyesuaikan diri?",
+        "choices": [
+          {
+            "text_en": "Maybe leave your room for one activity each week. Adapting takes time.",
+            "text_id": "Mungkin keluarlah dari kamar untuk satu kegiatan tiap minggu. Menyesuaikan diri butuh waktu.",
+            "rating": "best",
+            "feedback_id": "Langkah kecil yang realistis.",
+            "next": "n3",
+            "new_words": [
+              "dorm_039",
+              "dorm_041"
+            ],
+            "accept": [
+              "maybe leave your room for one activity each week adapting takes time"
+            ]
+          },
+          {
+            "text_en": "Don't worry.",
+            "text_id": "Jangan khawatir.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi belum memberi langkah.",
+            "next": "n3",
+            "new_words": [
+              "dorm_041"
+            ],
+            "accept": [
+              "dont worry"
+            ]
+          },
+          {
+            "text_en": "Go home, then.",
+            "text_id": "Pulang saja kalau begitu.",
+            "rating": "rude",
+            "feedback_id": "Kasar dan tidak membantu.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "That sounds possible. Is there a club I can join? I used to love photography.",
+        "npc_id": "Kedengarannya bisa. Adakah klub yang bisa kuikuti? Dulu aku suka fotografi.",
+        "choices": [
+          {
+            "text_en": "Yes, join the photo club. We can go together this Saturday.",
+            "text_id": "Ya, bergabunglah dengan klub foto. Kita bisa pergi bersama hari Sabtu ini.",
+            "rating": "best",
+            "feedback_id": "Mengajak langsung, memberi teman pertama.",
+            "next": "end",
+            "new_words": [
+              "dorm_042"
+            ],
+            "accept": [
+              "yes join the photo club we can go together this saturday"
+            ]
+          },
+          {
+            "text_en": "Maybe ask the club.",
+            "text_id": "Mungkin tanya ke klubnya.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi tawaran menemani akan lebih hangat.",
+            "next": "end",
+            "new_words": [
+              "dorm_042"
+            ],
+            "accept": [
+              "maybe ask the club"
+            ]
+          },
+          {
+            "text_en": "Photography is boring.",
+            "text_id": "Fotografi membosankan.",
+            "rating": "rude",
+            "feedback_id": "Meremehkan minat orang lain.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dorm_alya_topik_1",
+    "npc": "dorm_alya",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Hi! I'm Alya. We have an exam next week, and a group project, too. I'm making a study group on this floor. Do you want to join?",
+        "npc_id": "Hai! Aku Alya. Minggu depan ada ujian, dan juga tugas kelompok. Aku membuat kelompok belajar di lantai ini. Mau ikut?",
+        "choices": [
+          {
+            "text_en": "Yes, I'd like to join. When do we meet?",
+            "text_id": "Ya, saya mau ikut. Kapan kita bertemu?",
+            "rating": "best",
+            "feedback_id": "Menerima dan menanyakan jadwal, tanda komitmen.",
+            "next": "n2",
+            "new_words": [
+              "dorm_043",
+              "dorm_044"
+            ],
+            "accept": [
+              "yes id like to join when do we meet"
+            ]
+          },
+          {
+            "text_en": "Maybe.",
+            "text_id": "Mungkin.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi belum jelas.",
+            "next": "n2",
+            "new_words": [
+              "dorm_043"
+            ],
+            "accept": [
+              "maybe"
+            ]
+          },
+          {
+            "text_en": "Study groups are a waste of time.",
+            "text_id": "Kelompok belajar buang-buang waktu.",
+            "rating": "rude",
+            "feedback_id": "Menolak tanpa alasan dan merendahkan usaha orang lain.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "Great! We meet at seven every evening. For the project, we need to divide the work fairly. Any idea?",
+        "npc_id": "Bagus! Kita bertemu jam tujuh tiap malam. Untuk tugasnya, kita perlu membagi pekerjaan dengan adil. Ada ide?",
+        "choices": [
+          {
+            "text_en": "Each person takes one part that fits their strength. Then we review each other's work.",
+            "text_id": "Tiap orang mengambil satu bagian sesuai kekuatannya. Lalu kita saling meninjau hasil kerja.",
+            "rating": "best",
+            "feedback_id": "Adil dan terstruktur.",
+            "next": "n3",
+            "new_words": [
+              "dorm_045",
+              "dorm_046"
+            ],
+            "accept": [
+              "each person takes one part that fits their strength then we review each others work"
+            ]
+          },
+          {
+            "text_en": "You decide.",
+            "text_id": "Kamu yang putuskan.",
+            "rating": "ok",
+            "feedback_id": "Boleh, tapi ikut berpikir lebih baik.",
+            "next": "n3",
+            "new_words": [
+              "dorm_045"
+            ],
+            "accept": [
+              "you decide"
+            ]
+          },
+          {
+            "text_en": "I'll do nothing.",
+            "text_id": "Saya tidak akan mengerjakan apa-apa.",
+            "rating": "rude",
+            "feedback_id": "Tidak bertanggung jawab pada kerja kelompok.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Nice. One more thing: please bring your notes, and let's focus. No phones during study time.",
+        "npc_id": "Bagus. Satu lagi: tolong bawa catatanmu, dan mari fokus. Tidak ada ponsel saat belajar.",
+        "choices": [
+          {
+            "text_en": "Agreed. I'll bring my notes and put my phone away.",
+            "text_id": "Setuju. Saya akan membawa catatan dan menyimpan ponsel.",
+            "rating": "best",
+            "feedback_id": "Menyetujui aturan dan berkomitmen.",
+            "next": "end",
+            "new_words": [
+              "dorm_047",
+              "dorm_048"
+            ],
+            "accept": [
+              "agreed ill bring my notes and put my phone away"
+            ]
+          },
+          {
+            "text_en": "Okay.",
+            "text_id": "Oke.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih jelas.",
+            "next": "end",
+            "new_words": [
+              "dorm_048"
+            ],
+            "accept": [
+              "okay"
+            ]
+          },
+          {
+            "text_en": "My phone is more important.",
+            "text_id": "Ponselku lebih penting.",
+            "rating": "rude",
+            "feedback_id": "Sikap yang mengganggu kelompok.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  },
+  {
+    "dialog_id": "dorm_rafi_topik_1",
+    "npc": "dorm_rafi",
+    "kind": "topik",
+    "once": true,
+    "requires": {
+      "minRelasi": 0
+    },
+    "start": "n1",
+    "nodes": {
+      "n1": {
+        "npc_en": "Shh. Please keep your voice low. This is a quiet place. I'm Rafi. I look after the mini library. Are you looking for a book?",
+        "npc_id": "Sst. Tolong pelankan suaramu. Ini tempat yang tenang. Aku Rafi. Aku menjaga perpustakaan mini. Kamu sedang mencari buku?",
+        "choices": [
+          {
+            "text_en": "Sorry, I'll speak softly. Yes, I need a book for my class. Can you recommend one?",
+            "text_id": "Maaf, saya akan bicara pelan. Ya, saya butuh buku untuk kelas. Bisakah kamu merekomendasikan satu?",
+            "rating": "best",
+            "feedback_id": "Minta maaf dan meminta bantuan dengan sopan.",
+            "next": "n2",
+            "new_words": [
+              "dorm_054",
+              "dorm_049"
+            ],
+            "accept": [
+              "sorry ill speak softly yes i need a book for my class can you recommend one"
+            ]
+          },
+          {
+            "text_en": "Yes, a book.",
+            "text_id": "Ya, sebuah buku.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi bisa lebih sopan.",
+            "next": "n2",
+            "new_words": [
+              "dorm_054"
+            ],
+            "accept": [
+              "yes a book"
+            ]
+          },
+          {
+            "text_en": "Why so quiet? Nobody is here.",
+            "text_id": "Kenapa sepelan itu? Tidak ada orang.",
+            "rating": "rude",
+            "feedback_id": "Mengabaikan aturan tempat belajar.",
+            "next": "n2",
+            "new_words": []
+          }
+        ]
+      },
+      "n2": {
+        "npc_en": "What is your class? If it is about communication, this book is a good reference. If you want something easy, try this short novel.",
+        "npc_id": "Kelasmu apa? Kalau tentang komunikasi, buku ini referensi yang bagus. Kalau mau yang ringan, coba novel pendek ini.",
+        "choices": [
+          {
+            "text_en": "It's communication. I'll take the reference book, and the novel for the weekend.",
+            "text_id": "Ini komunikasi. Saya ambil buku referensinya, dan novelnya untuk akhir pekan.",
+            "rating": "best",
+            "feedback_id": "Memilih sesuai kebutuhan dan menyebut alasannya.",
+            "next": "n3",
+            "new_words": [
+              "dorm_051",
+              "dorm_053"
+            ],
+            "accept": [
+              "its communication ill take the reference book and the novel for the weekend"
+            ]
+          },
+          {
+            "text_en": "The novel, please.",
+            "text_id": "Novelnya saja.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi buku referensi tadi sesuai kelasmu.",
+            "next": "n3",
+            "new_words": [
+              "dorm_053"
+            ],
+            "accept": [
+              "the novel please"
+            ]
+          },
+          {
+            "text_en": "Books are old-fashioned.",
+            "text_id": "Buku itu kuno.",
+            "rating": "rude",
+            "feedback_id": "Meremehkan, padahal di perpustakaan sendiri.",
+            "next": "n3",
+            "new_words": []
+          }
+        ]
+      },
+      "n3": {
+        "npc_en": "Good choice. You can borrow both for one week. Please return them on time, and keep them clean.",
+        "npc_id": "Pilihan bagus. Kamu boleh meminjam keduanya selama seminggu. Tolong kembalikan tepat waktu dan jaga kebersihannya.",
+        "choices": [
+          {
+            "text_en": "Thank you. I'll borrow them carefully and return them next Friday.",
+            "text_id": "Terima kasih. Saya akan meminjamnya dengan hati-hati dan mengembalikannya Jumat depan.",
+            "rating": "best",
+            "feedback_id": "Janji yang jelas dan bertanggung jawab.",
+            "next": "end",
+            "new_words": [
+              "dorm_050",
+              "dorm_052"
+            ],
+            "accept": [
+              "thank you ill borrow them carefully and return them next friday"
+            ]
+          },
+          {
+            "text_en": "Okay.",
+            "text_id": "Oke.",
+            "rating": "ok",
+            "feedback_id": "Benar, tapi sebutkan kapan akan mengembalikan.",
+            "next": "end",
+            "new_words": [
+              "dorm_050"
+            ],
+            "accept": [
+              "okay"
+            ]
+          },
+          {
+            "text_en": "I might lose them.",
+            "text_id": "Mungkin saya akan menghilangkannya.",
+            "rating": "rude",
+            "feedback_id": "Tidak bertanggung jawab.",
+            "next": "end",
+            "new_words": []
+          }
+        ]
+      }
+    }
+  }
+]

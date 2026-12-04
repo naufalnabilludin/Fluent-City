@@ -1,0 +1,522 @@
+{
+  "npc": "Pak Arif",
+  "lokasi": "Central Park, Central District",
+  "format": "Pak Arif bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Pak Arif membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "A46",
+      "bab": "Social",
+      "judul": "Adjust Habits to Your Life",
+      "giliran": [
+        {
+          "arif": {
+            "en": "A habit plan that works for one person may not work for you. Why?",
+            "id": "Rencana kebiasaan yang cocok untuk satu orang mungkin tak cocok untukmu. Mengapa?"
+          },
+          "pilihan": [
+            {
+              "en": "Because our schedules, energy, and lives are different.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Copy ideas, not the whole plan.",
+                "id": "Ya. Tiru gagasannya, bukan seluruh rencananya."
+              }
+            },
+            {
+              "en": "Because I'm lazy.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Not laziness. It's usually fit.",
+                "id": "Bukan malas. Biasanya soal kecocokan."
+              }
+            },
+            {
+              "en": "It always works for everyone.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "No plan fits everyone. Adjust it.",
+                "id": "Tak ada rencana yang cocok untuk semua. Sesuaikan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Your energy is low in the morning. When should you do your habit?",
+            "id": "Energimu rendah di pagi hari. Kapan sebaiknya kamu melakukan kebiasaanmu?"
+          },
+          "pilihan": [
+            {
+              "en": "When I feel more awake, like after lunch or in the evening.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Smart. Choose the time that suits you.",
+                "id": "Cerdas. Pilih waktu yang cocok untukmu."
+              }
+            },
+            {
+              "en": "Force myself at dawn.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Forcing works rarely. Try your best hours.",
+                "id": "Memaksa jarang berhasil. Coba jam terbaikmu."
+              }
+            },
+            {
+              "en": "Skip it.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Don't skip. Move it to a better time.",
+                "id": "Jangan lewatkan. Pindahkan ke waktu lebih baik."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What should you do if a habit doesn't fit after a month?",
+            "id": "Apa yang sebaiknya dilakukan jika kebiasaan tak cocok setelah sebulan?"
+          },
+          "pilihan": [
+            {
+              "en": "Adjust the time, size, or place, and try again.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. Flexible people last longer.",
+                "id": "Bagus. Orang yang fleksibel bertahan lebih lama."
+              }
+            },
+            {
+              "en": "Quit.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Please try one small adjustment first.",
+                "id": "Coba satu penyesuaian kecil dulu."
+              }
+            },
+            {
+              "en": "Blame myself.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Blame doesn't help. Adjust instead.",
+                "id": "Menyalahkan tak membantu. Sesuaikan saja."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A47",
+      "bab": "Social",
+      "judul": "Accelerate With Extra Effort",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Once a habit is steady, you can give a little extra. What does \"a little extra\" mean to you?",
+            "id": "Begitu kebiasaan stabil, kamu bisa memberi sedikit ekstra. Apa arti \"sedikit ekstra\" bagimu?"
+          },
+          "pilihan": [
+            {
+              "en": "Doing slightly more than expected, like one more page or one more practice.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Small extras add up faster than you think.",
+                "id": "Ya. Ekstra kecil menumpuk lebih cepat dari yang kamu kira."
+              }
+            },
+            {
+              "en": "Working much harder.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Careful. Too much extra can burn you out.",
+                "id": "Hati-hati. Terlalu banyak ekstra bisa membuat kelelahan."
+              }
+            },
+            {
+              "en": "Nothing. Enough is enough.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Enough is good. A little extra speeds you up.",
+                "id": "Cukup itu baik. Sedikit ekstra mempercepatmu."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "When is a good time to add that extra?",
+            "id": "Kapan waktu yang baik menambah ekstra itu?"
+          },
+          "pilihan": [
+            {
+              "en": "When my current habit feels easy and steady.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. Build on a strong base.",
+                "id": "Benar. Bangun di atas dasar yang kuat."
+              }
+            },
+            {
+              "en": "Right away.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Slow down. Let the base set first.",
+                "id": "Pelan dulu. Biarkan dasar mapan dulu."
+              }
+            },
+            {
+              "en": "Never.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "You may be missing growth. Try small steps.",
+                "id": "Kamu mungkin melewatkan pertumbuhan. Coba langkah kecil."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is one extra you will try?",
+            "id": "Ekstra apa yang akan kamu coba?"
+          },
+          "pilihan": [
+            {
+              "en": "Five extra minutes of speaking practice each day.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Small and clear. Very good.",
+                "id": "Kecil dan jelas. Bagus sekali."
+              }
+            },
+            {
+              "en": "Something more.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Name it, with a number.",
+                "id": "Sebutkan, dengan angka."
+              }
+            },
+            {
+              "en": "No extra.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "That's okay for now. Come back when you're ready.",
+                "id": "Tidak apa-apa untuk sekarang. Kembali saat siap."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A48",
+      "bab": "Social",
+      "judul": "Beyond Mastery",
+      "giliran": [
+        {
+          "arif": {
+            "en": "When a habit becomes automatic, what danger comes next?",
+            "id": "Saat kebiasaan menjadi otomatis, bahaya apa yang muncul berikutnya?"
+          },
+          "pilihan": [
+            {
+              "en": "I may stop paying attention and stop improving.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. Automatic is great, but growth needs a little attention.",
+                "id": "Benar. Otomatis itu bagus, tapi pertumbuhan butuh sedikit perhatian."
+              }
+            },
+            {
+              "en": "None.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "There is one: coasting.",
+                "id": "Ada satu: terlena."
+              }
+            },
+            {
+              "en": "I can relax completely.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Relax a bit, but keep an eye on it.",
+                "id": "Santailah sedikit, tapi tetap awasi."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How can you keep improving after it feels automatic?",
+            "id": "Bagaimana terus berkembang setelah terasa otomatis?"
+          },
+          "pilihan": [
+            {
+              "en": "Set a new small challenge, like harder material or new feedback.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Great. Small challenges keep you growing.",
+                "id": "Bagus. Tantangan kecil menjagamu tumbuh."
+              }
+            },
+            {
+              "en": "Do the same forever.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "The routine is great, but add a tiny upgrade.",
+                "id": "Rutinitas itu bagus, tapi tambahkan peningkatan kecil."
+              }
+            },
+            {
+              "en": "Stop and rest.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Rest is fine for a while. Then return.",
+                "id": "Istirahat boleh sebentar. Lalu kembali."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What role does reflection play here?",
+            "id": "Peran apa yang dimainkan refleksi di sini?"
+          },
+          "pilihan": [
+            {
+              "en": "It helps me see small mistakes and fix them early.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Reflect, adjust, and keep the craft sharp.",
+                "id": "Ya. Refleksi, sesuaikan, dan jaga kemampuan tetap tajam."
+              }
+            },
+            {
+              "en": "It's extra.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Short reflection is cheap and powerful.",
+                "id": "Refleksi singkat murah dan kuat."
+              }
+            },
+            {
+              "en": "It's not needed.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Even experts review their work.",
+                "id": "Bahkan ahli meninjau pekerjaannya."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A49",
+      "bab": "Social",
+      "judul": "Build Your Habit Plan",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Let's put it together. Which one habit will you focus on first?",
+            "id": "Mari gabungkan. Kebiasaan mana yang akan kamu fokuskan lebih dulu?"
+          },
+          "pilihan": [
+            {
+              "en": "Daily English practice, because it supports my studies and my future.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Great choice. Clear and meaningful.",
+                "id": "Pilihan bagus. Jelas dan bermakna."
+              }
+            },
+            {
+              "en": "A few habits.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Start with one. Add others later.",
+                "id": "Mulai dari satu. Tambah yang lain nanti."
+              }
+            },
+            {
+              "en": "I don't know.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Pick the one that feels easiest. That's fine.",
+                "id": "Pilih yang terasa paling mudah. Tidak apa-apa."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Now make it specific: what, when, and where?",
+            "id": "Sekarang spesifik: apa, kapan, dan di mana?"
+          },
+          "pilihan": [
+            {
+              "en": "Twenty minutes of English after dinner, at my desk in the dorm.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "That's a real plan. Keep it up.",
+                "id": "Itu rencana nyata. Pertahankan."
+              }
+            },
+            {
+              "en": "English after some time.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Make the time exact.",
+                "id": "Buat waktunya tepat."
+              }
+            },
+            {
+              "en": "Whenever.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Whenever means never. Pick a time.",
+                "id": "\"Kapan saja\" berarti tak pernah. Pilih waktu."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is your backup plan for a hard day?",
+            "id": "Apa rencana cadanganmu untuk hari berat?"
+          },
+          "pilihan": [
+            {
+              "en": "Two minutes of reading aloud, just to keep it alive.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Excellent. Small and steady.",
+                "id": "Bagus sekali. Kecil dan stabil."
+              }
+            },
+            {
+              "en": "Skip it.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Try a small version instead.",
+                "id": "Coba versi kecil saja."
+              }
+            },
+            {
+              "en": "Give up that day.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "One day isn't the end. Come back tomorrow.",
+                "id": "Satu hari bukan akhir. Kembali besok."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A50",
+      "bab": "Social",
+      "judul": "Your Habit Story",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Looking back at everything we talked about, what is the biggest idea you take with you?",
+            "id": "Melihat kembali semua yang kita bahas, gagasan terbesar apa yang kamu bawa?"
+          },
+          "pilihan": [
+            {
+              "en": "Small choices, repeated every day, slowly change who I become.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Beautifully said. That is the heart of it.",
+                "id": "Terucap dengan indah. Itulah intinya."
+              }
+            },
+            {
+              "en": "Habits are important.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "True. Say more: what will you do?",
+                "id": "Benar. Ceritakan lebih: apa yang akan kamu lakukan?"
+              }
+            },
+            {
+              "en": "Nothing much.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Hold on. You've done more than you think.",
+                "id": "Tunggu. Kamu sudah melakukan lebih dari yang kamu kira."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What kind of person do you want to be in one year?",
+            "id": "Kamu ingin jadi orang seperti apa setahun lagi?"
+          },
+          "pilihan": [
+            {
+              "en": "Someone who keeps promises to myself and keeps learning.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Clear and kind. Keep voting for that person.",
+                "id": "Jelas dan baik. Terus beri suara untuk sosok itu."
+              }
+            },
+            {
+              "en": "Someone better.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Better in what way? Name one trait.",
+                "id": "Lebih baik dalam hal apa? Sebutkan satu sifat."
+              }
+            },
+            {
+              "en": "I can't imagine.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "That's okay. Start with one small habit and see.",
+                "id": "Tidak apa-apa. Mulai dari satu kebiasaan kecil dan lihat."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "If we meet again next year, what will you tell me?",
+            "id": "Kalau kita bertemu lagi tahun depan, apa yang akan kamu ceritakan?"
+          },
+          "pilihan": [
+            {
+              "en": "That I stayed consistent, learned from slips, and kept going.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "I'd be proud to hear it. See you here.",
+                "id": "Saya akan bangga mendengarnya. Sampai jumpa di sini."
+              }
+            },
+            {
+              "en": "That I tried.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Trying is good. Staying with it is better.",
+                "id": "Mencoba itu baik. Bertahan lebih baik."
+              }
+            },
+            {
+              "en": "Probably nothing.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "I doubt it. Come back and prove me wrong.",
+                "id": "Saya ragu. Kembalilah dan buktikan saya salah."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

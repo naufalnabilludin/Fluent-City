@@ -1,0 +1,522 @@
+{
+  "npc": "Pak Arif",
+  "lokasi": "Central Park, Central District",
+  "format": "Pak Arif bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Pak Arif membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "A16",
+      "bab": "Building",
+      "judul": "Make It Attractive",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Some tasks feel boring. What if you pair one with something you enjoy?",
+            "id": "Beberapa tugas terasa membosankan. Bagaimana kalau dipasangkan dengan sesuatu yang kamu suka?"
+          },
+          "pilihan": [
+            {
+              "en": "I could listen to my favorite music only while I tidy my room.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "That's temptation bundling. Enjoying the pair makes it easier.",
+                "id": "Itu menggabungkan godaan. Menikmati pasangannya membuat lebih mudah."
+              }
+            },
+            {
+              "en": "I'm not sure.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Try it once and see how it feels.",
+                "id": "Coba sekali dan rasakan."
+              }
+            },
+            {
+              "en": "Boring tasks should stay boring.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "They don't have to. A small treat can change the mood.",
+                "id": "Tak harus. Hadiah kecil bisa mengubah suasana."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Which treat could go with your study session?",
+            "id": "Hadiah apa yang cocok dengan sesi belajarmu?"
+          },
+          "pilihan": [
+            {
+              "en": "A warm tea, only when I'm studying.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. The treat stays special because it only comes with the habit.",
+                "id": "Bagus. Hadiahnya tetap istimewa karena hanya datang bersama kebiasaan."
+              }
+            },
+            {
+              "en": "Snacks all the time.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Be careful. If it's always available, it loses its power.",
+                "id": "Hati-hati. Jika selalu tersedia, ia kehilangan kekuatannya."
+              }
+            },
+            {
+              "en": "No treat. I'll suffer.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Suffering is hard to repeat. Add something pleasant.",
+                "id": "Menderita sulit diulang. Tambahkan sesuatu yang menyenangkan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How else can you make a habit feel appealing?",
+            "id": "Bagaimana lagi membuat kebiasaan terasa menarik?"
+          },
+          "pilihan": [
+            {
+              "en": "Join friends who enjoy it, so it feels like a shared activity.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. We tend to like what our group likes.",
+                "id": "Ya. Kita cenderung menyukai apa yang disukai kelompok kita."
+              }
+            },
+            {
+              "en": "Make it look nice.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Nice settings help, though people matter more.",
+                "id": "Suasana bagus membantu, tapi orang lebih berpengaruh."
+              }
+            },
+            {
+              "en": "Forget it.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Give it one more try. Attraction can be built.",
+                "id": "Coba sekali lagi. Daya tarik bisa dibangun."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A17",
+      "bab": "Building",
+      "judul": "Reward Right Away",
+      "giliran": [
+        {
+          "arif": {
+            "en": "A habit that feels good right now is easier to repeat. What is one quick reward you could use?",
+            "id": "Kebiasaan yang terasa menyenangkan sekarang lebih mudah diulang. Hadiah cepat apa yang bisa kamu pakai?"
+          },
+          "pilihan": [
+            {
+              "en": "A short walk or a tick on my tracker after I finish.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. A small, immediate reward teaches your brain it's worth it.",
+                "id": "Bagus. Hadiah kecil langsung mengajari otakmu ini layak."
+              }
+            },
+            {
+              "en": "A big reward next month.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Too far away. Add something small today.",
+                "id": "Terlalu jauh. Tambahkan sesuatu yang kecil hari ini."
+              }
+            },
+            {
+              "en": "No reward.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Without a reward, the habit often fades. Try a tiny one.",
+                "id": "Tanpa imbalan, kebiasaan sering memudar. Coba yang kecil."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Why do long-term rewards often fail to keep us going?",
+            "id": "Mengapa imbalan jangka panjang sering gagal menjaga kita tetap jalan?"
+          },
+          "pilihan": [
+            {
+              "en": "Because the benefit comes much later than the effort.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. We need a small win in the present.",
+                "id": "Benar. Kita perlu kemenangan kecil di masa kini."
+              }
+            },
+            {
+              "en": "Because they are boring.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Maybe, but mostly they feel far away.",
+                "id": "Mungkin, tapi terutama terasa jauh."
+              }
+            },
+            {
+              "en": "They don't fail.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "They help, but alone they often arrive too late.",
+                "id": "Mereka membantu, tapi sendiri sering terlambat."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What rule keeps a reward from hurting your goal?",
+            "id": "Aturan apa yang menjaga hadiah agar tidak merugikan tujuanmu?"
+          },
+          "pilihan": [
+            {
+              "en": "Choose rewards that fit who I want to become.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. A reward should support your identity, not fight it.",
+                "id": "Ya. Hadiah harus mendukung identitasmu, bukan melawannya."
+              }
+            },
+            {
+              "en": "Pick anything I like.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Be careful. Some rewards undo the habit.",
+                "id": "Hati-hati. Sebagian hadiah membatalkan kebiasaan."
+              }
+            },
+            {
+              "en": "Skip rewards.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "A good reward makes tomorrow's start easier.",
+                "id": "Hadiah yang baik membuat besok lebih mudah dimulai."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A18",
+      "bab": "Building",
+      "judul": "Track It",
+      "giliran": [
+        {
+          "arif": {
+            "en": "People who track their actions tend to stay on course. Do you track anything?",
+            "id": "Orang yang mencatat tindakannya cenderung tetap di jalur. Apakah kamu mencatat sesuatu?"
+          },
+          "pilihan": [
+            {
+              "en": "Not yet, but I'd like to start with my study hours.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good choice. What you measure tends to improve.",
+                "id": "Pilihan bagus. Apa yang diukur cenderung membaik."
+              }
+            },
+            {
+              "en": "Sometimes, in my head.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Memory is slippery. Write it down.",
+                "id": "Ingatan itu licin. Tuliskan."
+              }
+            },
+            {
+              "en": "Tracking is boring.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "It can be quick, and the tick marks feel good.",
+                "id": "Bisa cepat, dan tanda centang terasa menyenangkan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is the simplest way to track a habit?",
+            "id": "Apa cara paling sederhana melacak kebiasaan?"
+          },
+          "pilihan": [
+            {
+              "en": "Mark an X on a calendar each day I do it.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. A visible chain motivates you to keep it going.",
+                "id": "Ya. Rantai yang terlihat memotivasi untuk melanjutkan."
+              }
+            },
+            {
+              "en": "Use a complicated app.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Apps are fine, but keep it simple enough to use daily.",
+                "id": "Aplikasi boleh, tapi buat cukup sederhana untuk dipakai harian."
+              }
+            },
+            {
+              "en": "Don't track. Just feel.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Feelings can fool us. A record tells the truth.",
+                "id": "Perasaan bisa menipu. Catatan berkata jujur."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What do you do when the tracker shows a bad week?",
+            "id": "Apa yang kamu lakukan saat catatan menunjukkan minggu yang buruk?"
+          },
+          "pilihan": [
+            {
+              "en": "Look for the reason, adjust the plan, and continue.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Excellent. The tracker is for learning, not for blame.",
+                "id": "Bagus sekali. Catatan untuk belajar, bukan menyalahkan."
+              }
+            },
+            {
+              "en": "Feel bad for a while.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Natural, but turn the feeling into a small change.",
+                "id": "Wajar, tapi ubah perasaan itu jadi perubahan kecil."
+              }
+            },
+            {
+              "en": "Throw it away.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Please don't. A bad week is information, not a verdict.",
+                "id": "Jangan. Minggu buruk adalah informasi, bukan vonis."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A19",
+      "bab": "Building",
+      "judul": "Never Miss Twice",
+      "giliran": [
+        {
+          "arif": {
+            "en": "You missed your habit yesterday. What should you do today?",
+            "id": "Kamu melewatkan kebiasaanmu kemarin. Apa yang sebaiknya kamu lakukan hari ini?"
+          },
+          "pilihan": [
+            {
+              "en": "Do it today, even in a very small version.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Missing once is human. Missing twice starts a new habit.",
+                "id": "Ya. Sekali terlewat itu manusiawi. Dua kali mulai menjadi kebiasaan baru."
+              }
+            },
+            {
+              "en": "Try to do double today.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Doubling can feel heavy. A small version is enough.",
+                "id": "Dua kali lipat bisa terasa berat. Versi kecil sudah cukup."
+              }
+            },
+            {
+              "en": "Stop. The streak is broken.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "A streak is a tool, not a law. Come back today.",
+                "id": "Rantai hanyalah alat, bukan hukum. Kembalilah hari ini."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What makes it easy to miss twice?",
+            "id": "Apa yang membuat mudah melewatkan dua kali?"
+          },
+          "pilihan": [
+            {
+              "en": "Telling myself \"I already failed, so why bother.\"",
+              "kualitas": "best",
+              "balasan": {
+                "en": "That thought is the trap. Let it go and start small.",
+                "id": "Pikiran itu jebakannya. Lepaskan dan mulai kecil."
+              }
+            },
+            {
+              "en": "Being too busy.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Busy days need the smallest version.",
+                "id": "Hari sibuk butuh versi terkecil."
+              }
+            },
+            {
+              "en": "It's not easy to miss twice.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "It happens quietly. Stay alert.",
+                "id": "Itu terjadi diam-diam. Tetap waspada."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is your backup plan for a hard day?",
+            "id": "Apa rencana cadanganmu untuk hari yang berat?"
+          },
+          "pilihan": [
+            {
+              "en": "A two-minute version, like opening my book and reading one page.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "A good backup keeps your identity alive.",
+                "id": "Rencana cadangan yang baik menjaga identitasmu tetap hidup."
+              }
+            },
+            {
+              "en": "I'll decide on that day.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Decide now, while you have energy.",
+                "id": "Putuskan sekarang, saat kamu punya tenaga."
+              }
+            },
+            {
+              "en": "No backup. All or nothing.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "All or nothing often becomes nothing. Keep a small option.",
+                "id": "Semua atau tidak sama sekali sering jadi tidak sama sekali. Sisakan opsi kecil."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A20",
+      "bab": "Building",
+      "judul": "Not Too Hard, Not Too Easy",
+      "giliran": [
+        {
+          "arif": {
+            "en": "We stay interested when a task is just a bit harder than our current level. Have you felt that?",
+            "id": "Kita tetap tertarik saat tugas sedikit lebih sulit dari level kita. Pernahkah merasakannya?"
+          },
+          "pilihan": [
+            {
+              "en": "Yes. When something is just challenging enough, I get absorbed.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Exactly. Too easy bores us, too hard scares us.",
+                "id": "Tepat. Terlalu mudah membosankan, terlalu sulit menakutkan."
+              }
+            },
+            {
+              "en": "Sometimes.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Notice those moments. They show your best level.",
+                "id": "Perhatikan momen itu. Mereka menunjukkan levelmu yang pas."
+              }
+            },
+            {
+              "en": "I only like easy things.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Easy is nice, but a little challenge keeps you growing.",
+                "id": "Mudah itu nyaman, tapi sedikit tantangan membuatmu tumbuh."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Your English practice has become too easy. What should you do?",
+            "id": "Latihan bahasa Inggrismu sudah terlalu mudah. Apa yang sebaiknya kamu lakukan?"
+          },
+          "pilihan": [
+            {
+              "en": "Raise the level a little, like a longer text or harder words.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. Small steps up keep the habit fresh.",
+                "id": "Bagus. Naik sedikit-sedikit menjaga kebiasaan tetap segar."
+              }
+            },
+            {
+              "en": "Stop practicing.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Stopping loses the habit. Try a gentle step up.",
+                "id": "Berhenti menghilangkan kebiasaan. Coba naik perlahan."
+              }
+            },
+            {
+              "en": "Jump to the hardest level.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "That jump often brings frustration. Climb gradually.",
+                "id": "Lompatan itu sering membawa frustrasi. Naiklah bertahap."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "And if it becomes too hard?",
+            "id": "Dan jika menjadi terlalu sulit?"
+          },
+          "pilihan": [
+            {
+              "en": "Step back a little, then build up again.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. Adjusting is part of the skill.",
+                "id": "Benar. Menyesuaikan adalah bagian dari keahlian."
+              }
+            },
+            {
+              "en": "Push harder.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Sometimes, but not when it's draining you.",
+                "id": "Kadang, tapi tidak saat itu menguras tenaga."
+              }
+            },
+            {
+              "en": "Give up.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Please don't. Make it smaller, not gone.",
+                "id": "Jangan. Buat lebih kecil, bukan hilang."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

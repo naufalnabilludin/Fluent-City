@@ -1,1 +1,9 @@
 .claude/settings.local.json
+
+# Snapshot backup files dibuat selama sesi kerja - bukan source, riwayatnya sudah ada di git
+backups/
+**/*.backup-*.json
+**/*.backup-*.html
+
+# Folder/berkas yang ditandai untuk dihapus, belum sempat dibersihkan
+data/campus/_to_delete/

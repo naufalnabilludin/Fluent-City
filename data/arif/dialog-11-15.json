@@ -1,0 +1,522 @@
+{
+  "npc": "Pak Arif",
+  "lokasi": "Central Park, Central District",
+  "format": "Pak Arif bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Pak Arif membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "A11",
+      "bab": "Building",
+      "judul": "Be Specific: When and Where",
+      "giliran": [
+        {
+          "arif": {
+            "en": "\"I'll exercise more\" is a wish. What would make it a plan?",
+            "id": "\"Saya akan lebih banyak olahraga\" itu keinginan. Apa yang membuatnya jadi rencana?"
+          },
+          "pilihan": [
+            {
+              "en": "Adding a time and a place, like \"at six, in the park.\"",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. When and where take the guessing out.",
+                "id": "Ya. Kapan dan di mana menghilangkan tebak-tebakan."
+              }
+            },
+            {
+              "en": "Saying it more firmly.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Firmness helps a little. Details help a lot more.",
+                "id": "Ketegasan membantu sedikit. Detail membantu jauh lebih banyak."
+              }
+            },
+            {
+              "en": "Wishes are enough.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Wishes are nice, but plans get done.",
+                "id": "Keinginan itu bagus, tapi rencanalah yang terlaksana."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Finish this sentence: \"I will study English at ___, in ___.\"",
+            "id": "Lengkapi kalimat ini: \"Saya akan belajar bahasa Inggris pada ___, di ___.\""
+          },
+          "pilihan": [
+            {
+              "en": "\"at seven in the evening, at my desk in the dorm.\"",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Perfect. Your mind now knows exactly when to act.",
+                "id": "Pas. Pikiranmu sekarang tahu persis kapan bertindak."
+              }
+            },
+            {
+              "en": "\"in the evening, somewhere quiet.\"",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Better. Try an exact hour and place.",
+                "id": "Lebih baik. Coba jam dan tempat yang pasti."
+              }
+            },
+            {
+              "en": "\"when I have time.\"",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Time rarely shows up on its own. Choose it.",
+                "id": "Waktu jarang muncul sendiri. Pilihlah."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Why does a specific plan work better?",
+            "id": "Mengapa rencana spesifik bekerja lebih baik?"
+          },
+          "pilihan": [
+            {
+              "en": "Because I decide in advance, so I don't need to argue with myself.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Exactly. The decision is already made.",
+                "id": "Tepat. Keputusannya sudah dibuat."
+              }
+            },
+            {
+              "en": "Because it looks serious.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "It also works, since it decides the details for you.",
+                "id": "Itu juga benar, karena ia memutuskan detailnya untukmu."
+              }
+            },
+            {
+              "en": "It doesn't work better.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Try it for a week and tell me.",
+                "id": "Coba seminggu dan ceritakan padaku."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "bab": "Building",
+      "judul": "Habit Stacking",
+      "giliran": [
+        {
+          "arif": {
+            "en": "You already do some habits every day, like brushing your teeth. What if you attach a new habit to one of them?",
+            "id": "Kamu sudah punya kebiasaan harian, seperti menyikat gigi. Bagaimana kalau kebiasaan baru ditempelkan padanya?"
+          },
+          "pilihan": [
+            {
+              "en": "That's smart. The old habit becomes the cue for the new one.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. That is called habit stacking.",
+                "id": "Ya. Itu disebut menumpuk kebiasaan."
+              }
+            },
+            {
+              "en": "I'm not sure how that works.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "It's simple: after the old habit, do the new one.",
+                "id": "Sederhana: setelah kebiasaan lama, lakukan yang baru."
+              }
+            },
+            {
+              "en": "It sounds confusing.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "It's one sentence. Let's try one together.",
+                "id": "Hanya satu kalimat. Mari coba satu bersama."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Complete this: \"After I ___, I will ___.\"",
+            "id": "Lengkapi: \"Setelah saya ___, saya akan ___.\""
+          },
+          "pilihan": [
+            {
+              "en": "\"After I make my bed, I will write down one task for today.\"",
+              "kualitas": "best",
+              "balasan": {
+                "en": "That's a clean stack. Simple and easy to repeat.",
+                "id": "Itu tumpukan yang rapi. Sederhana dan mudah diulang."
+              }
+            },
+            {
+              "en": "\"After I wake up, I will be productive.\"",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "\"Productive\" is too wide. Pick one small action.",
+                "id": "\"Produktif\" terlalu luas. Pilih satu tindakan kecil."
+              }
+            },
+            {
+              "en": "\"After I relax, I will think about it.\"",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Thinking isn't an action. Choose something you can do.",
+                "id": "Berpikir bukan tindakan. Pilih sesuatu yang bisa dikerjakan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is a rule for choosing the old habit to attach to?",
+            "id": "Apa aturan memilih kebiasaan lama untuk ditempeli?"
+          },
+          "pilihan": [
+            {
+              "en": "It should happen every day and be easy to notice.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. A steady anchor holds the new habit.",
+                "id": "Benar. Jangkar yang stabil menahan kebiasaan baru."
+              }
+            },
+            {
+              "en": "Anything I do sometimes.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Sometimes is weak. Pick something daily.",
+                "id": "\"Kadang\" itu lemah. Pilih yang harian."
+              }
+            },
+            {
+              "en": "Any random moment.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Random moments are easy to forget.",
+                "id": "Momen acak mudah terlupakan."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "bab": "Building",
+      "judul": "The Two-Minute Rule",
+      "giliran": [
+        {
+          "arif": {
+            "en": "A new habit should take less than two minutes to start. Does that sound too easy?",
+            "id": "Kebiasaan baru sebaiknya dimulai kurang dari dua menit. Terdengar terlalu mudah?"
+          },
+          "pilihan": [
+            {
+              "en": "It does, but easy things are easier to repeat.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Exactly. You are building the habit of showing up first.",
+                "id": "Tepat. Kamu membangun kebiasaan hadir terlebih dahulu."
+              }
+            },
+            {
+              "en": "A little too easy.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "That's the point. Easy removes the excuses.",
+                "id": "Itulah tujuannya. Mudah menghilangkan alasan."
+              }
+            },
+            {
+              "en": "Two minutes won't change anything.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Alone, maybe. Repeated for months, it does.",
+                "id": "Sendiri mungkin tidak. Diulang berbulan-bulan, iya."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How would you shrink \"write a thesis chapter\" to two minutes?",
+            "id": "Bagaimana kamu mengecilkan \"menulis bab skripsi\" jadi dua menit?"
+          },
+          "pilihan": [
+            {
+              "en": "Open the file and write one sentence.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Perfect. The start is the hardest part.",
+                "id": "Pas. Memulai adalah bagian tersulit."
+              }
+            },
+            {
+              "en": "Think about the chapter.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Thinking is not enough. Do one tiny visible action.",
+                "id": "Berpikir belum cukup. Lakukan satu tindakan kecil yang terlihat."
+              }
+            },
+            {
+              "en": "I can't shrink it.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Anything can shrink. Try just opening the file.",
+                "id": "Apa pun bisa dikecilkan. Coba cukup buka filenya."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What happens once you've started for two minutes?",
+            "id": "Apa yang terjadi setelah kamu mulai dua menit?"
+          },
+          "pilihan": [
+            {
+              "en": "Often I keep going, but even if I stop, I still showed up.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Showing up counts, and often it grows.",
+                "id": "Ya. Hadir itu dihitung, dan sering berkembang."
+              }
+            },
+            {
+              "en": "I get tired and stop.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "That's fine. Stopping after two minutes still counts.",
+                "id": "Tidak apa-apa. Berhenti setelah dua menit tetap dihitung."
+              }
+            },
+            {
+              "en": "I feel like I've failed.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "You haven't. The goal was only to start.",
+                "id": "Belum. Tujuannya hanya memulai."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "bab": "Building",
+      "judul": "Start Smaller Than You Think",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Many people begin with a huge plan and quit in a week. Why?",
+            "id": "Banyak orang mulai dengan rencana besar lalu berhenti dalam seminggu. Mengapa?"
+          },
+          "pilihan": [
+            {
+              "en": "The plan was too big for tired, busy days.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Exactly. A habit must survive your worst day.",
+                "id": "Tepat. Kebiasaan harus bertahan di hari terburukmu."
+              }
+            },
+            {
+              "en": "They lacked willpower.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Partly, but a smaller plan needs less willpower.",
+                "id": "Sebagian, tapi rencana lebih kecil butuh lebih sedikit tekad."
+              }
+            },
+            {
+              "en": "They were lazy.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Rarely. Usually the plan was just too heavy.",
+                "id": "Jarang. Biasanya rencananya terlalu berat."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Your plan is one hour of reading daily. How would you shrink it?",
+            "id": "Rencanamu membaca satu jam setiap hari. Bagaimana mengecilkannya?"
+          },
+          "pilihan": [
+            {
+              "en": "Read one page a day, and add more later if it feels easy.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Wise. Grow it only when it feels natural.",
+                "id": "Bijak. Tambah hanya saat terasa natural."
+              }
+            },
+            {
+              "en": "Read thirty minutes.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Still big for a busy day. Try even smaller.",
+                "id": "Masih besar untuk hari sibuk. Coba lebih kecil lagi."
+              }
+            },
+            {
+              "en": "Keep one hour. I'll push through.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Pushing works for a few days, rarely for months.",
+                "id": "Memaksa berhasil beberapa hari, jarang berbulan-bulan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "When should you make the habit bigger?",
+            "id": "Kapan kebiasaan boleh dibuat lebih besar?"
+          },
+          "pilihan": [
+            {
+              "en": "When the small version feels automatic for a few weeks.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. First make it stick, then make it stronger.",
+                "id": "Benar. Buat dulu menempel, baru perkuat."
+              }
+            },
+            {
+              "en": "After a few days.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "A few days is early. Give it a few weeks.",
+                "id": "Beberapa hari masih awal. Beri beberapa minggu."
+              }
+            },
+            {
+              "en": "Right away.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Slow down. Speed usually breaks the habit.",
+                "id": "Pelan dulu. Terburu-buru biasanya mematahkan kebiasaan."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A15",
+      "bab": "Building",
+      "judul": "Reduce the Friction",
+      "giliran": [
+        {
+          "arif": {
+            "en": "If your running shoes are in a closet in the next room, will you run more or less?",
+            "id": "Jika sepatu larimu ada di lemari ruang sebelah, kamu akan lari lebih sering atau lebih jarang?"
+          },
+          "pilihan": [
+            {
+              "en": "Less. Small obstacles stop me, so I should place them near the door.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Make the good action the easy one.",
+                "id": "Ya. Buat tindakan baik menjadi yang termudah."
+              }
+            },
+            {
+              "en": "About the same.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Maybe, but small delays add up.",
+                "id": "Mungkin, tapi penundaan kecil menumpuk."
+              }
+            },
+            {
+              "en": "More, because I love a challenge.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Challenges are fun, but they don't last every morning.",
+                "id": "Tantangan itu seru, tapi tak bertahan tiap pagi."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What can you do to make studying easier to start?",
+            "id": "Apa yang bisa kamu lakukan agar belajar lebih mudah dimulai?"
+          },
+          "pilihan": [
+            {
+              "en": "Keep my notebook and pen open on my desk, ready.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Excellent. Fewer steps to begin means more days you begin.",
+                "id": "Bagus sekali. Langkah lebih sedikit berarti lebih banyak hari kamu mulai."
+              }
+            },
+            {
+              "en": "Find motivation first.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Motivation is unreliable. Reduce the steps instead.",
+                "id": "Motivasi tidak bisa diandalkan. Kurangi langkahnya."
+              }
+            },
+            {
+              "en": "Wait for the right mood.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "The mood may never come. Prepare the space instead.",
+                "id": "Suasana hati mungkin tak datang. Siapkan ruangnya saja."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "And how do you make a bad habit harder?",
+            "id": "Dan bagaimana membuat kebiasaan buruk lebih sulit?"
+          },
+          "pilihan": [
+            {
+              "en": "Add steps, like logging out of apps or keeping my phone in another room.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. A few extra steps can break the autopilot.",
+                "id": "Ya. Beberapa langkah ekstra bisa memutus autopilot."
+              }
+            },
+            {
+              "en": "Just try harder.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Willpower is limited. Friction works while you're tired.",
+                "id": "Tekad terbatas. Hambatan bekerja saat kamu lelah."
+              }
+            },
+            {
+              "en": "I can't.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "You can. Even a short delay changes the choice.",
+                "id": "Bisa. Jeda singkat pun mengubah pilihan."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

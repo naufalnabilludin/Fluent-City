@@ -1,0 +1,522 @@
+{
+  "npc": "Pak Arif",
+  "lokasi": "Central Park, Central District",
+  "format": "Pak Arif bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Pak Arif membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "A21",
+      "bab": "Environment",
+      "judul": "Environment Beats Motivation",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Motivation changes by the hour. What do you think affects your habits more?",
+            "id": "Motivasi berubah tiap jam. Menurutmu apa yang lebih memengaruhi kebiasaanmu?"
+          },
+          "pilihan": [
+            {
+              "en": "My surroundings, because they shape what I notice and do.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Change the space, and the behavior often follows.",
+                "id": "Ya. Ubah ruangnya, dan perilaku sering mengikuti."
+              }
+            },
+            {
+              "en": "My mood.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Mood matters, but it moves. A space stays.",
+                "id": "Suasana hati penting, tapi bergerak. Ruang tetap."
+              }
+            },
+            {
+              "en": "Nothing. It's all in my head.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Our surroundings quietly push us all day.",
+                "id": "Lingkungan diam-diam mendorong kita seharian."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Look at your study corner. What does it tell you to do?",
+            "id": "Lihat sudut belajarmu. Apa yang ia suruh kamu lakukan?"
+          },
+          "pilihan": [
+            {
+              "en": "It has my phone and a messy bed nearby, so it tells me to relax.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Honest. Let's rearrange it so it says \"study.\"",
+                "id": "Jujur. Mari susun ulang agar berkata \"belajar.\""
+              }
+            },
+            {
+              "en": "I'm not sure.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Look at it tonight and ask what it invites you to do.",
+                "id": "Lihat malam ini dan tanya apa yang ia ajak kamu lakukan."
+              }
+            },
+            {
+              "en": "It's just a corner.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Corners teach us. What does yours teach?",
+                "id": "Sudut mengajari kita. Apa yang diajarkan sudutmu?"
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is one change you could make to your space today?",
+            "id": "Perubahan apa yang bisa kamu buat pada ruangmu hari ini?"
+          },
+          "pilihan": [
+            {
+              "en": "Move my phone out of reach and put my books on the desk.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "A small change with a strong effect. Good.",
+                "id": "Perubahan kecil dengan efek kuat. Bagus."
+              }
+            },
+            {
+              "en": "Clean everything.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Cleaning helps, but one clear change is enough.",
+                "id": "Membersihkan membantu, tapi satu perubahan jelas sudah cukup."
+              }
+            },
+            {
+              "en": "No change needed.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "If your results aren't changing, the space might need to.",
+                "id": "Jika hasilmu tak berubah, mungkin ruangnya perlu berubah."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A22",
+      "bab": "Environment",
+      "judul": "Make the Cue Visible",
+      "giliran": [
+        {
+          "arif": {
+            "en": "If you want to drink more water, where should you put the bottle?",
+            "id": "Jika ingin lebih banyak minum air, di mana kamu menaruh botolnya?"
+          },
+          "pilihan": [
+            {
+              "en": "On my desk, where I can see it all day.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. What we see, we do.",
+                "id": "Ya. Apa yang kita lihat, kita lakukan."
+              }
+            },
+            {
+              "en": "In my bag.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Hidden things get forgotten. Put it where your eyes land.",
+                "id": "Barang tersembunyi terlupakan. Taruh di tempat pandanganmu jatuh."
+              }
+            },
+            {
+              "en": "It doesn't matter.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Visibility matters more than we think.",
+                "id": "Keterlihatan lebih penting dari yang kita kira."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How would you make a reading habit more visible?",
+            "id": "Bagaimana membuat kebiasaan membaca lebih terlihat?"
+          },
+          "pilihan": [
+            {
+              "en": "Put a book on my pillow or on the table where I eat.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Smart. The cue is now impossible to miss.",
+                "id": "Cerdas. Isyaratnya kini mustahil terlewat."
+              }
+            },
+            {
+              "en": "Keep books on a high shelf.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "High shelves are easy to ignore. Bring one down.",
+                "id": "Rak tinggi mudah diabaikan. Turunkan satu."
+              }
+            },
+            {
+              "en": "Use a reminder only.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Reminders fade. A physical cue lasts.",
+                "id": "Pengingat memudar. Isyarat fisik bertahan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What happens to a good habit that has no visible cue?",
+            "id": "Apa yang terjadi pada kebiasaan baik tanpa isyarat terlihat?"
+          },
+          "pilihan": [
+            {
+              "en": "It gets forgotten, even if I really want it.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. Wanting isn't enough. Cues remind you.",
+                "id": "Benar. Ingin saja tidak cukup. Isyarat yang mengingatkan."
+              }
+            },
+            {
+              "en": "It sometimes survives.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Sometimes, but depending on luck isn't a plan.",
+                "id": "Kadang, tapi mengandalkan keberuntungan bukan rencana."
+              }
+            },
+            {
+              "en": "It becomes stronger.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Not without a reminder. Give it a cue.",
+                "id": "Tidak tanpa pengingat. Beri ia isyarat."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A23",
+      "bab": "Environment",
+      "judul": "Hide the Temptation",
+      "giliran": [
+        {
+          "arif": {
+            "en": "If a snack or a game is always in sight, what happens to your focus?",
+            "id": "Jika camilan atau gim selalu terlihat, apa yang terjadi pada fokusmu?"
+          },
+          "pilihan": [
+            {
+              "en": "It drops, because the cue keeps pulling me.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Remove the cue, and the pull weakens.",
+                "id": "Ya. Singkirkan isyaratnya, dan tarikannya melemah."
+              }
+            },
+            {
+              "en": "I can handle it.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Maybe, but handling it uses up your energy.",
+                "id": "Mungkin, tapi menanganinya menghabiskan tenagamu."
+              }
+            },
+            {
+              "en": "It makes me stronger.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Constant testing tires us. Remove it instead.",
+                "id": "Terus diuji melelahkan. Singkirkan saja."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What temptation could you hide during study time?",
+            "id": "Godaan apa yang bisa kamu sembunyikan saat belajar?"
+          },
+          "pilihan": [
+            {
+              "en": "My phone, in a drawer or another room.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. Out of sight, out of mind.",
+                "id": "Bagus. Jauh dari mata, jauh dari pikiran."
+              }
+            },
+            {
+              "en": "Turn the screen over.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Better than nothing, but a drawer is stronger.",
+                "id": "Lebih baik daripada tidak, tapi laci lebih kuat."
+              }
+            },
+            {
+              "en": "Nothing. I'll use willpower.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Willpower runs out. Distance never does.",
+                "id": "Tekad habis. Jarak tidak."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What if you can't hide it completely?",
+            "id": "Bagaimana jika tidak bisa disembunyikan sepenuhnya?"
+          },
+          "pilihan": [
+            {
+              "en": "Add a step, like turning off notifications or logging out.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good idea. Extra steps weaken the habit loop.",
+                "id": "Ide bagus. Langkah ekstra melemahkan lingkaran kebiasaan."
+              }
+            },
+            {
+              "en": "Ignore it.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Ignoring is tiring. Create a barrier instead.",
+                "id": "Mengabaikan melelahkan. Buat penghalang saja."
+              }
+            },
+            {
+              "en": "Give up.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Not yet. Even a small barrier changes your choice.",
+                "id": "Jangan dulu. Penghalang kecil pun mengubah pilihanmu."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A24",
+      "bab": "Environment",
+      "judul": "One Space, One Purpose",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Where do you usually study, sleep, and relax?",
+            "id": "Di mana kamu biasanya belajar, tidur, dan bersantai?"
+          },
+          "pilihan": [
+            {
+              "en": "All on my bed, and I know it's not ideal.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Honest. Let's give each place its own job.",
+                "id": "Jujur. Mari beri tiap tempat tugasnya sendiri."
+              }
+            },
+            {
+              "en": "Different places.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Great. Keep each place for one purpose.",
+                "id": "Bagus. Jaga tiap tempat untuk satu tujuan."
+              }
+            },
+            {
+              "en": "It doesn't matter where.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "The brain connects places with habits.",
+                "id": "Otak mengaitkan tempat dengan kebiasaan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Why does one space for one purpose help?",
+            "id": "Mengapa satu ruang untuk satu tujuan membantu?"
+          },
+          "pilihan": [
+            {
+              "en": "The place becomes a cue, so my mind switches on faster.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. The space itself says \"now we study.\"",
+                "id": "Ya. Ruangnya sendiri berkata \"sekarang kita belajar.\""
+              }
+            },
+            {
+              "en": "It looks tidy.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Tidy helps, and the mental link helps even more.",
+                "id": "Rapi membantu, dan kaitan mental lebih membantu."
+              }
+            },
+            {
+              "en": "It doesn't help.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Try it for two weeks and notice.",
+                "id": "Coba dua minggu dan perhatikan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Your room is small. How can you still do this?",
+            "id": "Kamarmu kecil. Bagaimana tetap bisa melakukannya?"
+          },
+          "pilihan": [
+            {
+              "en": "Use a corner of the desk only for study and nothing else.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Great. Even a small corner can have one job.",
+                "id": "Bagus. Sudut kecil pun bisa punya satu tugas."
+              }
+            },
+            {
+              "en": "Use the library.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Good idea. A different place works well too.",
+                "id": "Ide bagus. Tempat lain juga bekerja baik."
+              }
+            },
+            {
+              "en": "Impossible in a small room.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Not impossible. One corner is enough.",
+                "id": "Tidak mustahil. Satu sudut sudah cukup."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A25",
+      "bab": "Environment",
+      "judul": "Self-Control Is Easier Away From Temptation",
+      "giliran": [
+        {
+          "arif": {
+            "en": "People with strong self-control often avoid temptation, instead of fighting it. What do you think?",
+            "id": "Orang dengan kendali diri kuat sering menghindari godaan, bukan melawannya. Menurutmu?"
+          },
+          "pilihan": [
+            {
+              "en": "It makes sense. Fighting all day would wear me out.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. They simply spend less time in tempting places.",
+                "id": "Benar. Mereka hanya menghabiskan lebih sedikit waktu di tempat menggoda."
+              }
+            },
+            {
+              "en": "Maybe.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Test it. Notice how you feel when the temptation is gone.",
+                "id": "Uji saja. Perhatikan perasaanmu saat godaan hilang."
+              }
+            },
+            {
+              "en": "Real strength means facing it every day.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Strength is smart design. Why make life harder?",
+                "id": "Kekuatan sejati adalah rancangan cerdas. Mengapa mempersulit hidup?"
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Which place makes you spend too much time or money?",
+            "id": "Tempat mana yang membuatmu menghabiskan terlalu banyak waktu atau uang?"
+          },
+          "pilihan": [
+            {
+              "en": "The mall food court. I buy things I didn't plan to.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Honest. What if you met friends elsewhere?",
+                "id": "Jujur. Bagaimana kalau bertemu teman di tempat lain?"
+              }
+            },
+            {
+              "en": "I can't think of one.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Check your recent spending or screen time. It tells a story.",
+                "id": "Cek pengeluaran atau waktu layarmu. Itu bercerita."
+              }
+            },
+            {
+              "en": "None. I'm always in control.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Good if true. Most of us still have some.",
+                "id": "Bagus jika benar. Kebanyakan dari kita masih punya."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is one way to stay away from that place?",
+            "id": "Apa satu cara menjauh dari tempat itu?"
+          },
+          "pilihan": [
+            {
+              "en": "Suggest a different spot, like the park, and bring my own bottle.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Smart. You solved it by changing the setting.",
+                "id": "Cerdas. Kamu menyelesaikannya dengan mengubah suasana."
+              }
+            },
+            {
+              "en": "Go but buy nothing.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Hard to do over time. Change the place instead.",
+                "id": "Sulit dilakukan lama-lama. Ubah tempatnya saja."
+              }
+            },
+            {
+              "en": "Go anyway.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Then plan a limit before you arrive.",
+                "id": "Kalau begitu buat batas sebelum tiba."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

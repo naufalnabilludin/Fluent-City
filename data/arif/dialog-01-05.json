@@ -1,0 +1,522 @@
+{
+  "npc": "Pak Arif",
+  "lokasi": "Central Park, Central District",
+  "format": "Pak Arif bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Pak Arif membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "A01",
+      "bab": "Foundations",
+      "judul": "Small Changes Add Up",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Welcome to the park! I'm Arif. Tell me, what is one small thing you do every day?",
+            "id": "Selamat datang di taman! Saya Arif. Ceritakan, apa satu hal kecil yang kamu lakukan setiap hari?"
+          },
+          "pilihan": [
+            {
+              "en": "I read for ten minutes before bed, and I think it adds up.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Nice. Small things repeated every day are where change begins.",
+                "id": "Bagus. Hal kecil yang diulang tiap hari adalah awal perubahan."
+              }
+            },
+            {
+              "en": "I drink water and check my phone.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "A start. Let's find which small thing helps you most.",
+                "id": "Sebuah awal. Mari cari hal kecil mana yang paling membantumu."
+              }
+            },
+            {
+              "en": "Small things don't matter.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "They matter more than they look. Tiny actions repeat and grow.",
+                "id": "Hal kecil lebih penting dari kelihatannya. Tindakan kecil berulang dan tumbuh."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "If you got just 1% better each day, would you notice after one week?",
+            "id": "Kalau kamu membaik 1% tiap hari, apakah kamu sadar setelah seminggu?"
+          },
+          "pilihan": [
+            {
+              "en": "Probably not, but after many months the gap would be clear.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. The result is quiet at first, then visible.",
+                "id": "Benar. Hasilnya senyap di awal, lalu terlihat."
+              }
+            },
+            {
+              "en": "Maybe a little.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "A little is fine. The real difference shows over time.",
+                "id": "Sedikit tidak apa-apa. Perbedaan nyata muncul seiring waktu."
+              }
+            },
+            {
+              "en": "No, so it's a waste of time.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "It feels that way early on. Patience is part of the process.",
+                "id": "Memang terasa begitu di awal. Sabar adalah bagian dari prosesnya."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "So what small action will you repeat this week?",
+            "id": "Jadi, tindakan kecil apa yang akan kamu ulang minggu ini?"
+          },
+          "pilihan": [
+            {
+              "en": "I'll walk for ten minutes every morning after breakfast.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Specific and small. That is a strong plan.",
+                "id": "Spesifik dan kecil. Itu rencana yang kuat."
+              }
+            },
+            {
+              "en": "I'll try to do something.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Name the something. A clear action is easier to repeat.",
+                "id": "Sebutkan apa itu. Tindakan yang jelas lebih mudah diulang."
+              }
+            },
+            {
+              "en": "I'll wait until I feel motivated.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Motivation comes and goes. Start small and it will follow you.",
+                "id": "Motivasi datang dan pergi. Mulai kecil, dan ia akan menyusul."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A02",
+      "bab": "Foundations",
+      "judul": "Habits Work Both Ways",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Habits are like interest in a bank account. Do you think that only works for good habits?",
+            "id": "Kebiasaan itu seperti bunga di rekening. Menurutmu itu hanya berlaku untuk kebiasaan baik?"
+          },
+          "pilihan": [
+            {
+              "en": "No. Bad habits also grow, so I should watch both kinds.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Exactly. Compounding is neutral. It grows what you feed it.",
+                "id": "Tepat. Efek majemuk itu netral. Ia menumbuhkan apa yang kamu beri."
+              }
+            },
+            {
+              "en": "I think so, but I'm not sure.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Think again. A small bad habit repeated also adds up.",
+                "id": "Pikirkan lagi. Kebiasaan buruk kecil yang diulang juga menumpuk."
+              }
+            },
+            {
+              "en": "Bad habits don't count.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "They count a lot. They quietly build in the background.",
+                "id": "Sangat berpengaruh. Mereka diam-diam menumpuk di belakang layar."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Think of staying up late scrolling for one night. Is that a big problem?",
+            "id": "Bayangkan begadang menggulir ponsel semalam. Apakah itu masalah besar?"
+          },
+          "pilihan": [
+            {
+              "en": "One night is small, but if I repeat it daily, it becomes a pattern.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. The danger is not one night but the repetition.",
+                "id": "Ya. Bahayanya bukan satu malam, tapi pengulangannya."
+              }
+            },
+            {
+              "en": "No, it's only one night.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "True for one night. Watch what happens when it repeats.",
+                "id": "Benar untuk satu malam. Perhatikan jika terus berulang."
+              }
+            },
+            {
+              "en": "It's fine. I never get tired.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Everyone gets tired. Let's be honest about our patterns.",
+                "id": "Semua orang bisa lelah. Mari jujur soal pola kita."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Which direction is your daily routine growing right now?",
+            "id": "Ke arah mana rutinitas harianmu tumbuh sekarang?"
+          },
+          "pilihan": [
+            {
+              "en": "Mostly good, but I want to fix one small habit.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Honest and useful. One small fix is enough to start.",
+                "id": "Jujur dan berguna. Satu perbaikan kecil sudah cukup untuk mulai."
+              }
+            },
+            {
+              "en": "I'm not sure.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "That's okay. We'll look at it together in the next talks.",
+                "id": "Tidak apa-apa. Kita lihat bersama di obrolan berikutnya."
+              }
+            },
+            {
+              "en": "It doesn't matter.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "It does, because it decides where you'll be next year.",
+                "id": "Penting, karena itu menentukan di mana kamu tahun depan."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A03",
+      "bab": "Foundations",
+      "judul": "Systems Over Goals",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Many people set a big goal. But what happens after you reach it?",
+            "id": "Banyak orang menetapkan tujuan besar. Tapi apa yang terjadi setelah tercapai?"
+          },
+          "pilihan": [
+            {
+              "en": "I need a system, otherwise I may go back to my old routine.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good thinking. A system keeps working after the goal is done.",
+                "id": "Pemikiran bagus. Sistem tetap bekerja setelah tujuan tercapai."
+              }
+            },
+            {
+              "en": "I celebrate and rest.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Rest is good. Just make sure the routine continues.",
+                "id": "Istirahat itu baik. Pastikan rutinitasnya berlanjut."
+              }
+            },
+            {
+              "en": "Then I stop. The goal is done.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Many people do, and the old habits return.",
+                "id": "Banyak yang begitu, lalu kebiasaan lama kembali."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Two students want good grades. One sets a target, the other studies daily at the same time. Who is more likely to succeed?",
+            "id": "Dua mahasiswa ingin nilai bagus. Satu menetapkan target, satu belajar tiap hari di jam yang sama. Siapa yang lebih mungkin berhasil?"
+          },
+          "pilihan": [
+            {
+              "en": "The one who studies daily, because the routine does the work.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. The routine is the engine. The goal is only the direction.",
+                "id": "Ya. Rutinitas adalah mesinnya. Tujuan hanya arahnya."
+              }
+            },
+            {
+              "en": "The one with the target.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "A target helps, but it can't study for you.",
+                "id": "Target membantu, tapi ia tidak bisa belajar untukmu."
+              }
+            },
+            {
+              "en": "Neither. Grades are luck.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Luck exists, but daily effort changes your odds.",
+                "id": "Keberuntungan ada, tapi usaha harian mengubah peluangmu."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is one system you could build for something you care about?",
+            "id": "Sistem apa yang bisa kamu bangun untuk sesuatu yang kamu pedulikan?"
+          },
+          "pilihan": [
+            {
+              "en": "Thirty minutes of English practice after dinner every day.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Clear and realistic. A routine like that quietly wins.",
+                "id": "Jelas dan realistis. Rutinitas seperti itu diam-diam menang."
+              }
+            },
+            {
+              "en": "Some practice every week.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Good start. Add a day and a time to make it solid.",
+                "id": "Awal yang baik. Tambahkan hari dan jam supaya kokoh."
+              }
+            },
+            {
+              "en": "I only need a goal.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "A goal points the way, but a system walks you there.",
+                "id": "Tujuan menunjukkan arah, tapi sistem yang membawamu ke sana."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A04",
+      "bab": "Foundations",
+      "judul": "Who Do You Want to Become",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Instead of asking what you want, ask who you want to become. Who is that for you?",
+            "id": "Daripada bertanya apa yang kamu mau, tanyakan siapa yang ingin kamu jadi. Siapa itu bagimu?"
+          },
+          "pilihan": [
+            {
+              "en": "Someone who learns every day and keeps their promises.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Beautiful. That is an identity you can act on every day.",
+                "id": "Indah. Itu identitas yang bisa kamu jalani setiap hari."
+              }
+            },
+            {
+              "en": "Someone successful.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Too wide. Try describing how that person acts each day.",
+                "id": "Terlalu luas. Coba gambarkan bagaimana orang itu bertindak tiap hari."
+              }
+            },
+            {
+              "en": "I don't care who I become.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "That's okay for now. Let's start with how you spend your days.",
+                "id": "Tidak apa-apa untuk sekarang. Mulai dari cara kamu menghabiskan hari."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What would that person do on an ordinary Tuesday?",
+            "id": "Apa yang akan dilakukan orang itu di hari Selasa biasa?"
+          },
+          "pilihan": [
+            {
+              "en": "Study a little, tidy their desk, and finish one small task.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. Ordinary days are where identity is built.",
+                "id": "Bagus. Hari biasa adalah tempat identitas dibangun."
+              }
+            },
+            {
+              "en": "Maybe work hard.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Hard work is vague. Pick one action you can see.",
+                "id": "Kerja keras itu samar. Pilih satu tindakan yang bisa dilihat."
+              }
+            },
+            {
+              "en": "Nothing special.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Then let's add one small thing that fits who you want to be.",
+                "id": "Kalau begitu mari tambah satu hal kecil yang sesuai dirimu yang ingin dicapai."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Which is stronger: saying \"I want to read more\" or \"I am a reader\"?",
+            "id": "Mana yang lebih kuat: \"Saya ingin lebih banyak membaca\" atau \"Saya seorang pembaca\"?"
+          },
+          "pilihan": [
+            {
+              "en": "\"I am a reader,\" because it shapes how I act.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Identity makes the action feel natural, not forced.",
+                "id": "Ya. Identitas membuat tindakan terasa natural, bukan dipaksa."
+              }
+            },
+            {
+              "en": "They are the same.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Close, but the second one changes how you see yourself.",
+                "id": "Mirip, tapi yang kedua mengubah cara kamu melihat diri."
+              }
+            },
+            {
+              "en": "Words don't matter.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Words shape beliefs, and beliefs shape actions.",
+                "id": "Kata membentuk keyakinan, dan keyakinan membentuk tindakan."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A05",
+      "bab": "Foundations",
+      "judul": "Every Action Is a Vote",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Every action is a small vote for the person you want to be. What vote did you cast today?",
+            "id": "Setiap tindakan adalah suara kecil untuk sosok yang ingin kamu jadi. Suara apa yang kamu berikan hari ini?"
+          },
+          "pilihan": [
+            {
+              "en": "I did my homework early, which is a vote for being responsible.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Nice. One vote won't win the election, but many votes will.",
+                "id": "Bagus. Satu suara tak memenangkan pemilu, tapi banyak suara akan."
+              }
+            },
+            {
+              "en": "I went to class.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Good. Showing up counts as a vote too.",
+                "id": "Bagus. Hadir juga dihitung sebagai suara."
+              }
+            },
+            {
+              "en": "I didn't do anything useful.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Don't be too hard on yourself. Tomorrow you can vote again.",
+                "id": "Jangan terlalu keras pada diri sendiri. Besok kamu bisa memilih lagi."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What if you cast a bad vote, like skipping a plan?",
+            "id": "Bagaimana kalau kamu memberi suara buruk, misalnya melewatkan rencana?"
+          },
+          "pilihan": [
+            {
+              "en": "One bad vote won't ruin me. I'll cast a good one next.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. You don't need to be perfect, only keep the majority.",
+                "id": "Benar. Kamu tak perlu sempurna, cukup jaga mayoritasnya."
+              }
+            },
+            {
+              "en": "I'd feel guilty for a while.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Guilt is natural, but action helps more than guilt.",
+                "id": "Rasa bersalah wajar, tapi tindakan lebih membantu."
+              }
+            },
+            {
+              "en": "Then I've failed completely.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Not at all. One slip isn't the whole story.",
+                "id": "Sama sekali tidak. Satu kali meleset bukan seluruh ceritanya."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is one vote you can cast in the next hour?",
+            "id": "Suara apa yang bisa kamu berikan dalam satu jam ke depan?"
+          },
+          "pilihan": [
+            {
+              "en": "I'll clear my desk and open my notebook.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "A small vote, and a real one. Go and cast it.",
+                "id": "Suara kecil, dan nyata. Silakan berikan."
+              }
+            },
+            {
+              "en": "Maybe study something.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Choose one subject, and then it becomes real.",
+                "id": "Pilih satu mata kuliah, lalu itu jadi nyata."
+              }
+            },
+            {
+              "en": "I'll do it later.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Later often becomes never. Even two minutes is a vote.",
+                "id": "Nanti sering jadi tidak pernah. Dua menit pun adalah suara."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

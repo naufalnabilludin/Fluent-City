@@ -1,0 +1,522 @@
+{
+  "npc": "Pak Arif",
+  "lokasi": "Central Park, Central District",
+  "format": "Pak Arif bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Pak Arif membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "A41",
+      "bab": "Social",
+      "judul": "Who Surrounds You",
+      "giliran": [
+        {
+          "arif": {
+            "en": "The people around us shape our habits. Who is around you most?",
+            "id": "Orang di sekitar kita membentuk kebiasaan kita. Siapa yang paling sering di sekitarmu?"
+          },
+          "pilihan": [
+            {
+              "en": "My roommates and classmates, and they influence me more than I think.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Honest. Let's choose that influence carefully.",
+                "id": "Jujur. Mari pilih pengaruh itu dengan hati-hati."
+              }
+            },
+            {
+              "en": "Family.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Family matters deeply. Think about friends too.",
+                "id": "Keluarga sangat penting. Pikirkan juga teman."
+              }
+            },
+            {
+              "en": "No one affects me.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Most of us are affected without noticing.",
+                "id": "Kebanyakan dari kita terpengaruh tanpa sadar."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Do your friends make your good habits easier or harder?",
+            "id": "Apakah teman-temanmu membuat kebiasaan baikmu lebih mudah atau lebih sulit?"
+          },
+          "pilihan": [
+            {
+              "en": "Mostly easier, but some friends make it harder.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good awareness. You can spend more time with those who help.",
+                "id": "Kesadaran bagus. Kamu bisa lebih banyak bersama yang membantu."
+              }
+            },
+            {
+              "en": "I don't know.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Watch how you feel after meeting them.",
+                "id": "Perhatikan perasaanmu setelah bertemu mereka."
+              }
+            },
+            {
+              "en": "Harder. I should cut them all off.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Careful. Adjust the time, not necessarily the friendship.",
+                "id": "Hati-hati. Atur waktunya, belum tentu menghentikan pertemanan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How can you add more helpful influences?",
+            "id": "Bagaimana menambah pengaruh yang membantu?"
+          },
+          "pilihan": [
+            {
+              "en": "Join a study group or club with people who share my goals.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Excellent. The group's habits will pull you along.",
+                "id": "Bagus sekali. Kebiasaan kelompok akan menarikmu."
+              }
+            },
+            {
+              "en": "Read about successful people.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Reading helps, but real people help more.",
+                "id": "Membaca membantu, tapi orang nyata lebih membantu."
+              }
+            },
+            {
+              "en": "Do it alone.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "You can, but company makes it easier.",
+                "id": "Bisa, tapi ditemani lebih mudah."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A42",
+      "bab": "Social",
+      "judul": "Join a Group That Fits",
+      "giliran": [
+        {
+          "arif": {
+            "en": "We copy the habits of groups we belong to. What group do you want to belong to?",
+            "id": "Kita meniru kebiasaan kelompok yang kita ikuti. Kelompok apa yang ingin kamu ikuti?"
+          },
+          "pilihan": [
+            {
+              "en": "A group of students who study together and encourage each other.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Great. Their normal becomes your normal.",
+                "id": "Bagus. Kebiasaan normal mereka jadi normalmu."
+              }
+            },
+            {
+              "en": "Any friendly group.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Choose carefully. Friendly isn't always helpful.",
+                "id": "Pilih hati-hati. Ramah belum tentu membantu."
+              }
+            },
+            {
+              "en": "I don't want any group.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "That's fine. Even one study partner can help.",
+                "id": "Tidak apa-apa. Satu teman belajar pun bisa membantu."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What if no one around you shares your goals?",
+            "id": "Bagaimana jika tak ada orang di sekitarmu yang sejalan?"
+          },
+          "pilihan": [
+            {
+              "en": "Look for a group elsewhere, like a club, a class, or an online community.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good idea. The right group can be found.",
+                "id": "Ide bagus. Kelompok yang tepat bisa ditemukan."
+              }
+            },
+            {
+              "en": "Give up my goal.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Please don't. Look further.",
+                "id": "Jangan. Cari lebih jauh."
+              }
+            },
+            {
+              "en": "Change my friends immediately.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Slow down. Add new friends first.",
+                "id": "Pelan dulu. Tambah teman baru lebih dulu."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is one group you could join this month?",
+            "id": "Kelompok mana yang bisa kamu ikuti bulan ini?"
+          },
+          "pilihan": [
+            {
+              "en": "An English conversation club on campus.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Perfect. Practicing with others keeps you going.",
+                "id": "Pas. Berlatih dengan orang lain menjagamu tetap jalan."
+              }
+            },
+            {
+              "en": "I'll look around.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Set a date for looking around.",
+                "id": "Tetapkan tanggal untuk mencari."
+              }
+            },
+            {
+              "en": "None.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Think of a small one, even two friends.",
+                "id": "Pikirkan yang kecil, dua teman pun cukup."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A43",
+      "bab": "Social",
+      "judul": "What You Feed Your Mind",
+      "giliran": [
+        {
+          "arif": {
+            "en": "What you read, watch, and listen to shapes your thinking. What do you take in most?",
+            "id": "Apa yang kamu baca, tonton, dan dengar membentuk pikiranmu. Apa yang paling banyak kamu konsumsi?"
+          },
+          "pilihan": [
+            {
+              "en": "Mostly short videos, and I want to balance it with some learning.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Honest. A little balance changes a lot.",
+                "id": "Jujur. Sedikit keseimbangan mengubah banyak."
+              }
+            },
+            {
+              "en": "Whatever is on my feed.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "The feed decides for you. Choose a little yourself.",
+                "id": "Beranda yang memutuskan untukmu. Pilih sedikit sendiri."
+              }
+            },
+            {
+              "en": "It doesn't affect me.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "It shapes us quietly, day after day.",
+                "id": "Ia membentuk kita diam-diam, hari demi hari."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What could you add to your daily input?",
+            "id": "Apa yang bisa kamu tambahkan ke asupan harianmu?"
+          },
+          "pilihan": [
+            {
+              "en": "A short podcast or article about something I want to learn.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. Ten minutes a day adds up.",
+                "id": "Bagus. Sepuluh menit sehari menumpuk."
+              }
+            },
+            {
+              "en": "More entertainment.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Fun is fine. Add a little learning too.",
+                "id": "Hiburan boleh. Tambahkan sedikit belajar."
+              }
+            },
+            {
+              "en": "Nothing.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Try one small thing for a week.",
+                "id": "Coba satu hal kecil selama seminggu."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What could you reduce?",
+            "id": "Apa yang bisa kamu kurangi?"
+          },
+          "pilihan": [
+            {
+              "en": "Endless scrolling, by setting a daily time limit.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Smart. A limit protects your attention.",
+                "id": "Cerdas. Batas melindungi perhatianmu."
+              }
+            },
+            {
+              "en": "Nothing.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Perhaps start by noticing how much time it takes.",
+                "id": "Mungkin mulai dengan menyadari berapa waktu yang dipakai."
+              }
+            },
+            {
+              "en": "Everything.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Too strict. Cut one thing and replace it.",
+                "id": "Terlalu ketat. Kurangi satu hal dan gantikan."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A44",
+      "bab": "Social",
+      "judul": "Ask for Support",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Telling someone about your goal can help you keep it. Who could you tell?",
+            "id": "Memberi tahu seseorang tentang tujuanmu bisa membantu menjaganya. Siapa yang bisa kamu beri tahu?"
+          },
+          "pilihan": [
+            {
+              "en": "My roommate, because we see each other every day.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. Someone close can gently check on you.",
+                "id": "Bagus. Orang dekat bisa mengingatkanmu dengan lembut."
+              }
+            },
+            {
+              "en": "No one.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Keeping it secret is easier to drop. Tell one person.",
+                "id": "Menyimpan rahasia lebih mudah ditinggalkan. Beri tahu satu orang."
+              }
+            },
+            {
+              "en": "I don't need anyone.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Maybe, but support makes it easier on hard days.",
+                "id": "Mungkin, tapi dukungan memudahkan di hari berat."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How would you ask for help?",
+            "id": "Bagaimana kamu meminta bantuan?"
+          },
+          "pilihan": [
+            {
+              "en": "\"Can you remind me to study at seven? I'll do the same for you.\"",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Nice. Mutual help works best.",
+                "id": "Bagus. Saling membantu bekerja terbaik."
+              }
+            },
+            {
+              "en": "\"Please help me.\"",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Be specific so they know how to help.",
+                "id": "Jadilah spesifik agar mereka tahu cara membantu."
+              }
+            },
+            {
+              "en": "Say nothing and hope.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Hope can't read minds. Ask clearly.",
+                "id": "Harapan tak bisa membaca pikiran. Minta dengan jelas."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What if the helper makes you feel judged?",
+            "id": "Bagaimana jika penolong membuatmu merasa dihakimi?"
+          },
+          "pilihan": [
+            {
+              "en": "Tell them kindly what helps, or find a better partner.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Wise. The right support feels safe.",
+                "id": "Bijak. Dukungan yang tepat terasa aman."
+              }
+            },
+            {
+              "en": "Stop asking for help.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Don't stop. Find a gentler person.",
+                "id": "Jangan berhenti. Cari orang yang lebih lembut."
+              }
+            },
+            {
+              "en": "Stay silent and feel bad.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "That hurts you. Speak up, kindly.",
+                "id": "Itu menyakitimu. Bicaralah, dengan baik."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A45",
+      "bab": "Social",
+      "judul": "Habits When Life Is Hard",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Some weeks are heavy with exams, family, or stress. Can habits still work?",
+            "id": "Beberapa minggu berat karena ujian, keluarga, atau stres. Apakah kebiasaan tetap bisa jalan?"
+          },
+          "pilihan": [
+            {
+              "en": "Yes, but I should make them smaller and more forgiving.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. In hard times, keep only the essentials.",
+                "id": "Benar. Di masa sulit, pertahankan yang esensial."
+              }
+            },
+            {
+              "en": "Not really.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "They can, in a tiny version. Don't drop everything.",
+                "id": "Bisa, dalam versi kecil. Jangan lepas semuanya."
+              }
+            },
+            {
+              "en": "Habits are only for easy times.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "They matter most when life is heavy. Just shrink them.",
+                "id": "Justru paling penting saat hidup berat. Cukup kecilkan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "Which habit would you keep when you're overloaded?",
+            "id": "Kebiasaan mana yang kamu pertahankan saat kewalahan?"
+          },
+          "pilihan": [
+            {
+              "en": "Sleeping on time and a short daily plan.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good choice. They protect everything else.",
+                "id": "Pilihan bagus. Mereka melindungi yang lain."
+              }
+            },
+            {
+              "en": "All of them.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Too much. Pick the two most important.",
+                "id": "Terlalu banyak. Pilih dua yang terpenting."
+              }
+            },
+            {
+              "en": "None.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Try keeping one tiny one, just for stability.",
+                "id": "Coba pertahankan satu yang kecil untuk kestabilan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What should you do if things feel too heavy to handle?",
+            "id": "Apa yang sebaiknya kamu lakukan jika terasa terlalu berat?"
+          },
+          "pilihan": [
+            {
+              "en": "Talk to someone I trust, like a friend or counselor.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Wise. Habits help, but people help more.",
+                "id": "Bijak. Kebiasaan membantu, tapi orang lebih membantu."
+              }
+            },
+            {
+              "en": "Wait it out.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Sometimes, but sharing can make it lighter.",
+                "id": "Kadang, tapi berbagi bisa meringankan."
+              }
+            },
+            {
+              "en": "Hide it.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Hiding makes it heavier. Please reach out.",
+                "id": "Menyembunyikan membuatnya lebih berat. Tolong jangkau seseorang."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

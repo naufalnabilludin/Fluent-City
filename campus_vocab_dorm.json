@@ -1,0 +1,326 @@
+[
+  {
+    "id": "dorm_001",
+    "en": "curfew",
+    "id_text": "jam malam",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_002",
+    "en": "visitor",
+    "id_text": "tamu, pengunjung",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_003",
+    "en": "package",
+    "id_text": "paket",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_004",
+    "en": "allowed",
+    "id_text": "diperbolehkan",
+    "pos": "adj"
+  },
+  {
+    "id": "dorm_005",
+    "en": "sign in",
+    "id_text": "mengisi daftar hadir",
+    "pos": "phr"
+  },
+  {
+    "id": "dorm_006",
+    "en": "reception",
+    "id_text": "resepsionis",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_007",
+    "en": "allowance",
+    "id_text": "uang saku",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_008",
+    "en": "budget",
+    "id_text": "anggaran",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_009",
+    "en": "afford",
+    "id_text": "mampu membeli",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_010",
+    "en": "cheap",
+    "id_text": "murah",
+    "pos": "adj"
+  },
+  {
+    "id": "dorm_011",
+    "en": "run out of",
+    "id_text": "kehabisan",
+    "pos": "phr"
+  },
+  {
+    "id": "dorm_012",
+    "en": "skip",
+    "id_text": "melewatkan",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_013",
+    "en": "presentation",
+    "id_text": "presentasi",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_014",
+    "en": "nervous",
+    "id_text": "gugup",
+    "pos": "adj"
+  },
+  {
+    "id": "dorm_015",
+    "en": "deadline",
+    "id_text": "tenggat waktu",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_016",
+    "en": "practice",
+    "id_text": "berlatih",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_017",
+    "en": "slide",
+    "id_text": "slide presentasi",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_018",
+    "en": "confident",
+    "id_text": "percaya diri",
+    "pos": "adj"
+  },
+  {
+    "id": "dorm_019",
+    "en": "roommate",
+    "id_text": "teman sekamar",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_020",
+    "en": "schedule",
+    "id_text": "jadwal",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_021",
+    "en": "compromise",
+    "id_text": "kompromi",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_022",
+    "en": "snore",
+    "id_text": "mendengkur",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_023",
+    "en": "switch off",
+    "id_text": "mematikan",
+    "pos": "phr"
+  },
+  {
+    "id": "dorm_024",
+    "en": "share",
+    "id_text": "berbagi",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_025",
+    "en": "recipe",
+    "id_text": "resep",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_026",
+    "en": "scholarship",
+    "id_text": "beasiswa",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_027",
+    "en": "thesis",
+    "id_text": "skripsi, tesis",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_028",
+    "en": "apply",
+    "id_text": "mendaftar",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_029",
+    "en": "chop",
+    "id_text": "mencincang",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_030",
+    "en": "leftovers",
+    "id_text": "sisa makanan",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_031",
+    "en": "supervisor",
+    "id_text": "dosen pembimbing",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_032",
+    "en": "revise",
+    "id_text": "merevisi",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_033",
+    "en": "chapter",
+    "id_text": "bab",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_034",
+    "en": "stuck",
+    "id_text": "buntu",
+    "pos": "adj"
+  },
+  {
+    "id": "dorm_035",
+    "en": "feedback",
+    "id_text": "masukan",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_036",
+    "en": "graduate",
+    "id_text": "lulus",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_037",
+    "en": "homesick",
+    "id_text": "rindu rumah",
+    "pos": "adj"
+  },
+  {
+    "id": "dorm_038",
+    "en": "hometown",
+    "id_text": "kampung halaman",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_039",
+    "en": "adapt",
+    "id_text": "menyesuaikan diri",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_040",
+    "en": "miss",
+    "id_text": "merindukan",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_041",
+    "en": "lonely",
+    "id_text": "kesepian",
+    "pos": "adj"
+  },
+  {
+    "id": "dorm_042",
+    "en": "join",
+    "id_text": "bergabung",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_043",
+    "en": "exam",
+    "id_text": "ujian",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_044",
+    "en": "group project",
+    "id_text": "tugas kelompok",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_045",
+    "en": "divide",
+    "id_text": "membagi",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_046",
+    "en": "review",
+    "id_text": "meninjau, mengulang",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_047",
+    "en": "notes",
+    "id_text": "catatan",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_048",
+    "en": "focus",
+    "id_text": "fokus",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_049",
+    "en": "recommend",
+    "id_text": "merekomendasikan",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_050",
+    "en": "borrow",
+    "id_text": "meminjam",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_051",
+    "en": "reference",
+    "id_text": "referensi",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_052",
+    "en": "return",
+    "id_text": "mengembalikan",
+    "pos": "v"
+  },
+  {
+    "id": "dorm_053",
+    "en": "novel",
+    "id_text": "novel",
+    "pos": "n"
+  },
+  {
+    "id": "dorm_054",
+    "en": "quiet",
+    "id_text": "tenang",
+    "pos": "adj"
+  }
+]

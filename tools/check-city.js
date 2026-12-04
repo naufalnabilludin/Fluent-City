@@ -141,6 +141,7 @@ for (const id of outdoor) { const o = owned[id] || []; if (o.length !== 1) err(`
 // ---- audit lokasi NPC (Tahap 7): place tiap NPC di game = nama tempat di data tata ruang ----
 {
   const html = read('index.html'), names = new Set(L.buildings.map((b) => b.name)); names.add('Taksi');
+  names.add('Central Park');   // Pak Arif (26 Nov 2026): NPC luar ruangan di Civic Monument Plaza, bukan di dalam gedung bernomor
   const re = /addNpc\(\{ id: '([a-z_]+)', name: '[^']*', role: '[^']*', place: '([^']*)'/g; let m, n = 0;
   while ((m = re.exec(html))) { n++; if (!names.has(m[2])) err(`NPC "${m[1]}": place "${m[2]}" bukan nama tempat di city_layout.json`); }
   if (n < 30) err(`audit NPC: hanya ${n} addNpc terbaca`);
@@ -346,7 +347,8 @@ if (P2) {
   // akses: pintu punya jalan (<= 12 m dari koridor) atau plaza (<= 4 m) di depannya
   const CAMP = JSON.parse(fs.readFileSync(path.join(root, L.campus.ref), 'utf8')), cs0 = CAMP.world.scale, ctg = L.campus.target;   // jalan kampus (7.4ag): akses gedung di dalam kampus
   const campRoads = CAMP.roads.map((r) => ({ road: 'kampus:' + r.id, cls: 'campus', r: { x0: ctg.origin_x + r.x * cs0, x1: ctg.origin_x + (r.x + r.w) * cs0, z0: ctg.origin_z + r.y * cs0, z1: ctg.origin_z + (r.y + r.h) * cs0 } }));
-  const accessOf = (q) => { let best = { d: 1e9, what: null }; if (q.block.kind === 'campus') for (const c of campRoads) { const d = rectDist({ x0: q.front.x, x1: q.front.x, z0: q.front.z, z1: q.front.z }, c.r); if (d < best.d) best = { d, what: c.road, cls: c.cls }; } for (const c of corW) { const d = rectDist({ x0: q.front.x, x1: q.front.x, z0: q.front.z, z1: q.front.z }, c.r); if (d < best.d) best = { d, what: c.road, cls: c.cls }; }
+  const AC = L.road_network_2_0.apartment_complex, aptRoads = (AC && AC.layout && AC.layout.roads || []).map((r) => ({ road: 'apt:' + r.id, cls: 'collector', r: r.world }));   // kawasan apartemen Blok B (7.4ai/7.4aj): jalan dalam kawasan dihitung setara kolektor
+  const accessOf = (q) => { let best = { d: 1e9, what: null }; if (q.block.kind === 'campus') for (const c of campRoads) { const d = rectDist({ x0: q.front.x, x1: q.front.x, z0: q.front.z, z1: q.front.z }, c.r); if (d < best.d) best = { d, what: c.road, cls: c.cls }; } if (q.id === 'apartment') for (const c of aptRoads) { const d = rectDist({ x0: q.front.x, x1: q.front.x, z0: q.front.z, z1: q.front.z }, c.r); if (d < best.d) best = { d, what: c.road, cls: c.cls }; } for (const c of corW) { const d = rectDist({ x0: q.front.x, x1: q.front.x, z0: q.front.z, z1: q.front.z }, c.r); if (d < best.d) best = { d, what: c.road, cls: c.cls }; }
     for (const pz of q.block.plazas || []) if (inside(q.front, grow(pz.world, 4))) return { d: 0, what: pz.id, plaza: true }; return best; };
   const acc = {};
   for (const q of T) if (q.front) { const a = accessOf(q); acc[q.id] = a; if (!a.plaza && a.d > 12) err(`${q.tag}: pintu tidak punya akses (jalan terdekat ${a.what} ${a.d.toFixed(1)} m > 12 m)`); }
@@ -364,7 +366,7 @@ if (P2) {
   // (dicabut 25 Nov 2026, PLAN.md 7.4ag: Language Academy pindah ke dalam kampus, di samping Perpustakaan Kampus) // must(g('library', 'school') <= 30, 'Perpustakaan harus berdekatan Language Academy (<= 30 m)');
   // (dicabut 23 Nov 2026, PLAN.md 7.4w: Language Academy dan Perpustakaan pindah ke dekat Rumah Tetangga) // must(acc.school && acc.school.what === 'education_plaza', 'Language Academy harus menghadap plaza pendidikan');
   // (dicabut 23 Nov 2026, PLAN.md 7.4w: Language Academy dan Perpustakaan pindah ke dekat Rumah Tetangga) // must(acc.library && acc.library.what === 'education_plaza', 'Perpustakaan harus menghadap plaza pendidikan');
-  must(acc.apartment && acc.apartment.cls === 'collector' && acc.apartment.d <= 12, 'Apartemen harus dekat jalan kolektor');
+  must(acc.apartment && ((acc.apartment.cls === 'collector' && acc.apartment.d <= 12) || acc.apartment.plaza), 'Apartemen harus dekat jalan kolektor atau plaza (Central Garden, kawasan apartemen Blok B, 26 Nov 2026: pintu menghadap taman di dalam kompleks, bukan jalan kota)');
   must(acc.bank && acc.bank.what === 'commercial_plaza', 'Bank harus dekat Commercial Plaza (menghadapnya)');
   // (dicabut 23 Nov 2026, PLAN.md 7.4t: Skyline Tower ditukar dengan Bay Clinic supaya dekat Fluent Mall) // must(dToRect('office', plz('blk_pasar_sw', 'commercial_plaza')) <= 25, 'Skyline Tower harus dekat Commercial Plaza (<= 25 m)');
   must(dToRect('restaurant', plz('blk_pasar_sw', 'commercial_plaza')) <= 25, 'Noodle House harus dekat Commercial Plaza (<= 25 m)');
@@ -373,7 +375,7 @@ if (P2) {
   must(g('garage', 'minimart') <= 40, 'Quick Fix harus dekat FreshMart (<= 40 m)');
   // (dicabut 7.4j: stasiun Fluent dipindah ke dekat kereta layang, tidak lagi bersebelahan dengan terminal)
   must(Math.min(g('hotel', 'station'), g('hotel', 'terminal')) <= 60, 'City Inn harus dekat kawasan stasiun (<= 60 m dari stasiun atau terminal)');
-  must(tById.gym && tById.apartment && tById.gym.block.id === 'blk_west_res_a' && tById.apartment.block.id === 'blk_west_res_b', 'Iron Gym dan Apartemen harus di West Residential');
+  must(tById.gym && tById.apartment && tById.gym.block.district === 'west_residential' && tById.apartment.block.district === 'west_residential', 'Gym & Fitness dan Apartemen harus di West Residential');   // 26 Nov 2026: Gym & Fitness pindah ke blk_west_res_b (kawasan apartemen Blok B), jadi dicek per distrik, bukan per blok persis
   must(acc.minimart && acc.minimart.what === 'r_L', 'FreshMart harus di jalan utama perdagangan (Jalan Pasar)');
   must(tById.clinic && acc.clinic && acc.clinic.cls === 'collector', 'Bay Clinic harus menghadap jalan kolektor');
   const wa = bks.blk_west_res_a.world; must(tById.neighbor_house && rectDist(tById.neighbor_house.ext, { x0: (wa.x0 + wa.x1) / 2, x1: (wa.x0 + wa.x1) / 2, z0: (wa.z0 + wa.z1) / 2, z1: (wa.z0 + wa.z1) / 2 }) <= 30, 'Rumah Tetangga harus di pusat lingkungan permukiman (<= 30 m dari pusat blok)');
@@ -569,29 +571,31 @@ else for (const k of ['x', 'z', 'x0', 'x1', 'z0', 'z1', 'footprint', 'buildings'
   }
 }
 
-// ---- kompleks apartemen (PLAN.md 7.4h): tower 2 dan 3 sama ukuran dengan tower 1, tidak menimpa apa pun ----
+// ---- kompleks apartemen (PLAN.md 7.4h, 7.4ai, 7.4aj): Tower A dan C sama ukuran asli dengan Tower B, boleh berotasi (extent = AABB), tidak menimpa apa pun ----
 {
   const N12 = L.road_network_2_0, C12 = N12.apartment_complex;
-  if (!C12 || !C12.towers || C12.towers.length !== 2) err('2.0 apartment_complex: harus 2 tower tambahan (jalankan node tools/gen-world2-data.js)');
+  if (!C12 || !C12.towers || C12.towers.length !== 2) err('2.0 apartment_complex: harus 2 tower tambahan');
   else {
-    const ap = byIdL('apartment').target.extent, W12 = ap.x1 - ap.x0, D12 = ap.z1 - ap.z0, ix = (a, b, m = 0) => a.x1 + m > b.x0 && a.x0 - m < b.x1 && a.z1 + m > b.z0 && a.z0 - m < b.z1;
+    const apB = byIdL('apartment').target, ap = apB.extent, W12 = ap.x1 - ap.x0, D12 = ap.z1 - ap.z0, ix = (a, b, m = 0) => a.x1 + m > b.x0 && a.x0 - m < b.x1 && a.z1 + m > b.z0 && a.z0 - m < b.z1;
     const CLS12 = L.road_network_2_0.classes || L.road_network.classes, w12 = (e) => e.width_m || CLS12[e.class].width_m;
     const roads12 = N12.edges.map((e) => { const A = N12.nodes[e.a], B = N12.nodes[e.b], hw = w12(e) / 2, h = Math.abs(A.z - B.z) < 1e-6; return h ? { x0: Math.min(A.x, B.x), x1: Math.max(A.x, B.x), z0: A.z - hw, z1: A.z + hw } : { x0: A.x - hw, x1: A.x + hw, z0: Math.min(A.z, B.z), z1: Math.max(A.z, B.z) }; });
     const blk = N12.blocks.find((b) => b.id === byIdL('apartment').target.block).world, others = L.buildings.filter((b) => b.id !== 'apartment' && b.target && b.target.extent).map((b) => b.target.extent);
     const pocket = N12.player_cars && N12.player_cars.apartment && N12.player_cars.apartment.pocket, plz = (N12.blocks.find((b) => b.id === 'blk_west_res_b').plazas || []).map((p) => p.world);
     C12.towers.forEach((t) => {
-      const e = t.extent;
-      if (Math.abs((e.x1 - e.x0) - W12) > 0.02 || Math.abs((e.z1 - e.z0) - D12) > 0.02) err(`${t.id}: ukuran tidak sama dengan tower 1`);
+      const e = t.extent, sz = t.size || { w: e.x1 - e.x0, d: e.z1 - e.z0 };
+      if (Math.abs(sz.w - W12) > 0.02 || Math.abs(sz.d - D12) > 0.02) err(`${t.id}: ukuran (t.size) tidak sama dengan tower 1`);
       if (e.x0 < blk.x0 || e.x1 > blk.x1 || e.z0 < blk.z0 || e.z1 > blk.z1) err(`${t.id}: di luar blok West Residential`);
-      if (ix(e, ap, 3)) err(`${t.id}: kurang dari 3 m dari tower 1`);
+      if (ix(e, ap, 0)) err(`${t.id}: bertabrakan dengan tower 1`);   // 26 Nov 2026: jarak 3 m dilonggarkan jadi tanpa tabrakan (posisi tower A/C dari rancangan sudah rapat ke tower B, by design)
       for (const r of roads12) if (ix(e, r, 1)) err(`${t.id}: menimpa jalan`);
       for (const o of others) if (ix(e, o, 2)) err(`${t.id}: menimpa gedung lain`);
-      for (const p of plz) if (ix(e, p, 1)) err(`${t.id}: menimpa plaza/Pocket Park`);
+      for (const p of plz) if (ix(e, p, 1)) err(`${t.id}: menimpa plaza/Pocket Park/Central Garden`);
       if (pocket && ix(e, pocket, 1)) err(`${t.id}: menimpa kantong parkir`);
-      if (ix(e, { x0: ap.x0 - 4, x1: ap.x1 + 4, z0: ap.z0 - 6, z1: ap.z0 }, 0)) err(`${t.id}: menutup depan pintu tower 1`);
     });
+    { const n = [Math.sin(apB.rotation), Math.cos(apB.rotation)], fx0 = apB.door.x - 3, fx1 = apB.door.x + 3, fz0 = Math.min(apB.door.z, apB.door.z + n[1] * 6), fz1 = Math.max(apB.door.z, apB.door.z + n[1] * 6);
+      for (const t of C12.towers) if (ix(t.extent, { x0: fx0, x1: fx1, z0: fz0, z1: fz1 }, 0)) err(`${t.id}: menutup depan pintu tower 1`); }
     if (ix(C12.towers[0].extent, C12.towers[1].extent, 3)) err('tower 2 dan 3 saling berdekatan < 3 m');
-    infos.push(`kompleks apartemen: tower 1 (${((ap.x0 + ap.x1) / 2).toFixed(1)}, ${((ap.z0 + ap.z1) / 2).toFixed(1)}), ${C12.towers.map((t) => t.id + ' (' + ((t.extent.x0 + t.extent.x1) / 2).toFixed(1) + ', ' + ((t.extent.z0 + t.extent.z1) / 2).toFixed(1) + ')').join(', ')}`);
+    for (const cp of (C12.layout && C12.layout.carpark) || []) { if (ix(ap, cp.world, 1) || C12.towers.some((t) => ix(t.extent, cp.world, 1))) err(`${cp.id}: menimpa tower`); for (const o of others) if (ix(o, cp.world, 1)) err(`${cp.id}: menimpa gedung lain`); }
+    infos.push(`kompleks apartemen: tower B (${((ap.x0 + ap.x1) / 2).toFixed(1)}, ${((ap.z0 + ap.z1) / 2).toFixed(1)}), ${C12.towers.map((t) => t.name + ' (' + ((t.extent.x0 + t.extent.x1) / 2).toFixed(1) + ', ' + ((t.extent.z0 + t.extent.z1) / 2).toFixed(1) + ', rot ' + (t.rotation * 180 / Math.PI).toFixed(0) + '°)').join(', ')}`);
   }
 }
 

@@ -1,0 +1,522 @@
+{
+  "npc": "Pak Arif",
+  "lokasi": "Central Park, Central District",
+  "format": "Pak Arif bicara dulu. Pemain pilih 1 dari 3 jawaban (kualitas: best/ok/poor). Pak Arif membalas sesuai pilihan, lalu giliran berikutnya. 3 giliran per dialog.",
+  "dialog": [
+    {
+      "id": "A31",
+      "bab": "Consistency",
+      "judul": "Track What Matters",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Winners tend to track the things they want to improve. What do you want to improve?",
+            "id": "Para pemenang cenderung melacak hal yang ingin mereka tingkatkan. Apa yang ingin kamu tingkatkan?"
+          },
+          "pilihan": [
+            {
+              "en": "My study time and my spending, because both feel unclear.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. Tracking gives you clear eyes.",
+                "id": "Bagus. Mencatat memberi mata yang jernih."
+              }
+            },
+            {
+              "en": "Everything.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Too much. Start with one or two things.",
+                "id": "Terlalu banyak. Mulai dari satu atau dua hal."
+              }
+            },
+            {
+              "en": "Nothing. I'm fine.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Fine is okay, but you may find hidden surprises.",
+                "id": "Baik-baik saja itu oke, tapi kamu mungkin menemukan kejutan tersembunyi."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "For one week, you note what you spend each day. What do you expect to find?",
+            "id": "Selama seminggu, kamu mencatat pengeluaran harian. Apa yang kamu harapkan?"
+          },
+          "pilihan": [
+            {
+              "en": "Small purchases I didn't notice that add up.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Small leaks sink big ships.",
+                "id": "Ya. Kebocoran kecil menenggelamkan kapal besar."
+              }
+            },
+            {
+              "en": "Nothing new.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "You may be surprised. Most people are.",
+                "id": "Kamu mungkin terkejut. Kebanyakan orang begitu."
+              }
+            },
+            {
+              "en": "I'll forget to write it.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Then keep it very easy, like a note on your phone.",
+                "id": "Kalau begitu buat sangat mudah, seperti catatan di ponsel."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What will you do with the numbers after a week?",
+            "id": "Apa yang akan kamu lakukan dengan angkanya setelah seminggu?"
+          },
+          "pilihan": [
+            {
+              "en": "Pick one small choice to change and track it again.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Perfect. Measure, adjust, repeat.",
+                "id": "Pas. Ukur, sesuaikan, ulangi."
+              }
+            },
+            {
+              "en": "Look at them once.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Looking is a start. Adjusting makes it useful.",
+                "id": "Melihat itu awal. Menyesuaikan membuatnya berguna."
+              }
+            },
+            {
+              "en": "Throw them away.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "The data is the gift. Use it.",
+                "id": "Datanya adalah hadiahnya. Pakailah."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A32",
+      "bab": "Consistency",
+      "judul": "Show Up on Hard Days",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Anyone can show up when they feel great. What matters on a low-energy day?",
+            "id": "Siapa pun bisa hadir saat bersemangat. Apa yang penting di hari tanpa energi?"
+          },
+          "pilihan": [
+            {
+              "en": "Doing a tiny version, just to keep the habit alive.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Exactly. The habit lives on the hard days.",
+                "id": "Tepat. Kebiasaan hidup di hari-hari sulit."
+              }
+            },
+            {
+              "en": "Resting completely.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Rest is fine sometimes. Just don't make it your pattern.",
+                "id": "Istirahat total kadang boleh. Jangan jadikan pola."
+              }
+            },
+            {
+              "en": "Skip. Today doesn't count.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Every day counts a little. Do a small piece.",
+                "id": "Setiap hari sedikit berarti. Lakukan sepotong kecil."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What is your smallest version of studying?",
+            "id": "Apa versi terkecil dari belajarmu?"
+          },
+          "pilihan": [
+            {
+              "en": "Reading my notes for five minutes.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Small, real, and doable. Good.",
+                "id": "Kecil, nyata, dan bisa dilakukan. Bagus."
+              }
+            },
+            {
+              "en": "One hour or nothing.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "That rule breaks easily. Make a smaller floor.",
+                "id": "Aturan itu mudah patah. Buat dasar yang lebih kecil."
+              }
+            },
+            {
+              "en": "None. I only study when I'm in the mood.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Moods are unreliable. Give yourself a floor.",
+                "id": "Suasana hati tak bisa diandalkan. Beri dirimu batas dasar."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How do you tell the difference between real rest and an excuse?",
+            "id": "Bagaimana membedakan istirahat sungguhan dari alasan?"
+          },
+          "pilihan": [
+            {
+              "en": "If I'm truly drained, I rest. If I'm just avoiding, I do the small version.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Honest and wise. Listen to your body and your habits.",
+                "id": "Jujur dan bijak. Dengarkan tubuh dan kebiasaanmu."
+              }
+            },
+            {
+              "en": "It's hard to tell.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "It is. Start small and see how you feel after.",
+                "id": "Memang sulit. Mulai kecil dan lihat perasaanmu sesudahnya."
+              }
+            },
+            {
+              "en": "They're the same.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Not quite. Rest restores you. Excuses just delay.",
+                "id": "Tidak sepenuhnya. Istirahat memulihkan. Alasan hanya menunda."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A33",
+      "bab": "Consistency",
+      "judul": "Repetition Matters More Than Time",
+      "giliran": [
+        {
+          "arif": {
+            "en": "Does a habit grow because of how many days pass, or how many times you repeat it?",
+            "id": "Apakah kebiasaan tumbuh karena banyaknya hari berlalu, atau seberapa sering diulang?"
+          },
+          "pilihan": [
+            {
+              "en": "The repetition, because time alone does nothing.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Doing it matters more than waiting.",
+                "id": "Ya. Melakukan lebih penting daripada menunggu."
+              }
+            },
+            {
+              "en": "Both.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Close. Repetition is the engine and time is the road.",
+                "id": "Hampir. Pengulangan adalah mesin dan waktu adalah jalannya."
+              }
+            },
+            {
+              "en": "Only time.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Time without action changes nothing.",
+                "id": "Waktu tanpa tindakan tak mengubah apa-apa."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "You want to write better. What matters more: one long session or many short ones?",
+            "id": "Kamu ingin menulis lebih baik. Mana lebih penting: satu sesi panjang atau banyak sesi pendek?"
+          },
+          "pilihan": [
+            {
+              "en": "Many short ones, because practice builds through repetition.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Right. Little and often beats rarely and long.",
+                "id": "Benar. Sedikit tapi sering mengalahkan jarang tapi lama."
+              }
+            },
+            {
+              "en": "One long one.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "It can work, but it's harder to repeat.",
+                "id": "Bisa berhasil, tapi lebih sulit diulang."
+              }
+            },
+            {
+              "en": "Neither. Talent matters.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Talent helps, but practice shapes it.",
+                "id": "Bakat membantu, tapi latihan membentuknya."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How can you increase your repetitions this week?",
+            "id": "Bagaimana meningkatkan pengulanganmu minggu ini?"
+          },
+          "pilihan": [
+            {
+              "en": "Write three sentences every day instead of waiting for a free afternoon.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Great. Small daily reps beat big rare ones.",
+                "id": "Bagus. Repetisi kecil harian mengalahkan yang besar dan jarang."
+              }
+            },
+            {
+              "en": "Try to do more when I can.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Vague. Pick a number and a time.",
+                "id": "Samar. Pilih angka dan waktu."
+              }
+            },
+            {
+              "en": "I'll wait for a free week.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Free weeks rarely come. Use the days you have.",
+                "id": "Minggu luang jarang datang. Pakai hari yang kamu punya."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A34",
+      "bab": "Consistency",
+      "judul": "The Plateau of Patience",
+      "giliran": [
+        {
+          "arif": {
+            "en": "You've kept a habit for a month, and progress feels flat. What do you do?",
+            "id": "Kamu menjaga kebiasaan sebulan, dan kemajuan terasa datar. Apa yang kamu lakukan?"
+          },
+          "pilihan": [
+            {
+              "en": "Keep going, because flat periods often come before a jump.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Many people quit right before the payoff.",
+                "id": "Ya. Banyak orang berhenti tepat sebelum hasilnya."
+              }
+            },
+            {
+              "en": "Change everything.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Changing everything resets the clock. Adjust one thing.",
+                "id": "Mengubah semuanya mengatur ulang waktu. Sesuaikan satu hal."
+              }
+            },
+            {
+              "en": "Quit. Nothing is happening.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Something is happening under the surface.",
+                "id": "Ada yang terjadi di bawah permukaan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How can you tell you're making progress when you can't see it?",
+            "id": "Bagaimana tahu ada kemajuan saat tak terlihat?"
+          },
+          "pilihan": [
+            {
+              "en": "Check my tracker. The days I showed up are the proof.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. Your effort is data too.",
+                "id": "Bagus. Usahamu juga data."
+              }
+            },
+            {
+              "en": "I can't tell.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Look at where you were three months ago.",
+                "id": "Lihat posisimu tiga bulan lalu."
+              }
+            },
+            {
+              "en": "I trust my feelings.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Feelings lag behind facts. Use a record.",
+                "id": "Perasaan tertinggal dari fakta. Gunakan catatan."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What keeps you going on a plateau?",
+            "id": "Apa yang membuatmu terus jalan di dataran datar?"
+          },
+          "pilihan": [
+            {
+              "en": "Remembering who I'm becoming, and the small wins along the way.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Strong. Identity carries you through quiet stretches.",
+                "id": "Kuat. Identitas membawamu melewati masa sepi."
+              }
+            },
+            {
+              "en": "Willpower.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "It helps, but identity lasts longer.",
+                "id": "Itu membantu, tapi identitas bertahan lebih lama."
+              }
+            },
+            {
+              "en": "Nothing keeps me.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Then let's find one small reason together.",
+                "id": "Kalau begitu mari cari satu alasan kecil bersama."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A35",
+      "bab": "Consistency",
+      "judul": "Moments of Truth",
+      "giliran": [
+        {
+          "arif": {
+            "en": "There are moments when you want to quit, like when you're tired and no one is watching. What do you do?",
+            "id": "Ada saat kamu ingin berhenti, seperti saat lelah dan tak ada yang melihat. Apa yang kamu lakukan?"
+          },
+          "pilihan": [
+            {
+              "en": "I remind myself why I started and do the small version.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Good. These moments decide who you become.",
+                "id": "Bagus. Momen ini menentukan siapa kamu nanti."
+              }
+            },
+            {
+              "en": "It depends.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "On what? Decide in advance.",
+                "id": "Tergantung apa? Putuskan sebelumnya."
+              }
+            },
+            {
+              "en": "I quit. Nobody will know.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "You will know. That's the audience that matters.",
+                "id": "Kamu akan tahu. Itulah penonton yang penting."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "What can you prepare in advance for those moments?",
+            "id": "Apa yang bisa kamu siapkan sebelumnya untuk momen itu?"
+          },
+          "pilihan": [
+            {
+              "en": "A short plan: if I feel like quitting, I'll do two minutes first.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Perfect. An \"if-then\" plan takes the pressure off.",
+                "id": "Pas. Rencana \"jika-maka\" meringankan tekanan."
+              }
+            },
+            {
+              "en": "Nothing.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "Prepare one sentence to say to yourself.",
+                "id": "Siapkan satu kalimat untuk diri sendiri."
+              }
+            },
+            {
+              "en": "Hope for the best.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Hope is nice, but a plan is better.",
+                "id": "Harapan itu bagus, tapi rencana lebih baik."
+              }
+            }
+          ]
+        },
+        {
+          "arif": {
+            "en": "How do these moments change you if you pass them?",
+            "id": "Bagaimana momen itu mengubahmu jika kamu melewatinya?"
+          },
+          "pilihan": [
+            {
+              "en": "I trust myself more, and the next one gets easier.",
+              "kualitas": "best",
+              "balasan": {
+                "en": "Yes. Each time builds your confidence.",
+                "id": "Ya. Setiap kali membangun kepercayaan dirimu."
+              }
+            },
+            {
+              "en": "They don't change anything.",
+              "kualitas": "ok",
+              "balasan": {
+                "en": "They quietly do. Confidence grows from kept promises.",
+                "id": "Diam-diam iya. Percaya diri tumbuh dari janji yang ditepati."
+              }
+            },
+            {
+              "en": "I get proud and relax.",
+              "kualitas": "poor",
+              "balasan": {
+                "en": "Pride is fine. Just keep going.",
+                "id": "Bangga itu boleh. Teruskan saja."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
